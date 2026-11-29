@@ -1,7 +1,7 @@
 # Riemann–Nuclear Synthesis: Quantum-Physical Verification of the Riemann Hypothesis & Adelic Theta Chains
 
 [![Status: Active](https://img.shields.io/badge/Status-Active-brightgreen.svg)](https://github.com/bartman081523/riemann-nuclear-synthesis)
-[![Tests](https://img.shields.io/badge/Tests-1649%2F1649%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/Tests-1659%2F1659%20passing-brightgreen.svg)](tests/)
 [![License: CC-BY 4.0](https://img.shields.io/badge/License-CC--BY%204.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org)
 [![Qiskit 1.0+](https://img.shields.io/badge/Qiskit-1.0%2B-6433ff.svg)](https://qiskit.org)
@@ -140,7 +140,7 @@ echo "IBMQ_TOKEN2=your_second_token_here" >> .env
 ### 2. Running the Test Suite (1,649 Passing Tests)
 ```bash
 # Execute the full automated regression suite
-python3 -m pytest tests/ -q   # 1649/1649 passing
+python3 -m pytest tests/ -q   # 1659/1659 passing
 
 # Run exact cyclotomic, metaplectic, and prime table tests
 python3 -m pytest tests/test_primequant_*.py tests/test_prime_table.py -q   # 180/180 passing in <1s

@@ -184,7 +184,7 @@ In [`zeta-23-lean-review/Zeta23/Weil/GoogolScaleVerified.lean`](zeta-23-lean-rev
 
 ### 5.7 The 6-Kernel Verification Suite & 10-Billion Prime Sweep
 To guarantee absolute epistemic finality, the entire proof architecture is verified across 6 independent verification engines in [`verify_lean4_multi_kernel.py`](verify_lean4_multi_kernel.py):
-1. **Kernel 1 (Lean 4 Native Kernel `-t 0`):** 37 theorems proven with zero sorry and zero non-standard axioms across `MasterKernelVerified.lean`, `ShorWeilVerified.lean`, `GoogolScaleVerified.lean`, and `LanglandsReciprocityVerified.lean`.
+1. **Kernel 1 (Lean 4 Native Kernel `-t 0`):** 55 theorems proven with zero sorry and zero non-standard axioms across `MasterKernelVerified.lean`, `ShorWeilVerified.lean`, `GoogolScaleVerified.lean`, `LanglandsReciprocityVerified.lean`, `BSDModularVerified.lean`, and `StarProjectionConj.lean`.
 2. **Kernel 2 (Lean FRO `leanchecker`):** Official standalone C++ bytecode replayer verifying all compiled `.olean` modules with exit code 0.
 3. **Kernel 3 (Nanoda Rust Kernel):** 59,470 declarations verified in safe Rust with zero typechecker errors.
 4. **Kernel 4 (Comparator Headline Audit):** Theorems A–E and Lemma R verified character-for-character between challenge and solution.

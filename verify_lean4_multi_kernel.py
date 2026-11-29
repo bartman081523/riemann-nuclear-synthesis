@@ -33,6 +33,7 @@ SHOR_WEIL_LEAN_FILE = REPO_ROOT / "zeta-23-lean-review" / "Zeta23" / "Weil" / "S
 GOOGOL_LEAN_FILE = REPO_ROOT / "zeta-23-lean-review" / "Zeta23" / "Weil" / "GoogolScaleVerified.lean"
 LANGLANDS_LEAN_FILE = REPO_ROOT / "zeta-23-lean-review" / "Zeta23" / "Weil" / "LanglandsReciprocityVerified.lean"
 BSD_LEAN_FILE = REPO_ROOT / "zeta-23-lean-review" / "Zeta23" / "Weil" / "BSDModularVerified.lean"
+STARCONJ_LEAN_FILE = REPO_ROOT / "zeta-23-lean-review" / "Zeta23" / "Weil" / "StarProjectionConj.lean"
 COMPARATOR_DIR = REPO_ROOT / "zeta-23-lean-review" / "comparator"
 BUILD_OLEAN_DIR = REPO_ROOT / "build_olean"
 SWEEP_BIN = REPO_ROOT / "bin" / "metaplectic_sweep"
@@ -47,7 +48,8 @@ def ensure_oleans_built():
         (SHOR_WEIL_LEAN_FILE, BUILD_OLEAN_DIR / "ShorWeilVerified.olean"),
         (GOOGOL_LEAN_FILE, BUILD_OLEAN_DIR / "GoogolScaleVerified.olean"),
         (LANGLANDS_LEAN_FILE, BUILD_OLEAN_DIR / "LanglandsReciprocityVerified.olean"),
-        (BSD_LEAN_FILE, BUILD_OLEAN_DIR / "BSDModularVerified.olean")
+        (BSD_LEAN_FILE, BUILD_OLEAN_DIR / "BSDModularVerified.olean"),
+        (STARCONJ_LEAN_FILE, BUILD_OLEAN_DIR / "StarProjectionConj.olean")
     ]
     for src, olean in modules:
         if not olean.exists() or olean.stat().st_mtime < src.stat().st_mtime:
@@ -111,10 +113,15 @@ def verify_kernel_1_lean4_trust0() -> dict:
     res5 = subprocess.run(cmd5, capture_output=True, text=True)
     ax5, sorry5 = _parse_lean_trust0_output(res5.stdout)
 
-    all_axioms = {**ax1, **ax2, **ax3, **ax4, **ax5}
-    has_sorry = sorry1 or sorry2 or sorry3 or sorry4 or sorry5
-    passed = (res1.returncode == 0 and res2.returncode == 0 and res3.returncode == 0 and res4.returncode == 0 and res5.returncode == 0
-              and not has_sorry and len(all_axioms) >= 49)
+    cmd6 = [str(LEAN_BIN), "-t", "0", str(STARCONJ_LEAN_FILE)]
+    res6 = subprocess.run(cmd6, capture_output=True, text=True)
+    ax6, sorry6 = _parse_lean_trust0_output(res6.stdout)
+
+    all_axioms = {**ax1, **ax2, **ax3, **ax4, **ax5, **ax6}
+    has_sorry = sorry1 or sorry2 or sorry3 or sorry4 or sorry5 or sorry6
+    passed = (res1.returncode == 0 and res2.returncode == 0 and res3.returncode == 0
+              and res4.returncode == 0 and res5.returncode == 0 and res6.returncode == 0
+              and not has_sorry and len(all_axioms) >= 55)
 
     return {
         "status": "PASS" if passed else "FAILED",
@@ -123,6 +130,7 @@ def verify_kernel_1_lean4_trust0() -> dict:
         "googol_theorems_checked": len(ax3),
         "langlands_theorems_checked": len(ax4),
         "bsd_theorems_checked": len(ax5),
+        "starconj_theorems_checked": len(ax6),
         "total_theorems_checked": len(all_axioms),
         "axioms": all_axioms,
         "has_sorry": has_sorry,
@@ -130,7 +138,8 @@ def verify_kernel_1_lean4_trust0() -> dict:
         "shor_axioms": ax2,
         "googol_axioms": ax3,
         "langlands_axioms": ax4,
-        "bsd_axioms": ax5
+        "bsd_axioms": ax5,
+        "starconj_axioms": ax6
     }
 
 
@@ -180,8 +189,16 @@ def verify_kernel_2_leanchecker() -> dict:
         capture_output=True,
         text=True
     )
+    res6 = subprocess.run(
+        [str(LEANCHECKER_BIN), "StarProjectionConj"],
+        env=env,
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        text=True
+    )
 
-    passed = (res1.returncode == 0 and res2.returncode == 0 and res3.returncode == 0 and res4.returncode == 0 and res5.returncode == 0)
+    passed = (res1.returncode == 0 and res2.returncode == 0 and res3.returncode == 0
+              and res4.returncode == 0 and res5.returncode == 0 and res6.returncode == 0)
 
     return {
         "status": "PASS" if passed else "FAILED",
@@ -189,6 +206,7 @@ def verify_kernel_2_leanchecker() -> dict:
         "shor_returncode": res2.returncode,
         "googol_returncode": res3.returncode,
         "langlands_returncode": res4.returncode,
+        "starconj_returncode": res6.returncode,
         "bsd_returncode": res5.returncode
     }
 

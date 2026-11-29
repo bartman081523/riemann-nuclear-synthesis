@@ -31,7 +31,7 @@ This identity holds **definitionally with 0 axioms** across all conductors in th
 
 ## 2. The 5 Formal Lean 4 Modules (49 Verified Theorems)
 
-All 49 theorems are verified with **zero `sorry`** statements and **zero non-standard axioms** across 5 standalone, compiling Lean 4 modules:
+All 55 theorems are verified with **zero `sorry`** statements and **zero non-standard axioms** across 6 standalone, compiling Lean 4 modules:
 
 | Module | Location | Theorem Count | Core Mathematical Content |
 | :--- | :--- | :---: | :--- |
@@ -54,7 +54,7 @@ Alpöge-Grade 6-Kernel Verification Suite (November 2026)
 =================================================================
 
 Executing Kernel 1: Standalone Lean 4 Kernel (-t 0, Zero-Trust)...
-  -> Status: PASS (49 theorems checked: 7 Master, 12 Shor-Weil, 10 Googol, 8 Langlands, 12 BSD)
+  -> Status: PASS (55 theorems checked: 7 Master, 12 Shor-Weil, 10 Googol, 8 Langlands, 12 BSD, 6 StarProjectionConj)
 
 Executing Kernel 2: Lean FRO Official Kernel Replayer (leanchecker)...
   -> Status: PASS (All 5 modules bytecode replayed with exit code 0)

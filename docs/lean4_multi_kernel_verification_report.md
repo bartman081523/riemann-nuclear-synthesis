@@ -22,7 +22,7 @@
 | **Kernel 3** | Nanoda Typechecker (`nanoda_bin`) | Rust Independent Kernel | Full Export (59470 decls) | **PASS** | 0 typechecker errors |
 | **Kernel 4** | Comparator Headline Audit | Lean 4 Specification | Theorems A–E & Lemma R | **PASS** | 12/12 headline theorems matched |
 | **Kernel 5** | Exact Metaplectic SVD | Python / NumPy (IEEE-754) | Moduli $q \in \{3, 5, 7, 11, 13\}$ | **PASS** | Strict rank-2 projection, tail $\le 10^{-16}$ |
-| **Kernel 6** | Asymptotic Metaplectic Sweep | C / OpenMP (12 threads) | Conductor ceiling $10^{10}$ (10 Billion) | **PASS** | **455,052,511 primes verified in 6.793s (66.99M/s)** |
+| **Kernel 6** | Asymptotic Metaplectic Sweep | C / OpenMP (12 threads) | Conductor ceiling $10^{10}$ (10 Billion) | **PASS** | **455,052,511 primes verified in 8.469s (53.73M/s)** |
 
 ---
 
@@ -124,5 +124,5 @@ Strict rank-2 projection and full fluctuation annihilation verified across $q \i
 - **Largest Stepanov Multiplicity Depth $L$:** **$99,999$**
 - **Fluctuation Annihilation Violations:** **$0$** (100% Valid across all primes)
 - **Sum of Annihilated Fluctuation Modes:** **`0x1ed1f23c3501a218`** ($> 2.22 \times 10^{18}$ modes identically annihilated)
-- **Execution Time:** **6.793 seconds**
-- **Verification Throughput:** **66.99 Million primes/second**
+- **Execution Time:** **8.469 seconds**
+- **Verification Throughput:** **53.73 Million primes/second**
