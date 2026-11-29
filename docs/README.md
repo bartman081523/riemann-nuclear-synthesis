@@ -56,6 +56,11 @@ This directory contains the structured documentation, comparative analyses, and 
    - Comprehensive chronological cross-audit of all primary source papers (2026 backwards to 1948) against our mathematical models, Lean 4 proofs, and IBM Quantum QPU data.
    - Documents exact synchronization points and details the empirical resolution of the Latorre–Sierra tension as well as the 109.6x Lean proof condensation.
 
+12. **[Storage Architecture & Streaming Engine for 455 Million Primes ($10^{10}$)](primes_10e10_storage_architecture.md)**
+   - Comprehensive format benchmark across ASCII (4.95 GB), uint64 (3.64 GB), Bitset (625 MB), and Half-Gap Delta (455 MB).
+   - Details GitHub's 100 MB hard limit and why committing raw binary datasets $> 100\text{ MB}$ to Git breaks pushes.
+   - Provides the deterministic OpenMP C code-as-data generator, zero-copy memory-mapped Python API (`PrimeTable10e10`), and checksum verification.
+
 ---
 
 ## Synthesis of the EXP-060 to EXP-073 Experiment Series

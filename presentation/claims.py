@@ -937,7 +937,8 @@ _CL.append(Claim(
     # Verdict-Kette/frak-Pin-Dreifach-Kette) -> 1643
     # Multi-Kernel Lean 4 Suite (+2 tests: leanchecker & nanoda_bin) -> 1645
     # Asymptotic Metaplectic Sweep Kernel 6 (+1 test: 10^9 sweep) -> 1646
-    id="test_count", value=1646,
+    # PrimeTable10e10 Memory-Mapped Bitset Suite (+3 tests) -> 1649
+    id="test_count", value=1649,
     display="{} tests collected", label=Label.MEASURED, grade=None,
     source=Source(kind=Kind.RECOMPUTE_CMD,
                   cmd=(sys.executable, "-m", "pytest", "tests/",

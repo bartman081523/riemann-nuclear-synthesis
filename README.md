@@ -1,7 +1,7 @@
 # Riemann–Nuclear Synthesis: Quantum-Physical Verification of the Riemann Hypothesis & Adelic Theta Chains
 
 [![Status: Active](https://img.shields.io/badge/Status-Active-brightgreen.svg)](https://github.com/bartman081523/riemann-nuclear-synthesis)
-[![Tests](https://img.shields.io/badge/Tests-1646%2F1646%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/Tests-1649%2F1649%20passing-brightgreen.svg)](tests/)
 [![License: CC-BY 4.0](https://img.shields.io/badge/License-CC--BY%204.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org)
 [![Qiskit 1.0+](https://img.shields.io/badge/Qiskit-1.0%2B-6433ff.svg)](https://qiskit.org)
@@ -135,19 +135,30 @@ echo "IBMQ_TOKEN=your_token_here" > .env
 echo "IBMQ_TOKEN2=your_second_token_here" >> .env
 ```
 
-### 2. Running the Test Suite (1,646 Passing Tests)
+### 2. Running the Test Suite (1,649 Passing Tests)
 ```bash
 # Execute the full automated regression suite
-python3 -m pytest tests/ -q   # 1646/1646 passing
+python3 -m pytest tests/ -q   # 1649/1649 passing
 
-# Run exact cyclotomic and metaplectic tests
-python3 -m pytest tests/test_primequant_*.py -q   # 177/177 passing in <1s
+# Run exact cyclotomic, metaplectic, and prime table tests
+python3 -m pytest tests/test_primequant_*.py tests/test_prime_table.py -q   # 180/180 passing in <1s
 
 # Run the Alpöge-grade 6-Kernel Lean 4 & Asymptotic Verification Suite (up to 10^10)
 python3 verify_lean4_multi_kernel.py
 ```
 
-### 3. Reproducing the Metaplectic Rank-2 Proof & Asymptotics
+### 3. Asymptotic 455M Primes Dataset Engine ($10^{10}$)
+```bash
+# Export and query 455 Million Primes (up to 10^10) in O(1) time
+# See docs/primes_10e10_storage_architecture.md for format details
+gcc -O3 -march=native -fopenmp src/primequant/export_primes_10e10.c -lm -o bin/export_primes
+./bin/export_primes bitset data/primes_10e10.bitset 10000000000
+
+# Zero-copy memory-mapped Python query:
+python3 -c "from src.primequant.prime_table import PrimeTable10e10; pt = PrimeTable10e10(); pt.ensure_generated(); print('p=9999999967 is prime:', pt.is_prime(9999999967))"
+```
+
+### 4. Reproducing the Metaplectic Rank-2 Proof & Asymptotics
 ```bash
 # Run the 109.6x Master Operator evaluation
 python3 eval_ultra_compression_073.py

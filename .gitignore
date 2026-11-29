@@ -74,3 +74,9 @@ build_olean/
 # Native compiled binaries
 bin/
 
+# Large generated prime datasets (exceed GitHub 100 MB limit, generated locally via src/primequant/export_primes_10e10.c)
+data/primes_10e10.*
+*.bitset
+*.gaps
+
+
