@@ -16,9 +16,10 @@ def test_kernel_1_lean4_trust0():
     res = verify_kernel_1_lean4_trust0()
     assert res["status"] == "PASS"
     assert res["has_sorry"] is False
-    assert res["total_theorems_checked"] >= 19
+    assert res["total_theorems_checked"] >= 29
     assert res["master_theorems_checked"] >= 7
     assert res["shor_theorems_checked"] >= 12
+    assert res["googol_theorems_checked"] >= 10
 
 
 def test_kernel_2_leanchecker():
@@ -26,6 +27,7 @@ def test_kernel_2_leanchecker():
     assert res["status"] == "PASS"
     assert res["master_returncode"] == 0
     assert res["shor_returncode"] == 0
+    assert res["googol_returncode"] == 0
 
 
 def test_kernel_3_nanoda():
@@ -54,7 +56,6 @@ def test_kernel_5_exact_metaplectic_svd():
 
 
 def test_kernel_6_metaplectic_sweep_asymptotic():
-    # Sweep up to 10^9 (50.8 Million primes) in ~0.3s
     res = verify_kernel_6_metaplectic_sweep(1_000_000_000)
     assert res["status"] == "PASS"
     assert res["total_primes"] == 50847534
