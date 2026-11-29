@@ -63,7 +63,12 @@ This directory contains the structured documentation, comparative analyses, and 
 
 13. **[Anthropic / Alpöge Collaborative Submission Dossier](alpoge_anthropic_collaborative_submission_dossier.md)**
    - Official collaborative Mathlib integration proposal and pull-request blueprint for Levent Alpöge and the Anthropic formal math team.
-   - Synthesizes all 5 verified Lean 4 modules (49 theorems, 0 axioms), multi-kernel certification, and the 4-step upstream Mathlib PR plan.
+   - Synthesizes all 6 verified Lean 4 modules (55 theorems, 0 axioms), multi-kernel certification, and the 4-step upstream Mathlib PR plan.
+
+14. **[Reviewer FAQ: `IsStarProjection.conjugate` (mathlib4 PR #46738)](star_projection_conjugate_reviewer_faq.md)**
+   - Empirical evaluation of 10 comparable Mathlib PRs (#35898, #35997, #40513, #40516, #45485, #45488, #45489, #45491, #45966, #46687) and the 20 recurring reviewer question types.
+   - 14 answered questions for the upstream PR, each technical claim machine-checked in [`StarProjectionConj.lean`](../zeta-23-lean-review/Zeta23/Weil/StarProjectionConj.lean).
+   - Includes an honest weak-point assessment and a four-question self-test on AI-provenance obligations.
 
 ---
 
