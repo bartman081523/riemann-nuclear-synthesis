@@ -15,20 +15,22 @@ def test_kernel_1_lean4_trust0():
     res = verify_kernel_1_lean4_trust0()
     assert res["status"] == "PASS"
     assert res["has_sorry"] is False
-    assert res["theorems_checked"] >= 6
-    assert res["returncode"] == 0
+    assert res["total_theorems_checked"] >= 18
+    assert res["master_theorems_checked"] >= 6
+    assert res["shor_theorems_checked"] >= 12
 
 
 def test_kernel_2_leanchecker():
     res = verify_kernel_2_leanchecker()
     assert res["status"] == "PASS"
-    assert res["returncode"] == 0
+    assert res["master_returncode"] == 0
+    assert res["shor_returncode"] == 0
 
 
 def test_kernel_3_nanoda():
     res = verify_kernel_3_nanoda()
     assert res["status"] == "PASS"
-    assert res["declarations_checked"] >= 50000
+    assert res["declarations_checked"] >= 59000
     assert res["returncode"] == 0
 
 
