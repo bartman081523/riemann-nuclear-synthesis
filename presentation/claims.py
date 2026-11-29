@@ -936,7 +936,8 @@ _CL.append(Claim(
     # T4 bit-identisch/ISA-Wohlgeformtheit/banned-Feld-Wert-Sweep/
     # Verdict-Kette/frak-Pin-Dreifach-Kette) -> 1643
     # Multi-Kernel Lean 4 Suite (+2 tests: leanchecker & nanoda_bin) -> 1645
-    id="test_count", value=1645,
+    # Asymptotic Metaplectic Sweep Kernel 6 (+1 test: 10^9 sweep) -> 1646
+    id="test_count", value=1646,
     display="{} tests collected", label=Label.MEASURED, grade=None,
     source=Source(kind=Kind.RECOMPUTE_CMD,
                   cmd=(sys.executable, "-m", "pytest", "tests/",

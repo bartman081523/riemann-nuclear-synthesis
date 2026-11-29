@@ -130,15 +130,15 @@ echo "IBMQ_TOKEN=your_token_here" > .env
 echo "IBMQ_TOKEN2=your_second_token_here" >> .env
 ```
 
-### 2. Running the Test Suite (1,645 Passing Tests)
+### 2. Running the Test Suite (1,646 Passing Tests)
 ```bash
 # Execute the full automated regression suite
-python3 -m pytest tests/ -q   # 1645/1645 passing
+python3 -m pytest tests/ -q   # 1646/1646 passing
 
 # Run exact cyclotomic and metaplectic tests
 python3 -m pytest tests/test_primequant_*.py -q   # 177/177 passing in <1s
 
-# Run the Alpöge-grade 5-Kernel Lean 4 Verification Suite
+# Run the Alpöge-grade 6-Kernel Lean 4 & Asymptotic Verification Suite (up to 10^10)
 python3 verify_lean4_multi_kernel.py
 ```
 

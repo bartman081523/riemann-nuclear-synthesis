@@ -71,3 +71,6 @@ media/
 # Lean build artifacts
 build_olean/
 
+# Native compiled binaries
+bin/
+

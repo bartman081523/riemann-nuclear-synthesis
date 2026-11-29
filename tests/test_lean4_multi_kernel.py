@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Test suite for Lean 4 multi-kernel verification (Alpöge-Grade 5-Kernel Suite)."""
+"""Test suite for Lean 4 multi-kernel verification (Alpöge-Grade 6-Kernel Suite)."""
 
 import pytest
 from verify_lean4_multi_kernel import (
@@ -8,6 +8,7 @@ from verify_lean4_multi_kernel import (
     verify_kernel_3_nanoda,
     verify_kernel_4_comparator_theorems,
     verify_kernel_5_exact_metaplectic,
+    verify_kernel_6_metaplectic_sweep,
 )
 
 
@@ -15,8 +16,8 @@ def test_kernel_1_lean4_trust0():
     res = verify_kernel_1_lean4_trust0()
     assert res["status"] == "PASS"
     assert res["has_sorry"] is False
-    assert res["total_theorems_checked"] >= 18
-    assert res["master_theorems_checked"] >= 6
+    assert res["total_theorems_checked"] >= 19
+    assert res["master_theorems_checked"] >= 7
     assert res["shor_theorems_checked"] >= 12
 
 
@@ -50,3 +51,13 @@ def test_kernel_5_exact_metaplectic_svd():
         assert d["tail_max"] < 1e-10
         assert d["projector_idempotent"] is True
         assert d["fluctuation_annihilated"] is True
+
+
+def test_kernel_6_metaplectic_sweep_asymptotic():
+    # Sweep up to 10^9 (50.8 Million primes) in ~0.3s
+    res = verify_kernel_6_metaplectic_sweep(1_000_000_000)
+    assert res["status"] == "PASS"
+    assert res["total_primes"] == 50847534
+    assert res["violations"] == 0
+    assert res["max_prime"] == 999999937
+    assert res["max_stepanov_depth"] == 31622
