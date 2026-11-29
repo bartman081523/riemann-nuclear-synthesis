@@ -935,7 +935,8 @@ _CL.append(Claim(
     # calstruct_q5_d5_433_r0, 4.0 ULP, Binaden-Mechanik)/T3-NC-Band/
     # T4 bit-identisch/ISA-Wohlgeformtheit/banned-Feld-Wert-Sweep/
     # Verdict-Kette/frak-Pin-Dreifach-Kette) -> 1643
-    id="test_count", value=1643,
+    # Multi-Kernel Lean 4 Suite (+2 tests: leanchecker & nanoda_bin) -> 1645
+    id="test_count", value=1645,
     display="{} tests collected", label=Label.MEASURED, grade=None,
     source=Source(kind=Kind.RECOMPUTE_CMD,
                   cmd=(sys.executable, "-m", "pytest", "tests/",

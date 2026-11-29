@@ -69,11 +69,11 @@ Every claim recomputed from its committed source at build time.
 | vector_ladder | doc-frozen | — | act10_verdict_ladder | `'10.19 Strategic Vectors'` | doc RIEMANN_HYPOTHESIS_AND_NUCLEAR_STRUCTURE.md:1350 |
 | hstar5_score | doc-frozen | — | act10_verdict_ladder | `'Score 7/10'` | doc RIEMANN_HYPOTHESIS_AND_NUCLEAR_STRUCTURE.md:1375 |
 | hstar5_md5 | doc-frozen | — | act10_verdict_ladder | `'837dae2c'` | doc RIEMANN_HYPOTHESIS_AND_NUCLEAR_STRUCTURE.md:1408 |
-| date_fez_singleshot | doc-frozen | — | act4_qpu_timeline | `'2026-06-10'` | doc README.md:64 |
-| date_vqd | doc-frozen | — | act4_qpu_timeline | `'2026-07-21'` | doc README.md:64 |
+| date_fez_singleshot | doc-frozen | — | act4_qpu_timeline | `'2026-06-10'` | doc README.md:164 |
+| date_vqd | doc-frozen | — | act4_qpu_timeline | `'2026-07-21'` | doc README.md:164 |
 | date_fez_phi | doc-frozen | — | act4_qpu_timeline | `'2026-09-15'` | doc RIEMANN_HYPOTHESIS_AND_NUCLEAR_STRUCTURE.md:1325 |
-| date_kingston | doc-frozen | — | act4_qpu_timeline | `'2026-09-24'` | doc README.md:62 |
-| test_count | measured | — | act1_title, act10_verdict_ladder | `1612` | live test collection |
+| date_kingston | doc-frozen | — | act4_qpu_timeline | `'2026-09-24'` | doc README.md:164 |
+| test_count | measured | — | act1_title, act10_verdict_ladder | `1645` | live test collection |
 
 ## Criteria shown before results (explanation_scaffold)
 

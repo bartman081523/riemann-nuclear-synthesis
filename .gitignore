@@ -68,3 +68,6 @@ media/
 *.aux
 *.out
 
+# Lean build artifacts
+build_olean/
+

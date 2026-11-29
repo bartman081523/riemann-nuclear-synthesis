@@ -1,31 +1,46 @@
 # -*- coding: utf-8 -*-
-"""Test suite for Lean 4 multi-kernel verification."""
+"""Test suite for Lean 4 multi-kernel verification (Alpöge-Grade 5-Kernel Suite)."""
 
 import pytest
 from verify_lean4_multi_kernel import (
-    verify_kernel_lean4_trust0,
-    verify_kernel_comparator_theorems,
-    verify_kernel_exact_metaplectic,
+    verify_kernel_1_lean4_trust0,
+    verify_kernel_2_leanchecker,
+    verify_kernel_3_nanoda,
+    verify_kernel_4_comparator_theorems,
+    verify_kernel_5_exact_metaplectic,
 )
 
 
 def test_kernel_1_lean4_trust0():
-    res = verify_kernel_lean4_trust0()
+    res = verify_kernel_1_lean4_trust0()
     assert res["status"] == "PASS"
     assert res["has_sorry"] is False
     assert res["theorems_checked"] >= 6
     assert res["returncode"] == 0
 
 
-def test_kernel_2_comparator_theorems():
-    res = verify_kernel_comparator_theorems()
+def test_kernel_2_leanchecker():
+    res = verify_kernel_2_leanchecker()
+    assert res["status"] == "PASS"
+    assert res["returncode"] == 0
+
+
+def test_kernel_3_nanoda():
+    res = verify_kernel_3_nanoda()
+    assert res["status"] == "PASS"
+    assert res["declarations_checked"] >= 50000
+    assert res["returncode"] == 0
+
+
+def test_kernel_4_comparator_theorems():
+    res = verify_kernel_4_comparator_theorems()
     assert res["status"] == "PASS"
     assert res["matched_in_solution"] == res["headline_theorems_total"]
     assert res["headline_theorems_total"] >= 12
 
 
-def test_kernel_3_exact_metaplectic_svd():
-    res = verify_kernel_exact_metaplectic()
+def test_kernel_5_exact_metaplectic_svd():
+    res = verify_kernel_5_exact_metaplectic()
     assert res["status"] == "PASS"
     assert len(res["primes_evaluated"]) >= 5
     for q_str, d in res["details"].items():
