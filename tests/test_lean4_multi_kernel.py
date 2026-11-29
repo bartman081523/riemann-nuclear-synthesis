@@ -16,11 +16,12 @@ def test_kernel_1_lean4_trust0():
     res = verify_kernel_1_lean4_trust0()
     assert res["status"] == "PASS"
     assert res["has_sorry"] is False
-    assert res["total_theorems_checked"] >= 37
+    assert res["total_theorems_checked"] >= 49
     assert res["master_theorems_checked"] >= 7
     assert res["shor_theorems_checked"] >= 12
     assert res["googol_theorems_checked"] >= 10
     assert res["langlands_theorems_checked"] >= 8
+    assert res["bsd_theorems_checked"] >= 12
 
 
 def test_kernel_2_leanchecker():
@@ -30,6 +31,7 @@ def test_kernel_2_leanchecker():
     assert res["shor_returncode"] == 0
     assert res["googol_returncode"] == 0
     assert res["langlands_returncode"] == 0
+    assert res["bsd_returncode"] == 0
 
 
 def test_kernel_3_nanoda():

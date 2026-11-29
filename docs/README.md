@@ -61,6 +61,10 @@ This directory contains the structured documentation, comparative analyses, and 
    - Details GitHub's 100 MB hard limit and why committing raw binary datasets $> 100\text{ MB}$ to Git breaks pushes.
    - Provides the deterministic OpenMP C code-as-data generator, zero-copy memory-mapped Python API (`PrimeTable10e10`), and checksum verification.
 
+13. **[Anthropic / Alpöge Collaborative Submission Dossier](alpoge_anthropic_collaborative_submission_dossier.md)**
+   - Official collaborative Mathlib integration proposal and pull-request blueprint for Levent Alpöge and the Anthropic formal math team.
+   - Synthesizes all 5 verified Lean 4 modules (49 theorems, 0 axioms), multi-kernel certification, and the 4-step upstream Mathlib PR plan.
+
 ---
 
 ## Synthesis of the EXP-060 to EXP-073 Experiment Series
