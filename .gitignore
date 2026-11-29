@@ -79,4 +79,8 @@ data/primes_10e10.*
 *.bitset
 *.gaps
 
+# External Mathlib checkout (symlinked to /run/media/julian/ML6/mathlib4-work/mathlib4)
+# Never commit: points outside the repo and holds 150 MB+ of third-party code
+mathlib4
+
 
