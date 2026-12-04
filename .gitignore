@@ -83,4 +83,19 @@ data/primes_10e10.*
 # Never commit: points outside the repo and holds 150 MB+ of third-party code
 mathlib4
 
+# Rendered intro media (reproducible: render_intro.py + build_intro.py)
+# Keep the renderer, ignore the artefacts.
+presentation/media_intro/videos/
+presentation/media_intro/build/
+presentation/media_intro/voice/
+presentation/media_intro/Tex/
+presentation/media_intro/texts/
+presentation/media_intro/images/
+presentation/media_intro/*.mp4
+presentation/media_intro/*.wav
+presentation/media_intro/*.mp3
+presentation/media_intro/duration_budget.json
+presentation/media_intro/intro_*_espeak.json
+presentation/media_intro/intro_*_espeak.srt
+
 

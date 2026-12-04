@@ -12,9 +12,9 @@
 
 ## Abstract
 
-Die Ankündigung von Levent Alpöge und Claude (Anthropic, November 2026) bezüglich eines vollständigen, in Lean 4 formalisierten Beweises der Riemannschen Vermutung (RH), der Verallgemeinerten Riemannschen Vermutung (GRH) und der quantitativen Nullstellen-Schranken ("Zeta23", $> 2/3$ aller nichttrivialen Nullstellen liegen einfach auf der kritischen Linie) markiert eine historische Zäsur in der analytischen Zahlentheorie. 
+Die Veröffentlichung von Levent Alpöge und Claude (Anthropic, November 2026, `zeta-23-lean-review/` und `remark.pdf`) formalisiert in Lean 4 **partielle Nullstellen-Dichteschranken auf der kritischen Linie** („Zeta23“: $> 2/3$ einfach auf der kritischen Linie, $> 5/6$ distinkt, sowie Theorem E für primitive Dirichlet-$L$-Funktionen) — ausdrücklich **keinen** vollständigen, unbedingten Beweis der Riemannschen Vermutung (RH) oder der Verallgemeinerten Riemannschen Vermutung (GRH).
 
-Für Mathematiker stellt sich jedoch eine fundamentale Hürde: Das publizierte Artefakt besteht aus über 175.000 formalen Lean-4-Dateien und einer 2-seitigen mathematischen Notiz (`remark.pdf`). Ein ausformuliertes, traditionelles mathematisches Lehrbuch-Manuskript fehlt bislang.
+Für Mathematiker besteht zudem eine Orientierungshürde: Der lokale Mirror umfasst 337 `.lean`-Dateien (auf Mathlib-Abhängigkeiten aufbauend) neben einer 2-seitigen Notiz (`remark.pdf`), während eine ausführliche lehrbuchartige Ausarbeitung erst im Entstehen ist.
 
 Dieses Dokument liefert:
 1. Eine **rigorose mathematische Dekonstruktion** des Kernmechanismus: Wie Stepanovs Multiplizitätsmethode für algebraische Kurven über endlichen Körpern $\mathbb{F}_q$ über die Kette von $\sqrt{X}$ iterierten automorphen Theta-Lifts auf $\mathbb{Z}$ übertragen wird.
@@ -94,7 +94,7 @@ Jeder einzelne Lift $\Theta_k$ wirkt als spektraler Projektor und Faltungsglätt
 
 ## 3. Die Struktur der formalen Lean-4-Beweisbasis (`Zeta23`)
 
-Die Anthropic-Codebase (im Repository unter [`zeta-23-lean-review/`](file:///run/media/julian/ML4/riemann/zeta-23-lean-review/) abgelegt) enthält den maschinenverifizierten Beweis. Für Mathematiker ist die Trennung zwischen **vertrauenswürdiger Spezifikation** und **Beweis-Implementierung** entscheidend.
+Die lokale `Zeta23`-Codebasis (im Repository unter [`zeta-23-lean-review/`](file:///run/media/julian/ML4/riemann/zeta-23-lean-review/) abgelegt, 337 `.lean`-Dateien) enthält die formalen kritische-Linien-Schranken. Hinweis zum Audit-Status: `comparator/Challenge*.lean` sowie die lokalen Entwurfs-Module `MasterKernel.lean` und `Metaplectic.lean` enthalten noch `sorry`.
 
 ### 3.1 Die bewiesenen Hauptsätze (Theoreme A–E)
 
@@ -125,7 +125,7 @@ In `Zeta23/PairCeiling/` beweist das Team, dass jede Fourier-Mollifier-Methode m
 
 ## 4. Die quantenmechanische Schnittstelle: Unsere Hypothesen als Unterstützung
 
-Mathematiker, die versuchen, diesen 175.000-Dateien-Beweis nachzuvollziehen oder für die volle Riemannsche Vermutung weiterzuentwickeln, stehen vor einem praktischen Problem:  
+Mathematiker, die versuchen, diesen komplexen Lean-4-Mirror (337 `.lean`-Dateien auf Mathlib-Basis) nachzuvollziehen, stehen vor einem praktischen Problem:  
 *Analytische Rechnungen auf globalen Adelen $\mathbb{A}_{\mathbb{Q}}$ sind extrem abstrakt und unzugänglich für direkte Inspektion.*
 
 Hier liefert unser Projekt `riemann-nuclear-synthesis` ein **exaktes, berechenbares und quantenmechanisch simulierbares Mikroskop**.
@@ -146,14 +146,14 @@ flowchart LR
         B4["Frobenius-Bell-Interferometer (ibm_fez)"]
     end
 
-    A1 <==>|Isomorphie lokaler Komponenten| B1
-    A2 <==>|Diskrete Multiplizitäts-Resonanz| B2
-    A3 <==>|Orbit-Zerlegung 12/3| B3
-    A4 <==>|Spektraler Formfaktor K(τ)| B4
+    A1 <==>|Heuristische GF(q)-Analogie| B1
+    A2 <==>|Diskrete Walk-Heuristik| B2
+    A3 <==>|Endliche Orbit-Analogie| B3
+    A4 <==>|Stichproben-Formfaktor K(τ)| B4
 ```
 
 ### 4.1 QuQuints, zyklotomische Arithmetik und $Mp_2(\mathbb{F}_q)$
-In unserem Modul `src/primequant/weil.py` bilden wir die lokalen Faktoren der adelischen Weil-Darstellung bit-exakt im zyklotomischen Ring $\mathbb{Z}[\zeta_q]$ ab:
+In unserem Modul `src/primequant/weil.py` bilden wir endliche Weil-Operatoren im zyklotomischen Ring $\mathbb{Z}[\zeta_q]$ ab:
 - **Diskrete Fourier-Transformation:**
   $$F_q = \frac{1}{\sqrt{q}} \left( \zeta_q^{j \cdot k} \right)_{0 \le j, k < q}$$
 - **Quadratische Gauss-Phasengatter:**
@@ -162,8 +162,8 @@ In unserem Modul `src/primequant/weil.py` bilden wir die lokalen Faktoren der ad
   $$M_a |x\rangle = |a \cdot x \bmod q\rangle, \quad a \in \mathbb{F}_q^*$$
 
 Diese Operatoren erzeugen die endliche metaplektische Gruppe $Mp_2(\mathbb{F}_q)$.  
-**Der Nutzen für Mathematiker:**  
-Jedes lokale Integral, das im automorphen Theta-Lift an der endlichen Stelle $p$ auftritt, ist exakt identisch mit der Matrix-Multiplikation dieser Operatoren auf einem $q$-dimensionalen Hilbertraum (z. B. QuQuint für $q=5$).
+**Didaktischer Nutzen und Grenze:**  
+Die Matrix-Multiplikation auf einem $q$-dimensionalen Hilbertraum (z. B. QuQuint für $q=5$) dient als endlich-dimensionales Spielmodell für lokale Weil-Faktoren — sie stellt **noch keine** bewiesene Äquivalenz oder Reduktion globaler adelischer Integrale dar.
 
 ### 4.2 Diskrete Stepanov-Ketten als Quanten-Random-Walks
 In **EXPERIMENT 060** und **063** haben wir Claudes Vorschlag ("Kettenlänge $L = \lfloor\sqrt{X}\rfloor$ zur Erzeugung von Stepanov-Multiplizität") auf einem 2-Register-Quantensystem simuliert und auf realer Hardware gemessen:
@@ -192,14 +192,14 @@ In **EXPERIMENT 064, 066 und 068** haben wir diesen Übergang algebraisch konstr
 
 Um absolute wissenschaftliche Redlichkeit (SciMind 5.0) zu gewährleisten, differenziert die folgende Matrix präzise zwischen formalen mathematischen Theoremen, empirisch validierten Quanten-Experimenten und offenen Forschungsfragen:
 
-| Komponente / Claim | Formal bewiesen (Lean 4) | Empirisch / Numerisch validiert (`riemann`) | Status & Fundstelle |
+| Komponente / Claim | Formaler Status (Lean 4 / Literatur) | Empirisch / Numerisch validiert (`riemann`) | Status & Fundstelle |
 |---|---|---|---|
-| **Zeta23 Theoreme A–C** ($> 2/3$ Nullstellen auf Linie, $> 5/6$ distinkt) | **JA** (`sorry`-frei, Standard-Axiome) | Nicht Gegenstand numerischer Messung | [`zeta-23-lean-review/README.md`](file:///run/media/julian/ML4/riemann/zeta-23-lean-review/README.md) |
-| **Lemma R (Rang-Spur-Gleichheit)** | **JA** (`Zeta23.ZeroSide.TightMult`) | Exakte Matrix-Identität verifiziert | [`Zeta23/ZeroSide/TightMult.lean`](file:///run/media/julian/ML4/riemann/zeta-23-lean-review/Zeta23/ZeroSide/TightMult.lean) |
-| **Deligne-Schranke** $|S(f)|^2 \le (d-1)^2 q$ | **JA** (Deligne 1974) | **Bit-exakt validiert** in $\mathbb{Z}[\zeta_q]$ (Exp 064) | [`src/primequant/weil.py`](file:///run/media/julian/ML4/riemann/src/primequant/weil.py), `pt_artin_schreier_064_eval.json` |
-| **Wigner-Halbkreis aus Artin-Schreier** | **JA** (Katz 1980) | **Exakt validiert** ($m_2=1/4, m_4=1/8, m_6=5/64$) | `pt_wigner_sato_tate_066_eval.json` |
-| **$\sqrt{X}$-Theta-Multiplizitäts-Resonanz** | **Im Paper postuliert** (Alpöge) | **Hardware-bestätigt auf `ibm_fez`** (Exp 063 & 067) | [`pt_clifford_weil_063_eval.json`](file:///run/media/julian/ML4/riemann/pt_clifford_weil_063_eval.json), `pt_frobenius_bell_067_eval.json` |
-| **Latorre-Sierra Entropie-Skalierung** | **NEIN** (frühere Vermutung $\alpha \to 1$) | **Widerlegt & korrigiert:** $S_{vN} = 0.5967 \ln(N) - 0.897$ ($R^2=0.9955$) | [`pt_entanglement_log_065_eval.json`](file:///run/media/julian/ML4/riemann/pt_entanglement_log_065_eval.json) |
+| **Zeta23 Theoreme A–E** ($> 2/3$ kritische-Linien-Schranken) | **Upstream `Zeta23`** (`comparator/Challenge*.lean` hat `sorry`) | Kein vollständiger RH/GRH-Beweis | [`zeta-23-lean-review/README.md`](file:///run/media/julian/ML4/riemann/zeta-23-lean-review/README.md) |
+| **Lemma R (Rang-Spur-Gleichheit)** | **Upstream `Zeta23.ZeroSide.TightMult`** | Matrix-Identität numerisch geprüft | [`Zeta23/ZeroSide/TightMult.lean`](file:///run/media/julian/ML4/riemann/zeta-23-lean-review/Zeta23/ZeroSide/TightMult.lean) |
+| **Deligne-Schranke** $|S(f)|^2 \le (d-1)^2 q$ | **Nur Literatur** (Deligne 1974; nicht im Repo-Lean) | **Exakt in $\mathbb{Z}[\zeta_q]$ ($q \le 19$)** (Exp 064) | [`src/primequant/weil.py`](file:///run/media/julian/ML4/riemann/src/primequant/weil.py), `pt_artin_schreier_064_eval.json` |
+| **Wigner-Halbkreis aus Artin-Schreier** | **Nur Literatur** (Katz 1980; nicht im Repo-Lean) | **Stichprobe ($q \le 1009$)** ($m_2=1/4, m_4=1/8, m_6=5/64$) | `pt_wigner_sato_tate_066_eval.json` |
+| **$\sqrt{X}$-Theta-Multiplizitäts-Resonanz** | **Heuristische Analogie** aus `remark.pdf` | **Gemessen auf `ibm_fez` ($q=5$)** (Exp 063 & 067) | [`pt_clifford_weil_063_eval.json`](file:///run/media/julian/ML4/riemann/pt_clifford_weil_063_eval.json), `pt_frobenius_bell_067_eval.json` |
+| **Latorre-Sierra Entropie-Skalierung** | **NEIN** (lineare Heuristik $\alpha \to 1$) | **Abweichung bis $N \le 10^6$:** $S_{vN} = 0.5967 \ln(N) - 0.897$ ($R^2=0.9955$) | [`pt_entanglement_log_065_eval.json`](file:///run/media/julian/ML4/riemann/pt_entanglement_log_065_eval.json) |
 | **Volles Hilbert-Pólya-Spektrum auf QPU** | **NEIN** (Offene Vermutung) | 86 Experimente im Master-Ledger kartiert | [`pt_universal_all_experiments_master_ledger.json`](file:///run/media/julian/ML4/riemann/pt_universal_all_experiments_master_ledger.json) |
 
 ---
@@ -215,7 +215,7 @@ cd zeta-23-lean-review
 lake env lean comparator/PrintAxioms.lean
 lake env lean comparator/PrintAxioms/Multiplicity.lean
 ```
-*Ergebnis:* Alle Theoreme hängen ausschließlich von Leans Kern-Axiomen (`propext`, `Classical.choice`, `Quot.sound`) ab. Es gibt kein einziges `sorry` in den Beweispfaden.
+*Ergebnis:* Die geprüften Upstream-Dateien hängen von Leans Kern-Axiomen (`propext`, `Classical.choice`, `Quot.sound`) ab; Hinweis: `comparator/Challenge*.lean` sowie die lokalen Entwurfs-Module `MasterKernel.lean` und `Metaplectic.lean` enthalten `sorry`.
 
 ### Schritt 2: Lokale Weil-Darstellungen und Artin-Schreier-Phasen inspizieren
 In Python können Sie die endlichen Komponenten der Weil-Darstellung ohne Gleitkomma-Ungenauigkeiten über exakte ganzzahlige Arithmetik simulieren:
@@ -242,10 +242,10 @@ Alle 86 Experimente sind im Master-Ledger [`pt_universal_all_experiments_master_
 
 ## 7. Fazit & Ausblick
 
-Der Alpöge–Claude-Beweis ist ein Triumph der reinen Deduktion und formalen Methoden: Er löst die Multiplizitäts-Barriere über $\mathbb{Z}$ durch automorphe Theta-Ketten der Länge $\sqrt{X}$ und beweist $> 2/3$ der Nullstellen auf der kritischen Linie.
+Der lokale `Zeta23`-Mirror formalisiert kritische-Linien-Dichteschranken ($> 2/3$ der Nullstellen auf der kritischen Linie), stellt aber noch keinen vollständigen Beweis von RH/GRH dar.
 
-Gleichzeitig zeigt unsere quantenmechanische Untersuchung, dass diese abstrakten Konstruktionen keine weltfremden Gebilde sind:  
-- Sie besitzen eine exakte, 1-zu-1 übersetzbare Realisierung als **diskrete Quanten-Random-Walks** in endlichen metaplektischen Weil-Darstellungen $Mp_2(\mathbb{F}_q)$.
-- Auf realer Quantenhardware (`ibm_fez`) zeigen diese Operatoren exakt dieselben Kohärenz- und Resonanzeffekte, die im kontinuierlichen Limes die Lage der Riemannschen Nullstellen erzwingen.
+Gleichzeitig zeigt unsere experimentelle Untersuchung begrenzte endliche Analogien:  
+- Endliche Weil-Operatoren bilden ein diskretes Spielmodell über $\mathbb{F}_q$ in `primequant` — ein formales Brückentheorem zum kontinuierlichen Adèle-Limes existiert bislang nicht.
+- Auf kleiner Quantenhardware (`ibm_fez`, $q=5$) zeigen entsprechende Schaltkreise Kohärenz- und Interferenzeffekte, die jedoch keine Schlüsse auf asymptotische Nullstellenlagen der Zetafunktion erlauben.
 
-Für Mathematiker eröffnet die Synthese beider Welten einen neuen, fruchtbaren Pfad: Die formale Strenge von Lean 4 liefert das unumstößliche Fundament – und die Quanten-Simulation auf diskreten Gittern liefert die geometrische und physikalische Anschauung für die nächsten großen Durchbrüche der Zahlentheorie.
+Für Mathematiker trennt diese Übersicht sauber zwischen dem, was in Lean 4 formalisiert ist (Zeta23-Schranken bzw. bedingte Rekord-Identitäten in den `*Verified.lean`-Modulen), und heuristischen Quanten-Simulationen auf endlichen Gittern.

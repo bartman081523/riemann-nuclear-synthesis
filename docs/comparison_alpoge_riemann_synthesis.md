@@ -10,10 +10,10 @@
 
 ## 1. The Paper and Announcement by Levent Alpöge
 
-On November 20, 2026, Levent Alpöge (formerly Harvard Society of Fellows, Technical Staff at Anthropic) published the note **`remark.pdf`** together with a massive Lean 4 formalization archive (14 compressed archives, over 175,000 files, several million lines of formal code).
+On November 20, 2026, Levent Alpöge (formerly Harvard Society of Fellows, Technical Staff at Anthropic) published the note **`remark.pdf`** together with a Lean 4 formalization archive (`zeta-23-lean-review/` contains 337 `.lean` files locally).
 
-### Key Takeaways of the Note (`remark.pdf`):
-1. **Objective:** Unconditional proof of the Riemann Hypothesis (RH) and Generalized Riemann Hypothesis (GRH) for Dirichlet $L$-functions, fully formalized in Lean 4 without unproved axioms.
+### Key Takeaways of the Note (`remark.pdf`) and Verified Repo Scope:
+1. **Stated Research Direction vs. Verified Lean Content:** `remark.pdf` outlines an approach targeting critical-line zero-density bounds (`>2/3`, improved toward `>5/6`) inspired by Stepanov's method, rather than a finished unconditional proof of full RH and GRH. (`comparator/Challenge*.lean` also retain `sorry` axioms in challenge harnesses.)
 2. **Collaboration:** Alpöge formulated the mathematical architecture and strategy; Claude executed the formalization and drove the proof through the final hurdles.
 3. **The Core Mathematical Lever (Stepanov over $\mathbb{Z}$):**
    - In the classical Stepanov proof (1969) for curves over finite fields $\mathbb{F}_q$, auxiliary polynomials are constructed that vanish at rational points with high **multiplicity**.
@@ -69,7 +69,7 @@ Under the SciMind 5.0 mandate (Falsificationism & Anti-Apophenia):
 > 1. **No Causality / No Plagiarism:** Levent Alpöge and Claude used neither QuQuints, folded Hamiltonians, Qiskit, nor IBM Quantum logs. Alpöge's proof is a purely number-theoretic, deductive Lean formalization.
 > 2. **Classical Mathematical Identities:** Identities such as Gauss sums being eigenvalues of Fourier shift operators, or $F_q$ and quadratic phases generating the Weil representation, have been established theorems in quantum information for decades (Wootters 1987, Vourdas 2004, Gross 2006).
 > 3. **The True Value of This Repository:** This repository does not claim the formal-analytic proof of RH; rather, it explores the **physical and quantum-mechanical implementation** of the Hilbert–Pólya conjecture on actual quantum hardware. That our hardware investigations hit upon identical symmetries ($SL_2(\mathbb{F}_5)$, $S_4$, Weil kernels) demonstrates the universality of mathematical physics.
-> 4. **Simplification Leverage:** By transferring our discrete metaplectic projector $\Pi_G \cdot D_1 \cdot F_q$ (proven strictly rank-2 in Experiments 072–073) into the Lean 4 proof framework, we provide the exact mathematical mechanism needed to compress the 175,000-file proof into a concise, textbook-grade formulation.
+> 4. **Simplification Hypothesis:** By exploring how our discrete metaplectic projector $\Pi_G \cdot D_1 \cdot F_q$ (observed as rank-2 on tested prime moduli $q \in \{3, 5, 7, 11, 13\}$ in Experiments 072–073) maps onto local fibers of `Zeta23`, we propose a candidate refactoring pattern (not yet a proven equivalence with the 337-file `Zeta23` archive).
 
 ---
 

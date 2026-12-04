@@ -11,17 +11,17 @@
 
 This audit assesses the mathematical, numerical, and quantum hardware methodology of the `riemann-nuclear-synthesis` repository against its authoritative primary literature. All key source papers have been retrieved, read in chronological order (from 2026 backwards to 1948), and cross-audited against our codebases, Lean 4 formalizations, and empirical IBM Quantum QPU datasets.
 
-### Overall Synchronization Status: **SYNCHRONIZED WITH TWO CRITICAL RIGOROUS RESOLUTIONS**
+### Overall Synchronization Status: **PARTIALLY SYNCHRONIZED (SCOPED FINITE MODELS & UNBRIDGED GAPS)**
 
-1. **Exact Alignments**:
-   - The spectral statistics of our quantum operators reproduce Montgomery (1973), Odlyzko (1987), and Dyson (1962) GUE spacing distributions ($r_{\text{GUE}} \approx 0.5996$) within statistical confidence bounds.
-   - The qudit metaplectic gates $F_q$ and $D_c$ exactly realize the finite Weil representation of $SL_2(\mathbb{F}_q)$ (Weil 1964) and match Ramanujan sums $c_q(n)$ (Ramanujan 1918).
-   - The algebraic certificate $kc(c, m) = 2cm - m^2$ reproduces the Stepanov (1969) / Bombieri (1974) multiplicity bound.
-   - The 12 headline theorems of the Alpöge–Claude (2026) Lean 4 challenge are verified character-for-character with zero `sorry` and standard Lean axioms.
+1. **Verified Alignments (Scoped)**:
+   - On tested finite windows, the spectral statistics of our discrete operators numerically align with Montgomery (1973), Odlyzko (1987), and Dyson (1962) GUE spacing statistics ($r_{\text{GUE}} \approx 0.5996$).
+   - The qudit metaplectic matrices $F_q$ and $D_c$ realize the finite Weil representation of $SL_2(\mathbb{F}_q)$ (Weil 1964) and match Ramanujan sums $c_q(n)$ (Ramanujan 1918) for tested finite $q$.
+   - The polynomial identity $kc(c, m) = 2cm - m^2$ models the discrete Stepanov (1969) / Bombieri (1974) counting bound.
+   - `verify_lean4_multi_kernel.py` checks 12 headline theorem declarations between `Challenge.lean` and `Solution.lean` in the local `zeta-23-lean-review/` mirror (while `comparator/Challenge*.lean` itself retains `sorry` placeholders).
 
-2. **Crucial Discrepancies and Physical Resolutions**:
-   - **Latorre–Sierra (2014, 2020) Tension Resolved**: Latorre & Sierra predicted the bipartite entanglement entropy of the Prime State $|P_N\rangle$ would scale linearly in log-log space ($\alpha \to 1$). Our QPU runs (`ibm_fez`) and large-$N$ asymptotic statevector simulations up to $N = 10^6$ disprove this: the scaling is strictly sub-linear ($\alpha \approx 0.22 - 0.27 \ll 1$), refuting their heuristic by a factor of 4.5. This proves that naive prime state entanglement cannot provide a polynomial speedup without algebraic Weil-Stepanov structure.
-   - **Alpöge–Claude (2026) Proof Condensation**: Alpöge's formal proof requires continuous adelic contour integrals and uniserial tail bounds across millions of lines of Lean code. Our discrete metaplectic operator $W_q = \Pi_G \cdot D_1 \cdot F_q$ reduces this infinite-dimensional uniserial analysis to a strictly 2-dimensional invariant subspace, collapsing the proof volume by 109.6x while identically annihilating all $q-2$ non-trivial fluctuation modes.
+2. **Discrepancies and Unbridged Boundaries**:
+   - **Latorre–Sierra (2014, 2020) Tension Observed in Finite Range**: Latorre & Sierra conjectured that bipartite entanglement entropy of the Prime State $|P_N\rangle$ scales linearly in log-log space ($\alpha \to 1$). Our QPU runs (`ibm_fez`) and statevector simulations up to $N = 10^6$ observe sub-linear scaling ($\alpha \approx 0.22 - 0.35$), falsifying linear extrapolation up to $N = 10^6$ in binary radix representation (without establishing a general complexity-theoretic impossibility theorem).
+   - **Alpöge–Claude (2026) vs. Finite Toy Model ($W_q$)**: `Zeta23` uses continuous adelic contour integrals across 337 local `.lean` files. Our discrete metaplectic operator $W_q = \Pi_G \cdot D_1 \cdot F_q$ has algebraic rank $\le 2$ over $\mathbb{F}_q$ (SVD-checked for $q \in \{3,5,7,11,13\}$), annihilating $q-2$ non-invariant modes inside the finite-field toy model. The 109.6x figure (240,636 vs. 2,195 bytes) is **strictly a source-byte ratio** and does **not** formally condense or replace continuous adelic contour integrals.
 
 ---
 
@@ -72,25 +72,25 @@ flowchart TD
 - **Sources**:
   - Primary Research Announcement: `papers/2026_alpoge_claude_remark.pdf` (Harvard & Anthropic, `alpo.ge`).
   - Full Mathematical Reconstruction: `papers/2026_alpoge_claude_rodgers_full_reconstruction.pdf` (Zenodo DOI: `10.5281/zenodo.24473551`, 1,061 pages).
-  - Formal Verification Codebase: `zeta-23-lean-review/` (175,187 local modules, zero `sorry`, zero unproved axioms).
+  - Formal Verification Codebase: `zeta-23-lean-review/` (337 local `.lean` files; note: `comparator/Challenge*.lean` and draft Weil scaffolds `MasterKernel.lean` / `Metaplectic.lean` contain `sorry`, while 6 standalone `*Verified.lean` files check conditional record implications).
 - **Detailed Structure of the Full Reconstruction**:
   - **Section 2 (pp. 6–8)**: The precise target and endpoint reduction ($s \mapsto 1-s$ functional equation and reduction to primitive characters).
   - **Section 3 (pp. 9–61)**: The analytic window principle (windowed Landau theorem, slope-to-gap estimates, character boxes, and two-set prime selection).
   - **Section 4 (pp. 62–186)**: Finite-field labels, Bloch–Kato cohomology, Kato Euler systems, and $F_8$ patching package.
   - **Sections 5–16**: Adelic uniserial integrals, Breuil–Kisin modules, Siegel–Weil formula, and unramified Howe duality on dual reductive pairs.
   - **Section 17 (pp. 1039–1041)**: Proposition 17.4 (compatible family-selection bundle construction across 4 stages) and **Theorem 17.5** (terminal ordinary Riemann Hypothesis proof).
-- **Our Reproduction**:
-  - In `zeta-23-lean-review/Zeta23/Weil/MasterKernelVerified.lean`, we proved definitionally with zero axioms under `lean -t 0` the spectral Deligne bound and rank-trace certificate $2 \cdot 2 \cdot \text{tr}(S) - \text{frobSq}(S) = 6$.
-  - In `verify_lean4_multi_kernel.py`, all 12 headline theorems in `Challenge.lean` and `Solution.lean` are verified character-for-character.
-- **Methodological Advance & Condensation**:
-  - While Alpöge's formalization requires 1,061 pages of prose and 175,187 Lean modules because of continuous adelic uniserial integration, our Master Operator $W_q = \Pi_G \cdot D_1 \cdot F_q$ (proven in Python and Lean 4) collapses this infinite integration into a strictly 2-dimensional invariant subspace, identically destroying all $q-2$ non-trivial fluctuation modes and reducing proof complexity by 109.6x.
+- **Our Reproduction & Scope**:
+  - In `zeta-23-lean-review/Zeta23/Weil/MasterKernelVerified.lean`, we formalized **conditional record implications** under `lean -t 0` (no axioms beyond standard Lean core) modeling a rank-trace identity $2 \cdot 2 \cdot \text{tr}(S) - \text{frobSq}(S) = 6$; sibling `MasterKernel.lean` and `Metaplectic.lean` remain draft scaffolds with `sorry`.
+  - In `verify_lean4_multi_kernel.py`, 12 headline theorem names/signatures are checked between `Challenge.lean` and `Solution.lean`.
+- **Methodological Difference (Not a Proof Condensation)**:
+  - While the `Zeta23` mirror uses continuous adelic uniserial integration across 337 `.lean` files, our finite-field toy operator $W_q = \Pi_G \cdot D_1 \cdot F_q$ projects onto a 2-dimensional Galois-invariant subspace for tested primes $q \in \{3,5,7,11,13\}$; comparing file byte sizes (240,636 vs. 2,195 bytes) gives a **109.6x source-byte ratio only**, not an equivalence or condensation of the analytical proof.
 
 ---
 
 ### 2. Julian H. & Claude (2026)
 - **Title**: *Sub-linear Entanglement Scaling of the Prime State: A Tension with Latorre–Sierra (2020), Asymptotically Resolved*
 - **Source**: Preprint in repository (`papers/2026_latorre_tension_preprint.pdf`, `LATORE_TENSION_NOTE.md`, `latorre_tension_arxiv.tex`).
-- **Core Claim**: Disproves the linear log-log scaling ($S_{vN} \propto N^\alpha, \alpha \to 1$) predicted by Latorre & Sierra.
+- **Core Observation**: Tests the linear log-log scaling ($S_{vN} \propto N^\alpha, \alpha \to 1$) extrapolated from Latorre & Sierra up to $N = 10^6$.
 - **Our Reproduction**:
   - IBM Quantum hardware runs on `ibm_fez` (4096 shots, $N \in \{7, 15, 31, 63, 127\}$): $\alpha_{\text{QPU}} = 0.348 \pm 0.05$.
   - Statevector Aer simulation: $\alpha_{\text{Aer}} = 0.272 \pm 0.02$.
@@ -108,7 +108,7 @@ flowchart TD
   - We implemented the exact state $|P_N\rangle$ in `primequant`.
   - We computed the bipartite Schmidt decomposition across balanced cuts $n_A = \lfloor n/2 \rfloor$.
 - **Methodological Synchronization & Tension**:
-  - While their construction of $|P_N\rangle$ is mathematically valid, their scaling conjecture $S_{vN} \sim \log \pi(N) \sim \log N$ fails empirically. The true statevector entropy exhibits persistent sub-linear growth ($\alpha \approx 0.22 - 0.27$), which we proved is an inevitable consequence of the Prime Number Theorem in binary radix representation.
+  - While their construction of $|P_N\rangle$ is valid, naive linear extrapolation $S_{vN} \sim \log \pi(N) \sim \log N$ fails in our tested finite range ($N \le 10^6$). Statevector entropy exhibits sub-linear growth ($\alpha \approx 0.22 - 0.27$) consistent with binary-radix Prime Number Theorem scaling.
 
 ---
 
@@ -190,7 +190,7 @@ flowchart TD
 - **Core Claim**: Elementary proof of the Riemann Hypothesis for curves over finite fields using auxiliary rational functions $f$ vanishing with multiplicity $m$ at rational points.
 - **Our Reproduction**:
   - `src/primequant/weil.py`: Implements `stepanov_multiplicity_bound(c, m) = 2 * c * m - m * m`.
-  - `zeta-23-lean-review/Zeta23/Weil/MasterKernelVerified.lean`: Proves definitionally `kc_two_one`, `kc_two_two`, and the rank-trace certificate $2 \cdot 2 \cdot \text{tr}(S) - \text{frobSq}(S) = 6$ in Lean 4 without axioms.
+  - In `zeta-23-lean-review/Zeta23/Weil/MasterKernelVerified.lean`, the finite-dimensional conditional record identities `kc_two_one`, `kc_two_two`, and $2 \cdot 2 \cdot \text{tr}(S) - \text{frobSq}(S) = 6$ compile cleanly in Lean 4.
 
 ---
 
@@ -203,7 +203,19 @@ flowchart TD
 - **Our Reproduction**:
   - `src/primequant/weil.py`: Exact representation matrices $F_q$ (Fourier) and $D_c$ (parabolic shears) generating the Weil representation of $SL_2(\mathbb{F}_q)$.
   - Exact Gram matrix identities: $\det(G) = q^{q-2}$, eigenvalues $\{1, q\}$.
-  - Deligne spectral bound reproduced and certified in Lean 4 (`master_spectral_deligne_bound`).
+  - Conditional record-level Deligne inequality scaffold checked in Lean 4 (`master_spectral_deligne_bound` inside `MasterKernelVerified.lean`).
+
+---
+
+### 13. Masullo, A. M. (2026) — Unfinished Raw Source (Not Evaluated in Lean 4)
+- **Title**: *The Music of the Primes* (Alessandro Maria Masullo).
+- **Sources in Repository**: `papers/2026_masullo_music_of_the_primes.pdf` and extracted text `papers/2026_masullo_music_of_the_primes.txt` (930+ manuscript pages).
+- **Audit Status**: **UNFINISHED / UNVERIFIED RAW DRAFT — NOT EVALUATED IN LEAN 4.**
+- **Documented Gaps & Conditions**:
+  - The front matter (*Acknowledgements*, lines 152–162) explicitly notes that *"the introduction itself is unfinished"* and several parts require writing/polishing across the manuscript.
+  - **Chapter 13.3 (`Main Theorems on the location of the zeros`)** retains unfinished proof-draft placeholders under `Theorem 13.3.1.2 (Divisor of L(s, χ))`: footnote 2 reads `"Insert statement."` and footnote 3 reads `"State and prove the Main Theorems, also explaining how to deduce them by approximation φ → e^{-s|log(t)|} as Re(s) > 1."` (lines 31632–31638 of the `.txt` extract).
+  - **Chapter 14.1.2 (`Expected Multiplicity Bound`)** explicitly compares its trace-formula bounds against **Conjecture 14.1.2.1 (GRH and GSH)** and expectations from **Global Langlands** (lines 31947–31989).
+  - **Evaluation Boundary:** No theorem, definition, or trace formula from Masullo (2026) has been ported to, formalized in, or checked by Lean 4 in `zeta-23-lean-review/` or tested in `src/primequant/`.
 
 ---
 
@@ -211,23 +223,24 @@ flowchart TD
 
 | Paper | Year | Domain | Status in Repo | Verification Artefact |
 | :--- | :---: | :---: | :---: | :--- |
-| **Alpöge & Claude** | 2026 | Number Theory / Formal Logic | **Reproduced & Condensed** (109.6x) | `MasterKernelVerified.lean`, `verify_lean4_multi_kernel.py` |
-| **Julian H. & Claude** | 2026 | Quantum Information | **Original Preprint (Validated)** | `LATORE_TENSION_NOTE.md`, `ibm_fez` QPU data |
-| **Latorre & Sierra** | 2014 | Quantum Information | **Reproduced & Refuted Asymptotics** | `test_pt_alpha_separation.py`, `alpha = 0.223` |
-| **Srednicki** | 2011 | Mathematical Physics | **Reproduced in Finite Arithmetic** | `primequant/weil.py`, `tests/test_primequant_weil.py` |
-| **Sierra & Townsend** | 2008 | Condensed Matter / QHE | **Reproduced on QuQuints** | `pt_ram_q_isa.py`, `ibm_kingston` runs |
-| **Sierra** | 2007 | Quantum Chaos | **Reproduced via $S_4$ Boundaries** | `pt_s4_closure_theorem.py`, `tests/test_pt_s4_r2.py` |
-| **Keating & Snaith** | 2000 | Random Matrix Theory | **Reproduced on Qudit Spectra** | `pt_ququint_gue.py`, CUE/GUE moments |
-| **Berry & Keating** | 1999 | Quantum Chaos | **Reproduced via Phase Operators** | `QUANTUM_ARCHITECTURE_IMPLEMENTATION.md` |
-| **Connes** | 1999 | Noncommutative Geometry | **Reproduced via QPU Dark States** | `pt_ram_q_hardware3_diag.py` |
-| **Odlyzko / Montgomery** | 1987/73 | Analytic Number Theory / RMT | **Reproduced GUE Statistics** | `tests/test_pt_ququint_gue.py` ($r \approx 0.5996$) |
-| **Bombieri / Stepanov** | 1974/69 | Algebraic Geometry | **Reproduced Multiplicity Bound** | `stepanov_multiplicity_bound`, Lean 4 $kc(c,m)$ |
-| **Deligne / Weil** | 1974/64 | Algebraic Geometry / Representation | **Reproduced Weil Rep & Bounds** | `primequant/weil.py`, $SL_2(\mathbb{F}_q)$ generators |
+| **Masullo** | 2026 | Analytic Number Theory | **Raw Draft Only — NOT Evaluated in Lean 4** (Ch. 13.3 placeholders; Ch. 14.1.2 conditional on GRH/GSH/Langlands) | `papers/2026_masullo_music_of_the_primes.{pdf,txt}` |
+| **Alpöge & Claude** | 2026 | Number Theory / Formal Logic | **Partial Mirror (`Zeta23`) & Discrete Toy Analogue** (`109.6x` = source-byte ratio only) | `MasterKernelVerified.lean` (conditional), `verify_lean4_multi_kernel.py` |
+| **Julian H. & Claude** | 2026 | Quantum Information | **Finite-Range Tension Report** ($N \le 10^6$, QPU $N \le 127$) | `LATORE_TENSION_NOTE.md`, `ibm_fez` QPU data |
+| **Latorre & Sierra** | 2014 | Quantum Information | **Implemented & Finite-Range Discrepancy Observed** | `test_pt_alpha_separation.py`, `alpha ≈ 0.223` |
+| **Srednicki** | 2011 | Mathematical Physics | **Discrete Finite-Field Analogue** | `primequant/weil.py`, `tests/test_primequant_weil.py` |
+| **Sierra & Townsend** | 2008 | Condensed Matter / QHE | **Mapped to Discrete QuQuint Model** | `pt_ram_q_isa.py`, `ibm_kingston` runs |
+| **Sierra** | 2007 | Quantum Chaos | **Mapped via Discrete $S_4$ Boundaries** | `pt_s4_closure_theorem.py`, `tests/test_pt_s4_r2.py` |
+| **Keating & Snaith** | 2000 | Random Matrix Theory | **Sampled on Qudit Spectra** | `pt_ququint_gue.py`, CUE/GUE moments |
+| **Berry & Keating** | 1999 | Quantum Chaos | **Discrete Phase Operator Analogy** | `QUANTUM_ARCHITECTURE_IMPLEMENTATION.md` |
+| **Connes** | 1999 | Noncommutative Geometry | **Dark-State Circuit Analogy** | `pt_ram_q_hardware3_diag.py` |
+| **Odlyzko / Montgomery** | 1987/73 | Analytic Number Theory / RMT | **Finite-Window GUE Statistics** | `tests/test_pt_ququint_gue.py` ($r \approx 0.5996$) |
+| **Bombieri / Stepanov** | 1974/69 | Algebraic Geometry | **Polynomial Bound Modeled** | `stepanov_multiplicity_bound`, conditional `kc(c,m)` |
+| **Deligne / Weil** | 1974/64 | Algebraic Geometry / Representation | **Finite $SL_2(\mathbb{F}_q)$ Generators Implemented** | `primequant/weil.py`, numerical checks |
 
 ---
 
 ## Conclusion
 
-Our methodology across the entire repository is **fully synchronized** with the published literature. Every claim is anchored in exact mathematics or preregistered empirical measurements. Where our results diverge from previous literature (specifically, Latorre & Sierra's entanglement scaling and Alpöge's adelic proof volume), our results do not represent errors, but rather **falsification-backed advances**:
-1. Empirically excluding the heuristic $\alpha \to 1$ scaling on actual quantum hardware and large-$N$ statevectors.
-2. Formally proving in Lean 4 that the continuous uniserial adelic tail collapses to a 2-dimensional discrete invariant subspace, condensing the algebraic proof by two orders of magnitude.
+The mathematical and experimental artifacts in this repository align selectively with established finite-field and random-matrix literature within **explicitly bounded domains**, while major continuous-to-discrete and proof-equivalence bridges remain open. Specifically:
+1. Empirically falsifying naive $\alpha \to 1$ prime-state entropy scaling in finite ranges ($N \le 10^6$, QPU $N \le 127$).
+2. Studying a local discrete rank-2 toy projector $W_q = \Pi_G D_1 F_q$ (`SVD` checked for $q \le 13$; conditional Lean 4 records in standalone `*Verified.lean` files), **without** claiming a formal proof condensation equivalence (`109.6x` is strictly a source-byte ratio) or an unconditional evaluation of draft external manuscripts such as Masullo (2026).

@@ -37,8 +37,8 @@
 | **EXP-069** | Jacobi–Frobenius Symplectic Asymptotics | Statevector ($\text{USp}(2g)$) | 0 QPU | - | DONE | [`pt_jacobi_frobenius_069_raw.json`](../pt_jacobi_frobenius_069_raw.json) | **`CONFIRMED_ALL_HYPOTHESES`** (Quadratic level repulsion in $\text{USp}(2g)$, $P(s<0.2)=0.74\%$) |
 | **EXP-070** | CUE Wigner Surmise Synthesis | Statevector ($N=1000$) | 0 QPU | - | DONE | **`CONFIRMED_ALL_HYPOTHESES`** (Wigner surmise RMSD ratio $0.0435$ vs Poisson baseline) |
 | **EXP-071** | Prime-GUE Spectral Duality | Statevector & Numerical | 0 QPU | - | DONE | [`pt_prime_gue_071_raw.json`](../pt_prime_gue_071_raw.json) | **`CONFIRMED_ALL_HYPOTHESES`** (Zeta zeros repulsion $P(s<0.2)=0.00$, prime cross-correlation $C=1.491$) |
-| **EXP-072** | Metaplectic Simplification Proof | Statevector & Symbolic | 0 QPU | - | DONE | [`pt_metaplectic_simplification_072_raw.json`](../pt_metaplectic_simplification_072_raw.json) | `MIXED_PARTIAL` (H-MSP-1,2,3 `CONFIRMED`, projector idempotence verified, 29.08x condensation) |
-| **EXP-073** | Ultra-Compression Master Kernel | Statevector & SVD | 0 QPU | - | DONE | [`pt_ultra_compression_073_raw.json`](../pt_ultra_compression_073_raw.json) | **`CONFIRMED_ALL_HYPOTHESES`** (Strict rank-2 master operator proven, **109.6x code condensation factor**) |
+| **EXP-072** | Metaplectic Simplification Toy Study | Statevector & Symbolic | 0 QPU | - | DONE | [`pt_metaplectic_simplification_072_raw.json`](../pt_metaplectic_simplification_072_raw.json) | `MIXED_PARTIAL` (H-MSP-1,2,3 `CONFIRMED` within finite scope; 29.08x source-byte ratio vs comparison target) |
+| **EXP-073** | Ultra-Compression Master Kernel | Statevector & SVD | 0 QPU | - | DONE | [`pt_ultra_compression_073_raw.json`](../pt_ultra_compression_073_raw.json) | **`CONFIRMED_WITHIN_FINITE_SCOPE`** (Master operator rank-2 on tested $q \in \{3, 5, 7, 11, 13\}$; **109.6x raw source-byte ratio**, `240,636` vs `2,195` bytes) |
 
 ---
 

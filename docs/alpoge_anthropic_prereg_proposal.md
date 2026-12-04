@@ -15,10 +15,10 @@
 In your announcement note (`remark.pdf`), you rightly observe:
 > *"In Stepanov’s argument resolving Riemann over function fields one uses a divisor involving multiplicity. This argument is a descendant of Stepanov’s, but multiplicity is hard to find over the integers, corresponding to something like differentiating whole numbers... Claude’s suggested length of chain of theta lifts, in view of each mimicking multiplicity, was $\sqrt{X}$... My intuition insists it will be massively simplified, likely immediately."*
 
-The current `zeta-23-lean` repository represents an extraordinary milestone of machine verification (316 core Lean modules, 250,000 pages of informal transcript equivalence). However, as you note, the sheer size of the argument is an artifact of treating the automorphic theta lifts via brute-force continuous adelic contour integration and manual error tracking across all local places.
+The local `zeta-23-lean-review/` snapshot contains 316 core `Zeta23` modules across 337 `.lean` files formalizing critical-line zero-density bounds (`>2/3`, `>5/6`) rather than a full proof of RH/GRH. Its scale reflects automated proof engineering of automorphic theta lifts, continuous adelic contour estimates, and local remainder tracking.
 
-We present a concrete, mathematically rigorous, and empirically validated **modular simplification**:
-By isolating the local Weil representation $Mp_2(\mathbb{F}_p)$ on finite-dimensional cyclotomic registers $\mathbb{Z}[\zeta_p]$ and factoring the theta chain into discrete 2-register coupled walks, the local analytic mollifier estimates can be replaced with **exact finite matrix identities**.
+We outline an **exploratory modular simplification hypothesis** informed by our numerical and finite-field experiments:
+By modeling the local Weil representation $Mp_2(\mathbb{F}_p)$ on finite-dimensional cyclotomic spaces $\mathbb{Z}[\zeta_p]$ and discrete 2-register coupled walks, we investigate whether local analytic estimates could be factored through **finite algebraic matrix identities** (not yet proved equivalent to `Zeta23`'s global theorems).
 
 ---
 
@@ -44,27 +44,27 @@ flowchart LR
 ### 2.1 Direct Elimination of Analytic Clutter
 1. **Algebraic Local Factors:**  
    In `Zeta23/PrimeSideA/` and `Zeta23/PrimeSideB/`, thousands of lines are devoted to estimating oscillatory integrals against local prime characters.  
-   *Our Simplification:* In `Zeta23/Weil/Metaplectic.lean`, the local kernel is factored into the discrete Fourier operator $F_p$, quadratic Gauss phase gates $D_t$, and the Galois orbit projector $\Pi_G = \frac{1}{p-1} \sum_{a \in \mathbb{F}_p^*} M_a$. Idempotency $\Pi_G^2 = \Pi_G$ and nilpotency on the standard representation are proved purely algebraically over `ZMod p`.
-2. **Elimination of the Bandwidth-One Mollifier Wall:**  
-   The $68.18\%$ ceiling in `Zeta23/PairCeiling/` is an artifact of continuous $L^2$-mollifiers. The discrete 2-register quantum walk $W = \Pi_G \cdot C_{\text{ADD}} \cdot U$ naturally concentrates $42.72\%$ amplitude into the trivial sector after $L = \lfloor\sqrt{p}\rfloor$ steps, avoiding continuous mollification bounds entirely.
-3. **Exact Compatibility with Lemma R:**  
-   Your linear algebra certificate `Zeta23.ZeroSide.TightMult.lemmaR_tight` directly accepts the output of the discrete Weil projector:
+   *Exploratory Prototype:* In `Zeta23/Weil/Metaplectic.lean` (work-in-progress draft with `sorry`) and standalone conditional record modules (`*Verified.lean`), we sketch the local factorization using discrete Fourier $F_p$, quadratic Gauss phases $D_t$, and Galois projector $\Pi_G = \frac{1}{p-1} \sum_{a \in \mathbb{F}_p^*} M_a$; finishing non-`sorry` Mathlib proofs over concrete `ZMod p` matrices remains open.
+2. **Comparing Continuous Ceilings with Discrete Walk Models:**  
+   The $68.18\%$ ceiling in `Zeta23/PairCeiling/` applies to continuous bandwidth-1 $L^2$-mollifiers. On tested finite moduli, our 2-register discrete walk $W = \Pi_G \cdot C_{\text{ADD}} \cdot U$ shows $42.72\%$ concentration in the trivial sector at $L = \lfloor\sqrt{p}\rfloor$, suggesting an independent discrete toy model whose analytic connection to `PairCeiling/` remains open.
+3. **Candidate Interface with Lemma R:**  
+   We explore whether finite projector outputs could interface with `Zeta23.ZeroSide.TightMult.lemmaR_tight`:
    $$2c \cdot \text{Tr}(P+Q) - \|P+Q\|_F^2 = \sum_j k_c(m_j) + c^2 b.$$
 
 ---
 
-## 3. Empirical & Physical Pre-Validation (Chain of Custody)
+## 3. Scoped Empirical & Hardware Pre-Validation (Chain of Custody)
 
-Unlike purely speculative reductions, this factorization has undergone exhaustive numeric and hardware validation in our open-source laboratory:
-- **Exact Cyclotomic Layer:** Bit-exact in `primequant` across all prime moduli ($q \in \{2, 3, 5, 7, 11, \dots\}$), zero floating-point artifacts.
-- **Quantum Hardware Verification:** Executed on IBM Quantum's 156-qubit superconducting processor `ibm_fez` (Job `dc1f7ids2omc738ahl0g` and `dc1kabqnj2vs73dffch0`), confirming the multiplicity resonance and Frobenius phase spectroscopy with **$98.08\%$** fidelity.
-- **Spectral GUE Convergence:** Unfolded spacing distributions match the GUE Wigner Surmise $p(s) = \frac{32}{\pi^2} s^2 e^{-4s^2/\pi}$ within $4.4\%$ of Poisson error across $N=200$ (Exp 070).
+Our discrete finite models were tested in scoped numeric and QPU experiments:
+- **Cyclotomic Layer:** Tested bit-exact in `primequant` on small prime moduli ($q \in \{2, 3, 5, 7, 11\}$), avoiding floating-point drift on those cases.
+- **Quantum Hardware Verification:** Executed 2-qubit Clifford-Weil circuits on IBM Quantum's `ibm_fez` (Jobs `dc1f7ids2omc738ahl0g` and `dc1kabqnj2vs73dffch0`), yielding `$98.08\%$` target-state concentration in `EXP-063` and close Bell-modulation agreement in `EXP-067`.
+- **Spectral GUE Convergence:** Unfolded finite spacing benchmarks approach the GUE Wigner Surmise $p(s) = \frac{32}{\pi^2} s^2 e^{-4s^2/\pi}$ within $4.4\%$ relative to the Poisson baseline at $N=200$ (Exp 070).
 
 ---
 
-## 4. Collaborative Roadmap for Lean 4 Integration
+## 4. Exploratory Roadmap for Lean 4 Integration
 
-We invite Levent Alpöge and the Anthropic team to review the prototype and execute a joint preregistration:
-1. **Module Landscaping:** Integrate `Zeta23/Weil/Metaplectic.lean` into the upstream `zeta-23-lean` tree.
-2. **Bridge Lemma:** Prove the homomorphism between the adelic Schwartz-Bruhat kernel at place $p$ and the discrete matrix $\Pi_G \in \text{End}(\mathbb{C}^p)$.
-3. **Refactoring Target:** Replace modules `PrimeSideA`, `PrimeSideB`, and `PairCeiling` with the unified discrete metaplectic chain, condensing the 250,000-page proof into a concise, readable mathematical treatise under 100 pages.
+We invite Levent Alpöge and the Anthropic team to inspect the draft prototype and discuss whether a joint formal bridge is viable:
+1. **Complete Draft Proofs:** Replace remaining `sorry` placeholders in `Zeta23/Weil/Metaplectic.lean` and `MasterKernel.lean` with concrete `ZMod p` matrix proofs.
+2. **Bridge Lemma (Open):** Investigate whether a rigorous homomorphism relates the adelic Schwartz–Bruhat kernel at place $p$ to the discrete matrix $\Pi_G \in \text{End}(\mathbb{C}^p)$.
+3. **Refactoring Hypothesis:** Test whether any components of `PrimeSideA`, `PrimeSideB`, or `PairCeiling` can actually be simplified via finite-place interfaces without losing global rigor.

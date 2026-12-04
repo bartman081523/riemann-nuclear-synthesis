@@ -939,7 +939,12 @@ _CL.append(Claim(
     # Asymptotic Metaplectic Sweep Kernel 6 (+1 test: 10^9 sweep) -> 1646
     # PrimeTable10e10 Memory-Mapped Bitset Suite (+3 tests) -> 1649
     # StarProjectionConj (Mathlib PR #46738 core, +10 tests) -> 1659
-    id="test_count", value=1659,
+    # Intro provenance: paper_theses anchors + narration script (+60 tests) -> 1719
+    # Intro pacing: authored-vs-narration stretch invariants (+19 tests) -> 1738
+    # Visual flow: overlap / off-frame / readability gates (+103 tests) -> 1841
+    # Extended Kernel 5 SVD & Kernel 7 FFT-Gram (+3 tests) -> 1844
+    # Kernel 7 Universal SymPy + Lean 4 ∀ q (+1 test) -> 1845
+    id="test_count", value=1845,
     display="{} tests collected", label=Label.MEASURED, grade=None,
     source=Source(kind=Kind.RECOMPUTE_CMD,
                   cmd=(sys.executable, "-m", "pytest", "tests/",

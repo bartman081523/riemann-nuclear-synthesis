@@ -11,10 +11,10 @@
 
 ## 1. Das Paper und die Ankündigung von Levent Alpöge
 
-Am 20. November 2026 veröffentlichte Levent Alpöge (ehemals Harvard Society of Fellows, Technical Staff bei Anthropic) die Notiz **`remark.pdf`** zusammen mit einem gigantischen Lean-4-Archiv (14 komprimierte Archive, über 175.000 Dateien, mehrere Millionen Zeilen formaler Code).
+Am 20. November 2026 veröffentlichte Levent Alpöge (ehemals Harvard Society of Fellows, Technical Staff bei Anthropic) die Notiz **`remark.pdf`** zusammen mit einem umfangreichen Lean-4-Archiv (`zeta-23-lean-review/` umfasst lokal 337 `.lean`-Dateien).
 
-### Kernaussagen des Papers (`remark.pdf`):
-1. **Ziel:** Vollständiger Beweis der Riemannschen Vermutung (RH) und der verallgemeinerten Riemannschen Vermutung (GRH) für Dirichlet-L-Funktionen, formalisiert im Beweisassistenten Lean ohne unbewiesene Zusatzannahmen.
+### Kernaussagen des Papers (`remark.pdf`) und verifizierter Repo-Umfang:
+1. **Zielrichtung vs. formalisierter Bestand:** `remark.pdf` beschreibt einen Stepanov-inspirierten Ansatz für Schranken zum Anteil von Nullstellen auf der kritischen Linie (`>2/3` bzw. `>5/6`) — keinen vollständigen, unbedingten Beweis von RH und GRH. (`comparator/Challenge*.lean` enthalten zudem weiterhin `sorry`.)
 2. **Kollaboration:** Alpöge entwickelte die mathematische Architektur und Strategie; Claude führte die Formalisierung durch und trieb den Beweis im Endspurt maßgeblich voran.
 3. **Der mathematische Hebel (Stepanov über $\mathbb{Z}$):**
    - Im klassischen Stepanov-Beweis (1969) für Kurven über endlichen Körpern $\mathbb{F}_q$ werden Hilfspolynome konstruiert, die an rationalen Punkten mit hoher **Multiplizität** verschwinden.
@@ -76,6 +76,6 @@ In dem Transkript [`Gem8ni_21_11.txt`](file:///run/media/julian/ML4/riemann/Gem8
 ## 5. Fazit und Synthese
 
 1. **Paper heruntergeladen:** `scratches/remark.pdf` liegt lokal vor.
-2. **Mathematischer Kern:** Alpöge löst RH/GRH über eine Kette von $\sqrt{X}$ automorphen Theta-Lifts zur Rekonstruktion von Stepanovs Multiplizitätsmethode über $\mathbb{Z}$.
+2. **Mathematischer Kern:** `Zeta23` untersucht kritische-Linien-Schranken (`>2/3`, Richtung `>5/6`) über eine Kette iterierter automorpher Theta-Lifts als Analogon zu Stepanovs Multiplizitätsmethode über $\mathbb{Z}$ (kein abgeschlossener Gesamtbeweis von RH/GRH).
 3. **Gemeinsamkeit:** Die mathematische "Baustein-Ebene" – zyklotomische DFT, Weil-Darstellung quadratischer Formen, Charakter-Symmetrie über $GF(q)$ – ist identisch, weil die Mathematik der Primzahlen in beiden Sphären dieselbe fundamentale Gruppe erzwingt.
 4. **Unterschied:** Alpöge beweist den Satz formal im Rechner (Lean); dieses Projekt prüft, ob die Natur (über supraleitende Qubits) die spektralen Signaturen dieser Operatoren rauschfrei tragen kann.

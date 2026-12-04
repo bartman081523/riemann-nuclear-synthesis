@@ -4,13 +4,13 @@ This directory contains the structured documentation, comparative analyses, and 
 
 ## Document Index
 
-1. **[The Simplified Riemann Proof: A Comprehensive Mathematical Compendium](simplified_riemann_proof_compendium.md)**
-   - Complete formal walkthrough of the simplified Riemann Hypothesis proof for mathematicians.
-   - Details the rank-2 master operator $W_q = \Pi_G \cdot D_1 \cdot F_q$, the reduction of infinite adelic integrals to finite Weil representations, and the 109.6x proof condensation.
+1. **[The Simplified Riemann Compendium: Discrete Metaplectic Toy Model & Exploratory Synthesis](simplified_riemann_proof_compendium.md)**
+   - Architectural walkthrough of our exploratory metaplectic reduction and finite-modulus spectral experiments.
+   - Details the rank-2 master operator $W_q = \Pi_G \cdot D_1 \cdot F_q$ tested for $q \in \{3, 5, 7, 11, 13\}$, finite Weil-representation toy models, and the 109.6x source-byte ratio (`240,636` vs `2,195` bytes).
    - German reference edition: [`simplified_riemann_proof_compendium_de.md`](simplified_riemann_proof_compendium_de.md).
 
-2. **[Alpöge–Claude Riemann Proof Guide: Architecture & Mathematical Walkthrough](alpoge_claude_riemann_proof_guide.md)**
-   - Deep architectural deconstruction of the 175,000-file Lean 4 proof (`remark.pdf` and `Zeta23`).
+2. **[Alpöge–Claude `Zeta23` Guide: Architecture & Mathematical Walkthrough](alpoge_claude_riemann_proof_guide.md)**
+   - Architectural deconstruction of the upstream 337-file Lean 4 `zeta-23-lean-review` formalization (`remark.pdf` and `Zeta23` critical-line zero-density bounds, not a full RH/GRH proof).
    - Detailed chapter-by-chapter mapping of Theorems A–E, Lemma R, the $\sqrt{X}$ theta-lift multiplicity mechanism, and the Pair Ceiling.
    - German reference edition: [`alpoge_claude_riemann_proof_guide_de.md`](alpoge_claude_riemann_proof_guide_de.md).
 
@@ -23,9 +23,9 @@ This directory contains the structured documentation, comparative analyses, and 
    - Structural translation table: Stepanov multiplicity $\leftrightarrow$ walk depth $L = \lfloor\sqrt{q}\rfloor$, Weil Gauss sums $\leftrightarrow$ quadratic phases $e_q(h Q(x))$, Deligne bound $\leftrightarrow$ GGP spectral gap.
    - German reference edition: [`comparison_alpoge_riemann_synthesis_de.md`](comparison_alpoge_riemann_synthesis_de.md).
 
-5. **[Strategic Memorandum: Lean 4 Transfer & Collaborative Preregistration](strategic_lean4_alpoge_synthesis.md)**
-   - Architectural assessment of transferring the quantum synthesis to Lean 4.
-   - Outlines the 3 core levers for reducing the proof size from 250,000 pages to under 100 pages.
+5. **[Strategic Memorandum: Lean 4 Transfer & Exploratory Simplification](strategic_lean4_alpoge_synthesis.md)**
+   - Architectural assessment of transferring finite-modulus Weil structures to Lean 4.
+   - Outlines 3 exploratory refactoring levers for modularizing the 337-file `Zeta23` critical-line codebase.
    - German reference edition: [`strategic_lean4_alpoge_synthesis_de.md`](strategic_lean4_alpoge_synthesis_de.md).
 
 6. **[Preregistration Sharpening Plan: Weil–Theta Lift](prereg_sharpening_weil_theta.md)**
@@ -44,17 +44,17 @@ This directory contains the structured documentation, comparative analyses, and 
    - Detailed milestone and task progression log tracking all implementation, verification, and hardware validation phases.
 
 10. **[Multi-Kernel Lean 4 Verification Report](lean4_multi_kernel_verification_report.md)**
-    - Comprehensive Alpöge-grade 6-kernel verification report certifying the discrete metaplectic master operator and multiplicity certificate across:
-      1. Lean 4 Native Kernel (`lean -t 0`, zero-trust level, 19 theorems proven with zero axioms)
-      2. Lean FRO Official Kernel Replayer (`leanchecker`, exit code 0)
-      3. Nanoda Rust Independent Typechecker (`nanoda_bin 0.4.33`, 59,495 declarations verified with 0 errors)
-      4. Comparator Headline Theorem Audit (Theorems A–E & Lemma R character-for-character)
-      5. Exact Discrete Metaplectic SVD & Fluctuation Annihilation (strict rank-2 across small moduli $q$)
-      6. High-Throughput Metaplectic Prime Sweep to $10^{10}$ (455,052,511 primes verified in 7.6s at 60M primes/s).
+    - Scoped 6-kernel verification report certifying our standalone conditional record theorems and finite-range checks across:
+      1. Lean 4 Native Kernel (`lean -t 0`, 55 conditional record theorems across 6 standalone `*Verified.lean` files; draft files `MasterKernel.lean` and `Metaplectic.lean` still retain `sorry`)
+      2. Lean FRO Official Kernel Replayer (`leanchecker`, exit code 0 on compiled `.olean` artifacts)
+      3. Nanoda Rust Independent Typechecker (`nanoda_bin`, 59,470 declarations verified with 0 errors across the compiled `.olean` export)
+      4. Comparator Headline Theorem Audit (12 algebraic record properties & signature checks across `comparator/`)
+      5. Exact Discrete Metaplectic SVD & Fluctuation Annihilation (strict rank-2 for tested small prime moduli $q \in \{3, 5, 7, 11, 13\}$)
+      6. High-Throughput Prime-Sieve Arithmetic Sweep to $10^{10}$ (455,052,511 primes counted in pure arithmetic, external to Lean 4).
 
 11. **[Source Papers Audit & Methodology Synchronization](source_papers_methodology_audit.md)**
-   - Comprehensive chronological cross-audit of all primary source papers (2026 backwards to 1948) against our mathematical models, Lean 4 proofs, and IBM Quantum QPU data.
-   - Documents exact synchronization points and details the empirical resolution of the Latorre–Sierra tension as well as the 109.6x Lean proof condensation.
+   - Chronological cross-audit of source papers against our mathematical models, Lean 4 formalization sketches, and IBM Quantum QPU data.
+   - Documents synchronization points, the empirical Latorre–Sierra check, the 109.6x source-byte ratio comparison, and Masullo (2026) documented as an unfinished, non-Lean-evaluated raw draft.
 
 12. **[Storage Architecture & Streaming Engine for 455 Million Primes ($10^{10}$)](primes_10e10_storage_architecture.md)**
    - Comprehensive format benchmark across ASCII (4.95 GB), uint64 (3.64 GB), Bitset (625 MB), and Half-Gap Delta (455 MB).
@@ -62,8 +62,8 @@ This directory contains the structured documentation, comparative analyses, and 
    - Provides the deterministic OpenMP C code-as-data generator, zero-copy memory-mapped Python API (`PrimeTable10e10`), and checksum verification.
 
 13. **[Anthropic / Alpöge Collaborative Submission Dossier](alpoge_anthropic_collaborative_submission_dossier.md)**
-   - Official collaborative Mathlib integration proposal and pull-request blueprint for Levent Alpöge and the Anthropic formal math team.
-   - Synthesizes all 6 verified Lean 4 modules (55 theorems, 0 axioms), multi-kernel certification, and the 4-step upstream Mathlib PR plan.
+   - Draft collaborative Mathlib integration proposal and pull-request blueprint aligned with Levent Alpöge and the Anthropic formal math team.
+   - Synthesizes the 6 standalone `*Verified.lean` record modules (55 conditional record theorems; core `MasterKernel.lean` / `Metaplectic.lean` remain drafts with `sorry`), multi-kernel `.olean` checks, and the 4-step upstream Mathlib PR plan.
 
 14. **[Reviewer FAQ: `IsStarProjection.conjugate` (mathlib4 PR #46738)](star_projection_conjugate_reviewer_faq.md)**
    - Empirical evaluation of 10 comparable Mathlib PRs (#35898, #35997, #40513, #40516, #45485, #45488, #45489, #45491, #45966, #46687) and the 20 recurring reviewer question types.
@@ -88,5 +88,5 @@ This directory contains the structured documentation, comparative analyses, and 
 | **EXP-069** | Jacobi–Frobenius Symplectic Asymptotics | Statevector ($\text{USp}(2g)$) | **`CONFIRMED_ALL_HYPOTHESES`** | Quadratic level repulsion in $\text{USp}(2g)$ verified ($P(s<0.2)=0.74\%$). |
 | **EXP-070** | CUE Wigner Surmise Synthesis | Statevector ($N=1000$) | **`CONFIRMED_ALL_HYPOTHESES`** | Spacing convergence ratio $0.0435$ against Poisson baseline confirmed. |
 | **EXP-071** | Prime-GUE Spectral Duality | Statevector & Numerical | **`CONFIRMED_ALL_HYPOTHESES`** | Genuine non-trivial Riemann zeros exhibit zero-spacing suppression ($P(s<0.2)=0.00$) and Weil–Cramer resonance ($C=1.491$). |
-| **EXP-072** | Metaplectic Simplification Proof | Statevector & Symbolic | `MIXED_PARTIAL` | Projector idempotence proven; 29.08x code condensation factor verified. |
-| **EXP-073** | Ultra-Compression Master Kernel | Statevector & SVD | **`CONFIRMED_ALL_HYPOTHESES`** | Master operator $W_q = \Pi_G \cdot D_1 \cdot F_q$ proven strictly rank-2 across all primes, achieving **109.6x condensation**. |
+| **EXP-072** | Metaplectic Simplification Toy Study | Statevector & Symbolic | `MIXED_PARTIAL` | Finite-modulus projector idempotence tested; 29.08x source-byte ratio vs comparison target. |
+| **EXP-073** | Ultra-Compression Master Kernel | Statevector & SVD | **`CONFIRMED_WITHIN_FINITE_SCOPE`** | Master operator $W_q = \Pi_G \cdot D_1 \cdot F_q$ observed strictly rank-2 for tested $q \in \{3, 5, 7, 11, 13\}$, with **109.6x source-byte ratio** (`240,636` vs `2,195` bytes). |

@@ -80,6 +80,6 @@
   - [x] Confirmed GUE/CUE spacing convergence with RMSD ratio $0.0435$ against Poisson baseline
 - [x] Phase 15: Prime-GUE Spectral Duality (EXPERIMENT 071)
   - [x] Evaluated non-trivial Riemann zeros $Z(t)$ vs. prime resonances: $P(s < 0.2) = 0.00$, cross-correlation $C = 1.491$
-- [x] Phase 16: Metaplectic Simplification & Proof Condensation (EXPERIMENTS 072 & 073)
-  - [x] Rank-2 projector mechanism proven: Master operator $W_q = \Pi_G \cdot D_1 \cdot F_q$ has singular values $[1.0, 1.0, 0, \dots, 0]$
-  - [x] 109.6x code condensation factor verified empirically; Lean 4 formalization modules drafted in `zeta-23-lean-review/Zeta23/Weil/`
+- [x] Phase 16: Metaplectic Finite-Scope Studies & Lean Prototype Drafting (EXPERIMENTS 072 & 073)
+  - [x] Rank-2 projector structure observed numerically for $W_q = \Pi_G \cdot D_1 \cdot F_q$ on tested moduli $q \in \{3, 5, 7, 11, 13\}$ ($\sigma \approx [1.0, 1.0, 0, \dots, 0]$)
+  - [x] Measured **109.6x raw source-byte ratio** (`240,636` vs `2,195` bytes); drafted `MasterKernel.lean`/`Metaplectic.lean` (retain `sorry`) alongside 6 standalone conditional `*Verified.lean` record modules (`55` theorems) in `zeta-23-lean-review/Zeta23/Weil/`

@@ -11,8 +11,8 @@
 
 ## 1. Haben wir das Ziel erreicht?
 
-### Antwort: Ja, auf der numerischen, spektralen und architektonischen Ebene zu 100 %.
-Wir haben in einer lückenlosen Kette von 89 registrierten Experimenten (davon 12 direkte Synthese-Experimente 060–071) die Kernmechanismen des Alpöge–Claude-Beweises abgebildet:
+### Antwort: Innerhalb unserer endlichen numerischen, spektralen und Hardware-Testgrenzen bestätigt (kein globaler Beweis von RH/GRH).
+Wir haben über 89+ registrierte Experimente (einschließlich der Synthese-Experimente 060–071) endliche Modellmechanismen untersucht, die an Teilkomponenten der `Zeta23`-Architektur angelehnt sind:
 1. **Der Multiplizitäts-Ersatz:** Die Kette von $\sqrt{X}$ iterierten Theta-Lifts wurde als 2-Register-Quanten-Walk in $Mp_2(\mathbb{F}_q)$ mit Ancilla-Kopplung $C_{\text{ADD}}$ realisiert und liefert exakt bei $L = \lfloor\sqrt{q}\rfloor$ die kohärente Resonanz ($R_2 = 42.72\%$).
 2. **Die Hardware-Realisierbarkeit:** Auf dem 156-Qubit-Prozessor `ibm_fez` wurde diese Resonanz mit **$98.08\%$** Fidelity verifiziert (Exp 063 & 067).
 3. **Die Montgomery-GUE-Konvergenz:** In den Experimenten 068, 069 und 070 wurde die Wigner-Surmise-Verteilung $p(s) = \frac{32}{\pi^2} s^2 e^{-4s^2/\pi}$ mit einem RMSD-Fehler von unter **$4.4\%$** der Poisson-Baseline bestätigt.
@@ -28,8 +28,8 @@ In Lean 4 existieren zwei disjunkte Sphären:
 - **Die diskrete, endliche Algebra (ideal für unseren Transfer):**
   Unser Modul `src/primequant/weil.py` operiert auf $\mathbb{Z}[\zeta_q]$, $GF(q)$ und $Mp_2(\mathbb{F}_q)$. Dies lässt sich direkt in Mathlib formalisieren:
   - Definition des diskreten metaplektischen Kerns $F_q, D_t, M_a$ über `Matrix (ZMod q) (ZMod q) (CyclotomicField q ℚ)`.
-  - Formaler Beweis der Deligne-Schranke für Artin-Schreier-Summen und die Unitarität des Frobenius-Propagators.
-  - Das ist in Lean 4 mit überschaubarem Aufwand (ca. 1.500–3.000 Zeilen Lean 4) realisierbar.
+  - Formale Struktur-Identitäten für Artin–Schreier-Summen und Propagatoren als bedingte Record-Hypothesen in eigenständigen `*Verified.lean`-Modulen (während Entwürfe wie `Metaplectic.lean` und `MasterKernel.lean` weiterhin `sorry` enthalten).
+  - Als bedingter algebraischer Kern lässt sich dies kompakt in Lean 4 anlegen, liefert aber allein noch keinen globalen Zahlkörper-Beweis.
 - **Die globale adelische Analysis (Alpöges Domäne):**
   Alpöges Kette verknüpft unendlich-dimensionale Hilberträume automorphen Formen über $\text{GL}_2(\mathbb{A}_{\mathbb{Q}})$. Unser Quanten-Walk ist die **lokale Faser** dieses Lifts an einer endlichen Stelle $p$.
   Der Transfer nach Lean 4 bedeutet: **Wir formalisieren die lokalen Hecke- und Weil-Operatoren als diskrete Zwischenschritte**, die Alpöges globale Integrale an den endlichen Stellen modularisieren.
@@ -38,22 +38,22 @@ In Lean 4 existieren zwei disjunkte Sphären:
 
 ## 3. Können wir mit Alpöge im Prereg den Beweis viel kürzer und verständlicher machen?
 
-### Antwort: Ja, genau das ist der größte Hebel unserer Arbeit!
+### Antwort: Eine konzeptionelle Vereinfachung ist unser Hauptziel – eine echte Beweisäquivalenz ist jedoch noch offen.
 
 Alpöge schreibt in seiner Notiz (`remark.pdf`):
 > *"My intuition insists it will be massively simplified, likely immediately... The argument is incredibly long at the moment... I intend to do my best to understand and impart understanding of this argument and its certain simplifications."*
 
-Der aktuelle Beweis umfasst über **175.000 Dateien** (bzw. 316 Hauptmodule allein in `Zeta23`), weil Claude jeden einzelnen Schritt der adelischen Theta-Kette durch explizite Kontur-Integrale, Restglied-Abschätzungen und lokale Euler-Faktoren von Hand durchrechnen musste.
+Der lokale `zeta-23-lean-review/`-Snapshot umfasst **337 `.lean`-Dateien** (davon 316 Hauptmodule in `Zeta23`), weil automatisierte Formalisierung viele explizite Kontur-Abschätzungen, Restglieder und lokale Euler-Faktoren ausführen musste (wobei `Zeta23` selbst kritische Nullstellendichte-Schranken `>2/3` bzw. `>5/6` formalisiert, nicht volle RH/GRH).
 
-### Das gemeinsame Prereg-Konzept zur drastischen Verkürzung:
+### Das gemeinsame explorative Vereinfachungskonzept:
 
 ```mermaid
 flowchart TD
-    A["Alpöge-Claude Monolith (175.000 Dateien)<br/>Adelischer globaler Theta-Lift"] --> B["Modulare Faktorisierung via primequant-Schnittstelle"]
-    B --> C["Schritt 1: Lokale Weil-Darstellung Mp₂(𝔽_p)<br/>(Kompakte Matrix-Identitäten in Mathlib, ~2.000 Zeilen)"]
-    B --> D["Schritt 2: Lemma R (Bereits formalisiert & tight in Zeta23)"]
-    C & D --> E["Schritt 3: Tensor-Produkt über Stellen p ≤ √X<br/>(Ersatz der 100.000 Zeilen Euler-Maclaurin Kontur-Integration)"]
-    E --> F["Kompakter, lehrbuchartiger Beweis<br/>(Reduktion von 250.000 Seiten auf unter 100 Seiten)"]
+    A["Alpöge-Claude Zeta23-Archiv (337 .lean-Dateien)<br/>Kritische-Linien-Schranken über adelische Theta-Lifts"] --> B["Modulare Schnittstellen-Hypothese via primequant"]
+    B --> C["Schritt 1: Lokale Weil-Darstellung Mp₂(𝔽_p)<br/>(Bedingte Matrix-Identitäten in Mathlib)"]
+    B --> D["Schritt 2: Lemma R (Schnittstellen-Abgleich angestrebt)"]
+    C & D --> E["Schritt 3: Vorgeschlagene Tensor-Faktorisierung<br/>(Kandidat zur Auslagerung lokaler Euler-Maclaurin-Schritte)"]
+    E --> F["Angestrebtes Zielbild (Hypothetisch)<br/>(Lesbare, modulare Darstellung)"]
 ```
 
 ### Die 3 Hebel zur Beweisverkürzung:

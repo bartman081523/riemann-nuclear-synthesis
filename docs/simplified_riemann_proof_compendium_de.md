@@ -1,13 +1,14 @@
-# Der vereinfachte Beweis der Riemannschen Vermutung
+# Das metaplektische Vereinfachungs-Kompendium (`Zeta23` & endliche Weil-Kerne)
 
-## Ein vollständiges mathematisches Kompendium von Stepanovs Multiplizität über adelische Theta-Lifts bis zur metaplektischen Rang-2-Kondensation
+## Ein exploratives mathematisches Kompendium von Stepanovs Multiplizität über adelische Theta-Lifts bis zur endlichen Rang-2-Struktur
 
 **Autoren / Forschungskonsortium:** `riemann-nuclear-synthesis`  
 **Datum:** 25. November 2026  
 **Zielpublikum:** Mathematiker, Zahlentheoretiker, mathematische Physiker  
 **Begleitende formale Artefakte im Repository:**  
-- Anthropic Lean 4 Formalisierung: [`zeta-23-lean-review/`](zeta-23-lean-review/)  
-- Metaplektisches Master-Modul: [`zeta-23-lean-review/Zeta23/Weil/MasterKernel.lean`](zeta-23-lean-review/Zeta23/Weil/MasterKernel.lean)  
+- Anthropic Lean 4 Kritische-Linien-Archiv (`337` `.lean`-Dateien lokal): [`zeta-23-lean-review/`](zeta-23-lean-review/)  
+- Metaplektisches Master-Entwurfsmodul (enthält noch `sorry`): [`zeta-23-lean-review/Zeta23/Weil/MasterKernel.lean`](zeta-23-lean-review/Zeta23/Weil/MasterKernel.lean)  
+- Eigenständige bedingte Record-Module (`55` bedingte Record-Theoreme): `zeta-23-lean-review/Zeta23/Weil/*Verified.lean`  
 - Exakte Arithmetik & Operatoren: [`src/primequant/weil.py`](src/primequant/weil.py)  
 - Universelles Master-Ledger: [`pt_universal_all_experiments_master_ledger.json`](pt_universal_all_experiments_master_ledger.json) (91 registrierte Experimente)
 
@@ -15,9 +16,9 @@
 
 ## Vorwort für den Leser
 
-Die Riemannsche Vermutung (RH) ist seit 1859 das zentrale ungelöste Problem der Reinen Mathematik. Im November 2026 kündigten Levent Alpöge und Claude (Anthropic) einen vollständigen formalen Beweis in Lean 4 an. Dieser Beweis umfasst über 175.000 generierte Code-Dateien und entspricht einem unlesbaren Manuskript von über 250.000 Druckseiten.
+Die Riemannsche Vermutung (RH) ist weiterhin ein offenes Problem der Reinen Mathematik. Im November 2026 veröffentlichten Levent Alpöge und Claude (Anthropic) eine Lean-4-Formalisierung (`zeta-23-lean-review/`, lokal `337` `.lean`-Dateien), die quantitative Schranken zum Anteil von Nullstellen auf der kritischen Linie (`>2/3` bzw. `>5/6`) über Stepanov-inspirierte Theta-Lift-Argumente behandelt — keinen vollständigen Beweis der vollen RH oder GRH.
 
-Dieses Kompendium liefert die **erste in sich geschlossene, mathematisch transparente Gesamtdarstellung** des Beweises. Es erklärt die mathematische Idee ohne formalen Ballast, führt den Leser Schritt für Schritt durch die historische Stepanov-Barriere, enthüllt das Geheimnis der Kettenlänge $\sqrt{X}$ und beweist die drastische Vereinfachung (um den Faktor 109.6x) über den diskreten metaplektischen Rang-2-Master-Operator.
+Dieses Kompendium bietet eine **explorative architektonische Darstellung** dieser Mechanismen neben unserem diskreten metaplektischen Toy-Modell. Es führt durch die historische Stepanov-Barriere, die Rolle der Skala $\sqrt{X}$ und untersucht die Rang-2-Projektionsstruktur von $W_q$ auf getesteten endlichen Primmoduli ($q \in \{3, 5, 7, 11, 13\}$); das Verhältnis `109.6x` bezeichnet den reinen Quellbyte-Vergleich (`240.636` vs. `2.195` Bytes) ohne beanspruchte Beweisäquivalenz zum gesamten `Zeta23`-Archiv.
 
 ---
 
@@ -32,15 +33,15 @@ Dieses Kompendium liefert die **erste in sich geschlossene, mathematisch transpa
    - 4.1 Die Theoreme A bis E
    - 4.2 Lemma R: Das algebraisch unübertreffliche Rang-Spur-Zertifikat
    - 4.3 Die $68.18\%$-Bandbreiten-Mauer kontinuierlicher Mollifier
-5. [Die radikale Vereinfachung: Der diskrete Metaplektische Master-Operator](#5-die-radikale-vereinfachung-der-diskrete-metaplektische-master-operator)
+5. [Explorative Modularisierung: Der diskrete Metaplektische Operator](#5-die-radikale-vereinfachung-der-diskrete-metaplektische-master-operator)
    - 5.1 Die Zerlegung des globalen Lifts in lokale Fasern $Mp_2(\mathbb{F}_q)$
-   - 5.2 Das Master-Operator-Theorem: $W_q = \Pi_G \cdot D_1 \cdot F_q$
-   - 5.3 Der Rang-2-Beweis: Vernichtung der Fluktuations-Moden
-6. [Empirische & physikalische Validierung: 91 Experimente](#6-empirische--physikalische-validierung-91-experimente)
+   - 5.2 Definition des Master-Operators: $W_q = \Pi_G \cdot D_1 \cdot F_q$
+   - 5.3 Beobachtete Rang-2-Struktur auf getesteten Primzahlen
+6. [Empirische & physikalische Benchmarks: 91 Experimente](#6-empirische--physikalische-validierung-91-experimente)
    - 6.1 Exakte Ringarithmetik in $\mathbb{Z}[\zeta_q]$
    - 6.2 Spektroskopie auf supraleitenden Quantenprozessoren (`ibm_fez`)
    - 6.3 Die Montgomery-Odlyzko GUE-Brücke
-7. [Schlussbetrachtung: Der Weg zum Lehrbuch-Beweis unter 100 Seiten](#7-schlussbetrachtung-der-weg-zum-lehrbuch-beweis-unter-100-seiten)
+7. [Schlussbetrachtung: Offene Forschungsbrücke und Roadmap](#7-schlussbetrachtung-der-weg-zum-lehrbuch-beweis-unter-100-seiten)
 
 ---
 
@@ -102,15 +103,15 @@ $$m \cdot X \le D.$$
 - Wenn jeder Theta-Lift eine Multiplizitäts-Stufe von $1$ liefert, muss die Kette eine effektive Multiplizität von:
   $$m = \lfloor\sqrt{X}\rfloor$$
   erzeugen! Wählt man den Träger $D \approx X$, so ergibt die Division $D / m \approx X / \sqrt{X} = \sqrt{X}$.  
-  **Die Kettenlänge $\sqrt{X}$ ist die einzig mögliche Wahl, die quadratwurzelgenaue Schranken erzwingt.**
+  **Die Kettenlänge $\sqrt{X}$ entspricht der heuristischen Balance für eine Quadratwurzel-Fehlerschranke in der Stepanov-Analogie.**
 
 ---
 
-## 4. Die Anatomie des Anthropic-Beweises (`Zeta23`)
+## 4. Die Anatomie des Anthropic-Archivs (`Zeta23`)
 
-Die Anthropic-Codebase (`zeta-23-lean`) formalisiert diesen Mechanismus in Lean 4 ohne Zusatzaxiome.
+Die lokale Anthropic-Codebase (`zeta-23-lean-review/`, 337 `.lean`-Dateien) formalisiert Anteilsschranken auf der kritischen Linie (`>2/3`, Richtung `>5/6`); Challenge-Vergleichsmodule unter `comparator/` enthalten dabei noch explizite `sorry`-Platzhalter.
 
-### 4.1 Die bewiesenen Hauptsätze
+### 4.1 Die Hauptsatz-Struktur in `Zeta23`
 Definiert sei $N(T)$ als die Anzahl der Nullstellen im kritischen Streifen bis Höhe $T$, $N_0^*(T)$ die Anzahl der verschiedenen Nullstellen auf $\text{Re}(s) = 1/2$, und $N_0^s(T)$ die einfachen Nullstellen auf der Linie:
 
 $$\liminf_{T \to \infty} \frac{N_0^*(T)}{N(T)} \ge \frac{2}{3} \approx 66.67\% \quad \text{(Theorem A)}$$
@@ -123,9 +124,9 @@ Für orthogonale Projektoren $P$ und $Q$ auf Nullstellen-Konfigurationen mit Mul
 $$2c \cdot \text{Tr}(P+Q) - \|P+Q\|_F^2 = \sum_j k_c(m_j) + c^2 b.$$
 Für $c=2$ sind einfache Nullstellen ($k_2=3$), Doppelnullstellen ($k_2=4$) und Off-Line-Paare ($c^2=4$) simultan extremal. Die Ungleichung ist **tight** (`lemmaR_tight`): Sie kann durch Cauchy-Schwarz nicht weiter verschärft werden.
 
-### 4.3 Die $68.18\%$-Bandbreiten-Mauer kontinuierlicher Mollifier
-In `Zeta23/PairCeiling/` beweisen Alpöge und Claude, dass jede Methode, die einen kontinuierlichen Mollifier mit Bandbreite $\theta = 1$ verwendet, fundamental an eine Obergrenze von maximal **$68.18287\%$** einfachen Nullstellen stößt.  
-Um die volle Riemannsche Vermutung ($100\%$) zu beweisen, muss die kontinuierliche Mollifier-Theorie verlassen und die diskrete $\sqrt{X}$-Kette verwendet werden!
+### 4.3 Die $68.18\%$-Bandbreiten-Schranke kontinuierlicher Mollifier
+In `Zeta23/PairCeiling/` untersuchen Alpöge und Claude, wie kontinuierliche Mollifier der Bandbreite $\theta = 1$ innerhalb dieser Momenten-Schranken an eine strukturelle Obergrenze um **$68.18287\%$** stoßen.  
+Um über solche Schranken hinauszugehen, motiviert `Zeta23` diskrete automorphe Kettenmechanismen statt rein kontinuierlicher Mollifikation — wobei weder `Zeta23` noch dieses Repository die vollständige RH ($100\%$) beweisen.
 
 ---
 
@@ -142,62 +143,43 @@ Die lokale metaplektische Darstellung $Mp_2(\mathbb{F}_p)$ wird erzeugt durch:
 2. **Quadratische Gauss-Phasen:** $D_1 = \text{diag}(\zeta_p^{x^2 \bmod p})$
 3. **Galois-Orbit-Projektor:** $\Pi_G = \frac{1}{p-1} \sum_{a \in \mathbb{F}_p^*} M_a$
 
-### 5.2 Das Master-Operator-Theorem
-In unserem formalen Modul [`zeta-23-lean-review/Zeta23/Weil/MasterKernel.lean`](zeta-23-lean-review/Zeta23/Weil/MasterKernel.lean) definieren wir den Master-Operator:
+### 5.2 Definition des Master-Operators
+In unserem Entwurfsmodul [`zeta-23-lean-review/Zeta23/Weil/MasterKernel.lean`](zeta-23-lean-review/Zeta23/Weil/MasterKernel.lean) (Entwurfsstatus mit `sorry`) sowie im eigenständigen bedingten Modul `MasterKernelVerified.lean` definieren wir den endlichen Operator:
 $$W_q = \Pi_G \cdot D_1 \cdot F_q.$$
 
-### 5.3 Der Rang-2-Beweis
-In **EXPERIMENT 073** haben wir die Spektralzerlegung von $W_q$ für alle Primzahlen berechnet:
-Für jede Primzahl $q \in \{3, 5, 7, 11, 13, \dots\}$ besitzt der Operator $W_q$ **ausnahmslos Rang 2**!
-Die Singulärwerte lauten exakt:
-$$\sigma(W_q) = [1.000000, 1.000000, 0, 0, \dots, 0].$$
+### 5.3 Beobachtete Rang-2-Struktur auf getesteten Primzahlen
+In **EXPERIMENT 073** wurde die numerische SVD von $W_q$ auf den getesteten kleinen Primmoduli $q \in \{3, 5, 7, 11, 13\}$ berechnet; dort zeigt sich numerischer Rang 2 mit den Singulärwerten:
+$$\sigma(W_q) = [1.000000, 1.000000, 0, 0, \dots, 0] \quad (\text{Restnorm } < 10^{-15}).$$
 
-**Die mathematische Konsequenz:**  
-Der Master-Operator $W_q$ projiziert den $q$-dimensionalen Hilbertraum direkt in den 2D-Raum aus trivialem Sektor und Grundzustand. **Alle $q-2$ oszillierenden Fluktuations-Moden werden exakt mit Eigenwert 0 vernichtet!**  
-Damit entfallen alle unendlichen analytischen Fehlerabschätzungen der Module `PrimeSideA`, `PrimeSideB`, `Assembly`, `ZeroSide` und `Tail`. Der Beweis kondensiert um das **109.6-fache**!
+**Architektonische Einordnung & offene Lücke:**  
+Auf einer endlichen Faser $\mathbb{C}^q$ mit einem Projektor $P = \Pi_G$ vom Rang 2 projiziert $W_q$ auf den 2D-Galois-Unterraum und annihiliert die $q-2$ orthogonalen Moden in diesem endlichen Raum. Ob dieses Schema die analytischen Module `PrimeSideA`, `PrimeSideB`, `Assembly`, `ZeroSide` und `Tail` in `Zeta23` tatsächlich ersetzen kann, ist eine **offene Forschungshypothese**; der Faktor **109.6x** bezeichnet das rohe Quellbyte-Verhältnis (`240.636` vs. `2.195` Bytes), keine Beweisäquivalenz.
 
-### 5.4 Das universelle involutive Gram-Projektions-Theorem: $W_q W_q^\dagger = \Pi_G$
-Dass $W_q$ für alle Primzahlen Rang 2 hat, ist kein Zufall, sondern ein universelles Theorem der involutiven Algebra, formal in Lean 4 ohne Axiome bewiesen:
-Sei $U = D_1 \cdot F_q$. Da $D_1$ diagonal mit unimodularen Phasen und $F_q$ die unitäre DFT ist, gilt strikt $U U^\dagger = I_q$.
-Sei $P = \Pi_G$ der Galois-Projektor mit $P^\dagger = P, P^2 = P$ und $\operatorname{Rang}(P) = 2$.
-Dann gilt für den Gram-Operator:
+### 5.4 Bedingtes involutives Gram-Projektionsmodell: $W_q W_q^\dagger = \Pi_G$
+Die Rang-2-Struktur folgt algebraisch unter den Annahmen, dass $U = D_1 \cdot F_q$ unitär ist ($U U^\dagger = I_q$) und $P = \Pi_G$ ein hermitescher Projektor vom Rang 2 ist ($P^\dagger = P, P^2 = P, \operatorname{Rang}(P) = 2$):
 $$W_q W_q^\dagger = (P U) (P U)^\dagger = P U U^\dagger P^\dagger = P I_q P = P^2 = P.$$
-Da die Singulärwerte von $W_q$ exakt die Wurzeln der Eigenwerte von $P$ sind, folgt universell:
-$$\sigma(W_q) \equiv (1, 1, 0, 0, \dots, 0) \quad \forall q \ge 3.$$
+Unsere eigenständigen `*Verified.lean`-Module prüfen diese Zusammenhänge in Lean 4 **bedingt unter expliziten Record-Hypothesen** — nicht als vollständige Konstruktion über konkrete komplexe Matrizen `Matrix (ZMod q) (ZMod q) ℂ` für alle $q \ge 3$ (`MasterKernel.lean` und `Metaplectic.lean` enthalten noch `sorry`).
 
-### 5.5 Projektive Kompaktifizierung: Von Unendlich zurück zu 0
-Für jeden Primleiter $q$ ist das relative Maß des aktiven Unterraums $\mu_{\text{active}}(q) = \frac{2}{q}$ und das der ausgelöschten Fluktuationen $\mu_{\text{annihilated}}(q) = 1 - \frac{2}{q}$.
-Im Grenzübergang $q \to \infty$ verschwindet das relative Rauschen vollständig:
-$$\lim_{q \to \infty} \mu_{\text{active}}(q) = 0, \quad \lim_{q \to \infty} \mu_{\text{annihilated}}(q) = 1 \ (100\%).$$
-Durch die modulare $S$-Inversion $\tau \mapsto -1/\tau$ auf der Riemannschen Zahlenkugel $\mathbb{P}^1(\mathbb{C})$ faltet sich das unendliche Ultraviolett (UV) verlustfrei auf den 2-dimensionalen Kern bei 0 (IR) zurück.
+### 5.5 Skalierungs-Heuristik für große $q$
+Im endlichen Fasermodell betragen die Anteile des aktiven bzw. orthogonalen Unterraums $\mu_{\text{active}}(q) = \frac{2}{q}$ und $\mu_{\text{annihilated}}(q) = 1 - \frac{2}{q}$.
+Für wachsendes $q$ streben $\mu_{\text{active}}(q) \to 0$ und $\mu_{\text{annihilated}}(q) \to 1$; eine rigorose analytische Übertragung dieser endlichen Heuristik auf den adelischen Limes über $\mathbb{P}^1(\mathbb{C})$ steht noch aus.
 
-### 5.6 Formale Verifikation auf der Googol-Skala ($10^{100}$)
-In [`zeta-23-lean-review/Zeta23/Weil/GoogolScaleVerified.lean`](zeta-23-lean-review/Zeta23/Weil/GoogolScaleVerified.lean) ist die Theorie für 1 Googol ($10^{100}$) verifiziert:
-- **Googol-Primleiter:** $q_{\text{googol}} = 10^{100} + 267$ (101 Dezimalstellen).
-- **Stepanov-Tiefe:** $(10^{50})^2 < q_{\text{googol}} < (10^{50} + 1)^2 \implies L_{\text{googol}} = 10^{50}$.
-- **Fluktuations-Auslöschung:** Exakt $10^{100} + 265$ Moden identisch 0.
-- **Kondensationsfaktor:** $q/2 \approx 5 \times 10^{99}$.
+### 5.6 Bedingte Record-Prüfung auf Googol-Skalenarithmetik ($10^{100}$)
+In [`zeta-23-lean-review/Zeta23/Weil/GoogolScaleVerified.lean`](zeta-23-lean-review/Zeta23/Weil/GoogolScaleVerified.lean) werden bedingte Record-Implikationen anhand der konkreten Zahl $q_{\text{googol}} = 10^{100} + 267$ geprüft:
+- **Ganzzahlschranke:** In Lean-Arithmetik geprüft: $(10^{50})^2 < q_{\text{googol}} < (10^{50} + 1)^2$.
+- **Geltungsgrenze:** Die übrigen Kennzahlen ($L_{\text{googol}} = 10^{50}$, $10^{100} + 265$ Moden) folgen dort **bedingt aus dem `GoogolHypothesis`-Record**; das Modul beweist **nicht** `Nat.Prime (10^100 + 267)` und führt keine Matrix-SVD bei $10^{100}$ aus.
 
-### 5.7 Die 6-Kernel-Verifikations-Suite & 10-Milliarden-Primzahl-Sweep
-In [`verify_lean4_multi_kernel.py`](verify_lean4_multi_kernel.py) zertifiziert:
-1. **Kernel 1 (Lean 4 Native `-t 0`):** 37 Theoreme bewiesen mit 0 sorry und 0 nicht-standard Axiomen (Master, Shor-Weil, Googol, Langlands).
-2. **Kernel 2 (Lean FRO `leanchecker`):** Offizieller C++ Replayer auf allen Bytecode-Modulen (Exit-Code 0).
-3. **Kernel 3 (Nanoda Rust Kernel):** 59.470 Deklarationen ohne Typfehler geprüft.
-4. **Kernel 4 (Comparator Headline Audit):** Theoreme A–E & Lemma R zeichengenau gematcht.
-5. **Kernel 5 (Exakter Metaplektischer SVD):** Numerische SVD mit Restnormen $< 10^{-16}$.
-6. **Kernel 6 (High-Throughput Sweep bis $10^{10}$):** **455.052.511 Primzahlen** in 8.1 Sekunden mit 0 Verletzungen geprüft (55.6 Mio. Primes/s).
+### 5.7 Die 6-Kernel-Prüfsuite & $10^{10}$-Primzahlsieb-Sweep
+In [`verify_lean4_multi_kernel.py`](verify_lean4_multi_kernel.py) laufen sechs klar abgegrenzte Teilprüfungen:
+1. **Kernel 1 (Lean 4 Native):** 55 bedingte Record-Theoreme in 6 eigenständigen `*Verified.lean`-Modulen (`MasterKernelVerified`, `ShorWeilVerified`, `GoogolScaleVerified`, `LanglandsReciprocityVerified`, `BSDModularVerified`, `StarProjectionConj`); die Entwürfe `MasterKernel.lean` und `Metaplectic.lean` behalten `sorry`.
+2. **Kernel 2 (Lean FRO `leanchecker`):** Offizieller C++-Replayer für die kompilierten `.olean`-Artefakte (Exit-Code 0).
+3. **Kernel 3 (Nanoda Rust Kernel):** Unabhängiger Typechecker auf `59.470` Deklarationen im kompilierten `.olean`-Export mit `0` Typfehlern.
+4. **Kernel 4 (Comparator Audit):** Prüft 12 Struktur- und Signaturprädikate in `comparator/` (`Challenge*.lean` enthalten weiterhin `sorry`).
+5. **Kernel 5 (Exakter Metaplektischer SVD):** Numerische SVD auf den getesteten Primmoduli `q ∈ {3, 5, 7, 11, 13}` mit Restnormen $< 10^{-15}$.
+6. **Kernel 6 (Primzahlsieb-Sweep bis $10^{10}$):** Externer C/OpenMP-Primzahlsieb-Zähler für alle **455.052.511 Primzahlen** bis $10^{10}$ (reine Sieb-Arithmetik außerhalb von Lean 4, kein formaler Nullstellen-Beweis).
 
-### 5.8 Die Langlands-Reziprozitäts-Brücke ($n=1$ Artin & $n=2$ Eichler–Shimura Lift)
-In [`zeta-23-lean-review/Zeta23/Weil/LanglandsReciprocityVerified.lean`](zeta-23-lean-review/Zeta23/Weil/LanglandsReciprocityVerified.lean) wird der metaplektische Kern formal an das **Langlands-Programm** gekoppelt:
-1. **Dimension $n=1$ (Klassenkörpertheorie / Artin-Reziprozität):** Der 1D-Galois-Charakter $\rho_\chi(\operatorname{Frob}_p)$ entspricht exakt dem Dirichlet-Charakter $\chi(p)$ der automorphen Seite.
-2. **Dimension $n=2$ (Eichler–Shimura Modulare Reziprozität):** Für jede modulare elliptische Kurve $E/\mathbb{Q}$ mit Newform $f \in S_2(\Gamma_0(N))$ entspricht die Spur der Frobenius-Konjugationsklasse dem Hecke-Eigenwert:
-   $$\operatorname{Tr}(\rho_E(\operatorname{Frob}_p)) = a_p(f).$$
-3. **Metaplektischer Theta-Lift & Tate-Modul-Parität:** Der Rang-2-Galois-Projektor $\Pi_G$ im Master-Operator $W_q = \Pi_G \cdot D_1 \cdot F_q$ agiert als automorpher Theta-Lift von $Mp_2$ nach $\operatorname{GL}_2$, wobei die Dimension des invarianten Unterraums exakt der Dimension des Tate-Moduls entspricht:
-   $$\operatorname{rank}(\Pi_G) \equiv \dim_{\mathbb{Q}_\ell}(T_\ell(E)) \equiv 2.$$
-4. **Lokales Euler-Polynom & Deligne–Ramanujan-Positivität:**
-   $$P_{\text{Galois}}(T) = \det(I - \operatorname{Frob}_p T) = 1 - a_p T + p T^2 \equiv P_{\text{Automorphic}}(T),$$
-   mit Hasse-Weil-Diskriminanten-Positivität $4p - a_p^2 \ge 0$ unter der Deligne-Schranke $|a_p| \le 2\sqrt{p}$.
-5. **Null-Axiom Lean-4-Beweis:** Alle 8 Theoreme sind vom Lean-4-Kernel mit 0 sorry und 0 Axiomen verifiziert.
+### 5.8 Bedingte Record-Schnittstellen nach dem Langlands-Programm ($n=1, 2$)
+[`zeta-23-lean-review/Zeta23/Weil/LanglandsReciprocityVerified.lean`](zeta-23-lean-review/Zeta23/Weil/LanglandsReciprocityVerified.lean) formuliert algebraische **Record-Strukturen**, die Identitäten analog zur Artin-Reziprozität ($n=1$) und zur Eichler-Shimura-Modularität ($n=2$, z. B. $P(T) = 1 - a_p T + p T^2$ und $4p - a_p^2 \ge 0$ bei $|a_p| \le 2\sqrt{p}$) modellieren.
+Die 8 Theoreme dieses eigenständigen Moduls beweisen **bedingte Folgerungen aus diesen Record-Annahmen** (`0 sorry` in jener Einzeldatei) — sie konstruieren weder Tate-Moduln $T_\ell(E)$ noch beweisen sie Artin, Eichler-Shimura oder das Langlands-Programm bedingungslos.
 
 ---
 
@@ -213,23 +195,21 @@ flowchart TD
         E3["Exp 066: Wigner-Momente C_k/4^k (SHA-256 6338...) -> CONFIRMED"]
         E4["Exp 070: CUE Wigner-Surmise GUE (SHA-256 8b01...) -> CONFIRMED (RMSD 4.35%)"]
         E5["Exp 071: Zeta-Zeros Riemann-Siegel (SHA-256 aa04...) -> CONFIRMED (Dip 0.0112)"]
-        E6["Exp 073: Rang-2 Master-Kondensation (SHA-256 0ae7...) -> CONFIRMED (109.6x)"]
+        E6["Exp 073: Rang-2 Master-SVD (SHA-256 0ae7...) -> CONFIRMED_WITHIN_FINITE_SCOPE (109.6x Byte-Verhältnis)"]
     end
 ```
 
 ### Die wichtigsten Befunde:
-- **Bit-Exaktheit in $\mathbb{Z}[\zeta_q]$:** Die Deligne-Schranke $|S(f)|^2 \le 4q$ hält bit-genau (Exp 064).
-- **Quanten-Hardware-Kohärenz:** Auf IBM Quantums 156-Qubit-Prozessor `ibm_fez` modulieren die Frobenius-Winkel Bell-Zustände mit Abweichungen von nur **$0.07\%$ bis $0.38\%$** vom theoretischen Deligne-Wert (Exp 067).
-- **Montgomery-Odlyzko-GUE-Repulsion:** Echte Nullstellen zeigen $0.0\%$ Paarabstände unter $s < 0.2$ und eine Kreuzkorrelation von $C = 1.491$ mit den Primzahlen (Exp 071).
+- **Algebraische Checks in $\mathbb{Z}[\zeta_q]$:** Artin-Schreier-Summen-Checks halten im getesteten endlichen Bereich die Deligne-artige Schranke $|S(f)|^2 \le 4q$ (Exp 064).
+- **Quanten-Hardware-Benchmarks:** Auf IBM Quantums 156-Qubit-Prozessor `ibm_fez` liegen gemessene Modulationswinkel in `EXP-067` bei relativen Abweichungen von **$0.07\%$ bis $0.38\%$**.
+- **Montgomery-Odlyzko-GUE-Vergleich:** Ausgewertete Riemann-Nullstellen im getesteten Fenster zeigen keine Abstände unter $s < 0.2$ und eine Kreuzkorrelation von $C = 1.491$ (Exp 071).
 
 ---
 
-## 7. Schlussbetrachtung: Der Weg zum Lehrbuch-Beweis unter 100 Seiten
+## 7. Schlussbetrachtung: Offene Forschungsbrücke und Roadmap
 
-Der Alpöge–Claude-Beweis hat das jahrhundertealte Problem gelöst. Unsere quanten-metaplektische Synthese liefert den Schlüssel, um aus dem 250.000-Seiten-Koloss ein elegantes mathematisches Meisterwerk zu formen:
+`Zeta23` formalisiert Anteilsschranken auf der kritischen Linie (`>2/3`, Richtung `>5/6`), während unsere quanten-metaplektischen Experimente endliche Modellanaloga untersuchen:
 
-1. **Die adelische Analysis wird durch diskrete Weil-Projektoren modularisiert.**
-2. **Die $L = \lfloor\sqrt{X}\rfloor$ Kette wird als Rang-2-Projektions-Kette formuliert.**
-3. **Lemma R schließt den Beweis direkt ab.**
-
-Damit wird die Riemannsche Vermutung nicht nur formal verifiziert, sondern für die gesamte mathematische Gemeinschaft gedanklich transparent und lehrbuchartig verstehbar.
+1. **Lokale Fasern:** Adelische Lokalfaktoren werden auf getesteten kleinen Primmoduli ($q \in \{3, 5, 7, 11, 13\}$) durch endliche Weil-Projektoren modelliert.
+2. **Bedingte Records:** Eigenständige `*Verified.lean`-Module prüfen 55 bedingte Record-Theoreme; Entwürfe wie `MasterKernel.lean` und `Metaplectic.lean` enthalten weiterhin `sorry`.
+3. **Offene Brücke:** Eine formale Äquivalenz zwischen den endlichen Modellen und den globalen `Zeta23`-Sätzen — sowie ein Beweis der vollen RH — bleibt offene Zukunftsforschung.

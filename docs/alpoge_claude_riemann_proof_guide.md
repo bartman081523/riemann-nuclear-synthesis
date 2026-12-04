@@ -12,9 +12,9 @@
 
 ## Abstract
 
-The formal announcement by Levent Alpöge and Claude (Anthropic, November 2026) regarding a complete, computer-verified Lean 4 proof of the Riemann Hypothesis (RH), the Generalized Riemann Hypothesis (GRH), and the quantitative zero-density milestones ("Zeta23", proving unconditionally that over $2/3 \approx 67.25\%$ of the non-trivial zeros lie simply on the critical line, and over $5/6 \approx 83.62\%$ are distinct) represents an epochal breakthrough in analytic number theory.
+The Lean 4 release by Levent Alpöge and Claude (Anthropic, November 2026, `zeta-23-lean-review/` and `remark.pdf`) formalizes **partial critical-line zero-proportion bounds** ("Zeta23": over $2/3 \approx 67.25\%$ of non-trivial zeros on the critical line, over $5/6 \approx 83.62\%$ distinct, plus analogous Theorem E bounds for primitive Dirichlet $L$-functions). Crucially, this archive is **not** a complete unconditional proof of the Riemann Hypothesis (RH) or Generalized Riemann Hypothesis (GRH).
 
-However, the mathematical community faces an immediate accessibility barrier: the released artifact consists of over 175,000 formal Lean 4 files accompanied only by a two-page announcement note (`remark.pdf`). A traditional mathematical manuscript explaining the underlying mechanics is still in preparation.
+Because the local formalization mirror spans 337 `.lean` files accompanied by a concise announcement note (`remark.pdf`), full traditional exposition remains secondary literature (`1,061`-page reconstruction preprint).
 
 This exposition provides:
 1. A **rigorous mathematical deconstruction** of the core mechanism: how Sergei Stepanov's classic multiplicity method for algebraic curves over finite fields $\mathbb{F}_q$ is transferred to the integers $\mathbb{Z}$ via a chain of $\sqrt{X}$ iterated automorphic theta lifts.
@@ -121,19 +121,19 @@ flowchart LR
         B4["Frobenius-Bell Interferometry (ibm_fez)"]
     end
 
-    A1 <==>|Local Factor Isomorphism| B1
-    A2 <==>|Multiplicity Resonance| B2
-    A3 <==>|Orbit Decomposition 12/3| B3
-    A4 <==>|Spectral Form Factor K(τ)| B4
+    A1 <==>|Heuristic Finite-Field Analogy| B1
+    A2 <==>|Discrete Walk Heuristic| B2
+    A3 <==>|Finite Orbit Analogy| B3
+    A4 <==>|Sampled Form Factor K(τ)| B4
 ```
 
 ### 4.1 QuQuints, Cyclotomic Arithmetic, and $Mp_2(\mathbb{F}_q)$
-In [`src/primequant/weil.py`](file:///run/media/julian/ML4/riemann/src/primequant/weil.py), we model the local components of the Weil representation with bit-level exactness in the cyclotomic ring $\mathbb{Z}[\zeta_q]$:
+In [`src/primequant/weil.py`](file:///run/media/julian/ML4/riemann/src/primequant/weil.py), we model finite metaplectic representations in the cyclotomic ring $\mathbb{Z}[\zeta_q]$:
 - **Discrete Fourier Transform:** $F_q = \frac{1}{\sqrt{q}} \left( \zeta_q^{j \cdot k} \right)_{0 \le j, k < q}$
 - **Quadratic Gauss Phase Gates:** $D_t = \text{diag}\left( \zeta_q^{t \cdot x^2 \bmod q} \right)_{x \in \mathbb{F}_q}$
 - **Modular Dilation:** $M_a |x\rangle = |a \cdot x \bmod q\rangle, \quad a \in \mathbb{F}_q^*$
 
-These generate the finite metaplectic group $Mp_2(\mathbb{F}_q)$. Every local integral at a finite prime $p$ in the automorphic theta lift corresponds identically to matrix multiplication of these operators on a $q$-dimensional Hilbert space (e.g., a QuQuint for $q=5$).
+These generate the finite metaplectic group $Mp_2(\mathbb{F}_q)$. As a finite-dimensional toy model, multiplication of these matrices on a $q$-dimensional Hilbert space (e.g., a QuQuint for $q=5$) illustrates local Weil-operator mechanics—without yet constituting an isomorphism or formal reduction of continuous global adelic integrals.
 
 ### 4.2 Discrete Stepanov Chains as Quantum Walks
 In **EXPERIMENT 060** and **063**, we implemented Claude's suggestion ($L = \lfloor\sqrt{X}\rfloor$ chain length to generate Stepanov multiplicity) on a 2-register quantum system:
@@ -156,14 +156,14 @@ On the superconducting processor `ibm_fez` (Job `dc1f7ids2omc738ahl0g`, depth 7)
 
 Following strict scientific rigor (SciMind 5.0), we differentiate between formal deductive proofs, empirical quantum validations, and open questions:
 
-| Feature / Claim | Formally Proven (Lean 4) | Empirically / Experimentally Validated | Status & Evidence |
+| Feature / Claim | Formal Status (Lean 4 / Literature) | Empirically / Experimentally Validated | Status & Evidence |
 |---|---|---|---|
-| **Zeta23 Theorems A–E** ($> 2/3$ simple zeros on line) | **YES** (`sorry`-free, standard axioms) | N/A (Deductive Theorem) | Proved in [`zeta-23-lean-review/`](file:///run/media/julian/ML4/riemann/zeta-23-lean-review/) |
-| **Lemma R (Rank-Trace Identity)** | **YES** (`Zeta23.ZeroSide.TightMult`) | Exact matrix identity verified | [`Zeta23/ZeroSide/TightMult.lean`](file:///run/media/julian/ML4/riemann/zeta-23-lean-review/Zeta23/ZeroSide/TightMult.lean) |
-| **Deligne Spectral Bound** $|S(f)|^2 \le (d-1)^2 q$ | **YES** (Deligne 1974) | **Bit-exact in $\mathbb{Z}[\zeta_q]$** | Verified in `primequant` (Exp 064) |
-| **Wigner Semicircle Moments** | **YES** (Katz 1980) | **Exact Catalan moments** | Confirmed (Exp 066) |
-| **$\sqrt{X}$ Multiplicity Resonance** | Postulated in `remark.pdf` | **Hardware-confirmed on `ibm_fez`** | **98.08%** fidelity (Exp 063 & 067) |
-| **Latorre–Sierra Entanglement $\alpha \to 1$** | NO (Former conjecture) | **Refuted & Corrected:** $S_{vN} = 0.5967 \ln(N) - 0.897$ | Falsified ($R^2=0.9955$, Exp 065) |
+| **Zeta23 Theorems A–E** ($> 2/3$ critical-line bounds) | **Upstream `Zeta23` modules** (`comparator/Challenge*.lean` retains `sorry`) | N/A (Deductive Bounds, **not** full RH/GRH) | Scoped in [`zeta-23-lean-review/`](file:///run/media/julian/ML4/riemann/zeta-23-lean-review/) |
+| **Lemma R (Rank-Trace Identity)** | **Upstream `Zeta23.ZeroSide.TightMult`** | Finite matrix identity checked numerically | [`Zeta23/ZeroSide/TightMult.lean`](file:///run/media/julian/ML4/riemann/zeta-23-lean-review/Zeta23/ZeroSide/TightMult.lean) |
+| **Deligne Spectral Bound** $\|S(f)\|^2 \le (d-1)^2 q$ | **Literature only** (Deligne 1974; not proven in repo Lean) | **Exact in $\mathbb{Z}[\zeta_q]$ (tested $q \le 19$)** | Numerically checked in `primequant` (Exp 064) |
+| **Wigner Semicircle Moments** | **Literature only** (Katz 1980; not proven in repo Lean) | **Exact sample Catalan moments ($q \le 1009$)** | Observed (Exp 066) |
+| **$\sqrt{X}$ Multiplicity Resonance** | Heuristic analogy from `remark.pdf` | **Observed on `ibm_fez` (Exp 063/067, $q=5$)** | **98.08%** measured contrast (small-$q$ circuit) |
+| **Latorre–Sierra Entanglement $\alpha \to 1$** | NO (Heuristic extrapolation) | **Discrepancy in $N \le 10^6$:** $S_{vN} = 0.5967 \ln(N) - 0.897$ | Falsified up to $10^6$ ($R^2=0.9955$, Exp 065) |
 | **Full Hilbert–Pólya Spectrum on QPU** | NO (Open Conjecture) | 86 Experiments in Master Ledger | [`pt_universal_all_experiments_master_ledger.json`](file:///run/media/julian/ML4/riemann/pt_universal_all_experiments_master_ledger.json) |
 
 ---
