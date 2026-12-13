@@ -84,7 +84,16 @@ def test_assumption_ratio(measured):
 
 
 def test_every_file_has_an_olean(measured):
-    """The corpus is fully built; a file without an ``.olean`` was never compiled."""
+    """The corpus is fully built; a file without an ``.olean`` was never compiled.
+
+    The ``.olean`` artefacts live in an out-of-tree build directory
+    (``/home/julian/zeta23-lake``) that only exists on the measurement machine.
+    In CI ``scan()`` reports ``None`` rather than 0 — absent is not the same as
+    empty — so this assertion is only meaningful where the build is present.
+    Skip with a reason instead of failing: a CI red must mean a real defect.
+    """
+    if measured["olean_count"] is None:
+        pytest.skip("no out-of-tree build present; .olean count is not measurable here")
     assert measured["olean_count"] == measured["n_files"] == 328
 
 
