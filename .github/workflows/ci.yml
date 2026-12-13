@@ -41,6 +41,13 @@ jobs:
         # runtime dependency. texlive is what MathTex needs, and the pacing and
         # visual-flow tests are skipif-guarded on `latex` — installing it turns
         # a skip into a real measurement.
+        #
+        # manim's template pulls standalone, preview, physics, dsfont,
+        # calligra, wasysym, mathrsfs and tipa, which live in -latex-extra,
+        # -science and -fonts-extra. Installing only -latex-base makes every
+        # MathTex render fail with "latex error converting to dvi", which is
+        # worse than not installing LaTeX at all: the skip would at least have
+        # been honest.
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
@@ -48,7 +55,9 @@ jobs:
             libcairo2-dev libpango1.0-dev \
             ffmpeg \
             texlive-latex-base texlive-latex-recommended \
-            texlive-fonts-recommended dvisvgm
+            texlive-latex-extra texlive-science \
+            texlive-fonts-recommended texlive-fonts-extra \
+            dvisvgm
 
       - name: Install elan (Lean toolchain)
         # 20 tests shell out to ~/.elan/bin/lean (the StarProjectionConj suite and
