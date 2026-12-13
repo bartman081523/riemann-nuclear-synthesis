@@ -955,7 +955,9 @@ _CL.append(Claim(
     # Zeta23-Korpus baut vollstaendig: 9024 Jobs, 328/328 oleane aus leerem
     #   Build, scoped Matrix-Norm, sorry-Inventar gepinnt (+8 tests) -> 2176
     # CI baut die 16 Module ausserhalb des Default-Targets (+1 Test) -> 2177
-    id="test_count", value=2177,
+    # EXP 086 Mathlib-Abgleich: 328 Dateien/305 Importe/2 sorry/0 axiom,
+    #   Zirkularitaets-Guard fuer TracesBounds gepinnt (+8 tests) -> 2185
+    id="test_count", value=2185,
     display="{} tests collected", label=Label.MEASURED, grade=None,
     source=Source(kind=Kind.RECOMPUTE_CMD,
                   cmd=(sys.executable, "-m", "pytest", "tests/",
