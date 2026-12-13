@@ -373,6 +373,15 @@ def test_ci_baut_die_module_ausserhalb_des_default_targets():
     assert "uncovered_modules.py --lean-dir . --check" in ci, (
         "the uncovered-set step must use --check, so an empty result fails the "
         "job instead of passing vacuously")
+    # The exit status must be checked explicitly. `mods=$(...)` alone discards
+    # it, so a broken analysis would leave `$mods` empty and `lake build` would
+    # build the default target and pass — the vacuous green this step exists to
+    # prevent. Caught by reading my own step back, not by a test, which is why
+    # it is pinned here now.
+    assert 'if ! mods=$(python3 ../tools/uncovered_modules.py' in ci, (
+        "the step must check the tool's exit status, not just capture stdout")
+    assert 'if [ -z "$mods" ]' in ci, (
+        "the step must refuse an empty module set explicitly")
     # It must reuse the Mathlib this job already fetched, not clone ten packages.
     # A bare `lake build` here reads lake-manifest.json and clones all of them;
     # that is what produced the old `plausible: cloning ... fatal: could not read

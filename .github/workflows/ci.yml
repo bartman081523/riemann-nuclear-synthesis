@@ -349,7 +349,18 @@ jobs:
         working-directory: zeta-23-lean-review
         run: |
           set -o pipefail
-          mods=$(python3 ../tools/uncovered_modules.py --lean-dir . --check)
+          # The exit status must be checked, not just captured: `mods=$(...)` alone
+          # discards it, so a broken reachability analysis would leave `$mods`
+          # empty and `lake build` would happily build the default target and pass
+          # — the vacuous green this step exists to prevent.
+          if ! mods=$(python3 ../tools/uncovered_modules.py --lean-dir . --check); then
+            echo "::error::no module is outside the default target — the reachability analysis broke"
+            exit 1
+          fi
+          if [ -z "$mods" ]; then
+            echo "::error::the uncovered set is empty; refusing to pass vacuously"
+            exit 1
+          fi
           echo "$(echo "$mods" | wc -w) module(s) outside the default target:"
           echo "$mods" | tr ' ' '\n' | sed 's/^/  /'
 
