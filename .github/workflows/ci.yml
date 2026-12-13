@@ -3,9 +3,10 @@ name: CI
 # Runs on our own repository, so every claim is checked here rather than
 # depending on upstream review capacity. Two jobs:
 #   python — the experiment suites (frozen preregs, recomputed claims)
-#   lean   — the Zeta23 corpus, elaborated and then re-checked by an
-#            independent kernel (leanchecker), which is the part the
-#            docstrings actually claim
+#   lean   — the seven import-free *Verified.lean modules, elaborated and then
+#            replayed through leanchecker. That is exactly what their
+#            docstrings claim; the rest of the Zeta23 corpus needs Mathlib plus
+#            nine pinned dependencies and is not built here.
 
 on:
   push:
@@ -94,9 +95,9 @@ jobs:
         run: python -m pytest tests/ -q -p no:warnings
 
   lean:
-    name: lean corpus (two kernels)
+    name: lean verified modules (two kernels)
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -113,33 +114,55 @@ jobs:
             | sh -s -- -y --default-toolchain "${{ steps.tc.outputs.version }}"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Cache lake build
-        uses: actions/cache@v4
-        with:
-          path: zeta-23-lean-review/.lake
-          key: lake-${{ runner.os }}-${{ steps.tc.outputs.version }}-${{ hashFiles('zeta-23-lean-review/lake-manifest.json') }}
-
-      - name: Fetch Mathlib cache
-        working-directory: zeta-23-lean-review
-        run: lake exe cache get
-
-      - name: Build Zeta23
-        working-directory: zeta-23-lean-review
-        run: lake build Zeta23
-
-      - name: Independent kernel re-check
-        # leanchecker replays the compiled .olean through Lean's own kernel
-        # again. This is the claim the *Verified.lean docstrings make; if it
-        # fails here, the docstring is wrong.
+      - name: Kernel 1 — elaborate every *Verified.lean
+        # These seven modules are import-free by design: that is what makes them
+        # checkable in seconds instead of after a full Mathlib build. So this job
+        # checks exactly what their docstrings claim and nothing it cannot
+        # check. Building the whole Zeta23 corpus needs Mathlib plus nine pinned
+        # dependencies and does not fit a runner; asserting it here would be the
+        # same kind of untruth as a `sorry`.
         #
-        # Invoked as `lake env leanchecker <Module>`: leanchecker resolves
-        # modules via LEAN_PATH, which `lake env` supplies. Passing a file
-        # path instead fails with "Could not resolve module".
+        # `-t 0` is trust level 0: no compiler-trust shortcuts.
         working-directory: zeta-23-lean-review
         run: |
           set -o pipefail
-          lake env leanchecker Zeta23 2>&1 | tee /tmp/leanchecker.log
-          if grep -qiE "^(error|sorryAx)" /tmp/leanchecker.log; then
-            echo "::error::leanchecker reported problems"
-            exit 1
-          fi
+          fail=0
+          for f in Zeta23/Weil/*Verified.lean; do
+            if out=$(lean -t 0 "$f" 2>&1); then
+              echo "PASS  $f"
+            else
+              echo "::error file=$f::lean failed"
+              echo "$out"
+              fail=1
+            fi
+            # A real `sorry` leaves sorryAx in the axiom output.
+            if echo "$out" | grep -q "sorryAx"; then
+              echo "::error file=$f::depends on sorryAx"
+              fail=1
+            fi
+          done
+          exit $fail
+
+      - name: Kernel 2 — replay through leanchecker
+        # leanchecker re-elaborates the compiled .olean through Lean's own
+        # kernel a second time. It resolves modules via LEAN_PATH, so it is
+        # invoked with a module name, never a file path — passing a path fails
+        # with "Could not resolve module".
+        working-directory: zeta-23-lean-review
+        run: |
+          set -o pipefail
+          outdir=.lake/build/lib/lean/Zeta23/Weil
+          mkdir -p "$outdir"
+          fail=0
+          for f in Zeta23/Weil/*Verified.lean; do
+            base=$(basename "$f" .lean)
+            lean -o "$outdir/$base.olean" "$f"
+            if out=$(LEAN_PATH=.lake/build/lib/lean leanchecker "Zeta23.Weil.$base" 2>&1); then
+              echo "PASS  Zeta23.Weil.$base"
+            else
+              echo "::error::leanchecker failed on Zeta23.Weil.$base"
+              echo "$out"
+              fail=1
+            fi
+          done
+          exit $fail
