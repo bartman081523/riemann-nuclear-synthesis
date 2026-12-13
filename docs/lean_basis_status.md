@@ -55,6 +55,65 @@ können.
 | `cert_two_of_simple_and_double` | Das `c=2`-Zertifikat zählt einfache und doppelte Nullstellen | `[propext, Quot.sound]` |
 | `kc_nonneg_of_le` | `k_c(m) ≥ 0` unter Lemma R's Rang-Schranke `m ≤ c` | `[propext, Quot.sound]` |
 
+---
+
+## 2b. Die zweite Lücke derselben Bauart: `p₀` war Prosa
+
+Dieselbe Klasse von Lücke, ein anderer Ort. `Zeta23/PairCeiling/LawN256.lean`
+notierte die Simple-Point-Fraktion der 256-periodischen Law **nur im Docstring**:
+
+```
+p₀ = 1 − a_N = 10909258999421303588095230195816054408197 /
+               16000000000000000000000000000000000000000   (= 0.68182868746…)
+```
+
+`p₀` war nie eine Lean-Definition. Alles, was daran hängt — `LawN256_check`,
+`RowCert`, die Ceiling-Arithmetik — ist kernel-geprüft **unter Voraussetzung
+dieser Zahl**. Die Zahl selbst war Prosa, und damit ungeprüft.
+
+Neu: [`Zeta23/PairCeiling/PairCeilingLawVerified.lean`](../zeta-23-lean-review/Zeta23/PairCeiling/PairCeilingLawVerified.lean),
+import-frei, nur `decide`.
+
+| Theorem | Aussage | Axiome |
+|:---|:---|:---|
+| `band_11` | `0.68182868746 ≤ p₀ < 0.68182868747` (11 Dezimalen, kreuzmultipliziert) | keine |
+| `band_8` | `68.182865% ≤ p₀ < 68.182875%` | keine |
+| `coprime` | `Nat.gcd p₀Num p₀Den = 1` — `p₀` liegt bereits gekürzt vor | keine |
+| `compl_add` | `p₀Num + p₀Compl = p₀Den`, also `1 − p₀ = p₀Compl/p₀Den` exakt | keine |
+| `compl_lt_num` / `compl_pos` | `a_N < p₀` und `a_N > 0`, also `0 < p₀ < 1` | keine |
+| `below_five_sixths` / `above_two_thirds` | `2/3 < p₀ < 5/6` | keine |
+| `p0_band_11` | dieselbe Bande in `Rat`-Form | `[propext, Classical.choice, Quot.sound]` |
+| `ceiling_cross` | `1/393216 + 3/(512·10⁴⁰) = ceilingNum/ceilingDen` kreuzmultipliziert | keine |
+| `ceiling_lt_25431316` | `1/(6·256²) + τ/512 < 2.5431316·10⁻⁶` | keine |
+| `ceiling_gt_bare` | `τ/512` ist eine echte positive Korrektur | keine |
+| `six_256_sq` | `6·256² = 393216` | keine |
+
+Kernel-Status, lokal ausgeführt:
+
+| Kernel | Ergebnis |
+|:---|:---|
+| `lean -t 0` | 0 Fehler, 0 `sorryAx` |
+| `leanchecker` | exit 0 |
+| `nanoda_bin` | 0 Typechecker-Fehler, exit 0 |
+
+> [!NOTE]
+> **Was hier nicht bewiesen wird.** Dass `p₀` für das 256-periodische lineare
+> Programm *optimal* ist, ist eine LP-Dualitätsaussage über die Zertifikatsdatei
+> `cert_N256_blk_b128m.json` — die liegt nicht in diesem Repo. Und `EnclOK`,
+> also dass die wahre Formfaktor-Funktion `S` in den 70-stelligen Enclosures
+> liegt, ist außerhalb von Lean per Intervallarithmetik geprüft und geht
+> stromabwärts als Hypothese ein. Dieses Modul macht die **Zahlen** echt, ohne
+> die **Optimierung** als verifiziert auszugeben.
+
+> [!TIP]
+> **Warum `Rat`-Arithmetik hier über `Nat` läuft.** `decide` reduziert
+> `Rat.divInt`, aber nicht `Rat`'s `+`, `-` oder `/`: die gehen über
+> `Rat.normalize`, dessen `Decidable`-Instanz stecken bleibt. Selbst
+> `3/1 − 1/1 = 2/1` scheitert an `decide`. Deshalb sind die Summen-Aussagen
+> kreuzmultipliziert über `Nat` formuliert und die `Rat`-Aussagen nur zwischen
+> zwei `Rat.divInt`-Literalen. Das ist gemessen, nicht angenommen.
+
+
 Kernel-Status, lokal ausgeführt:
 
 | Kernel | Ergebnis |
@@ -86,11 +145,26 @@ Mathlib-Build ist derzeit nicht möglich:
 
 > [!CAUTION]
 > Beide lokalen Mathlib-Checkouts (`ML4/riemann/mathlib4` und
-> `ML6/mathlib4-work/mathlib4`) sind **gemischt**: 220 Oleans wurden mit
-> `v4.37.0-rc1` gebaut, 180 mit `v4.37.0-rc2`. Der frühere rc2-Rebuild hat sie
-> halb überschrieben, und beide Toolchains lehnen die jeweils anderen Oleans mit
-> `incompatible header` ab. Ein Beweis gegen Mathlib braucht daher erst einen
-> vollständigen Rebuild (~8890 Jobs).
+> `ML6/mathlib4-work/mathlib4`) sind **gemischt**, und zwar exakt gleich:
+> **7653 Oleans mit `4.37.0-rc1`, 1113 mit `4.37.0-rc2`** (gemessen aus den
+> Olean-Headern, beide Checkouts 8766 Dateien). Mit dem rc1-Toolchain liest
+> Lean `Matrix/Diagonal` (rc1) und scheitert erst an
+> `Algebra/Algebra/Operations` (rc2); mit rc2 scheitert es sofort. Beide
+> Toolchains lehnen die jeweils anderen Oleans mit `incompatible header` ab.
+>
+> Zusätzlich ist der elan-**Default** `v4.33.0-rc2`, während beide Checkouts
+> `v4.37.0-rc2` deklarieren — `lake env` im ML4-Verzeichnis löst deshalb auf den
+> ML6-Pfad auf.
+>
+> Ein Rebuild bräuchte den kompletten `build/`-Baum neu (7,5 GB). ML4 hat 5,7 GB
+> frei, ML6 9,7 GB, `/home` 58 GB — in-place auf ML4 ist es **nicht** möglich.
+> Das ist der gemessene Grund, warum die Basis dort endet.
+
+> [!NOTE]
+> `lake build <Modul>` hilft hier **nicht**: der Trace-Cache ist quelltextbasiert,
+> nicht toolchain-basiert, also meldet `lake build` „Build completed
+> successfully", ohne einen einzigen Olean-Header anzufassen. Das wurde geprüft
+> und ist keine Lösung.
 
 Das ist der ehrliche Grund, warum die Basis dort endet. Die Alternative — die
 Aussage abstrakt über eine erfundene Struktur zu „beweisen", in der die
@@ -104,10 +178,12 @@ derselbe Fehler wie das `sorry`, das dieses Dokument eröffnet.
 
 Die Behauptung ist jetzt in zwei Teile zerlegt, die sich getrennt prüfen lassen:
 
-* **Sieben `*Verified.lean`-Module, import-frei.** Geprüft von `lean -t 0` und
-  `leanchecker` in CI, bei jedem Push. Das ist der Teil, den die Docstrings
+* **Acht `*Verified.lean`-Module, import-frei.** Geprüft von `lean -t 0` und
+  `leanchecker` in CI, bei jedem Push. Die Liste wird per `find` entdeckt, nicht
+  aufgezählt — ein neues `*Verified.lean` ist ab dem Moment abgedeckt, in dem es
+  landet, egal wo unter `Zeta23/`. Das ist der Teil, den die Docstrings
   behaupten, und er ist echt.
-* **Der restliche Korpus (338 `.lean`-Dateien).** Braucht Mathlib plus neun
+* **Der restliche Korpus (340 `.lean`-Dateien).** Braucht Mathlib plus neun
   gepinnte Abhängigkeiten. Wird in CI **nicht** gebaut, und der Job behauptet
   das auch nicht mehr.
 
@@ -121,7 +197,10 @@ der Job behauptete etwas, das die Docstrings nie gesagt haben.
 
 | # | Punkt | Blockiert durch |
 |:---|:---|:---|
-| 1 | `galoisProjector_is_projector` beweisen | Mathlib-Rebuild (gemischte Oleans) |
+| 1 | `galoisProjector_is_projector` beweisen | Mathlib-Rebuild (gemischte Oleans, 7,5 GB) |
 | 2 | `stepanov_multiplicity_bound_exact` beweisen | dito; zusätzlich ist die Aussage forschungsnah, nicht arithmetisch |
 | 3 | `master_spectral_deligne_bound` (in `MasterKernel.lean`) | dito; echte Analysis-Aussage |
 | 4 | 50 angenommene Propositionen aus EXP 085 Arm C durchgehen | jede einzeln: „in Mathlib beweisbar" oder „das ist die eigentliche Forschungsbehauptung" |
+| 5 | `p₀`-**Optimalität** für das 256-periodische LP | Zertifikatsdatei `cert_N256_blk_b128m.json` nicht im Repo; braucht LP-Dualität, nicht Arithmetik |
+| 6 | `EnclOK` — wahre `S` liegt in den 70-stelligen Enclosures | Intervallarithmetik außerhalb von Lean; geht stromabwärts als Hypothese ein |
+| 7 | Doku-Pfad `Zeta23/LinAlg/TightMult.lean` ist falsch | Lemma R steht in `Zeta23/ZeroSide/TightMult.lean` und ist dort **vollständig bewiesen** — nur der Pfad im Kompendium ist veraltet |

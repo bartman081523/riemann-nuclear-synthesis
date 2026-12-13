@@ -118,7 +118,7 @@ $$\liminf_{T \to \infty} \frac{N_0^s(T)}{N(T)} \ge 2 - \frac{1}{c_1^*} \approx 6
 $$\liminf_{T \to \infty} \frac{N_d(T)}{N(T)} \ge \frac{5}{6} \approx 83.33\% \quad \text{(Theorem C, distinct zeros)}$$
 
 ### 4.2 Lemma R: The Algebraically Unimprovable Rank-Trace Certificate
-The core linear algebra certificate in `Zeta23/LinAlg/TightMult.lean` is **Lemma R**:  
+The core linear algebra certificate in [`Zeta23/ZeroSide/TightMult.lean`](zeta-23-lean-review/Zeta23/ZeroSide/TightMult.lean) is **Lemma R**:  
 For orthogonal projectors $P$ and $Q$ on configurations of zeros with multiplicities $m_j \le c$ and $b$ off-line pair blocks:
 $$2c \cdot \text{Tr}(P+Q) - \|P+Q\|_F^2 = \sum_j k_c(m_j) + c^2 b.$$
 For $c=2$, simple zeros ($k_2=3$), double zeros ($k_2=4$), and off-line pairs ($c^2=4$) are simultaneously extremal. The certificate is unconditionally **tight** (`lemmaR_tight`): it cannot be improved by any further Cauchy–Schwarz inequality on these moments.

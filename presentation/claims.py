@@ -949,7 +949,8 @@ _CL.append(Claim(
     # NTT-Frontier 079-081 (Dichte/Kosten/Barriere, +34 tests) -> 1937
     # Lean-Korpus-Audit EXP 085 (3 Kernel, Mathlib-Kontakt, Annahme-Last, +22 tests) -> 2044
     # MasterAssemblyVerified: falscher Satz widerlegt, Identitaet bewiesen (+35 tests) -> 2079
-    id="test_count", value=2079,
+    # PairCeilingLawVerified: p0 und die Ceiling-Konstante exakt (+68 tests) -> 2147
+    id="test_count", value=2147,
     display="{} tests collected", label=Label.MEASURED, grade=None,
     source=Source(kind=Kind.RECOMPUTE_CMD,
                   cmd=(sys.executable, "-m", "pytest", "tests/",
