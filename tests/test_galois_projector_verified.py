@@ -32,6 +32,7 @@ from __future__ import annotations
 import os
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -347,6 +348,52 @@ def test_ci_faengt_sorry_und_nicht_nur_sorryax():
     assert "declaration uses .sorry." in ci, (
         "ci.yml does not check for the `declaration uses sorry` warning, so a "
         "`sorry` proof would pass the Lean jobs")
-    # And it must be applied in both jobs, not just one.
-    assert ci.count("declaration uses .sorry.") == 2
+    # And it must be applied wherever Lean runs module-by-module. Two places:
+    # the import-free job and the Mathlib job. The third Lean step (modules
+    # outside the default target) deliberately does NOT use this blanket guard:
+    # those modules carry honest, catalogued `sorry`s, so a blanket guard would
+    # be red on every push and would simply get ignored. That step pins the
+    # exact sorry sites instead — see the next test.
+    assert ci.count("grep -qE \"declaration uses .sorry.|sorryAx\"") == 2, (
+        f"expected 2 blanket sorry guards, found "
+        f"{ci.count(chr(34) + 'declaration uses .sorry.|sorryAx' + chr(34))}")
+
+
+def test_ci_baut_die_module_ausserhalb_des_default_targets():
+    """The corpus has modules that neither Lean job's glob reaches AND that
+    `lake build` does not build. Measured 2026-12-13: 7 of 328, including the two
+    files that had never compiled.
+
+    The fix must *compute* that set, not list it: a hand-written list goes stale
+    the moment a file is added, which is how the hole opened.
+    """
+    ci = CI_FILE.read_text(encoding="utf-8")
+    assert "tools/uncovered_modules.py" in ci, (
+        "no CI step builds the modules outside the default target")
+    assert "uncovered_modules.py --lean-dir . --check" in ci, (
+        "the uncovered-set step must use --check, so an empty result fails the "
+        "job instead of passing vacuously")
+    # It must reuse the Mathlib this job already fetched, not clone ten packages.
+    # A bare `lake build` here reads lake-manifest.json and clones all of them;
+    # that is what produced the old `plausible: cloning ... fatal: could not read
+    # Username` failure, and it would pull 7 GB of Mathlib a second time.
+    assert 'ln -sfn "$RUNNER_TEMP/mathlib/.lake/packages' in ci or \
+        'ln -sfn "$d" ".lake/packages/' in ci, (
+        "the step must wire .lake/packages to the already-fetched Mathlib")
+    # And it must pin the sorry sites rather than blanket-fail on `sorry`.
+    assert "Zeta23/Weil/MasterKernel.lean:41" in ci, (
+        "the step must pin the known sorry sites; a blanket guard would be red "
+        "on every push and get ignored")
+    # And the tool must actually exist and report the measured set.
+    tool = REPO_ROOT / "tools" / "uncovered_modules.py"
+    assert tool.is_file(), f"{tool} is referenced by ci.yml but does not exist"
+    out = subprocess.run(
+        [sys.executable, str(tool), "--lean-dir", str(LEAN_DIR)],
+        capture_output=True, text=True, timeout=120)
+    assert out.returncode == 0, out.stderr
+    mods = out.stdout.split()
+    assert len(mods) >= 1, "the uncovered set is empty — reachability analysis broke"
+    # The two files that had never compiled must be in it; that is the whole point.
+    assert "Zeta23.Weil.Metaplectic" in mods
+    assert "Zeta23.Weil.MasterKernel" in mods
 

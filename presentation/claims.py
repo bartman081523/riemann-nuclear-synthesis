@@ -952,7 +952,10 @@ _CL.append(Claim(
     # PairCeilingLawVerified: p0 und die Ceiling-Konstante exakt (+68 tests) -> 2147
     # GaloisProjectorVerified: Π_G*Π_G=Π_G bewiesen, CI partitioniert nach
     #   `import Mathlib`, sorry-Warnung statt sorryAx geprueft (+21 tests) -> 2168
-    id="test_count", value=2168,
+    # Zeta23-Korpus baut vollstaendig: 9024 Jobs, 328/328 oleane aus leerem
+    #   Build, scoped Matrix-Norm, sorry-Inventar gepinnt (+8 tests) -> 2176
+    # CI baut die 16 Module ausserhalb des Default-Targets (+1 Test) -> 2177
+    id="test_count", value=2177,
     display="{} tests collected", label=Label.MEASURED, grade=None,
     source=Source(kind=Kind.RECOMPUTE_CMD,
                   cmd=(sys.executable, "-m", "pytest", "tests/",

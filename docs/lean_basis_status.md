@@ -301,4 +301,150 @@ der Job behauptete etwas, das die Docstrings nie gesagt haben.
 | 5 | `p₀`-**Optimalität** für das 256-periodische LP | Zertifikatsdatei `cert_N256_blk_b128m.json` nicht im Repo; braucht LP-Dualität, nicht Arithmetik |
 | 6 | `EnclOK` — wahre `S` liegt in den 70-stelligen Enclosures | Intervallarithmetik außerhalb von Lean; geht stromabwärts als Hypothese ein |
 | 7 | Doku-Pfad `Zeta23/LinAlg/TightMult.lean` ist falsch | Lemma R steht in `Zeta23/ZeroSide/TightMult.lean` und ist dort **vollständig bewiesen** — nur der Pfad im Kompendium ist veraltet |
-| 8 | `Metaplectic.lean` trägt noch `sorry` bei `galoisProjector_is_projector` | der Beweis liegt jetzt in `GaloisProjectorVerified`; die `sorry`-Version sollte darauf verweisen statt zu duplizieren |
+| 8 | ~~`Metaplectic.lean` trägt noch `sorry` bei `galoisProjector_is_projector`~~ | **erledigt** — Brücke `galoisProjector_eq_verified`, Beweis in derselben Datei, siehe Abschnitt 6 |
+| 9 | 7 von 328 Modulen werden von **keinem** CI-Job geprüft | `Metaplectic`, `MasterKernel`, `StarProjectionConj`, `MediumPNT`, `MellinCalculus`, `SmoothExistence`, `Mathlib/…/Support` — siehe Abschnitt 6.4 |
+
+---
+
+## 6. Der Korpus baut — und was das über die CI verrät
+
+**Stand 2026-12-13, gemessen.** Bis hierher stand in diesem Dokument, der Korpus
+sei nicht als Ganzes baubar. Das war der Stand ohne Mathlib-Cache. Es stimmt
+nicht mehr, und der Weg dorthin hat zwei Fehler aufgedeckt, die älter sind als
+die Frage nach dem Bauen.
+
+### 6.1 Der Build läuft: 328 von 328, aus leerem Verzeichnis
+
+```
+cd zeta-23-lean-review && export PATH=$HOME/.elan/bin:$PATH
+MODS=$(find Zeta23 -name '*.lean' | sed 's|\.lean$||;s|/|.|g' | sort | tr '\n' ' ')
+lake build $MODS
+→ Build completed successfully (9024 jobs).      EXIT=0
+```
+
+| Messung | Wert |
+|:---|:---|
+| Module | **328/328** mit `.olean` (329 inkl. `Zeta23.olean`) |
+| Jobs | 9024 |
+| Dauer aus leerem `build/lib/lean` | ~55 min auf 8 Kernen |
+| Größe | 1,2 GB |
+| `error`-Zeilen im Log | 0 |
+
+**Entscheidend war der Rebuild von leer**, nicht der inkrementelle: ein grüner
+Haken auf Restartefakten beweist nichts. `build/lib/lean/Zeta23` und `build/ir`
+wurden vorher gelöscht.
+
+> [!IMPORTANT]
+> **`lake build` allein baut den Korpus nicht.** `defaultTargets = ["Zeta23"]`
+> und `Zeta23.lean` importiert 12 Headline-Module. Gemessen: `lake build` meldet
+> **9010** Jobs und lässt **16 von 328** Dateien ohne `.olean`. Ein grüner
+> `lake build` sagt also nichts über 316 Dateien.
+
+### 6.2 Der eigentliche Befund: zwei Dateien hatten nie kompiliert
+
+`Zeta23/Weil/Metaplectic.lean` und `Zeta23/Weil/MasterKernel.lean` schrieben
+`‖W‖` für eine Matrix. Mathlib deklariert die Matrix-Normen als
+`scoped instance` (`Mathlib/Analysis/Matrix/Normed.lean`, mit dem Kommentar
+*„Not declared as an instance because there are several natural choices for
+defining the norm of a matrix"*). Ohne
+`open scoped Matrix.Norms.Operator` löst die Norm nicht auf:
+
+```
+error: Zeta23/Weil/Metaplectic.lean:53:22: failed to synthesize instance of type class
+error: Zeta23/Weil/MasterKernel.lean:37:4: failed to synthesize instance of type class
+```
+
+Damit war der umgebende Satz **nicht einmal formulierbar**. Ein `sorry`
+akzeptiert aber jedes Goal, auch eines, das Lean nicht hinstellen konnte — also
+hat nie etwas gemerkt, dass beide Dateien nie durch den Elaborator kamen.
+
+Der zweite Defekt derselben Art, an derselben Stelle:
+
+```
+error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul (Matrix (ZMod q) (ZMod q) ℂ) (ZMod q → ℂ) ?m.3
+```
+
+`galoisProjector * v` ist kein wohldefinierter Ausdruck. Lean hat
+`HMul (Matrix) (Vector)` nicht, nur `mulVec`. Das war kein Beweisloch, sondern
+eine **falsche Aussageform**, die monatelang hinter einem `sorry` lag.
+
+### 6.3 `galoisProjector_is_projector` ist jetzt in `Metaplectic.lean` bewiesen
+
+Der Beweis bleibt in `GaloisProjectorVerified`, wo er allgemein geführt ist. In
+`Metaplectic.lean` steht nur noch die Brücke:
+
+| Lemma | Aussage | Zweck |
+|:---|:---|:---|
+| `modularDilationMatrix_eq_dilation` | `x = a*y` ⟺ `a*y = x` | die beiden Schreibweisen sind dieselbe Indikatorfunktion |
+| `galoisProjector_eq_verified` | beide `Π_G` sind dieselbe Matrix | überträgt die Idempotenz |
+| `galoisProjector_is_projector` | `Π_G * Π_G = Π_G` | **bewiesen**, ein `rw` + `exact` |
+
+`#print axioms` gemessen: `[propext, Classical.choice, Quot.sound]`. Kein
+`sorryAx`. Die Brücke war nötig, weil `GaloisProjectorVerified` die Form
+`a*y = x` wählt (das ist die, die `Finset.sum_ite_eq` umschreibt), während der
+Rest des Korpus auf `modularDilationMatrix` verweist — diese Schreibweise bleibt
+unverändert.
+
+### 6.4 Die CI prüft 7 Module überhaupt nicht — und das ist die eigentliche Lücke
+
+Die beiden Lean-Jobs partitionieren nach `*Verified.lean` × `^import Mathlib`.
+Wer **nicht** auf `*Verified` endet, fällt durch beide Raster. Gemessen:
+
+| | Anzahl | Geprüft von |
+|:---|:---|:---|
+| Import-freie `*Verified.lean` | 8 | `lean`-Job (bei jedem Push) |
+| Mathlib-importierende `*Verified.lean` | 1 | `lean-mathlib`-Job (bei jedem Push) |
+| **Nicht erreichbar vom Default-Target** | **16** | — |
+| **davon von keinem Job geprüft** | **7** | **niemand** |
+
+Die 7: `Weil/Metaplectic`, `Weil/MasterKernel`, `Weil/StarProjectionConj`,
+`FromPNTPlus/MediumPNT`, `FromPNTPlus/MellinCalculus`,
+`FromPNTPlus/SmoothExistence`, `FromPNTPlus/Mathlib/Algebra/Notation/Support`.
+
+`Metaplectic.lean` und `MasterKernel.lean` stehen auf dieser Liste. Die
+kaputten Dateien waren also nicht nur ungebaut — sie waren **unbeobachtet**, und
+das ist der Grund, warum ihre Kaputtheit Monate überleben konnte. Ein Test
+(`tests/test_zeta23_corpus_build.py`) pinnt jetzt Umfang, scoped Norm,
+`mulVec`, die Verdrahtung des Beweises und die `sorry`-Positionen.
+
+**Die Lücke ist geschlossen.** `tools/uncovered_modules.py` berechnet die Menge
+aus dem Importgraphen — nicht als Liste, denn eine Liste veraltet genau dann,
+wenn eine Datei dazukommt. Der `lean-mathlib`-Job baut diese Menge mit dem
+bereits geholten Mathlib:
+
+```bash
+mods=$(python3 ../tools/uncovered_modules.py --lean-dir . --check)
+lake build $mods
+```
+
+Zwei Dinge daran sind gemessen, nicht angenommen:
+
+| Frage | Messung |
+|:---|:---|
+| Kostet das den Runner viel? | **40 s** für alle 16 Module bei gecachtem Mathlib |
+| Fängt der Job den echten Fehler? | ja — die Guard-Logik wurde gegen 5 präparierte Logs geprüft, beide Richtungen |
+
+> [!WARNING]
+> **Ein `sorry`-Guard, der immer feuert, ist so wertlos wie einer, der nie
+> feuert.** Der erste Entwurf dieses Schritts prüfte auf `declaration uses
+> sorry` — und wäre **bei jedem Push rot** gewesen, weil `Metaplectic` und
+> `MasterKernel` ehrliche, katalogisierte `sorry`s tragen. Geprüft wird deshalb:
+> (a) der Build meldet keinen `error`, und (b) die `sorry`-Stellen sind **genau**
+> die zwei bekannten (`MasterKernel.lean:41`, `Metaplectic.lean:104`). Ein neues
+> `sorry` in einem ungesehenen Modul fällt damit auf, ein bekanntes nicht.
+> Gemessen: Lean meldet den Deklarationsbeginn (`:104`), das `sorry` selbst steht
+> auf Zeile 107 — beide Zahlen sind richtig und meinen Verschiedenes.
+
+### 6.5 `sorry`-Inventar: 2
+
+| Stelle | Aussage | numerisch |
+|:---|:---|:---|
+| `Zeta23/Weil/MasterKernel.lean:44` | `master_spectral_deligne_bound` | `‖W‖₂ = 1.000000` exakt für alle Primzahlen 2…31 |
+| `Zeta23/Weil/Metaplectic.lean:107` | `stepanov_multiplicity_bound_exact` | `‖Π_G‖₂ = 1.000000`, Rang 2, selbstadjungiert |
+
+Beide Aussagen sind **wahr** — und beide haben eine **Dummy-Hypothese**:
+`∑ v = 0` bzw. `Π_G v = v` werden in der Konklusion nicht verwendet, `L = √q`
+kommt nur als unbenutzte Größe vor. Das ist dieselbe Bauart wie Abschnitt 1:
+eine Aussage, deren Hypothese nichts trägt. Sie werden deshalb weiterhin **nicht**
+als bewiesen geführt.

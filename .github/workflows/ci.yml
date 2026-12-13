@@ -324,3 +324,79 @@ jobs:
             exit 1
           fi
           exit $fail
+
+      - name: Build the modules that fell through both globs
+        # The two jobs above partition by `*Verified.lean` × `^import Mathlib`.
+        # A module that does not end in `Verified` matches neither, so nobody
+        # builds it — and `lake build` (the default target) does not reach it
+        # either, because it imports 12 headline modules and nothing else.
+        #
+        # Measured 2026-12-13: 16 of 329 modules are outside the default target,
+        # and 7 of those are in neither job's glob — including
+        # `Zeta23/Weil/Metaplectic.lean` and `Zeta23/Weil/MasterKernel.lean`.
+        # Those two had **never compiled** — the matrix norm is a `scoped
+        # instance` in Mathlib, so `‖W‖` never resolved, and a `sorry` accepted a
+        # goal Lean could not even state. Unobserved is why it survived.
+        #
+        # The set is computed, not listed: `tools/uncovered_modules.py` walks the
+        # import graph from `Zeta23.lean` and prints what is unreachable. A
+        # hand-written list is the thing that goes stale. Building all 16 rather
+        # than only the 7 is deliberate — it is the same closure either way, and
+        # a set defined by reachability cannot drift.
+        #
+        # Cost measured locally against the cached Mathlib on this same pinned
+        # rev: 40 s for all 16 modules. Cheap because Mathlib is cached above.
+        working-directory: zeta-23-lean-review
+        run: |
+          set -o pipefail
+          mods=$(python3 ../tools/uncovered_modules.py --lean-dir . --check)
+          echo "$(echo "$mods" | wc -w) module(s) outside the default target:"
+          echo "$mods" | tr ' ' '\n' | sed 's/^/  /'
+
+          # `lake build` here must not fetch anything. A bare `lake build` in
+          # this directory reads lake-manifest.json and clones all ten packages
+          # — that is what produced the old `plausible: cloning ... fatal: could
+          # not read Username` failure, and it would pull a 7 GB Mathlib again.
+          # Instead, point `.lake/packages` at the checkout this job already
+          # fetched and populated: `lake exe cache get` left every dependency in
+          # `$RUNNER_TEMP/mathlib/.lake/packages`, at exactly the revs our
+          # lake-manifest.json pins (checked rev by rev when the local build was
+          # set up). Symlinked packages are accepted by lake.
+          mkdir -p .lake/packages
+          for d in "$RUNNER_TEMP/mathlib/.lake/packages"/*/; do
+            ln -sfn "$d" ".lake/packages/$(basename "$d")"
+          done
+          ln -sfn "$RUNNER_TEMP/mathlib" .lake/packages/mathlib
+          ls -l .lake/packages | sed 's/^/  /'
+
+          # Now the build orders its own dependencies and touches no network.
+          if ! out=$(lake build $mods 2>&1); then
+            echo "::error::a module outside the default target does not build"
+            echo "$out" | tail -40
+            exit 1
+          fi
+
+          # This step deliberately does NOT fail on `declaration uses sorry`.
+          # Two of these modules carry honest `sorry`s that are catalogued in
+          # docs/lean_basis_status.md (`master_spectral_deligne_bound`,
+          # `stepanov_multiplicity_bound_exact`), and a guard that always fires
+          # is as useless as one that never fires — it would just get ignored.
+          # What this step exists to catch is the failure mode that actually
+          # happened: **the file does not compile at all**, silently, for months.
+          # Measured cost against the cached Mathlib: 40 s for all 16 modules.
+          if grep -qE '^error|failed to synthesize instance' <<< "$out"; then
+            echo "::error::a module outside the default target reported an error"
+            grep -E '^error|failed to synthesize instance' <<< "$out"
+            exit 1
+          fi
+          # The two known `sorry` sites must still be exactly the known ones, so
+          # a new `sorry` in an unseen module cannot hide behind them.
+          expected=$'Zeta23/Weil/MasterKernel.lean:41\nZeta23/Weil/Metaplectic.lean:104'
+          found=$(grep -oE 'Zeta23/[A-Za-z/]+\.lean:[0-9]+:[0-9]+: declaration uses .sorry.' <<< "$out" \
+                    | sed -E 's/:[0-9]+: declaration uses .sorry.//' | sort)
+          if [ "$found" != "$expected" ]; then
+            echo "::error::unexpected sorry sites in modules outside the default target"
+            echo "expected:"; echo "$expected"; echo "found:"; echo "$found"
+            exit 1
+          fi
+          echo "all modules outside the default target build (2 known sorry sites)"
