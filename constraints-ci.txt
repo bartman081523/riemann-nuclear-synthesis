@@ -1,0 +1,20 @@
+# The environment the claims were measured in.
+#
+# Why this file exists: several frozen preregs embed the interpreter and numpy
+# version in their `environment` block, and the evaluation tests compare a
+# rebuilt payload against the committed JSON. numpy 2.5.5 on Python 3.13
+# reproduces neither the prereg digests nor the last bits of the SVD and
+# shot-statistics results. That is a property of the environment, not a defect
+# in the claim, so CI pins the environment instead of loosening the comparison.
+#
+# Bumping a version here invalidates the frozen prereg digests. Do it only
+# together with a re-freeze, and never to make a failing test pass.
+numpy==2.4.6
+scipy==1.17.1
+sympy==1.14.0
+qiskit==2.4.1
+qiskit-aer==0.17.2
+qiskit-ibm-runtime==0.47.0
+qiskit-algorithms==0.4.0
+manim==0.21.0
+pytest==9.0.3

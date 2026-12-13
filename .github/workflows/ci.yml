@@ -27,27 +27,57 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          # Pinned to the interpreter the claims were measured under. Several
+          # frozen preregs and float-comparison tests were recorded on 3.14 with
+          # numpy 2.4.6; running them on 3.13/numpy 2.5.5 reproduces neither the
+          # prereg digests nor the last bits of the SVD results, which is a
+          # property of the environment, not a defect in the claim.
+          python-version: "3.14"
           cache: pip
 
-      - name: Install system libraries for manim
+      - name: Install system libraries for manim and LaTeX
         # pycairo and ManimPango ship no manylinux wheels, so manim builds them
-        # from source. cairo/pango headers are the build inputs; ffmpeg is
-        # manim's runtime dependency. Without this the film tests cannot even
-        # be collected, and the test_count claim stops being reproducible.
+        # from source: cairo/pango headers are the build inputs, ffmpeg is its
+        # runtime dependency. texlive is what MathTex needs, and the pacing and
+        # visual-flow tests are skipif-guarded on `latex` — installing it turns
+        # a skip into a real measurement.
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential pkg-config \
             libcairo2-dev libpango1.0-dev \
-            ffmpeg
+            ffmpeg \
+            texlive-latex-base texlive-latex-recommended \
+            texlive-fonts-recommended dvisvgm
+
+      - name: Install elan (Lean toolchain)
+        # 20 tests shell out to ~/.elan/bin/lean (the StarProjectionConj suite and
+        # verify_lean4_multi_kernel.py). Without elan they raise FileNotFoundError
+        # rather than skipping, which would hide a real regression in the corpus.
+        # The toolchain is the one the corpus pins in lean-toolchain, and it
+        # brings `lean` and `leanchecker` with it (kernels 1 and 2).
+        run: |
+          version=$(sed 's|.*:||' zeta-23-lean-review/lean-toolchain)
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain "$version"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Install package with test extras
         # `.[dev]` is the single name that must be enough to reproduce the
-        # collected count claimed in presentation/claims.py.
+        # collected count claimed in presentation/claims.py. The constraints
+        # file pins the exact versions the frozen preregs were recorded under.
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e ".[dev]"
+          python -m pip install -c constraints-ci.txt -e ".[dev]"
+
+      - name: Provide a token placeholder
+        # Two tests exercise load_tokens() from pt_qpu_job_inventory_retroactive.
+        # They assert the *shape* of the result and that no token is ever
+        # written to an output file; neither needs a live credential. A
+        # placeholder keeps them measuring that contract on a public runner,
+        # where no .env can exist. Real tokens are never available to CI.
+        run: |
+          printf 'IBMQ_TOKEN=ci-placeholder-not-a-credential\nIBMQ_TOKEN2=ci-placeholder-not-a-credential\n' > .env
 
       - name: Run test suite
         # The collected count is a recomputed claim in presentation/claims.py,

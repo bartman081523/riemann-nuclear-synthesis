@@ -3,6 +3,8 @@
 
 import pytest
 from verify_lean4_multi_kernel import (
+    LEAN4EXPORT_BIN,
+    NANODA_BIN,
     _verify_sympy_universal_kernel7,
     verify_kernel_1_lean4_trust0,
     verify_kernel_2_leanchecker,
@@ -39,6 +41,15 @@ def test_kernel_2_leanchecker():
 
 
 def test_kernel_3_nanoda():
+    # nanoda_bin and lean4export are not part of the Lean toolchain and neither
+    # project publishes a Linux binary release (nanoda_lib v0.2.0 is the last
+    # with assets, and it predates the exporter protocol used here). Building
+    # them from source in CI would take longer than the whole suite, so the
+    # kernel is skipped with a reason rather than silently downgraded: a skip
+    # says "not measured here", which is true; a pass would not be.
+    if not NANODA_BIN.exists() or not LEAN4EXPORT_BIN.exists():
+        pytest.skip("nanoda_bin / lean4export not installed "
+                    "(no reproducible Linux release)")
     res = verify_kernel_3_nanoda()
     assert res["status"] == "PASS"
     assert res["declarations_checked"] >= 59000
