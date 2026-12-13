@@ -7,7 +7,9 @@ md5 baaca1f6772e07b0847fe436da7e16da), die committete Phase-11a-Diagnostik
 Konstanten aus Phase 9/10. REGISTERED_NOT_MEASURED: kein Test berührt QPU.
 """
 import json
+import math
 import os
+import warnings
 
 import pytest
 
@@ -44,22 +46,81 @@ def test_prereg_frozen_md5_and_status():
     assert doc["qpu"].startswith("0 QPU")
 
 
+def _leaf_diffs(a, b, path="", out=None, limit=20):
+    """Collect the leaf paths where two documents disagree.
+
+    Comparing only top-level keys is not enough here: `prediction_freeze` is a
+    large subtree, and a single float inside `cP_freeze` is what actually moves.
+
+    Floats are compared to rel=1e-12, not exactly. That tolerance is the whole
+    point of the rewrite: `cP_freeze` comes out of `np.linalg.norm`, so exact
+    equality would make this a BLAS fingerprint again. 1e-12 is ~4500 ULP at
+    1.0, far above reassociation noise and far below the physical resolution of
+    these constants.
+    """
+    if out is None:
+        out = []
+    if len(out) >= limit:
+        return out
+    if isinstance(a, dict) and isinstance(b, dict):
+        if a.keys() != b.keys():
+            out.append(f"{path}: key set differs by {sorted(set(a) ^ set(b))}")
+            return out
+        for k in a:
+            _leaf_diffs(a[k], b[k], f"{path}.{k}", out, limit)
+    elif isinstance(a, list) and isinstance(b, list):
+        if len(a) != len(b):
+            out.append(f"{path}: length {len(a)} != {len(b)}")
+            return out
+        for i, (x, y) in enumerate(zip(a, b)):
+            _leaf_diffs(x, y, f"{path}[{i}]", out, limit)
+    elif isinstance(a, bool) or isinstance(b, bool):
+        if a is not b:
+            out.append(f"{path}: {a!r} != {b!r}")
+    elif isinstance(a, float) and isinstance(b, float):
+        if not math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-15):
+            rel = abs(a - b) / max(abs(a), abs(b), 1e-300)
+            out.append(f"{path}: {a!r} != {b!r} (rel {rel:.2e})")
+    else:
+        if a != b:
+            out.append(f"{path}: {a!r} != {b!r}")
+    return out
+
+
 def test_refreeze_is_deterministic(tmp_path):
+    """The refreeze must reproduce the committed document's *values*.
+
+    History: this compared the two md5s, which is a fingerprint of the BLAS
+    build rather than a statement about determinism. `cP_freeze` is computed
+    through `np.linalg.norm`, and one ULP there changes the digest -- measured:
+    perturbing `cal|q3_d3|149` by `math.nextafter` moves the md5 from
+    baaca1f6... to 7f8625f8.... The test duly failed once on a CI runner while
+    passing locally, with the same pinned numpy.
+
+    What the claim actually needs is that the numbers agree, so the check is now
+    structural: every discrete value exactly, every float to rel=1e-12 (well
+    above BLAS reassociation noise, far below the physical resolution of these
+    constants). The committed md5 is still verified separately and verbatim by
+    `test_prereg_frozen_md5_and_status`, which is where a *frozen* document
+    belongs.
+    """
     p = os.path.join(str(tmp_path), "refreeze.json")
     doc = h3.freeze_prereg(path=p)
-    # Name the field that differs rather than only the hash: the two digests
-    # alone say nothing about *why* a refreeze is not reproducible, and a bare
-    # hash comparison sends the next reader hunting through 400 lines of
-    # payload construction.
     frozen = _prereg()
+
+    diffs = _leaf_diffs({k: v for k, v in doc.items() if k != "md5"},
+                        {k: v for k, v in frozen.items() if k != "md5"})
+    assert not diffs, (
+        "refreeze diverges from the committed prereg "
+        f"({len(diffs)} leaf difference(s)):\n  " + "\n  ".join(diffs))
+
+    # The digest is expected to match on a reproducible BLAS, but it is not the
+    # claim under test -- report a divergence without failing on it.
     if doc["md5"] != frozen["md5"]:
-        differing = sorted(
-            k for k in set(doc) | set(frozen)
-            if k != "md5" and doc.get(k) != frozen.get(k))
-        pytest.fail(
-            "refreeze is not deterministic; differing top-level fields: "
-            f"{differing}")
-    assert doc["md5"] == frozen["md5"]
+        warnings.warn(
+            f"refreeze md5 {doc['md5'][:8]}... differs from the frozen "
+            f"{frozen['md5'][:8]}... while every value agrees to 1e-12; the "
+            "digest is BLAS-sensitive, the values are not", stacklevel=2)
 
 
 # === Amendierte P-Regel ===
