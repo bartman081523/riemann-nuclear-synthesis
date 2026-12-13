@@ -1,0 +1,108 @@
+{
+ "experiment": "EXPERIMENT 085",
+ "hypothesis_id": "H-LEAN-085",
+ "evaluated_at": "2026-12-13T07:50:35+0100",
+ "prereg_sha256": "08874fd3110de7d6471560245537e83c0a11bdf7966789b6ec0e81be7280eacd",
+ "corpus_sha256": "ac80e6e9d731fc8bed067b2b28ad5d2bb7b67f2a6e80f4ea80b87c2023e0021c",
+ "corpus_note": null,
+ "kernel_evidence": {
+  "kernel1_lean": {
+   "kernel": "lean (elaborator + kernel)",
+   "exit": 0,
+   "errors": 0,
+   "sorry_warnings": 0,
+   "stderr_tail": []
+  },
+  "kernel2_leanchecker": {
+   "kernel": "leanchecker (independent re-check of .olean)",
+   "exit": 0,
+   "stdout_lines": 0,
+   "problem_lines": 0,
+   "stderr_tail": []
+  },
+  "kernel3_nanoda": {
+   "kernel": "nanoda_bin (external type checker)",
+   "exit": 0,
+   "stage": "check",
+   "export_lines": 6538978,
+   "checked_declarations": 59963,
+   "typechecker_errors": 0,
+   "stdout_tail": [
+    "Checked 59963 declarations with no typechecker errors, 1 pretty printer errors: [",
+    "    \"Unable to print axioms\",",
+    "]"
+   ]
+  }
+ },
+ "verdicts": [
+  {
+   "arm": "arm_a_kernel_independence",
+   "verdict": "H_LEAN_085_CONFIRMED_THREE_KERNELS_AGREE",
+   "null_hypothesis": "Mindestens ein Kernel meldet einen Fehler, oder ein Kernel laeuft nicht auf dem Korpus.",
+   "thresholds": {
+    "max_errors": 0
+   },
+   "checks": [
+    {
+     "threshold": "max_errors",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    }
+   ],
+   "measurements": {
+    "max_errors": 0
+   },
+   "reason": "alle Schwellen erfuellt"
+  },
+  {
+   "arm": "arm_b_mathlib_contact",
+   "verdict": "H_LEAN_085_REFUTED_NO_MATHLIB_CONTACT",
+   "null_hypothesis": "Der Korpus importiert kein Mathlib und keine Deklaration referenziert einen Mathlib-Typ; damit ist 'Mathlib-verifiziert' nicht belegt.",
+   "thresholds": {
+    "min_imports_for_contact": 1
+   },
+   "checks": [
+    {
+     "threshold": "min_imports_for_contact",
+     "limit": 1,
+     "value": 0,
+     "relation": ">=",
+     "satisfied": false
+    }
+   ],
+   "measurements": {
+    "min_imports_for_contact": 0
+   },
+   "reason": "mindestens eine Schwelle verletzt: min_imports_for_contact=0 (gefordert >= 1)"
+  },
+  {
+   "arm": "arm_c_assumption_load",
+   "verdict": "H_LEAN_085_REFUTED_HIGH_ASSUMPTION_LOAD",
+   "null_hypothesis": "Das Verhaeltnis assumed_propositions / theorems ist >= 0.1, d.h. ein erheblicher Teil der Beweislast liegt in Struktur-Annahmen statt in Beweisen.",
+   "thresholds": {
+    "ratio_max": 0.1
+   },
+   "checks": [
+    {
+     "threshold": "ratio_max",
+     "limit": 0.1,
+     "value": 0.33557046979865773,
+     "relation": "<=",
+     "satisfied": false
+    }
+   ],
+   "measurements": {
+    "ratio_max": 0.33557046979865773
+   },
+   "reason": "mindestens eine Schwelle verletzt: ratio_max=0.33557046979865773 (gefordert <= 0.1)"
+  }
+ ],
+ "summary": {
+  "n_arms": 3,
+  "confirmed": 1,
+  "refuted": 2,
+  "unmeasured": 0
+ }
+}

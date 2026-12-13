@@ -1,0 +1,435 @@
+{
+ "experiment": "EXPERIMENT 085",
+ "hypothesis_id": "H-LEAN-085",
+ "measured_at": "2026-12-13T07:50:35+0100",
+ "corpus": {
+  "files": [
+   "Zeta23/Weil/BSDModularVerified.lean",
+   "Zeta23/Weil/GoogolScaleVerified.lean",
+   "Zeta23/Weil/Kernel7UniversalVerified.lean",
+   "Zeta23/Weil/LanglandsReciprocityVerified.lean",
+   "Zeta23/Weil/MasterKernelVerified.lean",
+   "Zeta23/Weil/ShorWeilVerified.lean",
+   "Zeta23/Weil/StarProjectionConj.lean"
+  ],
+  "sha256": "ac80e6e9d731fc8bed067b2b28ad5d2bb7b67f2a6e80f4ea80b87c2023e0021c",
+  "sha256_per_file": {
+   "Zeta23/Weil/BSDModularVerified.lean": "d3c09824e8381f0587ca2c3eefcdc36288b182d7e167b3fabba35dabb9252561",
+   "Zeta23/Weil/GoogolScaleVerified.lean": "407d7cab35d9ca1bcf0c7d8c24cea049e3b2cf29f7ebdd3b3fa9f8eb5464854e",
+   "Zeta23/Weil/Kernel7UniversalVerified.lean": "9e11d4037f0bcc77329ea3dd50c24b1553775008a8608684e07aaba2342f97f1",
+   "Zeta23/Weil/LanglandsReciprocityVerified.lean": "4b81d82b7e2d0434ee3977ffd264c7d687b493dca7843bb8345241124c131789",
+   "Zeta23/Weil/MasterKernelVerified.lean": "2268fe08ac99c1f20d10ebc8f3074ce15f2716b3d2f4e8d0003c0ba0f84ae584",
+   "Zeta23/Weil/ShorWeilVerified.lean": "421ecf2ef0f34d573d108aaa10f1c3c279472b4d8931eea31035f68a5023a241",
+   "Zeta23/Weil/StarProjectionConj.lean": "5383d56b4d6d96d3137c5fe7bcb6a478c7004c62d15c7df5936489c9ba0bef21"
+  },
+  "toolchain_expected": "4.33.0-rc2"
+ },
+ "note": "RAW record. Contains measurements only, no verdicts. Verdicts are assigned in pt_lean_audit_085_evaluate.py against the frozen prereg.",
+ "arm_b_mathlib_contact": {
+  "imports_per_file": {
+   "Zeta23/Weil/BSDModularVerified.lean": [],
+   "Zeta23/Weil/GoogolScaleVerified.lean": [],
+   "Zeta23/Weil/Kernel7UniversalVerified.lean": [],
+   "Zeta23/Weil/LanglandsReciprocityVerified.lean": [],
+   "Zeta23/Weil/MasterKernelVerified.lean": [],
+   "Zeta23/Weil/ShorWeilVerified.lean": [],
+   "Zeta23/Weil/StarProjectionConj.lean": []
+  },
+  "n_imports_total": 0,
+  "mathlib_imports": []
+ },
+ "arm_c_assumption_load": {
+  "per_file": {
+   "Zeta23/Weil/BSDModularVerified.lean": {
+    "structures": {
+     "EllipticCurveInvariants": {
+      "n_fields": 5,
+      "assumed_props": []
+     }
+    },
+    "n_structures": 1,
+    "n_assumed_props": 0,
+    "n_theorems": 12,
+    "theorems": [
+     "bsd_rank_equality",
+     "gross_zagier_kolyvagin_rank_zero",
+     "gross_zagier_kolyvagin_rank_one",
+     "int_sq_nonneg",
+     "waldspurger_theta_central_positivity",
+     "root_number_parity_rank_zero",
+     "root_number_parity_rank_one",
+     "metaplectic_bsd_tate_dimension_identity",
+     "curve_E32_bsd_verified",
+     "curve_E32_parity_verified",
+     "curve_E37_bsd_verified",
+     "curve_E37_parity_verified"
+    ]
+   },
+   "Zeta23/Weil/GoogolScaleVerified.lean": {
+    "structures": {
+     "InvolutiveAlgebra": {
+      "n_fields": 7,
+      "assumed_props": [
+       "mul",
+       "star",
+       "h_mul_assoc",
+       "h_one_mul",
+       "h_mul_one",
+       "h_star_mul"
+      ]
+     }
+    },
+    "n_structures": 1,
+    "n_assumed_props": 6,
+    "n_theorems": 10,
+    "theorems": [
+     "q_googol_gt_googol",
+     "q_googol_mod_4",
+     "stepanov_googol_lower_bound",
+     "stepanov_googol_upper_bound",
+     "googol_annihilated_modes_exact",
+     "googol_annihilated_modes_gt_googol",
+     "asymptotic_mode_annihilation",
+     "googol_master_rank_is_two",
+     "googol_rank_trace_certificate",
+     "googol_gram_projection"
+    ]
+   },
+   "Zeta23/Weil/Kernel7UniversalVerified.lean": {
+    "structures": {
+     "CommStarRing": {
+      "n_fields": 17,
+      "assumed_props": [
+       "add",
+       "neg",
+       "mul",
+       "star",
+       "h_add_assoc",
+       "h_add_comm",
+       "h_zero_add",
+       "h_add_neg",
+       "h_mul_assoc",
+       "h_mul_comm",
+       "h_one_mul",
+       "h_left_distrib",
+       "h_star_star",
+       "h_star_add",
+       "h_star_mul"
+      ]
+     },
+     "Kernel7Params": {
+      "n_fields": 11,
+      "assumed_props": [
+       "h_omega_pow",
+       "h_omega_unit",
+       "h_omega_prim",
+       "h_sq_star",
+       "h_sq_inv",
+       "h_sqm1_star",
+       "h_sqm1_inv"
+      ]
+     },
+     "Mat2": {
+      "n_fields": 4,
+      "assumed_props": []
+     }
+    },
+    "n_structures": 3,
+    "n_assumed_props": 22,
+    "n_theorems": 94,
+    "theorems": [
+     "add_zero",
+     "neg_add",
+     "add_right_cancel",
+     "neg_zero",
+     "neg_add_distrib",
+     "mul_one",
+     "mul_swap_right",
+     "mul4_reorder",
+     "mul4_inner_pair",
+     "right_distrib",
+     "mul_zero",
+     "zero_mul",
+     "mul_neg",
+     "neg_mul",
+     "neg_neg",
+     "star_zero",
+     "star_one",
+     "star_neg",
+     "star_sub",
+     "sub_self",
+     "left_distrib_sub",
+     "right_distrib_sub",
+     "pow_add",
+     "pow_mul",
+     "pow_one_base",
+     "pow_mod",
+     "star_pow",
+     "nsmul_succ_split",
+     "nsmul_one_add",
+     "nsmul_mul",
+     "nsmul_star",
+     "star_nsmul_one",
+     "nsmul_mul_nsmul_one",
+     "finSum_congr",
+     "finSum_zero",
+     "finSum_add",
+     "finSum_neg",
+     "finSum_sub",
+     "finSum_mul_left",
+     "finSum_mul_right",
+     "finSum_star",
+     "finSum_const",
+     "finSum_swap",
+     "finSum_split_head",
+     "finSum_eq_split_head",
+     "finSum_shift_one",
+     "finSum_shift_mod",
+     "finSum_kronecker_left",
+     "geom_telescoping",
+     "root_sum_zero_of_cancel",
+     "root_fluct_sum_neg_one",
+     "e0_star",
+     "matMul_assoc",
+     "matMul_kronecker_left",
+     "matSub_mul_right",
+     "omega_power_unit",
+     "omega_star_mul_power",
+     "u_star",
+     "qm1_mul_inv_qm1",
+     "q_mul_inv_q",
+     "sqrt_qm1_star",
+     "sqrt_qm1_sq",
+     "U_q_eval",
+     "G_q_split",
+     "dot_e0_e0",
+     "dot_u_u",
+     "dot_e0_u",
+     "dot_u_e0",
+     "P_q_selfadjoint",
+     "P_q_idempotent",
+     "P_q_trace",
+     "omega_orthogonality",
+     "F_q_unitary",
+     "D_q_unitary",
+     "U_q_unitary",
+     "W_q_rank2_factorization",
+     "kernel7_gram_v0_v0",
+     "kernel7_gram_v0_v1",
+     "kernel7_gram_v1_v0",
+     "kernel7_gram_v1_v1",
+     "W_q_gram_eq_P_q",
+     "fluctuation_annihilation",
+     "trace_gauss_identity",
+     "gauss_sum_norm_sq_odd",
+     "compressed2x2_simp",
+     "householder2_trace",
+     "householder2_unit_norm",
+     "householder2_det",
+     "householder2_involutive",
+     "compressed2x2_matches_operator",
+     "compressed2x2_gram",
+     "compressed2x2_det",
+     "trace_norm_sq_eq_det_norm_sq_odd",
+     "nonprimitive_root_breaks_unitarity_q4"
+    ]
+   },
+   "Zeta23/Weil/LanglandsReciprocityVerified.lean": {
+    "structures": {
+     "GaloisFrobenius2D": {
+      "n_fields": 2,
+      "assumed_props": []
+     },
+     "AutomorphicHecke2D": {
+      "n_fields": 4,
+      "assumed_props": []
+     }
+    },
+    "n_structures": 2,
+    "n_assumed_props": 0,
+    "n_theorems": 8,
+    "theorems": [
+     "artin_reciprocity_1d_match",
+     "langlands_frobenius_hecke_trace_identity",
+     "local_euler_polynomial_identity",
+     "deligne_ramanujan_discriminant_nonnegative",
+     "metaplectic_tate_dimension_parity",
+     "langlands_conductor_dimension_conservation",
+     "sample_curve_reciprocity_verified",
+     "sample_curve_deligne_bound_verified"
+    ]
+   },
+   "Zeta23/Weil/MasterKernelVerified.lean": {
+    "structures": {
+     "MasterOperatorSpectrum": {
+      "n_fields": 10,
+      "assumed_props": [
+       "h_rank",
+       "h_sigma_0",
+       "h_sigma_1",
+       "h_tr",
+       "h_frobSq"
+      ]
+     },
+     "InvolutiveRing": {
+      "n_fields": 7,
+      "assumed_props": [
+       "mul",
+       "star",
+       "h_mul_assoc",
+       "h_one_mul",
+       "h_mul_one",
+       "h_star_mul"
+      ]
+     }
+    },
+    "n_structures": 2,
+    "n_assumed_props": 11,
+    "n_theorems": 7,
+    "theorems": [
+     "kc_two_one",
+     "kc_two_two",
+     "kc_three_three",
+     "master_rank_two_certificate",
+     "master_annihilated_modes_count",
+     "master_condensation_subspace_dimension",
+     "gram_projection_identity"
+    ]
+   },
+   "Zeta23/Weil/ShorWeilVerified.lean": {
+    "structures": {
+     "PermutationCycleTrace": {
+      "n_fields": 4,
+      "assumed_props": [
+       "h_sum"
+      ]
+     },
+     "CRTTraceSystem": {
+      "n_fields": 4,
+      "assumed_props": [
+       "h_crt"
+      ]
+     }
+    },
+    "n_structures": 2,
+    "n_assumed_props": 2,
+    "n_theorems": 12,
+    "theorems": [
+     "c561_N_eq",
+     "c561_phi_values",
+     "c561_lambda_eq_80",
+     "c561_korselt_divisibility",
+     "c561_korselt_exact_multiple",
+     "c15_lambda_eq_4",
+     "c15_max_order_strictly_less_than_totient",
+     "shor_trace_at_full_period",
+     "crt_trace_multiplicativity",
+     "crt_concrete_dev_zero",
+     "shor_metaplectic_annihilation",
+     "shor_condensation_dimension_is_two"
+    ]
+   },
+   "Zeta23/Weil/StarProjectionConj.lean": {
+    "structures": {
+     "StarMonoid": {
+      "n_fields": 8,
+      "assumed_props": [
+       "mul",
+       "star",
+       "h_assoc",
+       "h_one_mul",
+       "h_mul_one",
+       "h_star_mul",
+       "h_star_star"
+      ]
+     },
+     "StarGroup": {
+      "n_fields": 2,
+      "assumed_props": [
+       "inv",
+       "h_mul_inv"
+      ]
+     }
+    },
+    "n_structures": 2,
+    "n_assumed_props": 9,
+    "n_theorems": 6,
+    "theorems": [
+     "conj_selfadjoint",
+     "conj_idempotent",
+     "conj_isStarProjection",
+     "nonunit_conj_not_idempotent",
+     "star_eq_inv_of_unitary",
+     "mirrored_isStarProjection"
+    ]
+   }
+  },
+  "totals": {
+   "n_structures": 13,
+   "n_assumed_props": 50,
+   "n_theorems": 149,
+   "ratio_assumed_per_theorem": 0.33557046979865773
+  }
+ },
+ "arm_a_build": {
+  "BSDModularVerified": {
+   "rc": 0,
+   "errors": 0
+  },
+  "GoogolScaleVerified": {
+   "rc": 0,
+   "errors": 0
+  },
+  "Kernel7UniversalVerified": {
+   "rc": 0,
+   "errors": 0
+  },
+  "LanglandsReciprocityVerified": {
+   "rc": 0,
+   "errors": 0
+  },
+  "MasterKernelVerified": {
+   "rc": 0,
+   "errors": 0
+  },
+  "ShorWeilVerified": {
+   "rc": 0,
+   "errors": 0
+  },
+  "StarProjectionConj": {
+   "rc": 0,
+   "errors": 0
+  },
+  "All": {
+   "rc": 0,
+   "errors": 0
+  }
+ },
+ "arm_a_kernel1": {
+  "kernel": "lean (elaborator + kernel)",
+  "exit": 0,
+  "errors": 0,
+  "sorry_warnings": 0,
+  "stderr_tail": []
+ },
+ "arm_a_kernel2": {
+  "kernel": "leanchecker (independent re-check of .olean)",
+  "exit": 0,
+  "stdout_lines": 0,
+  "problem_lines": 0,
+  "stderr_tail": []
+ },
+ "arm_a_kernel3": {
+  "kernel": "nanoda_bin (external type checker)",
+  "exit": 0,
+  "stage": "check",
+  "export_lines": 6538978,
+  "checked_declarations": 59963,
+  "typechecker_errors": 0,
+  "stdout_tail": [
+   "Checked 59963 declarations with no typechecker errors, 1 pretty printer errors: [",
+   "    \"Unable to print axioms\",",
+   "]"
+  ]
+ }
+}

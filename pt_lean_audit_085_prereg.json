@@ -1,0 +1,78 @@
+{
+ "arms": {
+  "arm_a_kernel_independence": {
+   "claim": "Alle 149 Theoreme werden von drei unabhaengigen Kerneln akzeptiert: Lean-Elaborator, leanchecker, nanoda_bin.",
+   "null_hypothesis": "Mindestens ein Kernel meldet einen Fehler, oder ein Kernel laeuft nicht auf dem Korpus.",
+   "observables": [
+    "kernel1_errors",
+    "kernel2_exit",
+    "kernel3_exit",
+    "kernel3_checked_decls"
+   ],
+   "thresholds": {
+    "max_errors": 0
+   },
+   "verdict_ids": {
+    "confirmed": "H_LEAN_085_CONFIRMED_THREE_KERNELS_AGREE",
+    "refuted": "H_LEAN_085_REFUTED_KERNEL_DISAGREEMENT"
+   }
+  },
+  "arm_b_mathlib_contact": {
+   "claim": "Der Korpus hat messbaren Kontakt zu echten Mathlib-Typen.",
+   "null_hypothesis": "Der Korpus importiert kein Mathlib und keine Deklaration referenziert einen Mathlib-Typ; damit ist 'Mathlib-verifiziert' nicht belegt.",
+   "observables": [
+    "n_imports",
+    "n_mathlib_typed_declarations"
+   ],
+   "thresholds": {
+    "min_imports_for_contact": 1
+   },
+   "verdict_ids": {
+    "confirmed": "H_LEAN_085_CONFIRMED_MATHLIB_CONTACT",
+    "refuted": "H_LEAN_085_REFUTED_NO_MATHLIB_CONTACT"
+   }
+  },
+  "arm_c_assumption_load": {
+   "claim": "Die Anzahl der in Struktur-Feldern angenommenen Propositionen ist klein relativ zur Theoremzahl (Verhaeltnis < 0.1).",
+   "null_hypothesis": "Das Verhaeltnis assumed_propositions / theorems ist >= 0.1, d.h. ein erheblicher Teil der Beweislast liegt in Struktur-Annahmen statt in Beweisen.",
+   "observables": [
+    "n_structures",
+    "n_assumed_props",
+    "n_theorems",
+    "ratio"
+   ],
+   "thresholds": {
+    "ratio_max": 0.1
+   },
+   "verdict_ids": {
+    "confirmed": "H_LEAN_085_CONFIRMED_LOW_ASSUMPTION_LOAD",
+    "refuted": "H_LEAN_085_REFUTED_HIGH_ASSUMPTION_LOAD"
+   }
+  }
+ },
+ "corpus": {
+  "files": [
+   "Zeta23/Weil/BSDModularVerified.lean",
+   "Zeta23/Weil/GoogolScaleVerified.lean",
+   "Zeta23/Weil/Kernel7UniversalVerified.lean",
+   "Zeta23/Weil/LanglandsReciprocityVerified.lean",
+   "Zeta23/Weil/MasterKernelVerified.lean",
+   "Zeta23/Weil/ShorWeilVerified.lean",
+   "Zeta23/Weil/StarProjectionConj.lean"
+  ],
+  "sha256_frozen_before_measurement": null,
+  "toolchain": "leanprover/lean4:v4.33.0-rc2"
+ },
+ "date_locked": "2026-12-13T07:47:13+01:00",
+ "experiment": "EXPERIMENT 085",
+ "frozen_thresholds_note": "Die Schwellen in diesem Block sind VOR der Messung fixiert. Nach der Messung werden sie nicht angepasst (Einstufung statt Re-Decide).",
+ "hypothesis_id": "H-LEAN-085",
+ "known_prior_exposure": "Vor dem Freeze war bereits bekannt: (a) die 7 Dateien kompilieren standalone mit rc=0; (b) eine grep-Zaehlung ergab 149 Theoreme, 0 Importe, 13 Strukturen, 50 angenommene Propositionen. Der Freeze fixiert die SCHWELLEN, nicht die Blindheit der Zaehlung.",
+ "purpose": "Audit des eigenen Lean-Korpus Zeta23/Weil/*Verified.lean (7 Dateien) gegen die Behauptung 'mehrere Kernel verifiziert'. Gemessen wird NICHT, ob die Beweise korrekt sind (das ist Kernel-Sache), sondern WAS sie beweisen: Kontakt zu echten Mathlib-Typen, Anzahl der in Struktur-Feldern ANGENOMMENEN Propositionen, und Proof-Trivialitaet.",
+ "scope_exclusion": [
+  "Kein Angriff auf Riemann, RSA oder P-vs-NP.",
+  "Keine Aussage ueber die Wahrheit der modellierten Mathematik.",
+  "Kernel-Verifikation beweist nur: der Beweis folgt aus den Hypothesen."
+ ],
+ "status": "PREREGISTERED_BEFORE_MEASUREMENT"
+}
