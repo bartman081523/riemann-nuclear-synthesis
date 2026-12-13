@@ -1,3 +1,7 @@
-/.lake/
+# `/.lake` — no trailing slash. With `/.lake/` git only ignores the *directory*
+# contents, so a `.lake` that is a symlink (which is how the build is redirected
+# to a disk with room for Mathlib, see README) shows up as untracked. The build
+# tree must never be committed: it is 1.2 GB here and contains absolute paths.
+/.lake
 *.olean
 *.ilean

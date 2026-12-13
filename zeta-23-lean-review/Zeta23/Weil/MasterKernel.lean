@@ -11,6 +11,7 @@ over 240,000 bytes of continuous contour integrations and tail bounds.
 
 import Mathlib.LinearAlgebra.Matrix.Diagonal
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Matrix.Normed
 import Zeta23.ZeroSide.TightMult
 import Zeta23.Weil.Metaplectic
 
@@ -18,6 +19,11 @@ noncomputable section
 
 open Matrix Finset
 open scoped ComplexOrder BigOperators
+
+-- Mathlib declares the matrix norms as `scoped instance`; without this the
+-- `‖·‖` in `master_spectral_deligne_bound` does not resolve and the theorem
+-- never elaborated. The `sorry` hid that, as it did in Metaplectic.lean.
+open scoped Matrix.Norms.Operator
 
 namespace Zeta23.Weil.Master
 

@@ -99,9 +99,52 @@ lake env lean comparator/PrintAxioms.lean; lake env lean comparator/PrintAxioms/
 lake env lean comparator/PrintAxioms/PairCeiling.lean   # axiom audit of the ceiling theorems (no trusted statement file; see AUDIT.md)
 ```
 
-Expected: no errors, no `sorry` warnings from `Zeta23/` or `Solution` (the only `sorry`s in the repository
-are the deliberate ones in the trusted challenge files under `comparator/`), and 33 lines of the
-form `'two_thirds_on_critical_line' depends on axioms: [propext, Classical.choice, Quot.sound]`.
+> [!IMPORTANT]
+> **`lake build` does not build the whole corpus.** `defaultTargets = ["Zeta23"]`
+> and `Zeta23.lean` imports 12 headline modules. Everything else — `Zeta23/Weil/`,
+> `Zeta23/FromPNTPlus/`, the import-free `*Verified.lean` modules — is *not*
+> reachable from that target. Measured: `lake build` reports `9010 jobs` and leaves
+> 16 of 328 `.lean` files without an `.olean`.
+>
+> To build every module:
+>
+> ```bash
+> MODS=$(find Zeta23 -name '*.lean' | sed 's|\.lean$||;s|/|.|g' | sort | tr '\n' ' ')
+> lake build $MODS            # 9024 jobs, all 328 modules
+> ```
+>
+> Measured on 8 cores: 328 modules from empty, ~1 h wall clock, 1.2 GB of oleans.
+> Two files in `Zeta23/Weil/` did not even elaborate before 2026-12-13 — see below.
+>
+> This is also why `.lake` may be a symlink to a build tree outside the repo:
+> the 1.2 GB of oleans must not be committed, and a fresh clone has no `.lake`
+> contents at all — it needs `lake exe cache get` and the build above.
+
+> [!WARNING]
+> **Two modules were carried by `sorry` in a way that hid a type error.**
+> `Zeta23/Weil/Metaplectic.lean` and `Zeta23/Weil/MasterKernel.lean` wrote
+> `‖W‖` for a matrix. Mathlib declares the matrix norms as `scoped instance`
+> (`Mathlib/Analysis/Matrix/Normed.lean`: *"Not declared as an instance because
+> there are several natural choices for defining the norm of a matrix"*), so
+> without `open scoped Matrix.Norms.Operator` the norm never resolved. A `sorry`
+> accepts a goal that Lean could not even *state*, so neither file had ever
+> compiled. Both now carry the `open scoped`, and
+> `Zeta23/Weil/Metaplectic.lean` also wrote `galoisProjector * v` for a
+> matrix–vector product, which is `galoisProjector.mulVec v` — there is no
+> `HMul (Matrix) (Vector)` instance.
+
+Expected: no errors, and **exactly two** `sorry` warnings from `Zeta23/`:
+`Zeta23/Weil/MasterKernel.lean:44` at `master_spectral_deligne_bound` and
+`Zeta23/Weil/Metaplectic.lean:107` at `stepanov_multiplicity_bound_exact`.
+Neither is a proof gap that was papered over: both statements are numerically
+true (`‖W‖₂ = ‖Π_G‖₂ = 1` for every prime `q` up to 31), but in both the
+hypothesis is a dummy — `∑ v = 0` and `Π_G v = v` are unused in the conclusion.
+`galoisProjector_is_projector` is **proved**, in `Zeta23/Weil/Metaplectic.lean`
+itself, by reference to `Zeta23/Weil/GaloisProjectorVerified.lean`. The
+`comparator/` files carry their
+deliberate `sorry`s as trusted statements. On the 33 headline theorems,
+`#print axioms` gives 33 lines of the form
+`'two_thirds_on_critical_line' depends on axioms: [propext, Classical.choice, Quot.sound]`.
 For the strongest independent check — statement equality against the trusted challenge plus kernel replay —
 run comparator as described in [`comparator/README.md`](comparator/README.md).
 
