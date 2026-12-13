@@ -64,11 +64,56 @@ This directory contains the structured documentation, comparative analyses, and 
 13. **[Anthropic / Alpöge Collaborative Submission Dossier](alpoge_anthropic_collaborative_submission_dossier.md)**
    - Draft collaborative Mathlib integration proposal and pull-request blueprint aligned with Levent Alpöge and the Anthropic formal math team.
    - Synthesizes the 6 standalone `*Verified.lean` record modules (55 conditional record theorems; core `MasterKernel.lean` / `Metaplectic.lean` remain drafts with `sorry`), multi-kernel `.olean` checks, and the 4-step upstream Mathlib PR plan.
+   - **Wichtig:** die „4 PRs" sind eine **geplante Roadmap**, keine Einreichungen — siehe [Mathlib-PR-Status](mathlib_pr_status.md).
 
-14. **[Reviewer FAQ: `IsStarProjection.conjugate` (mathlib4 PR #46738)](star_projection_conjugate_reviewer_faq.md)**
-   - Empirical evaluation of 10 comparable Mathlib PRs (#35898, #35997, #40513, #40516, #45485, #45488, #45489, #45491, #45966, #46687) and the 20 recurring reviewer question types.
-   - 14 answered questions for the upstream PR, each technical claim machine-checked in [`StarProjectionConj.lean`](../zeta-23-lean-review/Zeta23/Weil/StarProjectionConj.lean).
-   - Includes an honest weak-point assessment and a four-question self-test on AI-provenance obligations.
+14. **[Mathlib-PRs 2026-12-13: 3 neue Drafts, verifiziert](mathlib_prs_2026_12_13.md)**
+   - **Drei neue Draft-PRs** gegen `leanprover-community/mathlib4`: [#47295](https://github.com/leanprover-community/mathlib4/pull/47295) (`conjugate'`, Spiegelform), [#47296](https://github.com/leanprover-community/mathlib4/pull/47296) (Konjugation als **Äquivalenz**), [#47297](https://github.com/leanprover-community/mathlib4/pull/47297) (`IsIdempotentElem.conjugate`).
+   - Jeder einzeln verifiziert: `lake build` **2802 jobs success**, `lint-style` **exit 0**, `#print axioms` = **`[propext, Quot.sound]`**.
+   - **Ein aufgedeckter Fehler:** der erste Entwurf war ein Einzeiler via `hp.conjugate` — schlug fehl, weil das Lemma aus dem geschlossenen #46738 nie gemergt wurde. Jetzt eigenständig bewiesen.
+   - Enthält die ehrliche Sortierung, was aus unseren Studien **nicht** in Mathlib gehört (EXP 074–084) und warum EXP 077 der einzige echte Kandidat ist.
+
+15. **[Mathlib-PR-Status (Verlauf): 1 eingereicht, 0 gemergt, 4 geplant](mathlib_pr_status.md)**
+   - Verlaufsdokument **vor** dieser Runde: trennt die zwei Bedeutungen von „4 PRs" — genau ein PR wurde eingereicht (`#46738`, `CLOSED`), die vier Schritte sind eine Roadmap in einem Entwurfsdokument.
+   - Dokumentiert die **Abschwächung zwischen den Fassungen**: aus „0 axioms" / „Substitute Lemma R" wurde „instanziieren" / „untersuchen" / „erkunden" — aus Zusagen wurden Untersuchungsaufträge.
+   - Nennt den Grund, warum keiner der vier eingereicht wurde: die Instanziierung der Hypothesis-Records auf konkrete `ZMod`-Matrizen fehlt.
+
+16. **[Reviewer FAQ: `IsStarProjection.conjugate` (mathlib4 PR #46738, `CLOSED`)](star_projection_conjugate_reviewer_faq.md)**
+   - **Ausgang: `CLOSED` am 2026-12-01 durch `mathlib-triage` — Provenienz, nicht Mathematik.** Das Lemma wurde nie widerlegt; es kompiliert, CI war grün, `#print axioms` = `[propext, Quot.sound]`. Die Begründung des Autors erreichte die Entscheider erst einen Tag nach der Schließung.
+   - Empirische Auswertung von 10 vergleichbaren Mathlib-PRs (#35898, #35997, #40513, #40516, #45485, #45488, #45489, #45491, #45966, #46687) und den 20 wiederkehrenden Reviewer-Frage-Typen — **vor** dem Ausgang erstellt.
+   - 14 beantwortete Fragen, jede technische Behauptung maschinengeprüft in [`StarProjectionConj.lean`](../zeta-23-lean-review/Zeta23/Weil/StarProjectionConj.lean); enthält Chronologie des Ausgangs und eine ehrliche Schwachstellen-Tabelle.
+
+17. **[Experiment-Ledger 074–078: RSA-/PQC-Angriffsflächen](pqc_rsa_attack_surface_ledger.md)**
+    - Vier statistische Angriffsarme auf RSA (Gap-Statistik, Fermat-Kosten, p−1-Glätte) und Ring-LWE (Whitening) — **alle REFUTED**, jeweils gegen eine größenangepasste Kontrolle und mit eingefrorenem Prereg (SHA-256).
+    - Ein tragendes Strukturresultat: `x^n+1` zerfällt nur dann vollständig in GF(q), wenn `ord_{2n}(q) = 1` — ML-KEM-768 hat 128 quadratische Blöcke, ML-DSA-65 hat 256 lineare.
+    - Enthält eine Instrumentenkritik mit 15 Positivkontrollen, die zwei echte Messdefekte aufgedeckt haben.
+
+18. **[Experiment-Ledger 079–081: NTT-Frontier](pqc_ntt_frontier_ledger.md)**
+    - Aufbau auf H-PQC-077: **Dichte** der NTT-freundlichen Moduli = `1/n` (exakt bis 2³², π = 203 280 221), **Kostengesetz** `total = n·d^(log₂3−1)` und **Natural-Proofs-Zeugnis** an der eigenen Observablen.
+    - Enthält eine dokumentierte **Korrektur** (Arm B: Registrierungsdefekt im Prereg, Verdict bleibt `REFUTED` — Einstufung statt Re-Decide).
+    - **Kein P-vs-NP-Resultat**, sondern ein Barrieren-Zeugnis; ausdrücklich so festgehalten.
+
+19. **[QPU-Ledger 082: Erster echter Shor-Lauf](qpu_shor_082_ledger.md)**
+    - Job `dc9te6i47qes73bk779g` auf `ibm_fez`, N=15, a=11: **90,6 %** der 4000 Shots auf den vorab registrierten Peaks {0, 8}, **z = 149,4 σ**, alle 16 Bins persistiert.
+    - Das registrierte Band `[0,20; 0,60]` wurde **verfehlt** (nach oben) — meine a-priori-Schätzung war um Faktor 3 zu pessimistisch. Der Falsifier wurde nicht ausgelöst; beides steht so im Ledger.
+    - **Kein RSA-Angriff**: Positivkontrolle. Die RSA-2048-Lücke beträgt Faktor **128 205×** bei der Qubit-Zahl (Gidney–Ekerå 2021), und der echte Blocker ist die **Tiefe** (N=21: 51× über dem Kohärenz-Budget).
+
+20. **[QPU-Ledger 083: Tiefenreduktion um 5,3×](qpu_depth_083_ledger.md)**
+    - Für Mersenne-Moduli ist `x → a·x` eine **Bit-Rotation**; kontrolliert wird daraus eine Fredkin-Kette. Operator-verifiziert: Tiefe **108 vs. 1729**, CZ **32 vs. 491**.
+    - Voller Schaltkreis N=15, a=4: **298 Layer / 183 CZ** gegen 1 221 Budget — **5,3× flacher** als der real gelaufene EXP-082-Schaltkreis (1 565) und 4,1× unter Budget.
+    - Enthält einen **echten, fast durchgerutschten Fehler**: der Erstlauf war halb falsch verdrahtet (exakt 50 % korrekte Basiszustände). Aufgefallen nur durch Operator-Prüfung über alle Basiszustände; jetzt als Tor in den Runner eingebaut.
+    - Arm C misst die ehrliche Grenze: nur Mersenne-Moduli, **kein RSA-Angriff**.
+
+21. **[QPU-Ledger 084: Kauft Tiefenreduktion Signal?](qpu_shor_084_ledger.md)**
+    - Kontrollierter Vergleich in EINEM Job: identischer Ideal-Zustand (a=4, r=2), nur die Synthese unterscheidet sich — **255 Layer / 93 CZ** (Fredkin) gegen **1543 / 452** (dicht). Unitär identisch bis 8,6·10⁻¹³, Verdrahtung 256/256 korrekt.
+    - Ergebnis: Peak-Masse **0,9187 vs. 0,7963**, Δ = +0,1224 mit **z = 15,90**. Tiefenreduktion kauft messbares Signal.
+    - **Ehrlich asymmetrisch**: gegen EXP 082 sind es nur **+1,27 Punkte (z = 2,01)**; und die Fehlmasse skaliert **sublinear** (Faktor 2,51 bei Tiefenfaktor 6,05) — das lineare CZ-Modell traf Arm S, verfehlte Arm D klar.
+
+22. **[EXP 085: Audit des eigenen Lean-Korpus gegen „mehrere Kernel verifiziert"](lean_corpus_audit_085_ledger.md)**
+    - Drei Arme mit eingefrorenem Prereg (SHA-256 `08874fd3…`): **A bestätigt**, **B und C widerlegt**.
+    - **A:** drei unabhängige Kernel stimmen überein — `lean` 0 Fehler, `leanchecker` exit 0, `nanoda_bin` **59 963 Deklarationen, 0 Typechecker-Fehler**. Die Docstring-Behauptung ist damit **wahr**.
+    - **B widerlegt:** der Korpus importiert **nichts** — 0 Mathlib-Typen berührt. „Von drei Kerneln verifiziert" ist wahr, „gegen Mathlib verifiziert" nicht.
+    - **C widerlegt:** **50 angenommene Propositionen** in Struktur-Feldern auf 149 Theoreme = **0.336** (Schwelle 0.1). Bei `MasterKernelVerified` (1.57) und `StarProjectionConj` (1.50) gibt es **mehr Annahmen als Theoreme**.
+    - Löst zugleich die Zahlendiskrepanz „55 Theoreme" vs. „149": 149 = alle Deklarationen, 80 = per `#print axioms` ausgewiesene Ergebnisse, 55 = Ergebnisse der sechs Dateien ohne `Kernel7`.
 
 ---
 

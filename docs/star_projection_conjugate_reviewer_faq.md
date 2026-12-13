@@ -2,6 +2,19 @@
 
 Upstream PR: [leanprover-community/mathlib4#46738](https://github.com/leanprover-community/mathlib4/pull/46738)
 
+> [!WARNING]
+> **Ausgang: `CLOSED` am 2026-12-01 12:17 UTC, nicht gemerged.**
+> Geschlossen durch `mathlib-triage` mit Verweis auf die
+> [AI-Nutzungsrichtlinie](https://leanprover-community.github.io/contribute/#use-of-ai).
+> Der Grund war **Provenienz, nicht Mathematik** — es wurde nie gezeigt, dass das
+> Lemma falsch ist. Die 10 Zeilen kompilierten, CI war grün, `#print axioms` ergab
+> `[propext, Quot.sound]`. Der PR bleibt als geschlossener Datensatz stehen; dieses
+> Dokument ist die nachträgliche Aufarbeitung, kein offener Aufruf.
+>
+> Diese FAQ wurde **vor** dem PR-Ausgang geschrieben (29.11.) und beantwortet die
+> Fragen, die Reviewer in vergleichbaren PRs gestellt haben. Sie ist damit ein
+> Dokument über Reviewer-Erwartungen — nicht über das Schicksal dieses PRs.
+
 ```lean
 theorem IsStarProjection.conjugate {R : Type*} [Monoid R] [StarMul R] {u p : R}
     (hu : u ∈ unitary R) (hp : IsStarProjection p) : IsStarProjection (u * p * star u)
@@ -10,6 +23,33 @@ theorem IsStarProjection.conjugate {R : Type*} [Monoid R] [StarMul R] {u p : R}
 The algebraic core of every claim below is machine-checked in
 [`StarProjectionConj.lean`](../zeta-23-lean-review/Zeta23/Weil/StarProjectionConj.lean)
 (Mathlib-free, Lean 4.33, six theorems, zero `sorry`).
+
+---
+
+## 0. Chronologie des Ausgangs
+
+| Zeit (UTC) | Ereignis |
+|---|---|
+| 2026-11-29 20:21 | PR erstellt; Label `LLM-generated` gesetzt |
+| 2026-11-30 16:34 | `themathemqueen`: Beschreibung zu lang für 10 Zeilen; Bitte um eigene Worte |
+| 2026-12-01 04:28 | Antwort: Beschreibung von ~9 500 auf ~3 300 Zeichen gekürzt; „I cannot do that" zur Bitte um eigene Worte |
+| 2026-12-01 05:48 | `JX-Mo`: „Are you serious?" |
+| 2026-12-01 12:17 | **`CLOSED`** durch `mathlib-triage` |
+| 2026-12-02 23:28 | Erklärung des Autors (kognitive Einschränkung) — **einen Tag nach der Schließung** |
+
+**Was daraus folgt:** Die Begründung des Autors erreichte die Entscheider nicht
+mehr. Die Schließung beruht auf der im PR selbst erklärten Unfähigkeit, den
+Inhalt zu verantworten — nicht auf einem mathematischen Einwand.
+
+**Was *nicht* daraus folgt:** Dass das Lemma wertlos oder falsch wäre. Der
+Nutzen ist unabhängig geprüft und schmal: `IsStarProjection` ist eine Konjunktion,
+Mathlib hat Transport-Lemmata für die Selbstadjungiertheit allein, und
+Konjugation mit einem beliebigen Element zerstört Idempotenz. Ohne Unitarität
+kombinieren die beiden Hälften nicht. Das ist eine API-Lücke — aber eine kleine.
+
+**Der einzige Weg nach vorn**, wenn der Aussagewert erhalten bleiben soll: eine
+Lean-Mathematikerin oder ein Lean-Mathematiker liest den Beweis und zeichnet mit.
+Das ist der Pfad, den der Autor selbst benannt hat und den er allein nicht gehen kann.
 
 ---
 
