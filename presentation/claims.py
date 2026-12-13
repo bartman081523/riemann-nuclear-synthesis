@@ -950,7 +950,9 @@ _CL.append(Claim(
     # Lean-Korpus-Audit EXP 085 (3 Kernel, Mathlib-Kontakt, Annahme-Last, +22 tests) -> 2044
     # MasterAssemblyVerified: falscher Satz widerlegt, Identitaet bewiesen (+35 tests) -> 2079
     # PairCeilingLawVerified: p0 und die Ceiling-Konstante exakt (+68 tests) -> 2147
-    id="test_count", value=2147,
+    # GaloisProjectorVerified: Π_G*Π_G=Π_G bewiesen, CI partitioniert nach
+    #   `import Mathlib`, sorry-Warnung statt sorryAx geprueft (+21 tests) -> 2168
+    id="test_count", value=2168,
     display="{} tests collected", label=Label.MEASURED, grade=None,
     source=Source(kind=Kind.RECOMPUTE_CMD,
                   cmd=(sys.executable, "-m", "pytest", "tests/",
