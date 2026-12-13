@@ -1,0 +1,195 @@
+{
+ "arm_a": {
+  "detail": [
+   {
+    "budget_bits": 32,
+    "count": 3176245,
+    "density": 0.01562495841639212,
+    "density_ratio": 0.9999973386490957,
+    "n": 64,
+    "pi_budget": 203280221,
+    "predicted_density": 0.015625,
+    "two_n": 128
+   },
+   {
+    "budget_bits": 32,
+    "count": 1587502,
+    "density": 0.00780942677153032,
+    "density_ratio": 0.999606626755881,
+    "n": 128,
+    "pi_budget": 203280221,
+    "predicted_density": 0.0078125,
+    "two_n": 256
+   },
+   {
+    "budget_bits": 32,
+    "count": 793597,
+    "density": 0.0039039558108311975,
+    "density_ratio": 0.9994126875727866,
+    "n": 256,
+    "pi_budget": 203280221,
+    "predicted_density": 0.00390625,
+    "two_n": 512
+   },
+   {
+    "budget_bits": 32,
+    "count": 396759,
+    "density": 0.001951783592364355,
+    "density_ratio": 0.9993131992905497,
+    "n": 512,
+    "pi_budget": 203280221,
+    "predicted_density": 0.001953125,
+    "two_n": 1024
+   },
+   {
+    "budget_bits": 32,
+    "count": 198353,
+    "density": 0.0009757614342617228,
+    "density_ratio": 0.9991797086840042,
+    "n": 1024,
+    "pi_budget": 203280221,
+    "predicted_density": 0.0009765625,
+    "two_n": 2048
+   }
+  ],
+  "exponent_of_density": null,
+  "monotone_decreasing": true,
+  "verdict": "H_PQC_079_CONFIRMED_DENSITY_ONE_OVER_N",
+  "within_tolerance": true
+ },
+ "arm_b": {
+  "detail": {
+   "exact_counts_match": true,
+   "fit_rows": [
+    {
+     "d": 1,
+     "k": 256,
+     "per_block": 1,
+     "predicted": 256.0,
+     "total": 256
+    },
+    {
+     "d": 2,
+     "k": 128,
+     "per_block": 3,
+     "predicted": 384.0,
+     "total": 384
+    },
+    {
+     "d": 4,
+     "k": 64,
+     "per_block": 9,
+     "predicted": 575.9999999999999,
+     "total": 576
+    },
+    {
+     "d": 8,
+     "k": 32,
+     "per_block": 27,
+     "predicted": 863.9999999999998,
+     "total": 864
+    },
+    {
+     "d": 16,
+     "k": 16,
+     "per_block": 81,
+     "predicted": 1295.9999999999995,
+     "total": 1296
+    },
+    {
+     "d": 32,
+     "k": 8,
+     "per_block": 243,
+     "predicted": 1943.9999999999993,
+     "total": 1944
+    },
+    {
+     "d": 64,
+     "k": 4,
+     "per_block": 729,
+     "predicted": 2915.9999999999986,
+     "total": 2916
+    }
+   ],
+   "fitted_exponent": 1.5849625007211565,
+   "log2_3_minus_1": 0.5849625007211561,
+   "n": 256,
+   "named": [
+    {
+     "d": 2,
+     "label": "ML-KEM-768",
+     "q": 3329,
+     "ratio": 1.5,
+     "total": 384
+    },
+    {
+     "d": 1,
+     "label": "ML-DSA-65",
+     "q": 8380417,
+     "ratio": 1.0,
+     "total": 256
+    }
+   ],
+   "random": {
+    "n_sampled": 18,
+    "ratio_max": 17.0859375,
+    "ratio_median": 11.390625,
+    "ratio_min": 2.25
+   }
+  },
+  "error_vs_log2_3": 1.0000000000000004,
+  "fitted_exponent": 1.5849625007211565,
+  "verdict": "H_PQC_080_REFUTED_COST_LAW_DIFFERS"
+ },
+ "arm_c": {
+  "detail": {
+   "collisions_structured": {
+    "collisions": 1,
+    "n": 300,
+    "pairs": 44850,
+    "rate": 2.229654403567447e-05
+   },
+   "collisions_uniform": {
+    "collisions": 0,
+    "n": 300,
+    "pairs": 44850,
+    "rate": 0.0
+   },
+   "dispersion_structured_median": 0.6922602870621783,
+   "dispersion_uniform_median": 0.6990620906382017,
+   "rows": [
+    {
+     "largeness_ratio": 1.0833333333333333,
+     "p_structured": 0.8233333333333334,
+     "p_uniform": 0.76,
+     "tau": 0.8
+    },
+    {
+     "largeness_ratio": 1.0495867768595042,
+     "p_structured": 0.8466666666666667,
+     "p_uniform": 0.8066666666666666,
+     "tau": 0.82
+    },
+    {
+     "largeness_ratio": 1.0386100386100385,
+     "p_structured": 0.8966666666666666,
+     "p_uniform": 0.8633333333333333,
+     "tau": 0.84
+    }
+   ]
+  },
+  "large_all": true,
+  "separating_any": false,
+  "verdict": "H_PQC_081_WITNESSED_LARGE_AND_USELESS"
+ },
+ "decided_at": "2026-12-05T09:46:22+0100",
+ "experiment": "EXPERIMENT 079-081",
+ "prereg_sha256": "c94b294ead373a445c5cc2c3eee6c21cef5d3f94d967f59acdd98c4fb63e2289",
+ "summary": {
+  "verdicts": {
+   "079": "H_PQC_079_CONFIRMED_DENSITY_ONE_OVER_N",
+   "080": "H_PQC_080_REFUTED_COST_LAW_DIFFERS",
+   "081": "H_PQC_081_WITNESSED_LARGE_AND_USELESS"
+  }
+ }
+}

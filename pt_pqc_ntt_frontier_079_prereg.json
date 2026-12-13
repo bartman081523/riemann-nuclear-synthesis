@@ -1,0 +1,135 @@
+{
+ "arms":{
+  "arm_a_ntt_friendly_density":{
+   "claim":"Die Dichte der NTT-freundlichen Primzahlen unter allen Primzahlen < 2^budget ist 1/n (unabhaengig vom Budget), und 1/n faellt exponentiell in log2(n).",
+   "experiment":"EXPERIMENT 079",
+   "grid":{
+    "budget_bits":32,
+    "n_values":[
+     64,
+     128,
+     256,
+     512,
+     1024
+    ]
+   },
+   "hypothesis_id":"H-PQC-079",
+   "null_hypothesis":"Die gemessene Dichte weicht um mehr als 5% relativ von 1/n ab, oder sie ist nicht monoton fallend in n.",
+   "observables":[
+    "density",
+    "density_ratio",
+    "count"
+   ],
+   "prior_exposure_declaration":"Die Dirichlet-Dichte 1/phi(2n) ist ein bekannter Satz und wurde vor dem Freeze an kleinen Budgets (2^16..2^23) bereits gesehen. Der Arm ist daher KEIN Blindtest der Dichte selbst; er ist eine exakte Verifikation des Gesetzes bis 2^32 und die Quantifizierung von 1/n als Sicherheitsbarriere.",
+   "thresholds":{
+    "density_ratio_tol":0.05,
+    "must_be_monotone_decreasing":true
+   },
+   "verdict_ids":{
+    "confirmed":"H_PQC_079_CONFIRMED_DENSITY_ONE_OVER_N",
+    "refuted":"H_PQC_079_REFUTED_DENSITY_DIFFERS"
+   }
+  },
+  "arm_b_block_cost_law":{
+   "claim":"Die Kosten einer Ringmultiplikation in GF(q)[x]/(x^n+1) ueber die Blockzerlegung sind exakt total = n * d^s mit s = log2(3) - 1 = 0.5849625..., also total = (n/d)*T(d).",
+   "experiment":"EXPERIMENT 080",
+   "grid":{
+    "k_fit_values":[
+     1,
+     2,
+     4,
+     8,
+     16,
+     32,
+     64
+    ],
+    "n":256,
+    "random_prime_bits":[
+     22,
+     23
+    ],
+    "random_prime_samples":300
+   },
+   "hypothesis_id":"H-PQC-080",
+   "null_hypothesis":"Der gefittete Exponent weicht um mehr als 1e-3 von log2(3)-1 ab, oder die exakten Zaehlungen stimmen nicht mit (n/d)*T(d) ueberein.",
+   "observables":[
+    "exact_total",
+    "fitted_exponent",
+    "penalty_ratio"
+   ],
+   "prior_exposure_declaration":"Die Karatsuba-Rekursion und der Exponent log2(3) sind Lehrbuchwissen; die exakten Zahlen fuer d <= 16 wurden vor dem Freeze im Pilot gesehen. Der Arm verifiziert das Gesetz als geschlossene Formel und quantifiziert den Aufpreis zufaelliger Moduli gegenueber gewaehlten.",
+   "thresholds":{
+    "exact_counts_must_match":true,
+    "exponent_abs_tol":0.001
+   },
+   "verdict_ids":{
+    "confirmed":"H_PQC_080_CONFIRMED_COST_LAW_N_D_POW",
+    "refuted":"H_PQC_080_REFUTED_COST_LAW_DIFFERS"
+   }
+  },
+  "arm_c_natural_proofs_largeness":{
+   "barrier_reference":{
+    "algebrization":"Aaronson & Wigderson, arXiv:0808.0041",
+    "natural_proofs":"Razborov & Rudich, JCSS 55(1):24-35, 1997, doi:10.1006/jcss.1997.1494",
+    "relativization":"Baker, Gill & Solovay, SICOMP 4(4):431-442, 1975, doi:10.1137/0204037"
+   },
+   "claim":"Das Arm-E-Praedikat 'Whitening-Dispersion < tau' ist largeness-erfuellend (feuert auf uniformen Zufallsein-gaben haeufig) und trennt strukturierte von zufaelligen Eingaben trotzdem nicht. Damit ist es ein konkretes Zeugnis der Natural-Proofs-Barriere (Razborov-Rudich 1997) und als Trennwerkzeug strukturell ausgeschlossen.",
+   "experiment":"EXPERIMENT 081",
+   "grid":{
+    "n":64,
+    "n_bootstrap":800,
+    "n_structured":300,
+    "n_uniform":300,
+    "q":12289,
+    "structured_noise_weight":2,
+    "structured_secret_weight":4,
+    "tau_values":[
+     0.8,
+     0.82,
+     0.84
+    ]
+   },
+   "hypothesis_id":"H-PQC-081",
+   "null_hypothesis":"Das Praedikat ist NICHT gross (Ratio < 2) ODER es trennt die Klassen (Ratio >= 2 mit einseitigem 95%-CI ausserhalb von 1).",
+   "observables":[
+    "p_structured",
+    "p_uniform",
+    "largeness_ratio"
+   ],
+   "prior_exposure_declaration":"Die Largeness des Arm-E-Praedikats wurde vor dem Freeze im Pilot bei drei Schwellen (tau in {0.80,0.82,0.84}) gesehen: Ratio 0.92 bis 1.17, also nahe 1. Der Arm ist deshalb KEIN Blindtest; er externalisiert den Befund mit festem Gitter, mehr Proben und explizit registrierter Zufallskontrolle. Das Verdict heisst entsprechend WITNESSED, nicht DISCOVERED.",
+   "thresholds":{
+    "large_if_ratio_min":0.5,
+    "separating_if_ratio_min":2.0
+   },
+   "verdict_ids":{
+    "confirmed":"H_PQC_081_WITNESSED_LARGE_AND_USELESS",
+    "refuted":"H_PQC_081_REFUTED_NOT_A_BARRIER_WITNESS"
+   }
+  }
+ },
+ "branch":"main",
+ "builds_on":"EXPERIMENT 077 (H-PQC-077_PROVEN_FULL_NTT_AT_D1_ONLY)",
+ "commit_rules":[
+  "Prereg-Freeze (SHA-256) VOR jeder Messung",
+  "RAW enthaelt KEINE Verdicts; Auswertung liest ausschliesslich RAW",
+  "Schwellen werden nach der Messung NICHT angepasst",
+  "Vorab-Exposition wird je Arm offen deklariert (kein Fake-Blindtest)",
+  "Kein Anspruch auf einen P-vs-NP-Beweis; nur Zeugnis der Barriere"
+ ],
+ "constants":{
+  "density_budget_bits":32
+ },
+ "date_locked":"2026-12-05",
+ "environment":{
+  "numpy":"2.4.6",
+  "python":"3.14.10",
+  "qpu_seconds":0,
+  "scipy_used":false
+ },
+ "experiment":"EXPERIMENT 079-081",
+ "question":"Was folgt aus der Wurzelstruktur fuer die Dichte NTT-freundlicher Moduli, fuer die exakten Kosten, und ist unsere eigene negative Observable eine Barriere?",
+ "seeds":{
+  "master_seed":20261207
+ },
+ "status":"REGISTERED_NOT_MEASURED"
+}

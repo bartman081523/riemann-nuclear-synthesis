@@ -2,7 +2,7 @@
 
 **Date:** November 22, 2026 (Updated November 25, 2026)  
 **Epistemic Status:** Fully Verified Data Cross-Reference (SciMind 4.0/5.0, ExperimentLedgerMind)  
-**Quota Consumption:** **0 additional QPU seconds** for historical harvests (all jobs were previously completed on IBM Quantum backends and downloaded read-only via API).
+**Quota Consumption:** **~30 s** QPU runtime for EXP-082 (the single *new* hardware submission; 30 s of 600 s available). All other rows are either 0-QPU local measurements or read-only historical harvests.
 
 ---
 
@@ -39,6 +39,19 @@
 | **EXP-071** | Prime-GUE Spectral Duality | Statevector & Numerical | 0 QPU | - | DONE | [`pt_prime_gue_071_raw.json`](../pt_prime_gue_071_raw.json) | **`CONFIRMED_ALL_HYPOTHESES`** (Zeta zeros repulsion $P(s<0.2)=0.00$, prime cross-correlation $C=1.491$) |
 | **EXP-072** | Metaplectic Simplification Toy Study | Statevector & Symbolic | 0 QPU | - | DONE | [`pt_metaplectic_simplification_072_raw.json`](../pt_metaplectic_simplification_072_raw.json) | `MIXED_PARTIAL` (H-MSP-1,2,3 `CONFIRMED` within finite scope; 29.08x source-byte ratio vs comparison target) |
 | **EXP-073** | Ultra-Compression Master Kernel | Statevector & SVD | 0 QPU | - | DONE | [`pt_ultra_compression_073_raw.json`](../pt_ultra_compression_073_raw.json) | **`CONFIRMED_WITHIN_FINITE_SCOPE`** (Master operator rank-2 on tested $q \in \{3, 5, 7, 11, 13\}$; **109.6x raw source-byte ratio**, `240,636` vs `2,195` bytes) |
+| **EXP-074** | H-PQC-074 Gap-Statistik vs. Größenkontrolle | Klassisch (Sieb + Fermat) | 0 QPU | - | DONE | [`pt_pqc_rsa_attack_074_raw.json`](../pt_pqc_rsa_attack_074_raw.json) | `H_PQC_074_REFUTED_NO_SIGNAL` ($\Delta r \le 1.38\sigma$ auf 32/40/48 Bit) |
+| **EXP-075** | H-PQC-075 Fermat-Kosten-Vorhersage | Klassisch (Spearman) | 0 QPU | - | DONE | dito | `H_PQC_075_REFUTED_NOT_PREDICTABLE` (max $\lvert\rho\rvert = 0.191$, Schwelle 0.30) |
+| **EXP-076** | H-PQC-076 $p-1$-Glätte-Diskrimination | Klassisch (AUC + Bootstrap) | 0 QPU | - | DONE | dito | `H_PQC_076_REFUTED_NOT_DISCRIMINABLE` (AUC 0.356 / 0.437) |
+| **EXP-077** | H-PQC-077 Wurzelstruktur / volle NTT | Exakt arithmetisch | 0 QPU | - | DONE | [`pt_pqc_rsa_attack_074_results.json`](../pt_pqc_rsa_attack_074_results.json) | **`H_PQC_077_PROVEN_FULL_NTT_AT_D1_ONLY`** (ML-KEM-768: $\mathrm{ord}_{2n}(q)=2 \Rightarrow 128$ quadratische Blöcke; ML-DSA-65: $\mathrm{ord}=1 \Rightarrow 256$ linear) |
+| **EXP-078** | H-PQC-078 Whitening-Dispersion vs. Secret-Gewicht | Klassisch (Ring-LWE) | 0 QPU | - | DONE | dito | `H_PQC_078_REFUTED_NOT_SEPARABLE` (AUC 0.485–0.540, Schwelle 0.75) |
+| **EXP-079** | H-PQC-079 Dichte NTT-freundlicher Moduli | Klassisch (Sieb bis 2^32) | 0 QPU | - | DONE | [`pt_pqc_ntt_frontier_079_raw.json`](../pt_pqc_ntt_frontier_079_raw.json) | **`H_PQC_079_CONFIRMED_DENSITY_ONE_OVER_N`** (Dichte = 1/n, Ratio 0.99918–1.00000 über 203 280 221 Primzahlen) |
+| **EXP-080** | H-PQC-080 Kostengesetz der Blockzerlegung | Exakt (Karatsuba-Zählung) | 0 QPU | - | DONE | dito | `H_PQC_080_REFUTED_COST_LAW_DIFFERS` (**Registrierungsdefekt**: Total-Exponent trifft log₂3−1 auf 15 Stellen; ML-KEM 1.5× vs. Zufall 11.4×) |
+| **EXP-081** | H-PQC-081 Natural-Proofs-Largeness | Klassisch (Zufallskontrolle) | 0 QPU | - | DONE | dito | **`H_PQC_081_WITNESSED_LARGE_AND_USELESS`** (Ratio 1.04–1.08: Prädikat groß und nutzlos → erklärt EXP-078 strukturell) |
+| **EXP-082** | H-QPU-082 Shor-Orakel auf echter Hardware | **`ibm_fez`** | TOKEN1 | **`dc9te6i47qes73bk779g`** | DONE | [`pt_qpu_shor_082_raw.json`](../pt_qpu_shor_082_raw.json) | **`H-QPU-082_SIGNAL_PRESENT_BAND_MISSED`** (Peak-Masse **0,9060**, $z=\mathbf{149{,}4\sigma}$, TV 0,0940; registriertes Band `[0,20; 0,60]` verfehlt, Falsifier nicht ausgelöst; **kein RSA-Angriff**) |
+| **EXP-083A** | H-QPU-083A Rotationsidentität | Exakt (Permutationsgruppe) | 0 QPU | - | DONE | [`pt_qpu_depth_083_raw.json`](../pt_qpu_depth_083_raw.json) | **`CONFIRMED_ROTATION_IFF_POWER_OF_TWO`** ($x\mapsto ax$ ist Bit-Rotation $\iff a\in\langle 2\rangle=\{1,2,4,8\}$, 7/7 Basen) |
+| **EXP-083B** | H-QPU-083B Tiefenreduktion | Transpiler (`ibm_fez`) | 0 QPU | - | DONE | dito | **`CONFIRMED_UNDER_COHERENCE_BUDGET`** (a=4: **298 Layer / 183 CZ** gegen 1 221 Budget, 5,1× flacher als dicht) |
+| **EXP-083C** | H-QPU-083C Mersenne-Grenze | Exakt (N = 21/35/39) | 0 QPU | - | DONE | dito | **`CONFIRMED_MERSENNE_ONLY`** (keine Rotationsbasis für Nicht-Mersenne-Moduli → **kein RSA-Angriff**) |
+| **EXP-084** | H-QPU-084 Kauft Tiefenreduktion Signal? | **`ibm_fez`** | TOKEN1 | **`dc9ug4q47qes73bk8dn0`** | DONE | [`pt_qpu_shor_084_raw.json`](../pt_qpu_shor_084_raw.json) | **`CONFIRMED_DEPTH_BUYS_SIGNAL`** (255/93 CZ → **0,9187** vs. 1543/452 CZ → 0,7963; Δ = +0,1224, $z = \mathbf{15{,}90}$; Gewinn gegen 082 nur $z=2{,}01$; Fehlmasse **sublinear**) |
 
 ---
 

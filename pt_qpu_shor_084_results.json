@@ -1,0 +1,110 @@
+{
+ "experiment": "EXPERIMENT 084",
+ "prereg_sha256": "5df36a344a1cae953b6d1af594076b6ed15d4f11671c4852c263e4067fec523e",
+ "job_id": "dc9ug4q47qes73bk8dn0",
+ "backend": "ibm_fez",
+ "verdicts": {
+  "H_QPU_084A": "CONFIRMED_DEPTH_BUYS_SIGNAL",
+  "H_QPU_084B": "CONFIRMED_BETTER_THAN_082",
+  "H_QPU_084C": "CONFIRMED_MODEL_BAND_HIT"
+ },
+ "structural": {
+  "shots": 4000,
+  "bins": 15,
+  "peak_counts": [
+   1943,
+   1732
+  ],
+  "peak_mass": 0.9187,
+  "z_vs_null": 151.79,
+  "tv_to_ideal": 0.0812,
+  "balance": 0.8914,
+  "ratio_vs_strongest_nonpeak": 51.76,
+  "counts": {
+   "0": 1943,
+   "1": 35,
+   "2": 34,
+   "3": 2,
+   "4": 56,
+   "5": 3,
+   "6": 7,
+   "7": 3,
+   "8": 1732,
+   "9": 35,
+   "10": 41,
+   "11": 0,
+   "12": 71,
+   "13": 14,
+   "14": 20,
+   "15": 4
+  }
+ },
+ "dense": {
+  "shots": 4000,
+  "bins": 16,
+  "peak_counts": [
+   1726,
+   1459
+  ],
+  "peak_mass": 0.7963,
+  "z_vs_null": 128.37,
+  "tv_to_ideal": 0.2037,
+  "balance": 0.8453,
+  "ratio_vs_strongest_nonpeak": 12.69,
+  "counts": {
+   "0": 1726,
+   "1": 55,
+   "2": 73,
+   "3": 7,
+   "4": 183,
+   "5": 24,
+   "6": 37,
+   "7": 5,
+   "8": 1459,
+   "9": 46,
+   "10": 62,
+   "11": 6,
+   "12": 251,
+   "13": 23,
+   "14": 37,
+   "15": 6
+  }
+ },
+ "delta_peak_mass": 0.1224,
+ "significance": {
+  "S_vs_D": {
+   "delta": 0.1224,
+   "z_two_proportion": 15.9
+  },
+  "S_vs_EXP082": {
+   "delta": 0.0127,
+   "z_two_proportion": 2.01
+  }
+ },
+ "error_mass": {
+  "S": 0.0813,
+  "D": 0.2037,
+  "EXP082": 0.094,
+  "ratio_D_over_S": 2.51,
+  "depth_ratio": 6.05
+ },
+ "model_calibration_honesty": {
+  "S_band_hit": true,
+  "D_band_hit": false,
+  "S_predicted": 0.981,
+  "S_measured": 0.9187,
+  "D_predicted": 0.9078,
+  "D_measured": 0.7963,
+  "note": "Das CZ-skalierte Modell traf das Band fuer S, VERFEHLTE es aber fuer D (vorhergesagt 0.9078, gemessen 0.7963). Das Modell ist an einem einzigen Punkt (EXP 082, 461 CZ) kalibriert und unterschaetzt den Fehler bei hoher CZ-Zahl deutlich. Beide Treffer/Verfehlungen werden berichtet, nicht nur der Treffer."
+ },
+ "prediction_arm_S": {
+  "predicted_peak_share": 0.981,
+  "band": [
+   0.881,
+   0.995
+  ],
+  "error_mass_model": 0.019
+ },
+ "scope_statement": "N=15, Positivkontrolle, KEIN RSA-Angriff. Die Messung sagt etwas ueber den Zusammenhang Tiefe->Signal auf DIESER Hardware, nicht ueber Faktorisierung von RSA-Moduli.",
+ "depth_reduction_factor": 6.051
+}

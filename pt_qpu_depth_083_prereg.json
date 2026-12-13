@@ -1,0 +1,32 @@
+{
+ "experiment": "EXPERIMENT 083",
+ "hypothesis_id": "H-QPU-083",
+ "date_locked": "2026-12-05T10:34:16+0100",
+ "status": "PREREGISTERED_BEFORE_MEASUREMENT",
+ "backend": "ibm_fez",
+ "purpose": "Tiefenreduktion des Shor-Orakels durch strukturelle Synthese. KEIN RSA-Resultat, keine neue QPU-Zeit \u2014 reine Transpiler-Messung.",
+ "prior_exposure": "Der Rotationsbefund (x->2x mod 15 ist eine Bit-Rotation) und die Operator-Gleichheit Fredkin-Kette == dicht wurden VOR dem Freeze dieses Preregisters gesehen (Tiefe 108/32CZ gegen 1729/491CZ). Dieses Register haelt die Vorhersagen fuer die systematische Pruefung fest, nicht fuer die Erstentdeckung.",
+ "arm_a": {
+  "claim": "x->a*x mod 15 ist eine Bit-Rotation genau dann, wenn a in <2>={1,2,4,8}.",
+  "falsifier": "Ein a ausserhalb von <2>, das als Rotation darstellbar ist, oder ein a in <2>, das es nicht ist."
+ },
+ "arm_b": {
+  "claim": "Der volle Shor-Schaltkreis fuer N=15 mit struktureller U bleibt unter 1221 CZ-Layern.",
+  "falsifier": "Tiefe > 1221 fuer alle nicht-trivialen a in <2>."
+ },
+ "arm_c": {
+  "claim": "Eine Rotationsdarstellung existiert nur fuer N = 2^nw - 1.",
+  "falsifier": "Ein Nicht-Mersenne-Modulus mit einer Rotationsdarstellung, oder ein Mersenne-Modulus ohne.",
+  "moduli": [
+   15,
+   21,
+   35,
+   39
+  ]
+ },
+ "budget_reference": {
+  "budget_cz_layers": 1221,
+  "source": "EXP 082: T2 median 83.07 us, CZ 68 ns -> 1221 Layer"
+ },
+ "prereg_sha256": "ed19e39a256857ae22e0aaffc6994aa1e079d68ea6dda481e3ba6375e8aacb70"
+}

@@ -944,7 +944,11 @@ _CL.append(Claim(
     # Visual flow: overlap / off-frame / readability gates (+103 tests) -> 1841
     # Extended Kernel 5 SVD & Kernel 7 FFT-Gram (+3 tests) -> 1844
     # Kernel 7 Universal SymPy + Lean 4 ∀ q (+1 test) -> 1845
-    id="test_count", value=1845,
+    # PQC/RSA-Angriffsflaechen-Batterie (EXP 074-078, +43 tests) -> 1888
+    # Positive Controls fuer die Batterie (+15 tests) -> 1903
+    # NTT-Frontier 079-081 (Dichte/Kosten/Barriere, +34 tests) -> 1937
+    # Lean-Korpus-Audit EXP 085 (3 Kernel, Mathlib-Kontakt, Annahme-Last, +22 tests) -> 2044
+    id="test_count", value=2044,
     display="{} tests collected", label=Label.MEASURED, grade=None,
     source=Source(kind=Kind.RECOMPUTE_CMD,
                   cmd=(sys.executable, "-m", "pytest", "tests/",

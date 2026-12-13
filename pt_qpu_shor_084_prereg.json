@@ -1,0 +1,125 @@
+{
+ "experiment": "EXPERIMENT 084",
+ "hypothesis_id": "H-QPU-084",
+ "date_locked": "2026-12-05T11:31:36+0100",
+ "status": "PREREGISTERED_BEFORE_SUBMIT",
+ "backend": "ibm_fez",
+ "purpose": "Kontrollierter Test, ob Tiefenreduktion messbares Signal kauft. Zwei Schaltkreise mit IDENTISCHEM Ideal-Zustand (a=4, r=2), nur die Synthese der kontrollierten Multiplikation unterscheidet sich. KEIN RSA-Angriff: N=15 ist oeffentlich Bekanntes.",
+ "circuit": {
+  "N": 15,
+  "a": 4,
+  "nc": 4,
+  "nw": 4,
+  "qubits": 8,
+  "order_r": 2,
+  "peaks": [
+   0,
+   8
+  ],
+  "ideal_peak_mass": 1.0,
+  "note": "a=4 gewaehlt, weil ord_4(15)=2 dieselben Peaks {0,8} wie EXP 082 ergibt (direkt vergleichbar) UND weil 4 in <2>={1,2,4,8} liegt, also als Rotation strukturell synthetisierbar ist."
+ },
+ "preflight": {
+  "N": 15,
+  "a": 4,
+  "nc": 4,
+  "nw": 4,
+  "peaks": [
+   0,
+   8
+  ],
+  "order_r": 2,
+  "shots": 4000,
+  "unitary_equivalence": {
+   "dim": 256,
+   "allclose": true,
+   "max_abs_diff": 8.56323710285953e-13
+  },
+  "controlled_part": {
+   "states_checked": 256,
+   "states_wrong": 0,
+   "first_wrong": [],
+   "wiring_correct": true
+  },
+  "ideal": {
+   "0": 0.49999999999999933,
+   "1": 1.9356571114213027e-35,
+   "2": 1.394265051860899e-34,
+   "3": 3.321062561120373e-36,
+   "4": 9.071053470133419e-35,
+   "5": 3.321062561120372e-36,
+   "6": 1.394265051860899e-34,
+   "7": 1.935657111421303e-35,
+   "8": 0.49999999999999933,
+   "9": 1.9356571114213027e-35,
+   "10": 1.394265051860899e-34,
+   "11": 3.321062561120373e-36,
+   "12": 9.071053470133419e-35,
+   "13": 3.321062561120372e-36,
+   "14": 1.394265051860899e-34,
+   "15": 1.935657111421303e-35
+  },
+  "structural": {
+   "depth": 255,
+   "cz": 93,
+   "cx": 0,
+   "sx": 191,
+   "rz": 144,
+   "qubits_used": 8,
+   "circuit_sha256": "f4baeea23d9878fc9bb01b9e6456d99809f8cddc066d106e7ba58677b8fa8a76"
+  },
+  "dense": {
+   "depth": 1543,
+   "cz": 452,
+   "cx": 0,
+   "sx": 1183,
+   "rz": 980,
+   "qubits_used": 8,
+   "circuit_sha256": "793345e8df3e4f74cbef43c9b906a4e90a9f948e643594f0fda85082f2dbc62b"
+  },
+  "depth_ratio_dense_over_structural": 6.051,
+  "cz_ratio_dense_over_structural": 4.86
+ },
+ "prediction_before_submit": {
+  "arm_S_structural": {
+   "predicted_peak_share": 0.981,
+   "band": [
+    0.881,
+    0.995
+   ],
+   "error_mass_model": 0.019
+  },
+  "arm_D_dense": {
+   "predicted_peak_share": 0.9078,
+   "band": [
+    0.8078,
+    0.9478
+   ],
+   "error_mass_model": 0.0922
+  },
+  "H_084_A": {
+   "claim": "Peak-Masse(structural) > Peak-Masse(dense).",
+   "rationale": "identischer Ideal-Zustand, nur 93 CZ (S) gegen 452 CZ (D). Wenn Depolarisierung der einzige Unterschied ist, muss S gewinnen.",
+   "falsifier": "Peak-Masse(S) <= Peak-Masse(D)."
+  },
+  "H_084_B": {
+   "claim": "Peak-Masse(structural) > 0.9060 (Wert aus EXP 082).",
+   "rationale": "S hat 93 CZ gegen 461 CZ in EXP 082.",
+   "falsifier": "Peak-Masse(S) <= 0.9060."
+  },
+  "H_084_C": {
+   "claim": "Peak-Masse(S) im CZ-skalierten Band [0.881, 0.995].",
+   "caveat": "An EINEM Datenpunkt (EXP 082) kalibriertes phaenomenologisches Modell mit einem freien Parameter. Extrapolation, keine Theorie. In EXP 082 lag ich mit einem anderen Modell um Faktor 3 daneben.",
+   "falsifier": "Peak-Masse(S) ausserhalb des Bandes."
+  }
+ },
+ "baseline": "uniform: 1/16 pro Bin, beide Peaks zusammen 2/16 = 0.125",
+ "resource_budget": {
+  "shots_per_circuit": 4000,
+  "circuits": 2,
+  "estimated_qpu_seconds": 60,
+  "note": "Beide Schaltkreise in EINEM Job, damit sie dieselbe Kalibrierung sehen."
+ },
+ "ethics_scope": "Eigenes Geraet/Konto; N=15 ist oeffentlich Bekanntes (Vandersypen et al. 2001). Kein RSA-Angriff, keine fremden Schluessel.",
+ "prereg_sha256": "5df36a344a1cae953b6d1af594076b6ed15d4f11671c4852c263e4067fec523e"
+}

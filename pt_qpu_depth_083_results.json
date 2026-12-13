@@ -1,0 +1,25 @@
+{
+ "experiment": "EXPERIMENT 083",
+ "prereg_sha256": "ed19e39a256857ae22e0aaffc6994aa1e079d68ea6dda481e3ba6375e8aacb70",
+ "verdicts": {
+  "H_QPU_083A": "CONFIRMED_ROTATION_IFF_POWER_OF_TWO",
+  "H_QPU_083B": "CONFIRMED_UNDER_COHERENCE_BUDGET",
+  "H_QPU_083C": "CONFIRMED_MERSENNE_ONLY"
+ },
+ "best_structural": {
+  "structural_available": true,
+  "order": 2,
+  "qubits": 12,
+  "struct_depth": 298,
+  "struct_cz": 183,
+  "dense_depth": 1534,
+  "dense_cz": 530,
+  "within_budget": true
+ },
+ "summary": {
+  "rotation_iff_power_of_two": true,
+  "under_budget": true,
+  "mersenne_only": true
+ },
+ "scope_statement": "Die Tiefenreduktion gilt fuer Mersenne-Moduli N = 2^nw - 1. Sie ist KEIN RSA-Angriff und skaliert nicht auf RSA-2048, weil dort N kein Mersenne-Modulus ist. Arm C misst diese Grenze."
+}

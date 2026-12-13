@@ -1,0 +1,40 @@
+{
+ "experiment": "EXPERIMENT 082",
+ "hypothesis_id": "H-QPU-082",
+ "date_locked": "2026-12-05T10:19:00+01:00",
+ "status": "PREREGISTERED_BEFORE_SUBMIT",
+ "backend": "ibm_fez",
+ "purpose": "Erster ECHTER QPU-Lauf unseres Shor-Orakels (bisher nur Statevector/Aer). Kein RSA-Angriff.",
+ "circuit": {
+  "N": 15,
+  "a": 11,
+  "n_count": 4,
+  "n_work": 4,
+  "logical_qubits": 8,
+  "order_r": 2,
+  "expected_peaks_k": [0, 8],
+  "note": "a=11 gewaehlt, weil Ordnung r=2 und die Potenzen a^(2^k) fuer k>=1 trivial werden; gemessene HW-Tiefe 1565/461 CZ gegen 3113/919 fuer a=7."
+ },
+ "preflight": {
+  "hw_depth_best": 1565,
+  "cz_count": 461,
+  "cz_ns": 68,
+  "t2_us": 83.0,
+  "budget_cz_layers": 1221,
+  "over_budget_factor": 1.28,
+  "transpiler": "optimization_level=3, seed sweep 0..5, best seed 3"
+ },
+ "prediction_before_submit": {
+  "qualitative": "Signal wird gegenueber Aer (100%) stark daempfen, aber die zwei Peaks bei k=0 und k=8 sollten gegenueber den 14 Nicht-Peak-Bins erhoeht bleiben.",
+  "expected_peak_share_band": [0.20, 0.60],
+  "a_priori_reasoning": "Circuit ist 1.28x ueber dem T2/CZ-Budget; zusaetzlich ~0.25% median CZ-Fehler ueber 461 CZ => Ueberleben grob e^{-1.15} ~ 0.3 fuer die Amplituden.",
+  "falsifier": "Wenn die Peak-Bins NICHT ueber dem uniformen Erwartungswert 2/16=0.125 liegen, ist das Orakel auf dieser Hardware nicht nachweisbar und H-QPU-082 gilt als REFUTED_ON_HARDWARE.",
+  "baseline": "uniform ueber 16 Bins waere 0.125 pro Peak-Bin, also 0.25 fuer beide zusammen"
+ },
+ "resource_budget": {
+  "qpu_seconds_available_before": 578,
+  "requested_shots": 4000,
+  "estimated_qpu_seconds": 30
+ },
+ "ethics_scope": "Eigenes Geraet/Konto, N=15 ist oeffentlich Bekanntes; kein RSA-Angriff, keine fremden Schluessel."
+}

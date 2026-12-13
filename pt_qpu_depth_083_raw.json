@@ -1,0 +1,170 @@
+{
+ "experiment": "EXPERIMENT 083",
+ "backend": "ibm_fez",
+ "prereg_sha256": "ed19e39a256857ae22e0aaffc6994aa1e079d68ea6dda481e3ba6375e8aacb70",
+ "wiring_note": "KORREKTUR nach Erstlauf: in der ersten Fassung wurden die Sub-Circuits als [k]+range(nc,nc+nw) eingefuegt, wodurch das Kontroll-Qubit des Sub-Circuits (Index nw, MSB) auf Work-Qubit nc+nw-1 statt auf das Zaehl-Qubit k landete. Verifikation am Gesamtschaltkreis ergab nur 50%% korrekt verdrahtete Basiszustaende. Jetzt: range(nc,nc+nw)+[k].",
+ "arm_a_structure": {
+  "nw": 4,
+  "N": 15,
+  "rotation_group": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "rows": [
+   {
+    "a": 2,
+    "is_rotation": true,
+    "shift": 1,
+    "in_rotation_group": true,
+    "order": 4,
+    "agreement": true
+   },
+   {
+    "a": 4,
+    "is_rotation": true,
+    "shift": 2,
+    "in_rotation_group": true,
+    "order": 2,
+    "agreement": true
+   },
+   {
+    "a": 7,
+    "is_rotation": false,
+    "shift": null,
+    "in_rotation_group": false,
+    "order": 4,
+    "agreement": true
+   },
+   {
+    "a": 8,
+    "is_rotation": true,
+    "shift": 3,
+    "in_rotation_group": true,
+    "order": 4,
+    "agreement": true
+   },
+   {
+    "a": 11,
+    "is_rotation": false,
+    "shift": null,
+    "in_rotation_group": false,
+    "order": 2,
+    "agreement": true
+   },
+   {
+    "a": 13,
+    "is_rotation": false,
+    "shift": null,
+    "in_rotation_group": false,
+    "order": 4,
+    "agreement": true
+   },
+   {
+    "a": 14,
+    "is_rotation": false,
+    "shift": null,
+    "in_rotation_group": false,
+    "order": 2,
+    "agreement": true
+   }
+  ],
+  "all_agree": true
+ },
+ "wiring_check": {
+  "nc": 3,
+  "nw": 4,
+  "a": 4,
+  "N": 15,
+  "states_checked": 128,
+  "states_wrong": 0,
+  "fraction_correct": 1.0,
+  "wiring_correct": true
+ },
+ "arm_b_depth": {
+  "nw": 4,
+  "N": 15,
+  "nc": 8,
+  "budget_cz_layers": 1221,
+  "cases": {
+   "2": {
+    "structural_available": true,
+    "order": 4,
+    "qubits": 12,
+    "struct_depth": 445,
+    "struct_cz": 233,
+    "dense_depth": 3151,
+    "dense_cz": 993,
+    "within_budget": true
+   },
+   "4": {
+    "structural_available": true,
+    "order": 2,
+    "qubits": 12,
+    "struct_depth": 298,
+    "struct_cz": 183,
+    "dense_depth": 1534,
+    "dense_cz": 530,
+    "within_budget": true
+   },
+   "8": {
+    "structural_available": true,
+    "order": 4,
+    "qubits": 12,
+    "struct_depth": 704,
+    "struct_cz": 322,
+    "dense_depth": 3102,
+    "dense_cz": 979,
+    "within_budget": true
+   }
+  }
+ },
+ "arm_c_scope": {
+  "rows": [
+   {
+    "N": 15,
+    "nw": 4,
+    "dim": 16,
+    "is_mersenne": true,
+    "rotational_bases": [
+     2,
+     4,
+     8
+    ],
+    "predicted_mersenne": true,
+    "agreement": true
+   },
+   {
+    "N": 21,
+    "nw": 5,
+    "dim": 32,
+    "is_mersenne": false,
+    "rotational_bases": [],
+    "predicted_mersenne": false,
+    "agreement": true
+   },
+   {
+    "N": 35,
+    "nw": 6,
+    "dim": 64,
+    "is_mersenne": false,
+    "rotational_bases": [],
+    "predicted_mersenne": false,
+    "agreement": true
+   },
+   {
+    "N": 39,
+    "nw": 6,
+    "dim": 64,
+    "is_mersenne": false,
+    "rotational_bases": [],
+    "predicted_mersenne": false,
+    "agreement": true
+   }
+  ],
+  "all_agree": true
+ },
+ "elapsed_s": 1.6,
+ "qpu_seconds_used": 0
+}

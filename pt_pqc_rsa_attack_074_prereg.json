@@ -1,0 +1,180 @@
+{
+ "arms":{
+  "arm_a_gap_vs_matched_control":{
+   "claim":"Die Gap-Statistik (r-Statistik, mean_gap) in einem Fenster um sqrt(N) traegt Information ueber die Fermat-Kosten, die eine groessenangepasste Kontrolle nicht traegt.",
+   "experiment":"EXPERIMENT 074",
+   "grid":{
+    "bits":[
+     32,
+     40,
+     48
+    ],
+    "fermat_max_steps":10000000,
+    "n_semiprimes_per_bits":40,
+    "window_halfwidth":1200
+   },
+   "hypothesis_id":"H-PQC-074",
+   "null_hypothesis":"r_stat(sqrt(N)-Fenster) - r_stat(Kontrollfenster gleicher Bitlaenge) = 0.",
+   "observable":"delta_r = r_stat(sqrtN) - r_stat(matched_control)",
+   "thresholds":{
+    "abs_delta_min":0.01,
+    "separation_sigma_min":3.0
+   },
+   "verdict_ids":{
+    "confirmed":"H_PQC_074_CONFIRMED_ATTACK_SIGNAL",
+    "refuted":"H_PQC_074_REFUTED_NO_SIGNAL"
+   }
+  },
+  "arm_b_fermat_cost_predictability":{
+   "claim":"Die Fermat-Schrittzahl t ist aus Gap-Observablen in der Nachbarschaft von sqrt(N) monoton vorhersagbar.",
+   "experiment":"EXPERIMENT 075",
+   "grid":{
+    "bits":40,
+    "fermat_max_steps":10000000,
+    "n_semiprimes":200,
+    "window_halfwidth":1500
+   },
+   "hypothesis_id":"H-PQC-075",
+   "null_hypothesis":"Spearman(|rho|) < 0.30 fuer alle drei Observablen.",
+   "observables":[
+    "r_stat_sqrtN",
+    "mean_gap_sqrtN",
+    "r_stat_p"
+   ],
+   "thresholds":{
+    "abs_spearman_min":0.3,
+    "p_max":0.01
+   },
+   "verdict_ids":{
+    "confirmed":"H_PQC_075_CONFIRMED_PREDICTABLE",
+    "refuted":"H_PQC_075_REFUTED_NOT_PREDICTABLE"
+   }
+  },
+  "arm_c_smoothness_discrimination":{
+   "claim":"p-1-Glaettheit (Angriffsbedingung der P-1-Methode) ist aus Gap-Observablen unterscheidbar.",
+   "experiment":"EXPERIMENT 076",
+   "grid":{
+    "bits":[
+     32,
+     40
+    ],
+    "n_bootstrap":800,
+    "n_primes":150,
+    "smoothness_bound":4096,
+    "window_halfwidth":600
+   },
+   "hypothesis_id":"H-PQC-076",
+   "null_hypothesis":"AUC <= 0.75 (Untergrenze des 95%-CI <= 0.60).",
+   "observable":"mean_gap im Fenster um p",
+   "thresholds":{
+    "auc_min":0.75,
+    "ci_lower_min":0.6
+   },
+   "verdict_ids":{
+    "confirmed":"H_PQC_076_CONFIRMED_DISCRIMINABLE",
+    "degenerate":"H_PQC_076_UNDETERMINED_DEGENERATE_CLASS",
+    "refuted":"H_PQC_076_REFUTED_NOT_DISCRIMINABLE"
+   }
+  },
+  "arm_d_full_negacyclic_ntt":{
+   "attack_relevance":"Wo die Wurzelstruktur fehlt, ist die Koeffizientendarstellung nicht vollstaendig in die NTT-Basis waschbar — das ist die strukturelle Barriere, die den Whitening-Angriff aus Arm E traegt oder bricht.",
+   "claim":"Kernaussage: eine vollstaendige negazyklische NTT ueber 2n-te Einheitswurzeln existiert genau dann, wenn ord_{2n}(q) == 1; sonst zerfaellt x^n+1 nur in n/d Komponenten vom Grad d.",
+   "experiment":"EXPERIMENT 077",
+   "hypothesis_id":"H-PQC-077",
+   "observable":"ord_{2n}(q), n // ord, root_count_xn_plus_1(q,n)",
+   "parameter_sets":[
+    {
+     "expected_order_2n":2,
+     "n":256,
+     "name":"ML-KEM-768",
+     "q":3329
+    },
+    {
+     "expected_order_2n":1,
+     "n":256,
+     "name":"ML-DSA-65",
+     "q":8380417
+    },
+    {
+     "expected_order_2n":1,
+     "n":64,
+     "name":"toy-negative-cyclic",
+     "q":12289
+    }
+   ],
+   "prior_exposure_declaration":"OFFEN DEKLARIERT: Das Zerlegungsprofil von x^n+1 fuer diese drei Parameter-Saetze wurde VOR dem Freeze an n=64 mit sympy factor_list geprueft (Toy-Satz: 64 lineare Faktoren) und die 2-adische Bedingung v2(q-1) >= log2(2n) war vorher bekannt.Dieser Arm ist daher KEIN Blindtest; er ist eine Re-Externalisierung bekannten Wissens mit exakter Zaehlung. Das Verdict wird trotzdem gegen die gefrorene Schwelle vergeben, und der Verdict-Name sagt 'PROVEN', nicht 'DISCOVERED'.",
+   "thresholds":{
+    "expected_profile_must_match":true,
+    "factor_count_rule":"n_factors == n // ord_{2n}(q)",
+    "full_ntt_iff":"ord_{2n}(q) == 1"
+   },
+   "verdict_ids":{
+    "confirmed":"H_PQC_077_PROVEN_FULL_NTT_AT_D1_ONLY",
+    "refuted":"H_PQC_077_REFUTED_PROFILE_CONTRADICTS_CLAIM"
+   }
+  },
+  "arm_e_whitening_dispersion":{
+   "claim":"Die Whitening-Dispersion trennt duenn besetzte von dichten Ring-LWE-Secrets bei vollstaendiger NTT-Struktur.",
+   "experiment":"EXPERIMENT 078",
+   "grid":{
+    "dense_weight":32,
+    "n":64,
+    "n_trials_per_class":60,
+    "noise_weight":2,
+    "q":12289,
+    "weights":[
+     2,
+     8,
+     32
+    ]
+   },
+   "hypothesis_id":"H-PQC-078",
+   "null_hypothesis":"AUC <= 0.75 fuer alle Test-Gewichte w.",
+   "observable":"whitening_dispersion(a, b, q) mit b = a*s + e",
+   "thresholds":{
+    "auc_min":0.75
+   },
+   "verdict_ids":{
+    "confirmed":"H_PQC_078_CONFIRMED_SEPARABLE",
+    "refuted":"H_PQC_078_REFUTED_NOT_SEPARABLE"
+   }
+  },
+  "arm_f_stability_ledger":{
+   "claim":"Ein Angriffs-Observable ist gegen den Wechsel RSA -> PQC genau dann stabil, wenn es eine arithmetische Invariante des Traegers ist (Wurzelstruktur), nicht eine Verteilungseigenschaft der Koeffizienten.",
+   "decision_rule":"Ein Arm, dessen Verdict CONFIRMED ist, gilt als 'stabil'; REFUTED gilt als 'nicht uebertragbar'. Die Aussage ist metrisch, nicht statistisch.",
+   "experiment":"EXPERIMENT 078-META",
+   "hypothesis_id":"H-PQC-078-META",
+   "thresholds":{
+    "requires_at_least_one_arithmetic_arm":true
+   },
+   "verdict_ids":{
+    "confirmed":"H_PQC_078_META_STABILITY_CRITERION_HELD",
+    "refuted":"H_PQC_078_META_STABILITY_CRITERION_FAILED"
+   }
+  }
+ },
+ "branch":"main",
+ "commit_rules":[
+  "Prereg-Freeze (SHA-256) VOR jeder Messung",
+  "RAW enthaelt KEINE Verdicts; Auswertung liest ausschliesslich RAW",
+  "Schwellen werden nach der Messung NICHT angepasst (Einstufung statt Re-Decide)",
+  "Der Null-Befund ist der billige Ausgang; ein Angriff muss die starke Behauptung erfuellen"
+ ],
+ "constants":{
+  "gap_sieve_base_limit":300000
+ },
+ "date_locked":"2026-12-05",
+ "environment":{
+  "numpy":"2.4.6",
+  "python":"3.14.10",
+  "qpu_seconds":0,
+  "scipy_used":false
+ },
+ "experiment":"EXPERIMENT 074-078",
+ "question":"Kann der Methodenbestand des Repos RSA oder PQC-Kandidaten angreifen, und welche PQC-Designs sind gegen genau diese Observablen stabil?",
+ "seeds":{
+  "derivation":"SeedSequence(master_seed).spawn(64) je Arm/Grid-Punkt",
+  "master_seed":20261205
+ },
+ "status":"REGISTERED_NOT_MEASURED"
+}

@@ -1,0 +1,89 @@
+{
+ "experiment": "EXPERIMENT 082",
+ "hypothesis_id": "H-QPU-082",
+ "job_id": "dc9te6i47qes73bk779g",
+ "backend": "ibm_fez",
+ "derived_at": "2026-12-13 (nachgezogen; Lauf vom 2026-12-05)",
+ "provenance": {
+  "note": "Diese Results-Datei wurde NACH dem Lauf aus den Rohdaten erzeugt. Beim Erstlauf wurde nur das Ledger als Prosa geschrieben. Schwellen unveraendert aus dem eingefrorenen Prereg.",
+  "prereg_sha256_file": "4442f9ec6069b87bb5197d7be2fd42cf7add506d38fcccbd41d6b1c993d43845",
+  "raw_sha256_file": "f35e94b5ab7857abc910570ed82393f7c65d3424cde718bf9cfb460311c4354c",
+  "prereg_date_locked": "2026-12-05T10:19:00+01:00",
+  "prereg_status": "PREREGISTERED_BEFORE_SUBMIT"
+ },
+ "circuit": {
+  "N": 15,
+  "a": 11,
+  "n_count": 4,
+  "n_work": 4,
+  "logical_qubits": 8,
+  "order_r": 2,
+  "expected_peaks_k": [
+   0,
+   8
+  ],
+  "note": "a=11 gewaehlt, weil Ordnung r=2 und die Potenzen a^(2^k) fuer k>=1 trivial werden; gemessene HW-Tiefe 1565/461 CZ gegen 3113/919 fuer a=7."
+ },
+ "shots": 4000,
+ "bins_observed": 16,
+ "counts_by_k": {
+  "0": 1820,
+  "1": 83,
+  "2": 11,
+  "3": 7,
+  "4": 30,
+  "5": 16,
+  "6": 11,
+  "7": 22,
+  "8": 1804,
+  "9": 72,
+  "10": 25,
+  "11": 6,
+  "12": 36,
+  "13": 28,
+  "14": 12,
+  "15": 17
+ },
+ "peaks": {
+  "k": [
+   0,
+   8
+  ],
+  "counts": [
+   1820,
+   1804
+  ],
+  "mass": 0.906,
+  "balance": 0.9912
+ },
+ "statistics": {
+  "null_p_two_peaks": 0.125,
+  "null_mu": 500.0,
+  "null_sd": 20.917,
+  "z_vs_null": 149.36,
+  "tv_to_ideal": 0.094,
+  "single_peak_vs_uniform_bin": 7.248,
+  "both_peaks_vs_strongest_nonpeak": 43.66,
+  "strongest_nonpeak_bin": 1,
+  "strongest_nonpeak_count": 83
+ },
+ "registered_prediction": {
+  "band": [
+   0.2,
+   0.6
+  ],
+  "band_hit": false,
+  "falsifier": "Wenn die Peak-Bins NICHT ueber dem uniformen Erwartungswert 2/16=0.125 liegen, ist das Orakel auf dieser Hardware nicht nachweisbar und H-QPU-082 gilt als REFUTED_ON_HARDWARE.",
+  "falsifier_triggered": false,
+  "deviation_note": "Das Band wurde NACH OBEN verfehlt. Die a-priori-Schaetzung war zu pessimistisch; der Falsifier wurde NICHT ausgeloest. Das ist keine Bestaetigung der Vorhersage, sondern eine falsche Vorhersage mit einem Ergebnis in der interessanteren Richtung."
+ },
+ "verdict": "H-QPU-082_SIGNAL_PRESENT_BAND_MISSED",
+ "scope_statement": "N=15 mit a=11 und ord=2 ist eine POSITIVKONTROLLE, kein RSA-Angriff. N=15 ist oeffentlich Bekanntes (Vandersypen et al., Nature 414, 883, 2001). Der Lauf zeigt, dass das Orakel auf echter Hardware ein Signal liefert; er sagt nichts ueber RSA-Moduli.",
+ "rsa_gap": {
+  "available_physical_qubits": 156,
+  "needed_for_rsa2048": 20000000,
+  "shortfall_factor": 128205,
+  "source": "Gidney & Ekera 2021, Quantum 5, 433, arXiv:1905.09749",
+  "depth_blocker": "N=21 braucht 62205 Layer = 51x das Kohaerenz-Budget von 1221"
+ }
+}
