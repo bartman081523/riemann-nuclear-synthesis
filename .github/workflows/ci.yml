@@ -160,9 +160,17 @@ jobs:
         # invoked with a module name, never a file path — passing a path fails
         # with "Could not resolve module". The module name is derived from the
         # path so this keeps working when a module moves.
+        #
+        # The output path must end in `.olean`, not `.lean.olean`: `lean -o`
+        # appends nothing, so `-o dir/$rel.olean` with `$rel = Foo.lean` writes
+        # `Foo.lean.olean`, which leanchecker does not look for. That mistake
+        # shipped once and was invisible locally because the correct `.olean`
+        # files from an earlier run were still on disk — a green local check
+        # built on contamination. The `rm -rf` below makes that impossible.
         working-directory: zeta-23-lean-review
         run: |
           set -o pipefail
+          rm -rf .lake/build/lib/lean
           fail=0
           count=0
           while IFS= read -r f; do
@@ -170,13 +178,24 @@ jobs:
             rel=${f#./}
             base=$(basename "$rel" .lean)
             mod=$(dirname "$rel" | tr '/' '.')
-            mkdir -p ".lake/build/lib/lean/$(dirname "$rel")"
-            lean -o ".lake/build/lib/lean/$rel".olean "$f"
-            if out=$(LEAN_PATH=.lake/build/lib/lean leanchecker "$mod.$base" 2>&1); then
+            out=".lake/build/lib/lean/${rel%.lean}.olean"
+            mkdir -p "$(dirname "$out")"
+            if ! lean -o "$out" "$f"; then
+              echo "::error file=$f::lean failed to write $out"
+              fail=1
+              continue
+            fi
+            # Fail loudly if the artefact is not where leanchecker will look.
+            if [ ! -f "$out" ]; then
+              echo "::error file=$f::expected $out, not produced"
+              fail=1
+              continue
+            fi
+            if out_log=$(LEAN_PATH=.lake/build/lib/lean leanchecker "$mod.$base" 2>&1); then
               echo "PASS  $mod.$base"
             else
               echo "::error::leanchecker failed on $mod.$base"
-              echo "$out"
+              echo "$out_log"
               fail=1
             fi
           done < <(find Zeta23 -name '*Verified.lean' | sort)
