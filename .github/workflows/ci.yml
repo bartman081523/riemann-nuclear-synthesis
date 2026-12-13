@@ -115,19 +115,24 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Kernel 1 — elaborate every *Verified.lean
-        # These seven modules are import-free by design: that is what makes them
+        # These modules are import-free by design: that is what makes them
         # checkable in seconds instead of after a full Mathlib build. So this job
         # checks exactly what their docstrings claim and nothing it cannot
         # check. Building the whole Zeta23 corpus needs Mathlib plus nine pinned
         # dependencies and does not fit a runner; asserting it here would be the
         # same kind of untruth as a `sorry`.
         #
+        # The list is discovered rather than enumerated: a new *Verified.lean is
+        # covered the moment it lands, wherever it sits under Zeta23/.
+        #
         # `-t 0` is trust level 0: no compiler-trust shortcuts.
         working-directory: zeta-23-lean-review
         run: |
           set -o pipefail
           fail=0
-          for f in Zeta23/Weil/*Verified.lean; do
+          count=0
+          while IFS= read -r f; do
+            count=$((count + 1))
             if out=$(lean -t 0 "$f" 2>&1); then
               echo "PASS  $f"
             else
@@ -140,29 +145,44 @@ jobs:
               echo "::error file=$f::depends on sorryAx"
               fail=1
             fi
-          done
+          done < <(find Zeta23 -name '*Verified.lean' | sort)
+          echo "checked $count module(s)"
+          # Guard against the glob silently matching nothing.
+          if [ "$count" -eq 0 ]; then
+            echo "::error::no *Verified.lean modules found"
+            exit 1
+          fi
           exit $fail
 
       - name: Kernel 2 — replay through leanchecker
         # leanchecker re-elaborates the compiled .olean through Lean's own
         # kernel a second time. It resolves modules via LEAN_PATH, so it is
         # invoked with a module name, never a file path — passing a path fails
-        # with "Could not resolve module".
+        # with "Could not resolve module". The module name is derived from the
+        # path so this keeps working when a module moves.
         working-directory: zeta-23-lean-review
         run: |
           set -o pipefail
-          outdir=.lake/build/lib/lean/Zeta23/Weil
-          mkdir -p "$outdir"
           fail=0
-          for f in Zeta23/Weil/*Verified.lean; do
-            base=$(basename "$f" .lean)
-            lean -o "$outdir/$base.olean" "$f"
-            if out=$(LEAN_PATH=.lake/build/lib/lean leanchecker "Zeta23.Weil.$base" 2>&1); then
-              echo "PASS  Zeta23.Weil.$base"
+          count=0
+          while IFS= read -r f; do
+            count=$((count + 1))
+            rel=${f#./}
+            base=$(basename "$rel" .lean)
+            mod=$(dirname "$rel" | tr '/' '.')
+            mkdir -p ".lake/build/lib/lean/$(dirname "$rel")"
+            lean -o ".lake/build/lib/lean/$rel".olean "$f"
+            if out=$(LEAN_PATH=.lake/build/lib/lean leanchecker "$mod.$base" 2>&1); then
+              echo "PASS  $mod.$base"
             else
-              echo "::error::leanchecker failed on Zeta23.Weil.$base"
+              echo "::error::leanchecker failed on $mod.$base"
               echo "$out"
               fail=1
             fi
-          done
+          done < <(find Zeta23 -name '*Verified.lean' | sort)
+          echo "checked $count module(s)"
+          if [ "$count" -eq 0 ]; then
+            echo "::error::no *Verified.lean modules found"
+            exit 1
+          fi
           exit $fail
