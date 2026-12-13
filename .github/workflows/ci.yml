@@ -1,12 +1,22 @@
 name: CI
 
 # Runs on our own repository, so every claim is checked here rather than
-# depending on upstream review capacity. Two jobs:
-#   python — the experiment suites (frozen preregs, recomputed claims)
-#   lean   — the seven import-free *Verified.lean modules, elaborated and then
-#            replayed through leanchecker. That is exactly what their
-#            docstrings claim; the rest of the Zeta23 corpus needs Mathlib plus
-#            nine pinned dependencies and is not built here.
+# depending on upstream review capacity. Three jobs:
+#   python      — the experiment suites (frozen preregs, recomputed claims)
+#   lean        — the import-free *Verified.lean modules, elaborated and then
+#                 replayed through leanchecker. Import-free is what makes them
+#                 checkable in seconds instead of after a 7 GB Mathlib build.
+#   lean-mathlib — the *Verified.lean modules that *do* import Mathlib, checked
+#                 against the exact Mathlib rev the repo pins. This is the only
+#                 job that needs the 7 GB cache; it is keyed on the rev so it
+#                 downloads once and is restored from the Actions cache after.
+#
+# The two Lean jobs partition the corpus by a single objective criterion:
+# whether the file contains an `import Mathlib` line. Every *Verified.lean is
+# covered by exactly one of them, and each job fails if its share is empty. A
+# module can therefore not silently fall out of CI — which is what happened when
+# GaloisProjectorVerified.lean first landed and the import-free job tried to
+# elaborate it without Mathlib.
 
 on:
   push:
@@ -95,7 +105,7 @@ jobs:
         run: python -m pytest tests/ -q -p no:warnings
 
   lean:
-    name: lean verified modules (two kernels)
+    name: lean verified modules (two kernels, import-free)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -114,7 +124,7 @@ jobs:
             | sh -s -- -y --default-toolchain "${{ steps.tc.outputs.version }}"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Kernel 1 — elaborate every *Verified.lean
+      - name: Kernel 1 — elaborate every import-free *Verified.lean
         # These modules are import-free by design: that is what makes them
         # checkable in seconds instead of after a full Mathlib build. So this job
         # checks exactly what their docstrings claim and nothing it cannot
@@ -122,8 +132,10 @@ jobs:
         # dependencies and does not fit a runner; asserting it here would be the
         # same kind of untruth as a `sorry`.
         #
-        # The list is discovered rather than enumerated: a new *Verified.lean is
-        # covered the moment it lands, wherever it sits under Zeta23/.
+        # The list is discovered rather than enumerated: a new import-free
+        # *Verified.lean is covered the moment it lands, wherever it sits under
+        # Zeta23/. Modules that import Mathlib are handled by the lean-mathlib
+        # job instead; see the partition note at the top of this file.
         #
         # `-t 0` is trust level 0: no compiler-trust shortcuts.
         working-directory: zeta-23-lean-review
@@ -140,16 +152,24 @@ jobs:
               echo "$out"
               fail=1
             fi
-            # A real `sorry` leaves sorryAx in the axiom output.
-            if echo "$out" | grep -q "sorryAx"; then
-              echo "::error file=$f::depends on sorryAx"
+            # A real `sorry` does NOT leave sorryAx in this output: `lean -t 0`
+            # reports it as the warning "declaration uses `sorry`" and exits 0.
+            # Measured on a module with one proof replaced by `sorry`: exit 0,
+            # one warning line, zero occurrences of `sorryAx`. So a guard that
+            # greps only for sorryAx stays green on a file full of `sorry` —
+            # which is what this line used to do. Both spellings are checked
+            # now; sorryAx is kept because a `sorry` reaching an axiom printout
+            # surfaces there.
+            if echo "$out" | grep -qE "declaration uses .sorry.|sorryAx"; then
+              echo "::error file=$f::depends on sorry"
               fail=1
             fi
-          done < <(find Zeta23 -name '*Verified.lean' | sort)
-          echo "checked $count module(s)"
+          done < <(find Zeta23 -name '*Verified.lean' -print0 \
+                     | xargs -0 grep -LE '^import Mathlib')
+          echo "checked $count import-free module(s)"
           # Guard against the glob silently matching nothing.
           if [ "$count" -eq 0 ]; then
-            echo "::error::no *Verified.lean modules found"
+            echo "::error::no import-free *Verified.lean modules found"
             exit 1
           fi
           exit $fail
@@ -198,10 +218,109 @@ jobs:
               echo "$out_log"
               fail=1
             fi
-          done < <(find Zeta23 -name '*Verified.lean' | sort)
-          echo "checked $count module(s)"
+          done < <(find Zeta23 -name '*Verified.lean' -print0 \
+                     | xargs -0 grep -LE '^import Mathlib')
+          echo "checked $count import-free module(s)"
           if [ "$count" -eq 0 ]; then
-            echo "::error::no *Verified.lean modules found"
+            echo "::error::no import-free *Verified.lean modules found"
+            exit 1
+          fi
+          exit $fail
+
+  lean-mathlib:
+    name: lean verified modules (Mathlib, pinned rev)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the Mathlib rev this repo pins
+        # The rev is read from lake-manifest.json rather than repeated here, so
+        # this job cannot drift from the rev the corpus is actually written
+        # against. The manifest pins `51e6992e…`, whose own lean-toolchain is
+        # `v4.33.0-rc2` — the same toolchain zeta-23-lean-review/lean-toolchain
+        # declares. If those two ever disagree, the job fails here with an
+        # explicit message instead of failing later on an `incompatible header`.
+        id: pin
+        run: |
+          rev=$(python3 -c "import json;print(next(p['rev'] for p in json.load(open('zeta-23-lean-review/lake-manifest.json'))['packages'] if p['name']=='mathlib'))")
+          test -n "$rev" || { echo "::error::no mathlib rev in lake-manifest.json"; exit 1; }
+          echo "rev=$rev" >> "$GITHUB_OUTPUT"
+          echo "pinned mathlib rev: $rev"
+
+      - name: Install the pinned toolchain
+        run: |
+          version=$(sed 's|.*:||' zeta-23-lean-review/lean-toolchain)
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain "$version"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "toolchain: $version"
+
+      - name: Fetch Mathlib at the pinned rev
+        # Shallow fetch by SHA: 28 MB and ~20 s, measured. A full clone is
+        # unnecessary because nothing here reads history.
+        run: |
+          git init -q "$RUNNER_TEMP/mathlib"
+          cd "$RUNNER_TEMP/mathlib"
+          git remote add origin https://github.com/leanprover-community/mathlib4
+          git fetch --depth 1 origin "${{ steps.pin.outputs.rev }}"
+          git checkout -q FETCH_HEAD
+          test -f lakefile.lean || { echo "::error::no lakefile at pinned rev"; exit 1; }
+          cat lean-toolchain
+
+      - name: Restore the Mathlib build cache
+        # Keyed on the rev, so a hit means the exact same oleans. 7 GB unpacked,
+        # so this is the difference between ~1 min and ~45 min per run.
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/mathlib/.lake
+          key: mathlib-oleans-${{ steps.pin.outputs.rev }}-${{ runner.os }}
+
+      - name: Download the Mathlib oleans
+        # Always run: on a cache hit this is a no-op that verifies completeness,
+        # on a miss it is the build. It fetches prebuilt oleans, not source.
+        run: |
+          cd "$RUNNER_TEMP/mathlib"
+          lake exe cache get
+
+      - name: Elaborate every Mathlib-importing *Verified.lean
+        # Same partition criterion as the import-free job, inverted: a module is
+        # handled here iff it contains an `import Mathlib` line. The `lake env`
+        # wrapper is required — a bare `lean` with LEAN_PATH fails with
+        # "unknown module prefix 'Batteries'", and the default elan toolchain
+        # fails with "incompatible header". Both were measured.
+        #
+        # `-t 0` is trust level 0, as in the import-free job. A `sorry` is a
+        # failure here, not a warning — see the guard below for why sorryAx
+        # alone is not a sufficient check.
+        working-directory: zeta-23-lean-review
+        run: |
+          set -o pipefail
+          fail=0
+          count=0
+          while IFS= read -r f; do
+            count=$((count + 1))
+            abs="$GITHUB_WORKSPACE/zeta-23-lean-review/${f#./}"
+            if out=$(cd "$RUNNER_TEMP/mathlib" && lake env lean -t 0 "$abs" 2>&1); then
+              echo "PASS  $f"
+            else
+              echo "::error file=$f::lean failed against Mathlib"
+              echo "$out"
+              fail=1
+            fi
+            # Same guard as the import-free job: `lean -t 0` reports `sorry`
+            # as a warning and exits 0, so sorryAx alone lets it through.
+            if echo "$out" | grep -qE "declaration uses .sorry.|sorryAx"; then
+              echo "::error file=$f::depends on sorry"
+              fail=1
+            fi
+          done < <(find Zeta23 -name '*Verified.lean' -print0 \
+                     | xargs -0 grep -lE '^import Mathlib' | sort)
+          echo "checked $count Mathlib module(s)"
+          # A silent zero would mean the partition criterion broke and these
+          # modules stopped being checked at all.
+          if [ "$count" -eq 0 ]; then
+            echo "::error::no Mathlib-importing *Verified.lean modules found"
             exit 1
           fi
           exit $fail

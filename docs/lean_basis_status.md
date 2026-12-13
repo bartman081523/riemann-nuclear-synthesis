@@ -140,34 +140,102 @@ Kernel-Status, lokal ausgeführt:
 
 ---
 
-## 3. Was offen bleibt, und warum
+## 2c. Die dritte Lücke: `Π_G` war ein Projektor ohne Beweis
 
-Zwei `sorry` bleiben in `Zeta23/Weil/Metaplectic.lean`:
+`Zeta23/Weil/Metaplectic.lean` definierte
+
+```
+Π_G = (1 / (q - 1)) • ∑ a : (ZMod q)ˣ, M_a        mit   M_a x y = 1 ⟺ a*y = x
+```
+
+und behauptete `Π_G * Π_G = Π_G` hinter einem `sorry`. Das war die letzte
+strukturelle Lücke der metaplektischen Kette: `MasterKernel` und
+`MasterAssembly` behandeln `Π_G` beide als Projektor, geprüft hatte es niemand.
+
+Neu: [`Zeta23/Weil/GaloisProjectorVerified.lean`](../zeta-23-lean-review/Zeta23/Weil/GaloisProjectorVerified.lean).
+
+| Theorem | Aussage | Axiome |
+|:---|:---|:---|
+| `dilation_mul` | `M_a * M_b = M_(a*b)` | `[propext, Classical.choice, Quot.sound]` |
+| `sum_dilation_mul` | `∑_b M_(a*b) = ∑_c M_c` | dito |
+| `dilationSum_mul_self_general` | `S * S = (card units) • S` für **jedes** `q` mit `[NeZero q]` | dito |
+| `galoisProjector_mul_self` | `Π_G * Π_G = Π_G` | dito |
+
+**Die mathematische Pointe: die Idempotenz ist Gruppen-Mittelung, keine
+Arithmetik.** `Π_G` ist der Reynolds-Operator von `(ZMod q)ˣ`, der auf `ZMod q`
+wirkt. Der Beweis ist vier Zeilen Algebra:
+
+1. `M_a * M_b = M_(a*b)` — Dilatation ist ein Homomorphismus.
+2. `∑_b M_(a*b) = ∑_c M_c` — `Equiv.mulLeft a` ist eine Bijektion der Einheiten.
+3. Also `S * S = (card units) • S` mit `S = ∑_a M_a`.
+4. Mit `c = 1/(q-1)`: `(c•S)*(c•S) = (c*c*(q-1))•S = c•S`.
+
+> [!IMPORTANT]
+> **Schritt 3 braucht keine Primalität — gemessen, nicht angenommen.**
+> `dilationSum_mul_self_general` ist unter `[NeZero q]` allein bewiesen. Die
+> Primheit liefert nur zwei Zahlen: `Fintype.card (ZMod q)ˣ = q - 1`
+> (`ZMod.card_units`) und `(q-1 : ℂ) ≠ 0` (aus `2 ≤ q`). Wer also fragt, ob die
+> Primhypothese versteckte Algebra leistet: sie tut es nicht.
+
+Verifikation gegen den **gepinnten** Rev `51e6992e` / `v4.33.0-rc2`:
+
+```
+cd /home/julian/mathlib-pinned && lake env lean -t 0 \
+  /run/media/julian/ML4/riemann/zeta-23-lean-review/Zeta23/Weil/GaloisProjectorVerified.lean
+```
+
+`EXIT=0` in 17,6 s, keine Warnung, `#print axioms` auf allen vier Theoremen
+ergibt exakt `[propext, Classical.choice, Quot.sound]`. Kein `sorry`.
+
+> [!WARNING]
+> **Der `sorry`-Guard in CI war wirkungslos — und das betraf beide Lean-Jobs.**
+> `lean -t 0` meldet ein `sorry` als **Warnung** („declaration uses `sorry`")
+> und beendet mit **exit 0**; `sorryAx` erscheint in dieser Ausgabe **nie**.
+> Gemessen an einem Modul mit durch `sorry` ersetztem Beweis: exit 0, eine
+> Warnungszeile, null Treffer für `sorryAx`. Beide Jobs prüften nur auf
+> `sorryAx`, waren also grün auf einer Datei voller `sorry`. Jetzt wird auf
+> beide Schreibweisen geprüft (`declaration uses .sorry.|sorryAx`), und ein
+> Test pinnt das.
+
+---
+
+Ein `sorry` bleibt in `Zeta23/Weil/Metaplectic.lean`:
 
 | Theorem | Aussage | Status |
 |:---|:---|:---|
-| `galoisProjector_is_projector` | `Π_G * Π_G = Π_G` | numerisch exakt bestätigt für alle getesteten Primzahlen (`max|P²−P| = 0` bis auf 1.4e-17 bei `q=11`), Beweis fehlt |
-| `stepanov_multiplicity_bound_exact` | `‖Π_G‖ ≤ 1` | offen |
+| `stepanov_multiplicity_bound_exact` | `‖Π_G‖ ≤ 1` | offen; Aussage zudem verdächtig (siehe unten) |
 
-Beide brauchen `Matrix (ZMod q) (ZMod q) ℂ`, also Mathlib. Ein lokaler
-Mathlib-Build ist derzeit nicht möglich:
+`galoisProjector_is_projector` ist **geschlossen** — siehe Abschnitt 2c.
 
 > [!CAUTION]
-> Beide lokalen Mathlib-Checkouts (`ML4/riemann/mathlib4` und
-> `ML6/mathlib4-work/mathlib4`) sind **gemischt**, und zwar exakt gleich:
-> **7653 Oleans mit `4.37.0-rc1`, 1113 mit `4.37.0-rc2`** (gemessen aus den
-> Olean-Headern, beide Checkouts 8766 Dateien). Mit dem rc1-Toolchain liest
-> Lean `Matrix/Diagonal` (rc1) und scheitert erst an
-> `Algebra/Algebra/Operations` (rc2); mit rc2 scheitert es sofort. Beide
-> Toolchains lehnen die jeweils anderen Oleans mit `incompatible header` ab.
+> **Korrektur 2026-12-13: der Rebuild ist möglich, nur nicht auf ML4/ML6.**
+> Der Absatz unten behauptet, ein Mathlib-Build sei generell unmöglich. Das
+> war der Stand, bevor `/home` geprüft wurde. Gemessen:
 >
-> Zusätzlich ist der elan-**Default** `v4.33.0-rc2`, während beide Checkouts
-> `v4.37.0-rc2` deklarieren — `lake env` im ML4-Verzeichnis löst deshalb auf den
-> ML6-Pfad auf.
+> | Ort | Frei | Rebuild möglich |
+> |:---|:---|:---|
+> | `/run/media/julian/ML4` | 5,7 GB | nein (Build braucht 7,5 GB) |
+> | `/run/media/julian/ML6` | **687 MB** | nein — die Platte ist zu 100 % voll |
+> | `/home` (`/dev/sdd4`) | 58 GB | **ja** |
 >
-> Ein Rebuild bräuchte den kompletten `build/`-Baum neu (7,5 GB). ML4 hat 5,7 GB
-> frei, ML6 9,7 GB, `/home` 58 GB — in-place auf ML4 ist es **nicht** möglich.
-> Das ist der gemessene Grund, warum die Basis dort endet.
+> `/home/julian/mathlib-pinned` ist ein Worktree des **gepinnten** Revs
+> `51e6992e` (Toolchain `v4.33.0-rc2`, exakt der Pin in
+> `zeta-23-lean-review/lean-toolchain`). `lake exe cache get` hat 8681 Dateien
+> / 8313 Oleans / 7,2 GB in rund 2,5 min geholt. Damit sind die Module, die
+> Mathlib importieren, erstmals wirklich prüfbar — und der Beweis aus 2c hält
+> gegen genau diesen Stand.
+
+> [!NOTE]
+> **Warum die beiden Media-Platten-Checkouts unbrauchbar sind** (gemessen, gilt
+> für `ML4/riemann/mathlib4` und `ML6/mathlib4-work/mathlib4`, beide exakt
+> gleich): **7653 Oleans mit `4.37.0-rc1`, 1113 mit `4.37.0-rc2`** (aus den
+> Olean-Headern gelesen, je 8766 Dateien). Mit dem rc1-Toolchain liest Lean
+> `Matrix/Diagonal` (rc1) und scheitert erst an `Algebra/Algebra/Operations`
+> (rc2); mit rc2 scheitert es sofort. Beide Toolchains lehnen die jeweils
+> anderen Oleans mit `incompatible header` ab. Zusätzlich ist der
+> elan-**Default** `v4.33.0-rc2`, während beide Checkouts `v4.37.0-rc2`
+> deklarieren — `lake env` im ML4-Verzeichnis löst deshalb auf den ML6-Pfad auf.
+> Ein Rebuild in-place bräuchte 7,5 GB, die dort nicht frei sind.
 
 > [!NOTE]
 > `lake build <Modul>` hilft hier **nicht**: der Trace-Cache ist quelltextbasiert,
@@ -175,23 +243,43 @@ Mathlib-Build ist derzeit nicht möglich:
 > successfully", ohne einen einzigen Olean-Header anzufassen. Das wurde geprüft
 > und ist keine Lösung.
 
-Das ist der ehrliche Grund, warum die Basis dort endet. Die Alternative — die
-Aussage abstrakt über eine erfundene Struktur zu „beweisen", in der die
-Idempotenz nur eine Längen-Aussage über Listen ist — wurde versucht und
-**verworfen**: sie hätte wie ein Beweis ausgesehen, ohne einer zu sein. Das wäre
-derselbe Fehler wie das `sorry`, das dieses Dokument eröffnet.
+Das ist der ehrliche Grund, warum die Basis an dieser Stelle endet. Die
+Alternative — die Aussage abstrakt über eine erfundene Struktur zu „beweisen",
+in der die Idempotenz nur eine Längen-Aussage über Listen ist — wurde versucht
+und **verworfen**: sie hätte wie ein Beweis ausgesehen, ohne einer zu sein. Das
+wäre derselbe Fehler wie das `sorry`, das dieses Dokument eröffnet.
+
+### 3b. `stepanov_multiplicity_bound_exact` — die Aussage ist verdächtig
+
+Die verbleibende `sorry` in `Metaplectic.lean` ist nicht nur unbewiesen, sie
+sieht **falsch formuliert** aus: die Hypothese `galoisProjector * v = v` wird in
+der Konklusion `‖Π_G‖ ≤ 1` nicht verwendet, und `L = Nat.sqrt q` kommt nur als
+unbenutzte Grösse vor. Das ist dieselbe Bauart wie `master_assembly_tight_bound`
+in Abschnitt 1 — eine Aussage, deren Hypothese nichts trägt. Sie wird hier
+**nicht** als bewiesen geführt und **nicht** durch ein `sorry` geglättet.
 
 ---
 
 ## 4. Was das für „mehrere Kernel verifiziert" bedeutet
 
-Die Behauptung ist jetzt in zwei Teile zerlegt, die sich getrennt prüfen lassen:
+Die Behauptung ist jetzt in **drei** Teile zerlegt, die sich getrennt prüfen lassen:
 
 * **Acht `*Verified.lean`-Module, import-frei.** Geprüft von `lean -t 0` und
   `leanchecker` in CI, bei jedem Push. Die Liste wird per `find` entdeckt, nicht
-  aufgezählt — ein neues `*Verified.lean` ist ab dem Moment abgedeckt, in dem es
-  landet, egal wo unter `Zeta23/`. Das ist der Teil, den die Docstrings
-  behaupten, und er ist echt.
+  aufgezählt — ein neues import-freies `*Verified.lean` ist ab dem Moment
+  abgedeckt, in dem es landet, egal wo unter `Zeta23/`.
+* **Ein `*Verified.lean`-Modul mit Mathlib-Import**
+  (`GaloisProjectorVerified`). Geprüft in einem eigenen CI-Job gegen den
+  **gepinnten** Mathlib-Rev, mit `actions/cache` auf `.lake`. Das ist der Teil,
+  der vorher an "kein Mathlib auf dem Runner" gescheitert wäre.
+
+  Die Partitionierung ist ein einziges objektives Kriterium: enthält die Datei
+  eine Zeile `^import Mathlib`? Genau ein Job deckt jede Datei ab, beide Jobs
+  scheitern bei leerer Auswahl, und ein Test
+  (`test_jedes_verified_modul_ist_genau_einmal_zugeordnet`) pinnt die
+  Vollständigkeit. Ohne diesen Test wäre `GaloisProjectorVerified.lean` beim
+  Landen in den import-freien Job gefallen und hätte ihn rot gemacht — oder,
+  bei expliziter Liste, wäre es von niemandem geprüft worden.
 * **Der restliche Korpus (340 `.lean`-Dateien).** Braucht Mathlib plus neun
   gepinnte Abhängigkeiten. Wird in CI **nicht** gebaut, und der Job behauptet
   das auch nicht mehr.
@@ -206,10 +294,11 @@ der Job behauptete etwas, das die Docstrings nie gesagt haben.
 
 | # | Punkt | Blockiert durch |
 |:---|:---|:---|
-| 1 | `galoisProjector_is_projector` beweisen | Mathlib-Rebuild (gemischte Oleans, 7,5 GB) |
-| 2 | `stepanov_multiplicity_bound_exact` beweisen | dito; zusätzlich ist die Aussage forschungsnah, nicht arithmetisch |
-| 3 | `master_spectral_deligne_bound` (in `MasterKernel.lean`) | dito; echte Analysis-Aussage |
+| 1 | ~~`galoisProjector_is_projector` beweisen~~ | **erledigt** — `GaloisProjectorVerified.galoisProjector_mul_self`, siehe 2c |
+| 2 | `stepanov_multiplicity_bound_exact` beweisen | **Aussage zuerst prüfen** (3b): die Hypothese trägt die Konklusion nicht. Kein Mathlib-Blocker mehr. |
+| 3 | `master_spectral_deligne_bound` (in `MasterKernel.lean`) | echte Analysis-Aussage; Mathlib steht jetzt bereit (`/home/julian/mathlib-pinned`) |
 | 4 | 50 angenommene Propositionen aus EXP 085 Arm C durchgehen | jede einzeln: „in Mathlib beweisbar" oder „das ist die eigentliche Forschungsbehauptung" |
 | 5 | `p₀`-**Optimalität** für das 256-periodische LP | Zertifikatsdatei `cert_N256_blk_b128m.json` nicht im Repo; braucht LP-Dualität, nicht Arithmetik |
 | 6 | `EnclOK` — wahre `S` liegt in den 70-stelligen Enclosures | Intervallarithmetik außerhalb von Lean; geht stromabwärts als Hypothese ein |
 | 7 | Doku-Pfad `Zeta23/LinAlg/TightMult.lean` ist falsch | Lemma R steht in `Zeta23/ZeroSide/TightMult.lean` und ist dort **vollständig bewiesen** — nur der Pfad im Kompendium ist veraltet |
+| 8 | `Metaplectic.lean` trägt noch `sorry` bei `galoisProjector_is_projector` | der Beweis liegt jetzt in `GaloisProjectorVerified`; die `sorry`-Version sollte darauf verweisen statt zu duplizieren |
