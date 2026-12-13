@@ -30,11 +30,24 @@ jobs:
           python-version: "3.13"
           cache: pip
 
+      - name: Install system libraries for manim
+        # pycairo and ManimPango ship no manylinux wheels, so manim builds them
+        # from source. cairo/pango headers are the build inputs; ffmpeg is
+        # manim's runtime dependency. Without this the film tests cannot even
+        # be collected, and the test_count claim stops being reproducible.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config \
+            libcairo2-dev libpango1.0-dev \
+            ffmpeg
+
       - name: Install package with test extras
-        # sympy is a test-only anchor oracle; the core never imports it.
+        # `.[dev]` is the single name that must be enough to reproduce the
+        # collected count claimed in presentation/claims.py.
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e ".[anchor,derived]" pytest
+          python -m pip install -e ".[dev]"
 
       - name: Run test suite
         # The collected count is a recomputed claim in presentation/claims.py,

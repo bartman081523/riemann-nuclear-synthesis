@@ -21,6 +21,31 @@ dependencies = ["numpy>=2.4"]
 anchor = ["sympy>=1.14"]      # Anker-Oracle in tests/; Fehlen -> Skip mit Grund, nie Kern-Import
 derived = ["scipy>=1.17.1"]   # optionale ABGELEITET-Kreuzprüfung (Band-Quantile), nie bewertungsrelevant
 
+# The experiment runners pt_*.py import Qiskit at module level, so the tests
+# that exercise them cannot even be *collected* without it. Keeping these out
+# of `dependencies` preserves the rule that the primequant core is stdlib+numpy
+# only; keeping them declared here is what makes `pytest tests/` reproducible
+# instead of passing only on a machine that happens to have them installed.
+qpu = [
+    "qiskit>=2.4",
+    "qiskit-aer>=0.17",
+    "qiskit-ibm-runtime>=0.47",
+    "qiskit-algorithms>=0.4",
+]
+
+# presentation/render_intro.py imports manim at module level, and three test
+# modules import render_intro. manim has no Linux wheel for pycairo /
+# ManimPango, so it builds from source: CI must install libcairo2-dev and
+# libpango1.0-dev first (see .github/workflows/ci.yml).
+film = ["manim>=0.21"]
+
+# Everything the suite needs, in one name. `pip install -e ".[dev]"` must be
+# enough to reproduce the collected count claimed in presentation/claims.py.
+dev = [
+    "pytest>=9",
+    "primequant[anchor,derived,qpu,film]",
+]
+
 [tool.setuptools]
 package-dir = { "" = "src" }
 packages = ["primequant"]
