@@ -1,0 +1,93 @@
+name: CI
+
+# Runs on our own repository, so every claim is checked here rather than
+# depending on upstream review capacity. Two jobs:
+#   python — the experiment suites (frozen preregs, recomputed claims)
+#   lean   — the Zeta23 corpus, elaborated and then re-checked by an
+#            independent kernel (leanchecker), which is the part the
+#            docstrings actually claim
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: pytest
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install package with test extras
+        # sympy is a test-only anchor oracle; the core never imports it.
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[anchor,derived]" pytest
+
+      - name: Run test suite
+        # The collected count is a recomputed claim in presentation/claims.py,
+        # so collection must succeed for the fidelity gate to mean anything.
+        run: python -m pytest tests/ -q -p no:warnings
+
+  lean:
+    name: lean corpus (two kernels)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read pinned toolchain
+        id: tc
+        run: |
+          version=$(sed 's|.*:||' zeta-23-lean-review/lean-toolchain)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "pinned toolchain: $version"
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain "${{ steps.tc.outputs.version }}"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache lake build
+        uses: actions/cache@v4
+        with:
+          path: zeta-23-lean-review/.lake
+          key: lake-${{ runner.os }}-${{ steps.tc.outputs.version }}-${{ hashFiles('zeta-23-lean-review/lake-manifest.json') }}
+
+      - name: Fetch Mathlib cache
+        working-directory: zeta-23-lean-review
+        run: lake exe cache get
+
+      - name: Build Zeta23
+        working-directory: zeta-23-lean-review
+        run: lake build Zeta23
+
+      - name: Independent kernel re-check
+        # leanchecker replays the compiled .olean through Lean's own kernel
+        # again. This is the claim the *Verified.lean docstrings make; if it
+        # fails here, the docstring is wrong.
+        #
+        # Invoked as `lake env leanchecker <Module>`: leanchecker resolves
+        # modules via LEAN_PATH, which `lake env` supplies. Passing a file
+        # path instead fails with "Could not resolve module".
+        working-directory: zeta-23-lean-review
+        run: |
+          set -o pipefail
+          lake env leanchecker Zeta23 2>&1 | tee /tmp/leanchecker.log
+          if grep -qiE "^(error|sorryAx)" /tmp/leanchecker.log; then
+            echo "::error::leanchecker reported problems"
+            exit 1
+          fi
