@@ -287,7 +287,13 @@ class TestRunPhase3Mocked:
                         enable=False, sequence_type=None),
                 )
             def run(self, circuits):
-                real = SamplerV2(mode=AerSimulator(method="statevector"))
+                # A fixed simulator seed is what makes this test a test. Without
+                # it, 512 shots of a borderline separation rule flip between
+                # CONFIRMED and REFUTED from run to run: the assertion below
+                # then measures Aer's RNG, not the orchestration it is meant to
+                # check. Seeded, the same circuit always yields the same counts.
+                real = SamplerV2(mode=AerSimulator(method="statevector",
+                                                   seed_simulator=20261213))
                 real.options.default_shots = 512
                 res = real.run(circuits).result()
                 return SimpleNamespace(
