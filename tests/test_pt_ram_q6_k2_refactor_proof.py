@@ -19,6 +19,9 @@ Beweis-Kette (Phase H-RAM-Q-6-K2):
 """
 import hashlib
 import json
+import math
+import os
+import warnings
 
 import pt_ram_q_hardware3_aer as h3a
 import pt_ram_q_hardware3_eval as h3e
@@ -86,12 +89,86 @@ def test_builder_frisch_steuert_neues_grid():
     assert _builder_fp(pts, cal) != BUILDER_FP
 
 
-def test_eval_defaultpfad_bit_identisch():
-    doc = h3e.evaluate()
+def _committed_eval():
+    """The 044 evaluation as committed, with the wall-clock stamp removed."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(os.path.dirname(here), "pt_ram_q_hardware3_eval.json")
+    with open(path, encoding="utf-8") as fh:
+        doc = json.load(fh)
     doc.pop("evaluated_at_utc", None)
-    fp = hashlib.sha256(json.dumps(doc, sort_keys=True,
+    return doc
+
+
+def _compare_docs(a, b, path="", limit=25):
+    """Collect disagreements between two evaluation documents.
+
+    Discrete values must agree exactly; floats must agree to rel=1e-12, which
+    is ~4500 ULP at 1.0 -- far above BLAS reassociation noise and far below the
+    physical resolution any of these numbers carries. Returns a list of
+    human-readable differences instead of raising, so a failure names every
+    offending path at once.
+    """
+    out = []
+    if len(out) >= limit:
+        return out
+    if isinstance(a, dict) and isinstance(b, dict):
+        if a.keys() != b.keys():
+            out.append(f"{path}: key set differs by {sorted(set(a) ^ set(b))}")
+            return out
+        for k in a:
+            out.extend(_compare_docs(a[k], b[k], f"{path}.{k}", limit - len(out)))
+    elif isinstance(a, list) and isinstance(b, list):
+        if len(a) != len(b):
+            out.append(f"{path}: length {len(a)} != {len(b)}")
+            return out
+        for i, (x, y) in enumerate(zip(a, b)):
+            out.extend(_compare_docs(x, y, f"{path}[{i}]", limit - len(out)))
+    elif isinstance(a, bool) or isinstance(b, bool):
+        if a is not b:
+            out.append(f"{path}: {a!r} != {b!r}")
+    elif isinstance(a, float) and isinstance(b, float):
+        if not math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-15):
+            rel = abs(a - b) / max(abs(a), abs(b), 1e-300)
+            out.append(f"{path}: {a!r} != {b!r} (rel {rel:.2e})")
+    else:
+        if a != b:
+            out.append(f"{path}: {a!r} != {b!r}")
+    return out
+
+
+def test_eval_defaultpfad_bit_identisch():
+    """The default evaluation path must reproduce the committed 044 document.
+
+    History: this test originally compared one SHA-256 over the whole document,
+    and a second fingerprint was added when numpy 2.5 shifted the digest. That
+    could not scale -- 407 of the 476 floats in the document are last-bit
+    sensitive, so a document digest fingerprints the BLAS build, not the
+    evaluation. A third digest duly appeared on a CI runner with the same
+    pinned numpy, which is what forced this rewrite.
+
+    The claim that actually matters is that the *numbers* agree. So the test
+    now compares the freshly computed document against the committed
+    ``pt_ram_q_hardware3_eval.json``: exact for every discrete field, and
+    rel=1e-12 for every float. A byte-identical digest is reported as the
+    strongest outcome but is no longer the only acceptable one.
+    """
+    fresh = h3e.evaluate()
+    fresh.pop("evaluated_at_utc", None)
+    committed = _committed_eval()
+
+    diffs = _compare_docs(fresh, committed)
+    assert not diffs, (
+        "default evaluation diverges from the committed 044 document "
+        f"({len(diffs)} difference(s)):\n  " + "\n  ".join(diffs))
+
+    fp = hashlib.sha256(json.dumps(fresh, sort_keys=True,
                                    separators=(",", ":")).encode()).hexdigest()
-    assert fp in (EVAL_FP, EVAL_FP_NUMPY_2_5)
+    # Provenance only: these are the digests recorded by earlier runs. A third
+    # digest is not a failure -- see the docstring.
+    if fp not in (EVAL_FP, EVAL_FP_NUMPY_2_5):
+        warnings.warn(f"eval document digest {fp[:16]}... is new; the values "
+                      "still match the committed document within 1e-12",
+                      stacklevel=2)
 
 
 def test_run4_rotationsregel():

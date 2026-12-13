@@ -39,9 +39,16 @@ def test_prereg_regeneriert_bit_identisch():
     # selbst bleibt separat wörtlich gepinnt.
     doc = rc.load_frozen_prereg()
     rebuilt = rc.build_prereg()
+    # The frozen stamp is pinned verbatim — that is the point of a freeze, and
+    # it must not drift. The *rebuilt* platform, however, is whatever machine
+    # reruns the build, so asserting a specific kernel version there would make
+    # the test a check on the runner image rather than on determinism. What must
+    # hold is that it is a Linux platform string; the field-by-field comparison
+    # below excludes platform/python/numpy on purpose, and `self_md5` still pins
+    # the frozen document byte for byte.
     assert doc["build_env"]["platform"] == \
         "Linux-6.18.49-2-lts-x86_64-with-glibc2.44"
-    assert rebuilt["build_env"]["platform"].startswith("Linux-6.18.")
+    assert rebuilt["build_env"]["platform"].startswith("Linux-")
     assert doc["build_env"]["python"] == "3.14.7"
     assert rebuilt["build_env"]["python"].startswith("3.14.")
     assert doc["build_env"]["numpy"] == "2.4.6"

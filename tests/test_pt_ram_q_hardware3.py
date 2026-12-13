@@ -47,7 +47,19 @@ def test_prereg_frozen_md5_and_status():
 def test_refreeze_is_deterministic(tmp_path):
     p = os.path.join(str(tmp_path), "refreeze.json")
     doc = h3.freeze_prereg(path=p)
-    assert doc["md5"] == _prereg()["md5"]
+    # Name the field that differs rather than only the hash: the two digests
+    # alone say nothing about *why* a refreeze is not reproducible, and a bare
+    # hash comparison sends the next reader hunting through 400 lines of
+    # payload construction.
+    frozen = _prereg()
+    if doc["md5"] != frozen["md5"]:
+        differing = sorted(
+            k for k in set(doc) | set(frozen)
+            if k != "md5" and doc.get(k) != frozen.get(k))
+        pytest.fail(
+            "refreeze is not deterministic; differing top-level fields: "
+            f"{differing}")
+    assert doc["md5"] == frozen["md5"]
 
 
 # === Amendierte P-Regel ===
