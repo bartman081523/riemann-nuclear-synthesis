@@ -90,11 +90,20 @@ import-frei, nur `decide`.
 
 Kernel-Status, lokal ausgeführt:
 
-| Kernel | Ergebnis |
-|:---|:---|
-| `lean -t 0` | 0 Fehler, 0 `sorryAx` |
-| `leanchecker` | exit 0 |
-| `nanoda_bin` | 0 Typechecker-Fehler, exit 0 |
+| Kernel | Ergebnis | In CI? |
+|:---|:---|:---|
+| `lean -t 0` | 0 Fehler, 0 `sorryAx` | ja |
+| `leanchecker` | exit 0 | ja |
+| `nanoda_bin` | 0 Typechecker-Fehler, exit 0 | **nein** |
+
+> [!IMPORTANT]
+> **CI fährt zwei der drei Kernel, nicht drei.** `nanoda_bin` und `lean4export`
+> haben kein reproduzierbares Linux-Release (das letzte `nanoda_lib`-Release
+> mit Assets, v0.2.0, ist älter als das Exporter-Protokoll). Die 28 betroffenen
+> Tests **skippen** in CI mit der Begründung „nanoda_bin / lean4export not
+> installed", statt grün zu lügen. Deshalb zeigt CI `2118 passed, 29 skipped`
+> und lokal `2146 passed, 1 skipped` — gleiche Collection (2147), verschiedene
+> Umgebung. Der dritte Kernel ist gemessen, aber nicht bei jedem Push.
 
 > [!NOTE]
 > **Was hier nicht bewiesen wird.** Dass `p₀` für das 256-periodische lineare
