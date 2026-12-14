@@ -958,7 +958,8 @@ _CL.append(Claim(
     # EXP 086 Mathlib-Abgleich: 328 Dateien/305 Importe/2 sorry/0 axiom,
     #   Zirkularitaets-Guard fuer TracesBounds gepinnt (+8 tests) -> 2185
     # EXP 087 Mathlib-Bruecken, RH-Multiplizitaet & 298/298-Audit (+5 tests) -> 2190
-    id="test_count", value=2190,
+    # SimulationHypothesisVerified: Halting-Diagonalisierung & Faizal-Refutation (+6 tests) -> 2196
+    id="test_count", value=2196,
     display="{} tests collected", label=Label.MEASURED, grade=None,
     source=Source(kind=Kind.RECOMPUTE_CMD,
                   cmd=(sys.executable, "-m", "pytest", "tests/",
