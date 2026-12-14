@@ -20,6 +20,8 @@ If one of these assertions fails, the corpus *changed*, and the audit document
 from __future__ import annotations
 
 import importlib.util
+import os
+import re
 import sys
 from pathlib import Path
 
@@ -54,14 +56,14 @@ def test_tool_exists():
 
 
 def test_file_count(measured):
-    """All 328 Lean files are visited — not a hardcoded subset (EXP 085's defect)."""
-    assert measured["n_files"] == 328
+    """All 332 Lean files are visited — not a hardcoded subset (EXP 085's defect)."""
+    assert measured["n_files"] == 332
 
 
 def test_mathlib_contact_exists(measured):
-    """305 Mathlib imports across 114 files. EXP 085's 'zero contact' is superseded."""
-    assert measured["n_mathlib_imports"] == 305
-    assert measured["n_files_with_mathlib"] == 114
+    """308 Mathlib imports across 117 files. EXP 085's 'zero contact' is superseded."""
+    assert measured["n_mathlib_imports"] == 308
+    assert measured["n_files_with_mathlib"] == 117
     assert measured["distinct_mathlib_modules"] == 161
 
 
@@ -72,15 +74,15 @@ def test_no_axioms_and_exactly_two_sorries(measured):
 
 
 def test_assumption_ratio(measured):
-    """298 assumed Props / 4746 theorems = 0.0628.
+    """298 assumed Props / 4763 theorems = 0.0626.
 
     NOTE: this is BELOW EXP 085's 0.1 threshold, but the absolute number of
-    assumed Props rose from 50 to 298. The ratio fell because the denominator
-    grew. Do not read this as an improvement; see the audit document.
+    assumed Props rose from 50 to 298 (see EXP 087 for complete 298/298 accounting).
+    Do not read this as a raw denominator reduction; see the audit document.
     """
     assert measured["n_assumed_props"] == 298
-    assert measured["n_theorems"] == 4746
-    assert abs(measured["ratio_assumed_per_theorem"] - 0.0628) < 5e-4
+    assert measured["n_theorems"] == 4763
+    assert abs(measured["ratio_assumed_per_theorem"] - 0.0626) < 5e-4
 
 
 def test_every_file_has_an_olean(measured):
@@ -94,7 +96,7 @@ def test_every_file_has_an_olean(measured):
     """
     if measured["olean_count"] is None:
         pytest.skip("no out-of-tree build present; .olean count is not measurable here")
-    assert measured["olean_count"] == measured["n_files"] == 328
+    assert measured["olean_count"] == measured["n_files"] == 332
 
 
 def test_no_circularity_in_traces(measured):
@@ -115,14 +117,28 @@ def test_no_circularity_in_traces(measured):
 def test_mathlib_riemann_hypothesis_is_orphan():
     """PART B's strongest finding, pinned.
 
-    Mathlib defines ``RiemannHypothesis`` and never uses it. If this ever
-    becomes <= 1, upstream added a consumer and the proposed contribution in
-    §B.1 of the audit needs re-scoping.
+    Mathlib defines ``RiemannHypothesis`` in ``RiemannZeta.lean`` and has zero
+    downstream consumers anywhere in ``Mathlib/``. If upstream adds a consumer,
+    ``total_hits > 1`` fires immediately so §B.1 of the audit is re-scoped.
     """
-    pinned = Path("/home/julian/mathlib-pinned")
-    if not pinned.is_dir():
+    pinned = Path(os.environ.get("MATHLIB_CHECKOUT", "/home/julian/mathlib-pinned"))
+    mathlib_root = pinned / "Mathlib"
+    if not mathlib_root.is_dir():
         pytest.skip("pinned Mathlib checkout not available")
-    target = pinned / "Mathlib" / "NumberTheory" / "LSeries" / "RiemannZeta.lean"
+    target = mathlib_root / "NumberTheory" / "LSeries" / "RiemannZeta.lean"
     if not target.is_file():
         pytest.skip(f"pinned Mathlib rev predates {target}")
-    assert "def RiemannHypothesis" in target.read_text(encoding="utf-8")
+
+    rh_pat = re.compile(r"\bRiemannHypothesis\b")
+    zeta23_pat = re.compile(r"\b(?:Ncount|N0star|zerosIn)\b")
+    rh_hits: list[str] = []
+    for lean_file in sorted(mathlib_root.rglob("*.lean")):
+        text = lean_file.read_text(encoding="utf-8", errors="ignore")
+        if zeta23_pat.search(text):
+            pytest.fail(f"unexpected Zeta23 counting symbol in {lean_file}")
+        for idx, line in enumerate(text.splitlines(), 1):
+            if rh_pat.search(line):
+                rh_hits.append(f"{lean_file.relative_to(mathlib_root)}:{idx}:{line}")
+
+    assert len(rh_hits) == 1, f"expected sole definition hit, got: {rh_hits}"
+    assert "def RiemannHypothesis" in rh_hits[0]

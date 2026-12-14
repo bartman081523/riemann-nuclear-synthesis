@@ -957,7 +957,8 @@ _CL.append(Claim(
     # CI baut die 16 Module ausserhalb des Default-Targets (+1 Test) -> 2177
     # EXP 086 Mathlib-Abgleich: 328 Dateien/305 Importe/2 sorry/0 axiom,
     #   Zirkularitaets-Guard fuer TracesBounds gepinnt (+8 tests) -> 2185
-    id="test_count", value=2185,
+    # EXP 087 Mathlib-Bruecken, RH-Multiplizitaet & 298/298-Audit (+5 tests) -> 2190
+    id="test_count", value=2190,
     display="{} tests collected", label=Label.MEASURED, grade=None,
     source=Source(kind=Kind.RECOMPUTE_CMD,
                   cmd=(sys.executable, "-m", "pytest", "tests/",

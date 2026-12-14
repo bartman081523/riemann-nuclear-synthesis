@@ -102,7 +102,7 @@ def _sorry_sites():
 
 def test_korpus_umfang():
     files = _lean_files()
-    assert len(files) == 328, f"expected 328 modules, found {len(files)}"
+    assert len(files) == 332, f"expected 332 modules, found {len(files)}"
 
 
 def test_stripper_behandelt_verschachtelte_kommentare():

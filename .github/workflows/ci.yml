@@ -325,6 +325,27 @@ jobs:
           fi
           exit $fail
 
+      - name: Verify Mathlib RiemannHypothesis has no consumers
+        # EXP 086 PART B found that Mathlib defines `RiemannHypothesis` in
+        # RiemannZeta.lean with zero downstream consumers across all of Mathlib.
+        # Pinning this against $RUNNER_TEMP/mathlib enforces the finding in CI
+        # and alerts if upstream ever adds a consumer or overlapping symbols.
+        run: |
+          set -o pipefail
+          hits=$(grep -rnE '\bRiemannHypothesis\b' "$RUNNER_TEMP/mathlib/Mathlib" || true)
+          def_lines=$(printf '%s\n' "$hits" | grep -c 'def RiemannHypothesis' || true)
+          total_hits=$(printf '%s\n' "$hits" | grep -c 'RiemannHypothesis' || true)
+          echo "RiemannHypothesis references in pinned Mathlib: total=$total_hits, def=$def_lines"
+          if [ "$def_lines" -ne 1 ] || [ "$total_hits" -ne 1 ]; then
+            echo "::error::Mathlib RiemannHypothesis consumer status changed (total=$total_hits, def=$def_lines)"
+            printf '%s\n' "$hits"
+            exit 1
+          fi
+          if grep -rnE '\b(Ncount|N0star|zerosIn)\b' "$RUNNER_TEMP/mathlib/Mathlib"; then
+            echo "::error::unexpected Zeta23 counting symbol found in Mathlib"
+            exit 1
+          fi
+
       - name: Build the modules that fell through both globs
         # The two jobs above partition by `*Verified.lean` × `^import Mathlib`.
         # A module that does not end in `Verified` matches neither, so nobody
