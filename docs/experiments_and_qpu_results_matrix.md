@@ -1,8 +1,8 @@
 # Master Inventory: Mapping All Experiments to Physical IBM Quantum QPU Results
 
-**Date:** November 22, 2026 (Updated November 25, 2026)  
+**Date:** November 22, 2026 (Updated December 14, 2026)  
 **Epistemic Status:** Fully Verified Data Cross-Reference (SciMind 4.0/5.0, ExperimentLedgerMind)  
-**Quota Consumption:** **~30 s** QPU runtime for EXP-082 (the single *new* hardware submission; 30 s of 600 s available). All other rows are either 0-QPU local measurements or read-only historical harvests.
+**Quota Consumption:** **~30 s** QPU runtime for EXP-082, **~9.8 s** for EXP-084, plus Dual-QPU run EXP-088 (`ibm_fez` + `ibm_kingston`, ~42 s wall-clock each). All other rows are local Lean/Mathlib audits or classical/Aer checks.
 
 ---
 
@@ -52,6 +52,12 @@
 | **EXP-083B** | H-QPU-083B Tiefenreduktion | Transpiler (`ibm_fez`) | 0 QPU | - | DONE | dito | **`CONFIRMED_UNDER_COHERENCE_BUDGET`** (a=4: **298 Layer / 183 CZ** gegen 1 221 Budget, 5,1× flacher als dicht) |
 | **EXP-083C** | H-QPU-083C Mersenne-Grenze | Exakt (N = 21/35/39) | 0 QPU | - | DONE | dito | **`CONFIRMED_MERSENNE_ONLY`** (keine Rotationsbasis für Nicht-Mersenne-Moduli → **kein RSA-Angriff**) |
 | **EXP-084** | H-QPU-084 Kauft Tiefenreduktion Signal? | **`ibm_fez`** | TOKEN1 | **`dc9ug4q47qes73bk8dn0`** | DONE | [`pt_qpu_shor_084_raw.json`](../pt_qpu_shor_084_raw.json) | **`CONFIRMED_DEPTH_BUYS_SIGNAL`** (255/93 CZ → **0,9187** vs. 1543/452 CZ → 0,7963; Δ = +0,1224, $z = \mathbf{15{,}90}$; Gewinn gegen 082 nur $z=2{,}01$; Fehlmasse **sublinear**) |
+| **EXP-085** | Lean-Korpus Multi-Kernel-Audit (7 Standalone-Module) | Lean 4 / `leanchecker` / `nanoda_bin` | 0 QPU | - | DONE | [`pt_lean_audit_085_raw.json`](../pt_lean_audit_085_raw.json) | **`MIXED_AUDIT`** (Arm A bestätigt: 3 Kernel `0` Fehler, `59 963` Decl.; Arm B/C über 7-Datei-Subset widerlegt; siehe [`lean_corpus_audit_085_ledger.md`](lean_corpus_audit_085_ledger.md)) |
+| **EXP-086** | Gesamtkorpus Mathlib-Kontakt & Zirkularität | Lean 4 / Statischer AST-Scan | 0 QPU | - | DONE | [`scratch/exp086_mathlib_contact.json`](../scratch/exp086_mathlib_contact.json) | **`H_086_CHAIN_NOT_CIRCULAR`** (`335` Dateien, `309` Mathlib-Imports in `118` Dateien, `4 788` Theoreme, Ratio `0,0622`; `H_086_RH_DOES_NOT_SATURATE` `REFUTED`; siehe [`exp086_mathlib_audit.md`](exp086_mathlib_audit.md)) |
+| **EXP-087** | Mathlib-Brücken, 298/298-Accounting & `RHMultiplicity` | Lean 4 + Mathlib (`v4.33.0-rc2` / CI) | 0 QPU | - | DONE | [`scratch/exp087_assumption_accounting.json`](../scratch/exp087_assumption_accounting.json) | **`298_OF_298_ACCOUNTED`** (`49` Korpus/`259` + `9` Weil/`39`, `0` unerklärt, 3 Brücken + `RHMultiplicity.lean` + CI-Guard; siehe [`exp087_mathlib_bridges_ledger.md`](exp087_mathlib_bridges_ledger.md)) |
+| **SimHyp** | `SimulationHypothesisVerified`: Halting & Faizal-Refutation | Lean 4 + `leanchecker` (import-frei) | 0 QPU | - | DONE | [`SimulationHypothesisVerified.lean`](../zeta-23-lean-review/Zeta23/Weil/SimulationHypothesisVerified.lean) | **`VERIFIED_DUAL_KERNEL`** (`12` Theoreme, `0 sorry`/`0` Axiome: Rule-30 `[16,56,76,246]`, `no_internal_halting_decider`, `faizal_deduction_refuted`, `finite_trace_underdetermination`; siehe [`simulation_hypothesis_faizal_refutation_report.md`](simulation_hypothesis_faizal_refutation_report.md)) |
+| **EXP-088** | Proof-Carrying Quantum ($N=31$ + `IsStarProjection`) — Fez | **`ibm_fez`** + Lean/Mathlib | TOKEN2 | **`dcg4rnism80s73drlma0`** | DONE | [`pt_qpu_proof_carrying_088_raw_fez.json`](../pt_qpu_proof_carrying_088_raw_fez.json) | **`MIXED_DUAL_QPU`** (`H_088_B1/B2/anchor` **bestätigt**: `starproj` `0,93025` vs `0,89925` Δ=`+0,031`, $N=15$ `0,9045` $z=149{,}07$; $N=31$ `354 CZ` `0,18125` $z=+4{,}35$ → `H_088_A1/A2` `False`) |
+| **EXP-088** | Proof-Carrying Quantum ($N=31$ + `IsStarProjection`) — Kingston | **`ibm_kingston`** + Lean/Mathlib | TOKEN2 | **`dcg4rtg51mas73dh0seg`** | DONE | [`pt_qpu_proof_carrying_088_raw_kingston.json`](../pt_qpu_proof_carrying_088_raw_kingston.json) | **`MIXED_DUAL_QPU`** (`H_088_B1/B2/anchor` **bestätigt**: `starproj` `0,89625` vs `0,87625` Δ=`+0,020`, $N=15$ `0,9150` $z=151{,}08$; $N=31$ `0,1480` $z=-1{,}44$ → `NoiseModel`-Prognose falsifiziert; siehe [`qpu_proof_carrying_088_ledger.md`](qpu_proof_carrying_088_ledger.md)) |
 
 ---
 

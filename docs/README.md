@@ -115,6 +115,22 @@ This directory contains the structured documentation, comparative analyses, and 
     - **C widerlegt:** **50 angenommene Propositionen** in Struktur-Feldern auf 149 Theoreme = **0.336** (Schwelle 0.1). Bei `MasterKernelVerified` (1.57) und `StarProjectionConj` (1.50) gibt es **mehr Annahmen als Theoreme**.
     - Löst zugleich die Zahlendiskrepanz „55 Theoreme" vs. „149": 149 = alle Deklarationen, 80 = per `#print axioms` ausgewiesene Ergebnisse, 55 = Ergebnisse der sechs Dateien ohne `Kernel7`.
 
+23. **[EXP 086: Vollständiger Mathlib-Kontakt- & Zirkularitäts-Audit](exp086_mathlib_audit.md)**
+    - Korrigiert EXP 085 über den Gesamtkorpus: **309 Mathlib-Importe in 118/335 Dateien** (`161` Module), `4 788` Theoreme, Ratio `0.0622` (`0` Axiome, exakt die 2 bekannten Entwurfs-`sorry`).
+    - Beweist Zirkularitätsfreiheit von `TracesBounds` (`H_086_CHAIN_NOT_CIRCULAR`, `c = 2` eindeutig erzwungen) und widerlegt per Kernel die Erwartung `H_086_RH_DOES_NOT_SATURATE`.
+
+24. **[EXP 087: Mathlib-Typklassenbrücken, 298/298-Buchführung & RH-Multiplizität](exp087_mathlib_bridges_ledger.md)**
+    - Lückenloser Nachweis aller **58** Prop-tragenden Strukturen (**298/298 Felder**, `0` unerklärt): 49 korpus-entladen (`259` Props) + 9 eingefrorene `Weil`-Strukturen (`39` Props) über 3 neue Brückenmodule an Mathlib gebunden (`0` `sorry`, `0` neue Axiome).
+    - ergänzt [`RHMultiplicity.lean`](../zeta-23-lean-review/Zeta23/Statement/RHMultiplicity.lean) als Fork-Konsumenten von Mathlibs `RiemannHypothesis` samt CI-Orphan-Check.
+
+25. **[Simulation Hypothesis & Widerlegung von Faizal et al. (2025) in Lean 4](simulation_hypothesis_faizal_refutation_report.md)**
+    - Import-freies, Dual-Kernel-verifiziertes Modul [`SimulationHypothesisVerified.lean`](../zeta-23-lean-review/Zeta23/Weil/SimulationHypothesisVerified.lean) (12 Theoreme, `0 sorry`, `0` Axiome).
+    - Beweist Regel-30-Orbit `[16, 56, 76, 246]`, internes Halteproblem (`no_internal_halting_decider`), formale Widerlegung von Faizal et al. (`faizal_deduction_refuted`) und endliche Trace-Unterbestimmtheit (`finite_trace_underdetermination`).
+
+26. **[EXP 088: Proof-Carrying Quantum Symmetry & Mersenne-31 Dual-QPU Run](qpu_proof_carrying_088_ledger.md)**
+    - Verbindet Trust-Level-0-Schaltungsbeweise ([`ProofCarryingQuantumVerified.lean`](../zeta-23-lean-review/Zeta23/Weil/ProofCarryingQuantumVerified.lean)) und Mathlib-Quantenkanal-Invarianz ([`QuantumChannelMathlibBridge.lean`](../zeta-23-lean-review/Zeta23/Weil/QuantumChannelMathlibBridge.lean), inkl. `v4.37.0-rc1`-Abgleich) mit identischen Live-Läufen auf **`ibm_fez`** (`dcg4rnism80s73drlma0`) und **`ibm_kingston`** (`dcg4rtg51mas73dh0seg`).
+    - Bestätigt `IsStarProjection`-Symmetriebruch (`+0.031` / `+0.020`) und $N=15$-Anker (`90,45%` / `91,50%`) auf beiden Chips; falsifiziert markovsche `NoiseModel`-Prognosen für $N=31$ (`354 CZ`, Tiefe ~965).
+
 ---
 
 ## Synthesis of the EXP-060 to EXP-073 Experiment Series
