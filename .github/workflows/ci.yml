@@ -408,27 +408,19 @@ jobs:
             exit 1
           fi
 
-          # This step deliberately does NOT fail on `declaration uses sorry`.
-          # Two of these modules carry honest `sorry`s that are catalogued in
-          # docs/lean_basis_status.md (`master_spectral_deligne_bound`,
-          # `stepanov_multiplicity_bound_exact`), and a guard that always fires
-          # is as useless as one that never fires — it would just get ignored.
-          # What this step exists to catch is the failure mode that actually
-          # happened: **the file does not compile at all**, silently, for months.
-          # Measured cost against the cached Mathlib: 40 s for all 16 modules.
+          # Zero-sorry global guard: Phase 1 closed the last two research `sorry`
+          # placeholders (`Metaplectic.lean` and `MasterKernel.lean`), so ANY
+          # remaining or newly introduced `sorry` in any uncovered module fails CI.
           if grep -qE '^error|failed to synthesize instance' <<< "$out"; then
             echo "::error::a module outside the default target reported an error"
             grep -E '^error|failed to synthesize instance' <<< "$out"
             exit 1
           fi
-          # The two known `sorry` sites must still be exactly the known ones, so
-          # a new `sorry` in an unseen module cannot hide behind them.
-          expected=$'Zeta23/Weil/MasterKernel.lean:41\nZeta23/Weil/Metaplectic.lean:104'
           found=$(grep -oE 'Zeta23/[A-Za-z/]+\.lean:[0-9]+:[0-9]+: declaration uses .sorry.' <<< "$out" \
-                    | sed -E 's/:[0-9]+: declaration uses .sorry.//' | sort)
-          if [ "$found" != "$expected" ]; then
+                    | sed -E 's/:[0-9]+: declaration uses .sorry.//' | sort || true)
+          if [ -n "$found" ]; then
             echo "::error::unexpected sorry sites in modules outside the default target"
-            echo "expected:"; echo "$expected"; echo "found:"; echo "$found"
+            echo "found:"; echo "$found"
             exit 1
           fi
-          echo "all modules outside the default target build (2 known sorry sites)"
+          echo "all modules outside the default target build with zero sorry"

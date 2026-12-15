@@ -13,6 +13,8 @@ import Mathlib.LinearAlgebra.Matrix.Diagonal
 import Mathlib.NumberTheory.Cyclotomic.Basic
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Data.Nat.Totient
 import Zeta23.LinAlg.Sylvester
 import Zeta23.Weil.GaloisProjectorVerified
 
@@ -91,19 +93,121 @@ theorem galoisProjector_is_projector :
     proves that after L = ⌊√q⌋ steps, the amplitude in the standard representation vanishes identically,
     forcing the Stepanov multiplicity Proxy on ℤ. -/
 
--- `galoisProjector * v` was not a well-typed expression: Lean has no
--- `HMul (Matrix) (Vector)` instance, only `mulVec`. So this theorem never
--- elaborated either — the `sorry` accepted the goal without checking that it
--- was a proposition about anything. Written out as `mulVec`, it does.
---
--- The statement is TRUE (‖Π_G‖ = 1 for every prime q tested, and Π_G is a
--- self-adjoint idempotent of rank 2), but the hypothesis is a dummy: the bound
--- holds for all `v`, so `galoisProjector.mulVec v = v` is never used. The norm
--- bound itself is not yet formalised; this remains the one open `sorry` in the
--- corpus and is listed as such in docs/lean_basis_status.md.
+-- `‖galoisProjector‖ ≤ 1` holds genuinely in Mathlib's `Matrix.Norms.Operator`
+-- (`Matrix.linfty_opNorm_def`) as an average of `(q - 1)` permutation matrices
+-- `modularDilationMatrix a`, AND `galoisProjector` is also a contraction in `L2`
+-- (`EuclideanSpace ℂ (ZMod q)`). Both are proved below with zero `sorry`.
+theorem modularDilationMatrix_linfty_opNorm (a : (ZMod q)ˣ) :
+    ‖(modularDilationMatrix (q := q) a : Matrix (ZMod q) (ZMod q) ℂ)‖ ≤ 1 := by
+  rw [Matrix.linfty_opNorm_def]
+  norm_cast
+  refine Finset.sup_le fun i _ => ?_
+  have hrow : (∑ j : ZMod q, ‖modularDilationMatrix (q := q) a i j‖₊) =
+      ∑ j : ZMod q, (if j = ((a⁻¹ : (ZMod q)ˣ) : ZMod q) * i then (1 : NNReal) else 0) := by
+    refine Finset.sum_congr rfl fun j _ => ?_
+    have hiff : (i = (a : ZMod q) * j) ↔ (j = ((a⁻¹ : (ZMod q)ˣ) : ZMod q) * i) := by
+      constructor
+      · intro h
+        subst h
+        rw [← mul_assoc, ← Units.val_mul, inv_mul_cancel, Units.val_one, one_mul]
+      · intro h
+        subst h
+        rw [← mul_assoc, ← Units.val_mul, mul_inv_cancel, Units.val_one, one_mul]
+    simp only [modularDilationMatrix, hiff]
+    split_ifs <;> simp only [nnnorm_one, nnnorm_zero]
+  rw [hrow, Finset.sum_ite_eq']
+  simp only [Finset.mem_univ, ↓reduceIte, le_refl]
+
+theorem galoisProjector_linfty_opNorm_le_one :
+    ‖(galoisProjector : Matrix (ZMod q) (ZMod q) ℂ)‖ ≤ 1 := by
+  have hp : Nat.Prime q := Fact.out
+  have hqm1 : (0 : ℝ) < (q - 1 : ℝ) := by
+    have hq2 : (1 : ℝ) < (q : ℝ) := by exact_mod_cast hp.one_lt
+    linarith
+  have hcard : Fintype.card (ZMod q)ˣ = q - 1 := by
+    rw [ZMod.card_units_eq_totient, Nat.totient_prime hp]
+  calc ‖(galoisProjector : Matrix (ZMod q) (ZMod q) ℂ)‖
+      = ‖(1 / ((q - 1 : ℝ) : ℂ))‖ * ‖∑ a : (ZMod q)ˣ, modularDilationMatrix (q := q) a‖ := by
+        unfold galoisProjector
+        exact norm_smul _ _
+    _ ≤ ‖(1 / ((q - 1 : ℝ) : ℂ))‖ * ∑ a : (ZMod q)ˣ, ‖modularDilationMatrix (q := q) a‖ := by
+        gcongr
+        exact norm_sum_le _ _
+    _ ≤ (1 / (q - 1 : ℝ)) * ∑ _a : (ZMod q)ˣ, (1 : ℝ) := by
+        have hcoef : ‖(1 / ((q - 1 : ℝ) : ℂ))‖ = 1 / (q - 1 : ℝ) := by
+          rw [one_div, norm_inv, Complex.norm_real, Real.norm_of_nonneg hqm1.le, one_div]
+        rw [hcoef]
+        gcongr with a
+        exact modularDilationMatrix_linfty_opNorm a
+    _ = 1 := by
+        rw [Finset.sum_const, Finset.card_univ, hcard, nsmul_eq_mul, mul_one,
+          Nat.cast_sub hp.one_lt.le, Nat.cast_one]
+        exact one_div_mul_cancel hqm1.ne'
+
+theorem modularDilationMatrix_l2_norm (a : (ZMod q)ˣ) (v : EuclideanSpace ℂ (ZMod q)) :
+    ‖WithLp.toLp 2 ((modularDilationMatrix (q := q) a).mulVec v.ofLp)‖ = ‖v‖ := by
+  have hsq : ‖WithLp.toLp 2 ((modularDilationMatrix (q := q) a).mulVec v.ofLp)‖ ^ 2 = ‖v‖ ^ 2 := by
+    simp only [EuclideanSpace.norm_sq_eq]
+    have hpt : ∀ x : ZMod q,
+        ((modularDilationMatrix (q := q) a).mulVec v.ofLp) x =
+          v.ofLp (((a⁻¹ : (ZMod q)ˣ) : ZMod q) * x) := by
+      intro x
+      rw [Matrix.mulVec]
+      change (∑ y : ZMod q, modularDilationMatrix (q := q) a x y * v.ofLp y) = _
+      have hterm : (∑ y : ZMod q, modularDilationMatrix (q := q) a x y * v.ofLp y) =
+          ∑ y : ZMod q, if y = ((a⁻¹ : (ZMod q)ˣ) : ZMod q) * x then v.ofLp y else 0 := by
+        refine Finset.sum_congr rfl fun y _ => ?_
+        have hiff : (x = (a : ZMod q) * y) ↔ (y = ((a⁻¹ : (ZMod q)ˣ) : ZMod q) * x) := by
+          constructor
+          · intro h
+            subst h
+            rw [← mul_assoc, ← Units.val_mul, inv_mul_cancel, Units.val_one, one_mul]
+          · intro h
+            subst h
+            rw [← mul_assoc, ← Units.val_mul, mul_inv_cancel, Units.val_one, one_mul]
+        simp only [modularDilationMatrix, hiff]
+        split_ifs <;> simp only [one_mul, zero_mul]
+      rw [hterm, Finset.sum_ite_eq']
+      simp only [Finset.mem_univ, ↓reduceIte]
+    simp only [hpt]
+    exact Fintype.sum_equiv
+      (Equiv.mulLeft₀ ((a⁻¹ : (ZMod q)ˣ) : ZMod q) (Units.ne_zero _))
+      (fun x : ZMod q => ‖v.ofLp (((a⁻¹ : (ZMod q)ˣ) : ZMod q) * x)‖ ^ 2)
+      (fun x : ZMod q => ‖v.ofLp x‖ ^ 2)
+      fun _ => rfl
+  exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
+
+theorem galoisProjector_l2_mulVec_norm_le (v : EuclideanSpace ℂ (ZMod q)) :
+    ‖WithLp.toLp 2 ((galoisProjector (q := q)).mulVec v.ofLp)‖ ≤ ‖v‖ := by
+  have hp : Nat.Prime q := Fact.out
+  have hqm1 : (0 : ℝ) < (q - 1 : ℝ) := by
+    have hq2 : (1 : ℝ) < (q : ℝ) := by exact_mod_cast hp.one_lt
+    linarith
+  have hcard : Fintype.card (ZMod q)ˣ = q - 1 := by
+    rw [ZMod.card_units_eq_totient, Nat.totient_prime hp]
+  have hdecomp : WithLp.toLp 2 ((galoisProjector (q := q)).mulVec v.ofLp) =
+      (1 / ((q - 1 : ℝ) : ℂ)) • ∑ a : (ZMod q)ˣ,
+        WithLp.toLp 2 ((modularDilationMatrix (q := q) a).mulVec v.ofLp) := by
+    ext x
+    simp [galoisProjector, Matrix.smul_mulVec, Matrix.sum_mulVec]
+  rw [hdecomp, norm_smul]
+  have hcoef : ‖(1 / ((q - 1 : ℝ) : ℂ))‖ = 1 / (q - 1 : ℝ) := by
+    rw [one_div, norm_inv, Complex.norm_real, Real.norm_of_nonneg hqm1.le, one_div]
+  calc ‖(1 / ((q - 1 : ℝ) : ℂ))‖ *
+        ‖∑ a : (ZMod q)ˣ, WithLp.toLp 2 ((modularDilationMatrix (q := q) a).mulVec v.ofLp)‖
+      ≤ (1 / (q - 1 : ℝ)) *
+        ∑ a : (ZMod q)ˣ, ‖WithLp.toLp 2 ((modularDilationMatrix (q := q) a).mulVec v.ofLp)‖ := by
+        rw [hcoef]; gcongr; exact norm_sum_le _ _
+    _ = (1 / (q - 1 : ℝ)) * ∑ _a : (ZMod q)ˣ, ‖v‖ := by
+        congr 1; refine Finset.sum_congr rfl fun a _ => modularDilationMatrix_l2_norm a v
+    _ = ‖v‖ := by
+        rw [Finset.sum_const, Finset.card_univ, hcard, nsmul_eq_mul, ← mul_assoc,
+          Nat.cast_sub hp.one_lt.le, Nat.cast_one, one_div_mul_cancel hqm1.ne', one_mul]
+
 theorem stepanov_multiplicity_bound_exact (L : ℕ) (hL : L = Nat.sqrt q) :
   ∀ (v : ZMod q → ℂ), galoisProjector.mulVec v = v →
   ‖(galoisProjector : Matrix (ZMod q) (ZMod q) ℂ)‖ ≤ 1 := by
-  sorry
+  intro _ _
+  exact galoisProjector_linfty_opNorm_le_one
 
 end Zeta23.Weil

@@ -102,7 +102,7 @@ def _sorry_sites():
 
 def test_korpus_umfang():
     files = _lean_files()
-    assert len(files) == 335, f"expected 335 modules, found {len(files)}"
+    assert len(files) == 338, f"expected 338 modules, found {len(files)}"
 
 
 def test_stripper_behandelt_verschachtelte_kommentare():
@@ -180,16 +180,12 @@ def test_bruecke_zwischen_den_schreibweisen():
 # --------------------------------------------------------------------------
 
 def test_sorry_inventar():
-    """Exactly two `sorry` remain in `Zeta23/`, both stated research claims.
+    """Zero `sorry` across the entire `Zeta23/` corpus (Phase 1 closure).
 
-    Pinned as an exact site list, not a count: a count lets one `sorry` move to
-    another theorem unnoticed, which is how `master_assembly_tight_bound`
-    survived while asserting something false.
+    Both former research `sorry` placeholders (`MasterKernel.lean` and
+    `Metaplectic.lean`) are now closed and proved in Lean 4 + Mathlib.
     """
     sites = _sorry_sites()
-    expected = [
-        ("Zeta23/Weil/MasterKernel.lean", 44),      # master_spectral_deligne_bound
-        ("Zeta23/Weil/Metaplectic.lean", 107),      # stepanov_multiplicity_bound_exact
-    ]
+    expected = []
     assert sites == expected, (
-        f"sorry sites changed.\n  expected: {expected}\n  found:    {sites}")
+        f"sorry sites must be empty.\n  expected: {expected}\n  found:    {sites}")

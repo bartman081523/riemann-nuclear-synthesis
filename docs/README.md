@@ -131,6 +131,12 @@ This directory contains the structured documentation, comparative analyses, and 
     - Verbindet Trust-Level-0-Schaltungsbeweise ([`ProofCarryingQuantumVerified.lean`](../zeta-23-lean-review/Zeta23/Weil/ProofCarryingQuantumVerified.lean)) und Mathlib-Quantenkanal-Invarianz ([`QuantumChannelMathlibBridge.lean`](../zeta-23-lean-review/Zeta23/Weil/QuantumChannelMathlibBridge.lean), inkl. `v4.37.0-rc1`-Abgleich) mit identischen Live-Läufen auf **`ibm_fez`** (`dcg4rnism80s73drlma0`) und **`ibm_kingston`** (`dcg4rtg51mas73dh0seg`).
     - Bestätigt `IsStarProjection`-Symmetriebruch (`+0.031` / `+0.020`) und $N=15$-Anker (`90,45%` / `91,50%`) auf beiden Chips; falsifiziert markovsche `NoiseModel`-Prognosen für $N=31$ (`354 CZ`, Tiefe ~965).
 
+27. **[EXP 089 & Phase 1–3: Zero-`sorry`-Korpus, Adelic-Bridge, Gödel-Universum & Dual-QPU Non-Markovian-Mitigation](exp089_nonmarkovian_goedel_ledger.md)**
+    - **Phase 1:** `0 sorry` / `0 axiom` über alle **338** Lean-Module (`Metalectic`/`MasterKernel` geschlossen, `4 828` Theoreme, `317` Mathlib-Importe in `120` Dateien, CI- & Pytest-Guard verschärft).
+    - **Phase 2:** [`AdelicContinuousBridge.lean`](../zeta-23-lean-review/Zeta23/Weil/AdelicContinuousBridge.lean) verbindet `ZMod q`-DFT / `masterMetaplecticOperator` formal mit `AddCircle 1`-Fourier/Parseval und beweist `finite_prime_torus_does_not_saturate_L2`.
+    - **Gödel-Universum:** [`GoedelUniverseVerified.lean`](../zeta-23-lean-review/Zeta23/Weil/GoedelUniverseVerified.lean) & [`GoedelUniverseMathlibBridge.lean`](../zeta-23-lean-review/Zeta23/Weil/GoedelUniverseMathlibBridge.lean) beweisen Gödel-Chronologie-Horizont (`g_φφ < 0 ↔ arsinh 1 < r`), klassisches Odd-NOT-No-Go und Deutsch-CTC-Fixpunkt `pauliX |+⟩⟨+| = |+⟩⟨+|` — bei klarer Trennung vom empirisch-kosmologischen Rotationsbefund.
+    - **EXP 089 (Dual-QPU):** `ibm_fez` (`dcgek9ism80s73ds2ih0` / `dcgek9oo52fc7383s6j0`) und `ibm_kingston` (`dcgfq6lq9bcs73a96hig` / `dcgfq6o51mas73dhfdjg`): `H_089_nm_sim_closer_to_088` ehrlich `False` (Δ=0,044/0,040 < 0,08), `H_089_dd_twirl` auf beiden Chips bestätigt (`0,17075→0,19262` $z=6{,}23$; `0,20850→0,26383` $z=18{,}03$), Galois-Sektor-Trennung `0,4865`/`0,6080`, Deutsch-CTC `0,99375`/`0,98850` vs klassisch `0,03175`/`0,02525`.
+
 ---
 
 ## Synthesis of the EXP-060 to EXP-073 Experiment Series

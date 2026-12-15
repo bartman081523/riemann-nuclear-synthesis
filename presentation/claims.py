@@ -960,7 +960,9 @@ _CL.append(Claim(
     # EXP 087 Mathlib-Bruecken, RH-Multiplizitaet & 298/298-Audit (+5 tests) -> 2190
     # SimulationHypothesisVerified: Halting-Diagonalisierung & Faizal-Refutation (+6 tests) -> 2196
     # EXP 088 Proof-Carrying Quantum & Dual-QPU (ibm_fez + ibm_kingston) (+4 tests) -> 2200
-    id="test_count", value=2200,
+    # Phase 1-3: 0-sorry corpus (338 files), AdelicContinuousBridge, GoedelUniverse (+8 tests) &
+    # EXP 089 Non-Markovian DD/Twirl + q=31 Galois + Deutsch CTC Dual-QPU (+4 tests) -> 2212
+    id="test_count", value=2212,
     display="{} tests collected", label=Label.MEASURED, grade=None,
     source=Source(kind=Kind.RECOMPUTE_CMD,
                   cmd=(sys.executable, "-m", "pytest", "tests/",

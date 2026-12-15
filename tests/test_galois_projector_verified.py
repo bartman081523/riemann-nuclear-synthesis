@@ -389,10 +389,10 @@ def test_ci_baut_die_module_ausserhalb_des_default_targets():
     assert 'ln -sfn "$RUNNER_TEMP/mathlib/.lake/packages' in ci or \
         'ln -sfn "$d" ".lake/packages/' in ci, (
         "the step must wire .lake/packages to the already-fetched Mathlib")
-    # And it must pin the sorry sites rather than blanket-fail on `sorry`.
-    assert "Zeta23/Weil/MasterKernel.lean:41" in ci, (
-        "the step must pin the known sorry sites; a blanket guard would be red "
-        "on every push and get ignored")
+    # And it must enforce zero `sorry` across every module outside the default target.
+    assert "if [ -n \"$found\" ]; then" in ci, (
+        "the step must fail on any unexpected sorry site in uncovered modules")
+    assert "all modules outside the default target build with zero sorry" in ci
     # And the tool must actually exist and report the measured set.
     tool = REPO_ROOT / "tools" / "uncovered_modules.py"
     assert tool.is_file(), f"{tool} is referenced by ci.yml but does not exist"

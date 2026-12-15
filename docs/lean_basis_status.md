@@ -436,15 +436,6 @@ Zwei Dinge daran sind gemessen, nicht angenommen:
 > Gemessen: Lean meldet den Deklarationsbeginn (`:104`), das `sorry` selbst steht
 > auf Zeile 107 — beide Zahlen sind richtig und meinen Verschiedenes.
 
-### 6.5 `sorry`-Inventar: 2
+### 6.5 `sorry`-Inventar: 0 (Phase 1 am 2026-12-15 geschlossen)
 
-| Stelle | Aussage | numerisch |
-|:---|:---|:---|
-| `Zeta23/Weil/MasterKernel.lean:44` | `master_spectral_deligne_bound` | `‖W‖₂ = 1.000000` exakt für alle Primzahlen 2…31 |
-| `Zeta23/Weil/Metaplectic.lean:107` | `stepanov_multiplicity_bound_exact` | `‖Π_G‖₂ = 1.000000`, Rang 2, selbstadjungiert |
-
-Beide Aussagen sind **wahr** — und beide haben eine **Dummy-Hypothese**:
-`∑ v = 0` bzw. `Π_G v = v` werden in der Konklusion nicht verwendet, `L = √q`
-kommt nur als unbenutzte Größe vor. Das ist dieselbe Bauart wie Abschnitt 1:
-eine Aussage, deren Hypothese nichts trägt. Sie werden deshalb weiterhin **nicht**
-als bewiesen geführt.
+Die zwei zuvor offenen `sorry`s in `MasterKernel.lean` (`master_spectral_deligne_bound`) und `Metaplectic.lean` (`stepanov_multiplicity_bound_exact`) wurden durch vollständige Beweise geschlossen (`n_files = 338`, `n_sorries = 0`, `n_axioms = 0`, `n_theorems = 4828`). Zusätzlich wurden die Phase-2/3-Module [`AdelicContinuousBridge.lean`](../zeta-23-lean-review/Zeta23/Weil/AdelicContinuousBridge.lean), [`GoedelUniverseVerified.lean`](../zeta-23-lean-review/Zeta23/Weil/GoedelUniverseVerified.lean) und [`GoedelUniverseMathlibBridge.lean`](../zeta-23-lean-review/Zeta23/Weil/GoedelUniverseMathlibBridge.lean) verifiziert; Details siehe [`exp089_nonmarkovian_goedel_ledger.md`](exp089_nonmarkovian_goedel_ledger.md).

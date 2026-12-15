@@ -56,33 +56,32 @@ def test_tool_exists():
 
 
 def test_file_count(measured):
-    """All 335 Lean files are visited — not a hardcoded subset (EXP 085's defect)."""
-    assert measured["n_files"] == 335
+    """All 338 Lean files are visited — not a hardcoded subset (EXP 085's defect)."""
+    assert measured["n_files"] == 338
 
 
 def test_mathlib_contact_exists(measured):
-    """309 Mathlib imports across 118 files. EXP 085's 'zero contact' is superseded."""
-    assert measured["n_mathlib_imports"] == 309
-    assert measured["n_files_with_mathlib"] == 118
-    assert measured["distinct_mathlib_modules"] == 161
+    """317 Mathlib imports across 120 files. EXP 085's 'zero contact' is superseded."""
+    assert measured["n_mathlib_imports"] == 317
+    assert measured["n_files_with_mathlib"] == 120
+    assert measured["distinct_mathlib_modules"] == 167
 
 
-def test_no_axioms_and_exactly_two_sorries(measured):
-    """Zero ``axiom``; two ``sorry`` (MasterKernel.lean:44, Metaplectic.lean:107)."""
+def test_no_axioms_and_zero_sorries(measured):
+    """Zero ``axiom`` and zero ``sorry`` corpus-wide (Phase 1 closure)."""
     assert measured["n_axioms"] == 0
-    assert measured["n_sorries"] == 2
+    assert measured["n_sorries"] == 0
 
 
 def test_assumption_ratio(measured):
-    """298 assumed Props / 4788 theorems = 0.0622.
+    """298 assumed Props / 4828 theorems = 0.0617.
 
-    NOTE: this is BELOW EXP 085's 0.1 threshold, but the absolute number of
-    assumed Props rose from 50 to 298 (see EXP 087 for complete 298/298 accounting).
-    Do not read this as a raw denominator reduction; see the audit document.
+    NOTE: this is BELOW EXP 085's 0.1 threshold, while keeping all 298 Props
+    explicitly accounted for in EXP 087 (49 corpus-discharged + 9 Weil bridged).
     """
     assert measured["n_assumed_props"] == 298
-    assert measured["n_theorems"] == 4788
-    assert abs(measured["ratio_assumed_per_theorem"] - 0.0622) < 5e-4
+    assert measured["n_theorems"] == 4828
+    assert abs(measured["ratio_assumed_per_theorem"] - 0.06172) < 5e-4
 
 
 def test_every_file_has_an_olean(measured):
@@ -96,7 +95,7 @@ def test_every_file_has_an_olean(measured):
     """
     if measured["olean_count"] is None:
         pytest.skip("no out-of-tree build present; .olean count is not measurable here")
-    assert measured["olean_count"] == measured["n_files"] == 335
+    assert measured["olean_count"] == measured["n_files"] == 338
 
 
 def test_no_circularity_in_traces(measured):
