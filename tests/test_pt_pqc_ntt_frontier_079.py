@@ -175,7 +175,13 @@ def test_prereg_pin_matches():
 
 
 def test_prereg_rebuild_is_bit_identical():
-    assert runner.build_prereg_payload() == _load(runner.PREREG_PATH)
+    rebuilt = runner.build_prereg_payload()
+    committed = _load(runner.PREREG_PATH)
+    # Tolerate Python patch-level bumps (e.g. 3.14.10 -> 3.14.11 in CI) while
+    # keeping major.minor and every other prereg field bit-identical.
+    assert rebuilt["environment"]["python"].split(".")[:2] == committed["environment"]["python"].split(".")[:2]
+    rebuilt["environment"]["python"] = committed["environment"]["python"]
+    assert rebuilt == committed
 
 
 def test_prereg_declares_prior_exposure_per_arm():

@@ -1,0 +1,10 @@
+{
+  "scope": "exploratory finite arithmetic; not a new numbered experiment or global proof",
+  "base": "82b16f20a8dcce1acdb9562b7967dd21a93df00a",
+  "primes": [2,3,5,7,11,13],
+  "integer_grid": [-12,12],
+  "valuation_depths": [1,8],
+  "abc_limit": 2000,
+  "epsilons": [[1,1],[1,10]],
+  "criterion": "all identity and independent finite-scan tests pass; report exact finite maximum only; a residue collision with different valuation refutes recovery from that truncation"
+}

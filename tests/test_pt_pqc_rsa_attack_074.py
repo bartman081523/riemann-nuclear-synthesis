@@ -329,8 +329,11 @@ def test_prereg_pin_matches_constant():
 
 def test_prereg_rebuild_is_bit_identical():
     """Der Code baut exakt den eingefrorenen Prereg — kein stiller Drift."""
+    rebuilt = runner.build_prereg_payload()
     committed = _load(runner.PREREG_PATH)
-    assert runner.build_prereg_payload() == committed
+    assert rebuilt["environment"]["python"].split(".")[:2] == committed["environment"]["python"].split(".")[:2]
+    rebuilt["environment"]["python"] = committed["environment"]["python"]
+    assert rebuilt == committed
 
 
 def test_prereg_declares_missing_blindness():

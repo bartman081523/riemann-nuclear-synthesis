@@ -968,7 +968,8 @@ _CL.append(Claim(
     #   (8584 Rohzitate, 18/18 1:1-Abbildung, 14/18 Reverse-Top-1, 5/5 Arme bestaetigt; +23 tests) -> 2263
     # EXP 092 Kreatives GTW-Netzwerk-Transfer-Experiment (uni_267/uni_286/neuestes 2241 Transfer-JSON)
     #   (31 Atome->17 Anker, 103 Knoten/178 Kanten/88 Eltern symbolisch, 18/18 1:1, 5/5 Arme bestaetigt; +23 tests) -> 2286
-    id="test_count", value=2286,
+    # ABC/Witt bridge: +6 collected tests; expected total, verified by the existing full collection gate.
+    id="test_count", value=2292,
     display="{} tests collected", label=Label.MEASURED, grade=None,
     source=Source(kind=Kind.RECOMPUTE_CMD,
                   cmd=(sys.executable, "-m", "pytest", "tests/",

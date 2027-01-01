@@ -1,0 +1,324 @@
+diff --git a/docs/abc_witt_bridge_probe_plan.json b/docs/abc_witt_bridge_probe_plan.json
+new file mode 100644
+index 0000000..b7da41d
+--- /dev/null
++++ b/docs/abc_witt_bridge_probe_plan.json
+@@ -0,0 +1,10 @@
++{
++  "scope": "exploratory finite arithmetic; not a new numbered experiment or global proof",
++  "base": "82b16f20a8dcce1acdb9562b7967dd21a93df00a",
++  "primes": [2,3,5,7,11,13],
++  "integer_grid": [-12,12],
++  "valuation_depths": [1,8],
++  "abc_limit": 2000,
++  "epsilons": [[1,1],[1,10]],
++  "criterion": "all identity and independent finite-scan tests pass; report exact finite maximum only; a residue collision with different valuation refutes recovery from that truncation"
++}
+diff --git a/docs/abc_witt_bridge_probe_results.json b/docs/abc_witt_bridge_probe_results.json
+new file mode 100644
+index 0000000..116b4aa
+--- /dev/null
++++ b/docs/abc_witt_bridge_probe_results.json
+@@ -0,0 +1,38 @@
++[
++  {
++    "limit": 2000,
++    "epsilon": [
++      1,
++      1
++    ],
++    "triples": 608294,
++    "best_power": [
++      1,
++      2
++    ],
++    "witness_a_b_c_rad": [
++      1,
++      1,
++      2,
++      2
++    ]
++  },
++  {
++    "limit": 2000,
++    "epsilon": [
++      1,
++      10
++    ],
++    "triples": 608294,
++    "best_power": [
++      576460752303423488,
++      8649755859375
++    ],
++    "witness_a_b_c_rad": [
++      3,
++      125,
++      128,
++      30
++    ]
++  }
++]
+diff --git a/docs/abc_witt_bridge_rebase_2027-01-01.json b/docs/abc_witt_bridge_rebase_2027-01-01.json
+new file mode 100644
+index 0000000..eaddfe7
+--- /dev/null
++++ b/docs/abc_witt_bridge_rebase_2027-01-01.json
+@@ -0,0 +1,22 @@
++{
++  "previous_base": "82b16f20a8dcce1acdb9562b7967dd21a93df00a",
++  "integration_base": "1e02cfb3ffd4bb6e47ed559da3d9d8dfd9a04492",
++  "frozen_probe_plan_sha256": "c51997ed1161286059a7ef0e0eb09bbd7b2681b78e6604b530cc44a13a6e219e",
++  "abc_scan_replayed_identically": true,
++  "abc_tests_passed": 6,
++  "combined_abc_gtw_tests": {"passed": 75, "skipped": 5},
++  "skip_reasons": [
++    "Lean binary not installed",
++    "built Mathlib for pinned toolchain missing",
++    "external GTW corpora root missing (2 tests)",
++    "external GTW source root or transfer JSON missing"
++  ],
++  "related_new_lean_theorem": "Zeta23.Weil.TransferDisciplineVerified.finite_prefix_heuristic_blind",
++  "classification": {
++    "local_algebraic_derivation_and_finite_checks": true,
++    "uses_quote_token": false,
++    "uses_lookup_token": false,
++    "lean_kernel_certified": false,
++    "global_abc_or_erh_theorem": false
++  }
++}
+diff --git a/docs/abc_witt_bridge_research_2027-01-01.md b/docs/abc_witt_bridge_research_2027-01-01.md
+new file mode 100644
+index 0000000..4a11cbe
+--- /dev/null
++++ b/docs/abc_witt_bridge_research_2027-01-01.md
+@@ -0,0 +1,64 @@
++# Riemann–Nuclear Synthesis: Abgleich der Dezember-Theoreme
++Stand: 2027-01-01, Revision 2. Integrationsbasis: `1e02cfb3ffd4bb6e47ed559da3d9d8dfd9a04492` (main, neuer Push 2027-01-01). Erste Prüfung und unveränderter explorativer Grid-Plan basieren auf `82b16f20a8dcce1acdb9562b7967dd21a93df00a` (main, 2026-12-15). Sechs öffentliche Branch-Tips wurden beim ersten Audit auf einschlägige Theoremnamen und Begriffe durchsucht. Kein Remote-Write, kein neuer Commit, keine Modellzuordnung oder neuer Copyright-Vermerk.
++
++## Rebase auf den neuen Push
++
++Der neue Commit ergänzt 308 Dateien (vor allem die audiovisuelle Experience `render_finite_fiber/` und EXP 090–092), darunter zwei neue Lean-Module:
++
++- `TransferDisciplineVerified.lean`: 33 Theoreme laut Ledger, insbesondere `certified_implies_all_gates` und `finite_prefix_heuristic_blind`. Das ist für unsere ABC/Witt-Brücke direkt relevant: die neue Präfix-Decoy-Aussage beschreibt die allgemeine Grenze einer finiten Beobachtung; unsere p^m/p^(m+1)-Familie ist ein konkretes arithmetisches Gegenbeispiel zur Rekonstruktion aus einer fest gewählten Restklassenauflösung. Eine formale Verbindung der beiden Statements ist noch nicht erstellt. Beide Aussagen verhindern ungerechtfertigte globale Extrapolation.
++- `InheritedPhenomenaVerified.lean`: 15 Theoreme (Wick-Rotation, Phasenfaktoren, Potentiale, Swift–Hohenberg-Symbol); keine zusätzliche ABC-, ERH- oder Artin-Höhenungleichung.
++- EXP 090–092: die Ledgers dokumentieren je fünf bestätigte methodische Arme. Die Zitat-/Netzwerk-Zuordnungen bleiben `quoteHeuristic`, nicht `kernelCertified` und kein experimenteller Quanten- oder Beweiskanal. Unser lokaler ABC/Witt-Python-Prototyp verwendet keine solchen Zuordnungen, aber ohne konkrete Lean-Instanziierung und Kernelprüfung beansprucht er dennoch **kein** `kernelCertified`.
++- Aktueller dokumentierter Korpusstand: 340 Bibliotheksdateien, 4.876 Theoreme, 298 separat gebuchte Annahmen; die 353 getrackten Lean-Dateien insgesamt enthalten zusätzlich Comparator und Hilfsdateien. 0 sorry/0 Custom-Axiom im laut Ledger geprüften Korpus ist nicht gleichbedeutend mit einer globalen unbedingten RH/GRH.
++- Keine Änderung in `src/primequant/` zwischen den beiden Commits. Alle fünf Dateien des ersten ZIPs waren noch nicht vorhanden; sie konnten konfliktfrei übernommen werden. Kein neues Zieltheorem für abc/Szpiro/Skolem etc. in den neu hinzugekommenen Lean-Modulen.
++
++**Neuberechnung auf 1e02cfb:** sechs ABC/Witt-Tests bestanden; beide 608.294-Tripel-Scans lieferten byteinhaltlich identische JSON-Werte. Die kombinierte Testauswahl ABC/Witt + EXP 090–092: 75 passed, 5 skipped (Lean nicht installiert, gepinntes Mathlib nicht gebaut, drei fehlende externe GTW-Quellkorpora/Transferdaten). Kein Gesamtsuite- oder Lean-Build behauptet. Der Grid-Plan und dessen SHA256 bleiben unverändert. Die audiovisuelle Erweiterung wird separat geliefert; sie ist keine Evidenz für die mathematischen Claims. Ergänzende Korpus-, Mathlib-Kontakt- und primequant-Tests: 30 passed, 2 skipped (fehlende lokale .olean-Artefakte und gepinntes Mathlib). Die vollständige CI bleibt erforderlich.
++
++## Befund
++
++| Ziel | Repo-Stand | Tragfähige Erweiterung |
++|---|---|---|
++| ERH/GRH | `Zeta23/Unconditional.lean` liefert asymptotische untere Anteile auf der kritischen Linie; `Statement/RHMultiplicity.lean` nimmt RH als Hypothese. EXP-062: H-GRH-1/2/3 widerlegt für die getesteten Modelle (18/12/3 Verstöße). | Neue externe ERH-Spezifikation samt Beweisabhängigkeiten vergleichen; konkrete prime-power/Positivitätsform mit unserem exakten Gram- und Weil-Kern verbinden. Kein Schluss aus endlichem Rang. |
++| Artin-Holomorphie / Dedekind | `LanglandsReciprocityVerified.lean`: lokale Eulerpolynom-Identität und vorausgesetzte Spur-/Determinantengleichheit; EXP-064 untersucht Artin–Schreier-Summen über endlichen Körpern (nicht Artin-Holomorphie). | Globale L-Funktion, analytische Fortsetzung und Polausschluss explizit ausweisen; Dedekind-Zetaquotient separat. |
++| abc / Szpiro | Kein entsprechender globaler Satz in den geprüften Branch-Tips gefunden. Exakte Primzahlen und endliche Körper existieren. | Radical/Valuation, p-adische/Witt-Koordinaten, Höhen-Conductor-Ungleichung und Frey-Kurven-Übersetzung. Zunächst exakte lokale Invarianten, dann globales Lemma. |
++| Roth / Mordell / Faltings | BSD-Rangrecord ist keine effektive Höhenbeschränkung. | Nach effektiver Höhen-/Subraum-Ungleichung die jeweilige Reduktion prüfen. |
++| Vojta / Bombieri–Lang / Zilber–Pink | Keine entsprechenden globalen Zieltheoreme gefunden. | Nach Aufbau der globalen Basis: Exzeptionsmengen, Höhen, Diskriminanten und Uniformität getrennt. |
++| Skolem | Keine allgemeine Entscheidungsprozedur gefunden. | Lineare Rekurrenzen exakt simulieren; erst mit bewiesener effektiver Schranke wird Suche zum Entscheider. |
++
++Der Dezember-Commit beweist laut Quelltext die L²-Kontraktion des finiten Masteroperators; er enthält außerdem eine korrigierte Master-Assembly-Identität. `AdelicContinuousBridge.lean` verbindet Fourier-Abtastung mit dem Kreis, enthält aber ausdrücklich eine Trennung zwischen endlichem Raum und unendlichem L². Die ältere README hinsichtlich sorry in MasterKernel/Metaplectic ist nicht mehr aktuell: die statische Suche (Kommentare und Strings entfernt) über die damals 351 Lean-Dateien fand 33 sorry-Tokens ausschließlich in den drei Comparator-Challenge-Dateien (15/12/6). Das ist kein erneuter Lean-Kernel-Build und kein Nachweis globaler RH/GRH. Lean/lake/elan fehlen im aktuellen Rechner.
++
++## Quellenabgleich und Grenze der AI-Claims
++
++* [Sutherland: unabhängige Prüfung der 41 veröffentlichten Aussagen](https://klein.mit.edu/~drew/alpoge-anon-claude/release/index.html), [Archiv](https://github.com/AndrewVSutherland/alpoge-anon-claude). Die Challenge-Datei ist absichtlich mit sorry; entscheidend sind geprüfte Lösungsbeweise, exakte Statement-Gleichheit und erlaubte Axiome.
++* [Originale rationale abc-Aussage](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/statements/AbcInequalityRationals.lean): K(n)=tower(3,12n+90), epsilon=1/(n+1). Für epsilon=1 ist K=2^(2^(2^90)). Die im zugeschickten Text abweichende Konstante ist nicht die originale Formel.
++* [OpenAI: Formalisierungsumfang](https://github.com/openai/math/blob/main/lean/docs/383.md), [Comparator EffectiveABC](https://github.com/openai/math/blob/main/lean/ComparatorChallenges/EffectiveABC.lean), [Manuskript](https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026). Der Satz enthält nicht nur einen expliziten K, sondern eine explizite endliche Schranke, bis zu der das optimale K für rationale epsilon durch exakte Suche gefunden werden kann. Unsere begrenzte Suche ist ein unabhängiger Rechenbaustein, kein neues globales Resultat.
++* [Sernau: lesbarere Lean-Fassung](https://github.com/lsernau/abc-lean), [Rubinsteins technische Übersicht](https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/). Die beschriebene gemeinsame Idee: lokale Bewertungen und Witt-Koordinaten geben einen Ersatz für gewöhnliche Ableitungen über Z; ein globaler Höhen-/Nichtverschwindungssatz ist wesentlich. Bei Änderungen der Definitionen oder Sätze ist ein formaler Brückensatz erforderlich, nicht nur eine ähnliche Formulierung.
++* [OpenAI-Repo](https://github.com/openai/math) kennzeichnet seine Manuskripte als Forschungsergebnisse in unterschiedlichen Prüfstadien. Automatische formale Verifikation ist von semantischer Übereinstimmung der Definitionen und wissenschaftlicher Prüfung zu trennen.
++
++## Neue exakt prüfbare Brücke: Delta und Überträge
++
++Für eine Primzahl p definiere delta_p(n)=(n-n^p)/p. Fermat garantiert Ganzzahligkeit. Mit C_p(a,b)=((a+b)^p-a^p-b^p)/p folgt durch Ausmultiplizieren:
++
++* delta_p(a+b)=delta_p(a)+delta_p(b)-C_p(a,b).
++* delta_p(ab)=a^p delta_p(b)+b^p delta_p(a)+p delta_p(a)delta_p(b).
++
++Das sind elementare p-Derivationsidentitäten, keine neue Entdeckung. Sie lassen sich ohne Float, Hardware, Zufall oder externe Solver prüfen, und sind eine konkrete mathematische Schnittstelle zu unserem finite-field/Frobenius-Ansatz. Sie allein sind nicht der globale Nichtverschwindungssatz.
++
++**Explizite Grenze der bisherigen Kompression:** Für jeden Primzahl p und m>=1 sind p^m und p^(m+1) kongruent modulo p^m, aber ihre p-adischen Bewertungen sind m bzw. m+1. Damit kann kein ausschließlich auf diesem festen Restklassenraum basierender Algorithmus beide exakten Bewertungen rekonstruieren, auch wenn der Rang-2-Projektor exakt ist. Das gilt ebenfalls für die beiden primitiven Tripel (1,p^m,1+p^m) und (1,p^(m+1),1+p^(m+1)) bei komponentenweiser Reduktion. Der erste Delta-Wert unterscheidet p von p² (mod p: 1 vs. 0). Ein globaler Beweis muss zusätzliche, höhenkontrollierte Daten erfassen.
++
++## Explorative Reproduktion
++
++Vor Ausführung festgelegter Grid-Plan: `abc_witt_bridge_probe_plan.json`, SHA256 c51997ed1161286059a7ef0e0eb09bbd7b2681b78e6604b530cc44a13a6e219e. Keine neue nummerierte EXP-Registrierung; ausschließlich explorative Prüfung.
++
++```sh
++python -m unittest tests.test_abc_witt_bridge -v
++python -c 'from src.primequant.abc_witt_bridge import bounded_abc_scan; print(bounded_abc_scan(2000,1,1)); print(bounded_abc_scan(2000,1,10))'
++```
++
++6 Tests grün. 3.750 Paare/Primzahlkombinationen bei Delta-Identitäten; 48 Bewertungskollisionen. 608.294 primitive Tripel mit a<=b und c<=2000 vollständig betrachtet, für zwei epsilon-Werte. Bei epsilon=1 ist der maximale Quotient 1/2, beim Tripel (1,1,2). Für epsilon=1/10 maximiert (3,125,128), rad=30, den exakten Quotienten c^10/rad^11 = 576460752303423488/8649755859375. Nur endliche Maxima; keine Aussage über größere c.
++
++## Nächster Forschungsmeilenstein
++
++1. Original-Comparator-Statements und die verifizierten Beweise auf einen festen Commit pinnen; nicht den alten November-Spiegel als gesamten Dezember-Beweis behandeln. Axiom-Audit und Definitionsgleichheit separat prüfen.
++2. Lean-Modul für Delta-Identitäten und die Bewertungs-Kollisionsfamilie schreiben, gegen einen kompatiblen Mathlib-Pin bauen, Axiome ausgeben; lokale Tests sind kein Ersatz.
++3. Das für abc erforderliche globale Höhen-/Witt-Nichtverschwindungslemma identifizieren. Erst danach untersuchen, ob der exakte lokale Weil-/Galois-Kern einen tatsächlichen Beweisschritt vereinfacht; gegen die externe Originalaussage formal vergleichen. Für ERH analog die globale Positivität/konvergente Euler- bzw. Weil-Form.
++4. Eine bewiesene bessere Schranke oder eine formal äquivalente, kürzere Ableitung wäre ein echter Beitrag. Bis dahin ausschließlich als Brücke/Negativresultat dokumentieren, keine globalen Lösungs-, Prioritäts- oder Simulationshypothesenclaims. Keine QPU-Zeit erforderlich.
+diff --git a/presentation/claims.py b/presentation/claims.py
+index 0070f3f..90db398 100644
+--- a/presentation/claims.py
++++ b/presentation/claims.py
+@@ -968,7 +968,8 @@ _CL.append(Claim(
+     #   (8584 Rohzitate, 18/18 1:1-Abbildung, 14/18 Reverse-Top-1, 5/5 Arme bestaetigt; +23 tests) -> 2263
+     # EXP 092 Kreatives GTW-Netzwerk-Transfer-Experiment (uni_267/uni_286/neuestes 2241 Transfer-JSON)
+     #   (31 Atome->17 Anker, 103 Knoten/178 Kanten/88 Eltern symbolisch, 18/18 1:1, 5/5 Arme bestaetigt; +23 tests) -> 2286
+-    id="test_count", value=2286,
++    # ABC/Witt bridge: +6 collected tests; expected total, verified by the existing full collection gate.
++    id="test_count", value=2292,
+     display="{} tests collected", label=Label.MEASURED, grade=None,
+     source=Source(kind=Kind.RECOMPUTE_CMD,
+                   cmd=(sys.executable, "-m", "pytest", "tests/",
+diff --git a/src/primequant/abc_witt_bridge.py b/src/primequant/abc_witt_bridge.py
+new file mode 100644
+index 0000000..d853bd3
+--- /dev/null
++++ b/src/primequant/abc_witt_bridge.py
+@@ -0,0 +1,72 @@
++"""Exact finite arithmetic for an exploratory abc/Witt-coordinate bridge.
++
++No global abc, Artin or Riemann claim. Uses the existing exact prime sieve.
++"""
++from fractions import Fraction
++from math import gcd
++from ._gfq import ist_primzahl
++from .stateprep import sieve_primes
++
++
++def radical_table(limit: int) -> list[int]:
++    """rad(n) for 1 <= n <= limit: product of distinct prime divisors."""
++    if limit < 1:
++        raise ValueError("limit must be positive")
++    result = [0] + [1] * limit
++    for p in sieve_primes(limit):
++        for n in range(p, limit + 1, p):
++            result[n] *= p
++    return result
++
++
++def valuation(n: int, p: int) -> int:
++    if n == 0 or not ist_primzahl(p):
++        raise ValueError("nonzero integer and prime required")
++    n = abs(n)
++    v = 0
++    while n % p == 0:
++        n //= p
++        v += 1
++    return v
++
++
++def p_derivation(n: int, p: int) -> int:
++    """delta_p(n) = (n - n**p)/p, integral by Fermat's little theorem."""
++    if not ist_primzahl(p):
++        raise ValueError("prime required")
++    return (n - n**p) // p
++
++
++def carry(a: int, b: int, p: int) -> int:
++    """First Witt carry with sign convention C = ((a+b)^p-a^p-b^p)/p."""
++    if not ist_primzahl(p):
++        raise ValueError("prime required")
++    return ((a + b)**p - a**p - b**p) // p
++
++
++def bounded_abc_scan(limit: int, eps_num: int, eps_den: int) -> dict:
++    """Exhaust primitive positive a <= b, a+b=c <= limit, exact arithmetic.
++
++    Compare S=c**eps_den/rad(abc)**(eps_den+eps_num). S is K**eps_den
++    for the least K on this FINITE domain. No global bound inferred.
++    """
++    if limit < 2 or eps_num <= 0 or eps_den <= 0:
++        raise ValueError("limit >= 2 and positive rational epsilon required")
++    rad = radical_table(limit)
++    count = 0
++    best = Fraction(0)
++    witness = None
++    for c in range(2, limit + 1):
++        for a in range(1, c // 2 + 1):
++            b = c - a
++            if gcd(a, b) != 1:
++                continue
++            r = rad[a] * rad[b] * rad[c]  # pairwise coprime
++            score = Fraction(c**eps_den, r**(eps_num + eps_den))
++            count += 1
++            if score > best:
++                best = score
++                witness = (a, b, c, r)
++    return {"limit": limit, "epsilon": [eps_num, eps_den], "triples": count,
++            "best_power": [best.numerator, best.denominator],
++            "witness_a_b_c_rad": witness}
+diff --git a/tests/test_abc_witt_bridge.py b/tests/test_abc_witt_bridge.py
+new file mode 100644
+index 0000000..33db6ce
+--- /dev/null
++++ b/tests/test_abc_witt_bridge.py
+@@ -0,0 +1,68 @@
++"""Bounded consistency checks, not verification of the full abc conjecture."""
++import unittest
++from fractions import Fraction
++from math import gcd
++from src.primequant.abc_witt_bridge import (
++    bounded_abc_scan, carry, p_derivation, radical_table, valuation,
++)
++
++class TestABCWittBridge(unittest.TestCase):
++    def test_radical(self):
++        rad = radical_table(1000)
++        self.assertEqual(rad[1], 1)
++        self.assertEqual(rad[72], 6)
++        for n in range(1, 1001):
++            self.assertEqual(n % rad[n], 0)
++            for d in range(2, 32):
++                self.assertNotEqual(rad[n] % (d*d), 0)
++
++    def test_exact_carry_and_product(self):
++        for p in (2, 3, 5, 7, 11, 13):
++            for a in range(-12, 13):
++                for b in range(-12, 13):
++                    da, db = p_derivation(a,p), p_derivation(b,p)
++                    self.assertEqual(p*da, a-a**p)
++                    self.assertEqual(p_derivation(a+b,p), da+db-carry(a,b,p))
++                    self.assertEqual(p_derivation(a*b,p),
++                                     a**p*db+b**p*da+p*da*db)
++
++    def test_finite_truncation_loses_valuation(self):
++        for p in (2, 3, 5, 7, 11, 13):
++            for m in range(1, 9):
++                x,y = p**m,p**(m+1)
++                self.assertEqual(x % (p**m), y % (p**m))
++                self.assertNotEqual(valuation(x,p),valuation(y,p))
++                self.assertEqual(gcd(1,x),1)
++                self.assertEqual(gcd(1,y),1)
++
++    def test_first_witt_digit(self):
++        for p in (2,3,5,7,11,13):
++            self.assertEqual(p_derivation(p,p) % p,1)
++            self.assertEqual(p_derivation(p*p,p) % p,0)
++
++    def test_bounded_scan_against_independent_factorization(self):
++        def rad(n):
++            r=1
++            for d in range(2,n+1):
++                if n%d==0:
++                    r*=d
++                    while n%d==0:
++                        n//=d
++                if n==1: break
++            return r
++        scores=[]
++        for c in range(2, 41):
++            for a in range(1,c//2+1):
++                b=c-a
++                if gcd(a,b)==1:
++                    scores.append(Fraction(c**2,rad(a)*rad(b)*rad(c)) /
++                                  (rad(a)*rad(b)*rad(c))**2)
++        r=bounded_abc_scan(40,1,2)
++        self.assertEqual(r["triples"],len(scores))
++        self.assertEqual(Fraction(*r["best_power"]),max(scores))
++
++    def test_invalid_inputs(self):
++        for f,args in ((valuation,(0,3)),(valuation,(2,4)),(p_derivation,(3,4)),
++                       (carry,(2,3,1)),(bounded_abc_scan,(1,1,1)),
++                       (radical_table,(0,))):
++            with self.assertRaises(ValueError): f(*args)

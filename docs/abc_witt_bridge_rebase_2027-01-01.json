@@ -1,0 +1,22 @@
+{
+  "previous_base": "82b16f20a8dcce1acdb9562b7967dd21a93df00a",
+  "integration_base": "1e02cfb3ffd4bb6e47ed559da3d9d8dfd9a04492",
+  "frozen_probe_plan_sha256": "c51997ed1161286059a7ef0e0eb09bbd7b2681b78e6604b530cc44a13a6e219e",
+  "abc_scan_replayed_identically": true,
+  "abc_tests_passed": 6,
+  "combined_abc_gtw_tests": {"passed": 75, "skipped": 5},
+  "skip_reasons": [
+    "Lean binary not installed",
+    "built Mathlib for pinned toolchain missing",
+    "external GTW corpora root missing (2 tests)",
+    "external GTW source root or transfer JSON missing"
+  ],
+  "related_new_lean_theorem": "Zeta23.Weil.TransferDisciplineVerified.finite_prefix_heuristic_blind",
+  "classification": {
+    "local_algebraic_derivation_and_finite_checks": true,
+    "uses_quote_token": false,
+    "uses_lookup_token": false,
+    "lean_kernel_certified": false,
+    "global_abc_or_erh_theorem": false
+  }
+}
