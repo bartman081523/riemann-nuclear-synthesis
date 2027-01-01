@@ -195,14 +195,16 @@ def parse_srt(path: Path) -> list[tuple[float, float, str]]:
     for blk in blocks:
         lines = [ln for ln in blk.splitlines() if ln.strip() != ""]
         if len(lines) < 3:
-            continue
+            raise ValueError(f"{path}: incomplete SRT cue")
         m = t_re.search(lines[1])
         if not m:
-            continue
+            raise ValueError(f"{path}: malformed SRT timestamp: {lines[1]!r}")
         g = [int(x) for x in m.groups()]
         t0 = g[0] * 3600 + g[1] * 60 + g[2] + g[3] / 1000.0
         t1 = g[4] * 3600 + g[5] * 60 + g[6] + g[7] / 1000.0
         text = "\n".join(lines[2:])
+        if t1 <= t0:
+            raise ValueError(f"{path}: nonpositive cue interval: {lines[1]!r}")
         entries.append((t0, t1, clean_text(text)))
     return entries
 
@@ -346,7 +348,7 @@ def build_act_beats(act: int) -> list[str]:
         out.append(hud_event(55.0, 95.0, "01 · Machine-Checked Proof (Lean 4)", 192, 130, size=68))
         out.append(hud_event(55.0, 95.0, "Every algebraic step verified down to core logic", 192, 240,
                              size=54, color=C_CYAN))
-        out.append(hud_event(55.0, 73.0, "Early draft: 122 counterexamples hiding behind 'sorry' gaps", 192, 1730,
+        out.append(hud_event(55.0, 73.0, "Early c=2 probe: 122 counterexamples to the draft identity", 192, 1730,
                              style="Counter", size=50, color=C_AMBER))
         out.append(hud_event(73.0, 95.0, "Rebuilt proof: 4,876 theorems · 0 'sorry' gaps · 0 custom axioms",
                              192, 1730, style="Counter", size=48, color=C_GOLD))
@@ -424,13 +426,13 @@ def build_act_beats(act: int) -> list[str]:
         out.append(hud_event(0.0, 35.0, "04 · Quantum Random Walk", 192, 130, size=68))
         out.append(hud_event(0.0, 35.0, "5×5 walk grid · depth L = 2 · peak 42.7% vs. 25% uniform noise",
                              192, 240, size=52, color=C_CYAN))
-        out.append(hud_event(0.0, 35.0, "statevector resonance at depth L = 2", 192, 1730,
+        out.append(hud_event(0.0, 35.0, "statevector resonance L = 2 · pillars are schematic", 192, 1730,
                              style="Counter", size=54, color=C_SOFT_WHITE))
         # Beat 2: ibm_fez hardware (35-60 s)
         out.append(hud_event(35.0, 60.0, "04 · ibm_fez Hardware", 192, 130, size=68))
         out.append(hud_event(35.0, 60.0, "depth-2 peak: 98.1% · phase error 0.07–0.38%",
                              192, 240, size=52, color=C_GOLD))
-        out.append(hud_event(35.0, 60.0, "real IBM quantum processor readout (q = 5)", 192, 1730,
+        out.append(hud_event(35.0, 60.0, "IBM depth-2 statistic · animation remains schematic", 192, 1730,
                              style="Counter", size=48, color=C_SOFT_WHITE))
         # Beat 3: Dual-QPU Galois Separation q=31 (60-95 s) — live sep interpolation
         out.append(hud_event(60.0, 95.0, "04 · Dual-Chip Galois Separation", 192, 130, size=68))
@@ -464,8 +466,8 @@ def build_act_beats(act: int) -> list[str]:
             tl = float(k)
             t = tl / 110.0
             progress = min(1.0, t * 1.35)
-            n_paths = int(round(progress * 53))
-            txt = f"q = 53 · step {n_paths:02d}/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)"
+            n_paths = max(1, int(progress * 53))
+            txt = f"q = 53 · step {n_paths:02d}/53 · completed endpoint a=43: ratio 0.94 (bound 1)"
             out.append(hud_event(tl, tl + 1.0, txt, 192, 1730, style="Counter", size=48, color=C_SOFT_WHITE))
         # Beat 2: Wigner Semicircle (35-70 s)
         out.append(hud_event(35.0, 70.0, "05 · Wigner Semicircle", 192, 130, size=68))
@@ -475,10 +477,10 @@ def build_act_beats(act: int) -> list[str]:
                              192, 1730, style="Counter", size=46, color=C_SOFT_WHITE))
         # Beat 3: GUE Level Spacing + stretched Deligne cylinder (70-110 s)
         out.append(hud_event(70.0, 110.0, "05 · GUE Level Spacing", 192, 130, size=68))
-        out.append(hud_event(70.0, 110.0, "52 unfolded Riemann zeros · P(s < 0.2) = 0.00 · C = 1.49",
+        out.append(hud_event(70.0, 110.0, "52 unfolded zeros · observed fraction s < 0.2: 0.00 · C = 1.49",
                              192, 240, size=54, color=C_CYAN))
         out.append(hud_event(68.0, 110.0,
-                             "3rd axis: parameter a ∈ [0, 52] separates stacked sums",
+                             "3rd axis: parameter a ∈ [0, 52]; paths illustrative of completed sums",
                              192, 332, style="Legend", size=40, color=C_GOLD, fade=(450, 0)))
         out.append(hud_event(70.0, 110.0,
                              "52 zeros · mean spacing 1.00 · min spacing 0.39 · form-factor dip 0.01",
@@ -503,14 +505,14 @@ def build_act_beats(act: int) -> list[str]:
             ev_list.append(ev(t0, t1, "HUD",
                               f"{{\\an7\\pos(1060,{y + 8})\\p1\\1c{C_CYAN}\\1a&00&}}m 0 0 l 24 0 l 24 24 l 0 24{{\\p0}}",
                               layer=1))
-            ev_list.append(hud_event(t0, t1, "Markovian model", 1096, y, style="Legend", size=40, color=C_CYAN))
+            ev_list.append(hud_event(t0, t1, "Markov model (illustrative shape)", 1096, y, style="Legend", size=40, color=C_CYAN))
             return [x for x in ev_list if x]
 
         # Beat 1: Physical Frontier N=31 (0-35 s)
-        out.append(hud_event(0.0, 35.0, "06 · Physical Frontier (31 Qubits)", 192, 130, size=68))
+        out.append(hud_event(0.0, 35.0, "06 · Physical Frontier (N = 31)", 192, 130, size=68))
         out.append(hud_event(0.0, 35.0, "Front row: ibm_fez (left audio)  |  Back row: ibm_kingston (right audio)",
                              192, 240, size=48, color=C_CYAN))
-        out.append(hud_event(0.0, 85.0, "Audio: real chip noise (hiss) → 5-peak signal chord",
+        out.append(hud_event(0.0, 85.0, "Sonification of QPE counts · bars raw; exact-five summaries corrected",
                              192, 326, style="Legend", size=40, color=C_GOLD))
         out.extend(act6_legend_events(0.0, 85.0))
         for k in range(0, 35):
@@ -521,10 +523,10 @@ def build_act_beats(act: int) -> list[str]:
             f_v = (1.0 - mit_s) * EXP089_FEZ["base_exact5"] + mit_s * EXP089_FEZ["mit_exact5"]
             k_v = (1.0 - mit_s) * EXP089_KINGSTON["base_exact5"] + mit_s * EXP089_KINGSTON["mit_exact5"]
             txt = (f"5-peak signal:  fez {f_v:.2f}  |  kingston {k_v:.2f}  ·  "
-                   f"Markov 0.43 / 0.52  ·  random ~0.03")
+                   f"Markov 0.43 / 0.52  ·  uniform exact-five 5/32")
             out.append(hud_event(tl, tl + 1.0, txt, 192, 1730, style="Counter", size=46, color=C_SOFT_WHITE))
         # Beat 2: XY4 + Pauli Twirling + RO (35-70 s)
-        out.append(hud_event(35.0, 70.0, "06 · Error Mitigation & Real Chip Noise", 192, 130, size=68))
+        out.append(hud_event(35.0, 70.0, "06 · Error Mitigation & Measured Counts", 192, 130, size=68))
         out.append(hud_event(35.0, 70.0, "Front: ibm_fez (z = 6.3)  |  Back: ibm_kingston (z = 18.7)",
                              192, 240, size=50, color=C_GOLD))
         for k in range(35, 70):
@@ -542,11 +544,15 @@ def build_act_beats(act: int) -> list[str]:
                              size=54, color=C_CYAN))
         for k in range(70, 85):
             tl = float(k)
-            txt = "5-peak signal:  fez 0.19  |  kingston 0.26  ·  gap to Markov model stays open"
+            t = tl / 105.0
+            mit_s = smoothstep(0.35, 0.75, t)
+            f_v = (1.0 - mit_s) * EXP089_FEZ["base_exact5"] + mit_s * EXP089_FEZ["mit_exact5"]
+            k_v = (1.0 - mit_s) * EXP089_KINGSTON["base_exact5"] + mit_s * EXP089_KINGSTON["mit_exact5"]
+            txt = f"corrected exact-five: fez {f_v:.2f} | kingston {k_v:.2f} · gap to Markov model stays open"
             out.append(hud_event(tl, tl + 1.0, txt, 192, 1730, style="Counter", size=46, color=C_SOFT_WHITE))
         # Clean archival credits at the very end
         out.append(hud_event(85.0, 105.0,
-                             "Hardware: IBM Quantum ibm_fez & ibm_kingston (31 qubits, depth ~943)",
+                             "Hardware: IBM Quantum ibm_fez & ibm_kingston (10 physical qubits, N = 31, depth ~943)",
                              192, 1650, style="Counter", size=44, color=C_SOFT_WHITE))
         out.append(hud_event(85.0, 105.0,
                              "EXP 060–089 · Lean 4 machine-checked finite-field core",
@@ -603,6 +609,8 @@ def build_act_ass(act: int, all_entries: list[tuple[float, float, str]]) -> str:
         local0 = a - start
         local1 = b - start
         wrapped = wrap_caption(text, max_chars=84)
+        if not wrapped:
+            continue
         max_len = max(len(x) for x in wrapped)
         fsize = subtitle_fontsize(max_len, n_lines=len(wrapped))
         # libass treats unescaped braces as override tags; normalize math braces explicitly.
@@ -625,10 +633,7 @@ def main():
     srt36_master = [(t0 + 180.0, t1 + 180.0, txt) for (t0, t1, txt) in srt36]
     all_entries = sorted(srt12 + srt36_master, key=lambda e: e[0])
 
-    # Fix the superscript minus in source SRT files and rewrite master SRT cleanly
-    (BASE_DIR / "overlays_acts3_6_verified_en.srt").write_text(
-        format_srt(srt36), encoding="utf-8"
-    )
+    # Normalisation is output-only: never rewrite the editorial source SRTs.
     master_srt_text = []
     for i, (t0, t1, txt) in enumerate(all_entries, 1):
         # Master SRT: wrap long lines similarly for players

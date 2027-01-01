@@ -26,7 +26,7 @@ ibm_fez · EXP 063: P_{L=2}(q_0=0) = 98.08 % · EXP 067: Δθ 0.07–0.38 %.
 6
 00:05:20,000 --> 00:05:55,000
 04 · Dual-QPU Galois Separation
-EXP 089 Track B (q = 31): fez sep 0.6028 → 0.4865 | kingston sep 0.6080 → 0.6035 (k=0 invariant Gold, k=2 orthogonal Violett).
+EXP 089 Track B (q = 31): fez sep 0.6028 → 0.4865 | kingston sep 0.7103 → 0.6080 (k=0 invariant Gold, k=2 orthogonal Violett).
 
 7
 00:05:55,000 --> 00:06:30,000
@@ -41,17 +41,17 @@ EXP 066 · q ≤ 1009 · m₂ = 1/4 · m₄ = 1/8 · m₆ = 5/64; μ₃-Verzweig
 9
 00:07:05,000 --> 00:07:45,000
 05 · GUE Level Spacing
-EXP 068–071 · P(s < 0.2) = 0.00 · C = 1.491. Abgrenzung: 1-Parameter-Kurve vs. hoher Geschlechtslimes g → ∞.
+EXP 068–071 · kein beobachteter Abstand s < 0,2 · C = 1.491. Abgrenzung: 1-Parameter-Kurve vs. hoher Geschlechtslimes g → ∞.
 
 10
 00:07:45,000 --> 00:08:20,000
 06 · Physical Frontier (N = 31)
-337 CZ · depth 942 / 944 (EXP 088/089). Uniform-Linie 1/32 = 0.03125; markovsche Geisterlinie 0.431 (fez) / 0.525 (kingston); fez baseline 0.169, z = 2.30.
+EXP 089 · 337 CZ · Tiefe 942/944. N=31, 10 physische Layout-Qubits. Fünf-Bin-Uniformwert 5/32 = 0,15625; Rohbalken und korrigierte Summen.
 
 11
 00:08:20,000 --> 00:08:55,000
 06 · XY4 + Pauli Twirling + RO
-Peak-Bins [0, 6, 13, 19, 26] · z = 6.33 / 18.74. XY4 hebt das Signal über 1/32 (0.193 / 0.264), schließt den Spalt zur markovschen Prognose aber nicht (H_089_nm_sim_closer_to_088 = False).
+Peak-Bins [0, 6, 13, 19, 26] · z = 6.33 / 18.74. Korrigierte Fünf-Bin-Masse 0,193/0,264 über 5/32; Abstand zur korrigierten Markov-Prognose bleibt (H_089_nm_sim_closer_to_088 = False).
 
 12
 00:08:55,000 --> 00:09:30,000

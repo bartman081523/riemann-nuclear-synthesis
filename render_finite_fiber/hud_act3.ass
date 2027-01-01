@@ -169,6 +169,6 @@ Dialogue: 3,0:01:16.00,0:01:17.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C
 Dialogue: 3,0:01:17.00,0:01:18.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}04:17 / 09:30
 Dialogue: 3,0:01:18.00,0:01:19.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}04:18 / 09:30
 Dialogue: 3,0:01:19.00,0:01:20.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}04:19 / 09:30
-Dialogue: 2,0:00:00.00,0:00:18.00,Sub,,0,0,0,,{\an2\pos(1920,2030)\fs64}03 · The Master Operator\NW_q = Π_G · D_1 · F_q (EXP 073). First U = D_1 F_q acts unitarily: every mode has\Nσ_i = 1.
-Dialogue: 2,0:00:18.00,0:00:55.00,Sub,,0,0,0,,{\an2\pos(1920,2030)\fs64}03 · The Rank-2 Collapse\Nq = 5 → 7 → 11 → 13. Averaging over all q−1 Galois scalings leaves exactly rank 2:\Nσ = [1, 1, 0, …, 0], rest < 10^-15.
+Dialogue: 2,0:00:00.00,0:00:20.00,Sub,,0,0,0,,{\an2\pos(1920,2030)\fs64}03 · The Master Operator\NW_q = Π_G · D_1 · F_q (EXP 073). First U = D_1 F_q acts unitarily: every mode has\Nσ_i = 1.
+Dialogue: 2,0:00:20.00,0:00:55.00,Sub,,0,0,0,,{\an2\pos(1920,2030)\fs64}03 · The Rank-2 Collapse\Nq = 5 → 7 → 11 → 13. Averaging over all q−1 Galois scalings leaves exactly rank 2:\Nσ = [1, 1, 0, …, 0], rest < 10^-15.
 Dialogue: 2,0:00:55.00,0:01:20.00,Sub,,0,0,0,,{\an2\pos(1920,2030)\fs64}03 · Finite Scope\NW_q W_q† = Π_G holds inside C^q for the tested q. This is a finite-space identity —\Nnot a proof of the global Riemann Hypothesis.

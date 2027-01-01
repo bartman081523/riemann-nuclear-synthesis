@@ -18,8 +18,8 @@ Persistent visual aids across ALL 6 acts (never colliding with graphics or subti
   - Right-gutter calibrated vertical Side Scale (real values/units per act & phase;
     live animated markers on Acts 3 & 4; camera-projected a=[0..52] scale on Act 5)
 
-Act 5 cites the shared Gemini-conversation YouTube video visually and verbally:
-  Harrison Wolf — 'Into the Eye' (youtu.be/oj-dlj8Lj3c)
+The six acts distinguish exact finite algebra, numerical illustrations and measured hardware.
+All spoken cues are generated from the source script; historical manifests are not render inputs.
 
 Outputs:
   unified/the_finite_fiber_unified_lesson_en_1080p30.mp4
@@ -122,6 +122,12 @@ def read_wav_f32(path: Path) -> tuple[int, np.ndarray]:
         chunk = raw[pos + 8:pos + 8 + csz]
         if cid == b"fmt ":
             fmt = struct.unpack("<HHIIHH", chunk[:16])
+            if fmt[0] == 0xFFFE and len(chunk) >= 40:
+                # WAVE_FORMAT_EXTENSIBLE uses PCM/IEEE_FLOAT GUID at offset 24.
+                subtype = struct.unpack_from("<I", chunk, 24)[0]
+                if chunk[28:40] != bytes.fromhex("00001000800000aa00389b71") or subtype not in (1, 3):
+                    raise ValueError(f"Unsupported WAV subtype: {path}")
+                fmt = (subtype, *fmt[1:])
         elif cid == b"data":
             data = chunk
             break
@@ -145,6 +151,8 @@ def read_wav_f32(path: Path) -> tuple[int, np.ndarray]:
     if nch == 1:
         arr = np.repeat(arr, 2)
         nch = 2
+    if sr != SR or nch != 2 or arr.size % nch or not np.isfinite(arr).all():
+        raise ValueError(f'Expected finite stereo {SR} Hz WAV: {path}')
     return sr, arr.reshape(-1, nch).astype(np.float32)
 
 
@@ -282,15 +290,20 @@ def normalize_tts(text: str, out_wav: Path, max_s: float,
             shutil.move(str(tmp_scaled), str(out_wav))
             sr, arr = read_wav_f32(out_wav)
             dur = len(arr) / sr
-            return dur, int(round(100 * ratio))
-        return dur, 100
+            return checked_tts_duration(dur, max_s, out_wav), int(round(100 * ratio))
+        return checked_tts_duration(dur, max_s, out_wav), 100
 
     speed = ESPEAK_SPEED
     dur = synth_tts(text, out_wav, speed)
     while dur > max_s and speed < max_speed:
         speed = min(max_speed, speed + 5)
         dur = synth_tts(text, out_wav, speed)
-    return dur, speed
+    return checked_tts_duration(dur, max_s, out_wav), speed
+
+def checked_tts_duration(duration, budget, path):
+    if not math.isfinite(duration) or duration <= 0 or duration > budget + 0.02:
+        raise ValueError(f'{path}: narration {duration:.3f}s exceeds {budget:.3f}s timing budget; shorten text instead of clipping it')
+    return duration
 
 
 # ---------------------------------------------------------------------------
@@ -340,6 +353,8 @@ def split_caption_chunks(text: str, max_chars: int = SUB_MAX_CHARS,
 
 def make_cues_narr(text: str, start_s: float, dur_s: float,
                    max_chars: int = SUB_MAX_CHARS) -> list[dict]:
+    if not math.isfinite(dur_s) or dur_s <= 0:
+        raise ValueError("Narration duration must be positive and finite")
     chunks = split_caption_chunks(text, max_chars=max_chars)
     if not chunks:
         return []
@@ -351,8 +366,9 @@ def make_cues_narr(text: str, start_s: float, dur_s: float,
     for i, (ch, w) in enumerate(zip(chunks, weights)):
         acc += w
         end = start_s + dur_s if i == len(chunks) - 1 else start_s + dur_s * (acc / total_w)
-        end = max(t + 0.25, end)
-        cues.append({"start": t, "end": end - (0.02 if i < len(chunks) - 1 else 0.0), "text": ch})
+        # Keep every cue inside the actual speech duration, even for brief clips.
+        gap = min(0.02, (end - t) / 4) if i < len(chunks) - 1 else 0.0
+        cues.append({"start": t, "end": end - gap, "text": ch})
         t = end
     return cues
 
@@ -652,7 +668,7 @@ def write_side_scale_events(act_n: int, m_dur: float, b_dur: float,
             alpha = _smootherstep(0.20, 0.72, tf)
             rest = max(0.0, 1.0 - alpha)
             yp = y_top + (1.0 - rest) * (y_bot - y_top)
-            lbl = "<1e-15" if rest < 1e-4 else f"{rest:.2f}"
+            lbl = f"{rest:.1e}" if 0 < rest < 0.01 else f"{rest:.2f}"
             ev += _moving_marker(off + sec, off + sec + 1.0, yp, lbl, C_CYAN)
 
     elif act_n == 4:
@@ -664,12 +680,18 @@ def write_side_scale_events(act_n: int, m_dur: float, b_dur: float,
         ev += _moving_marker(off + 11.0, off + 35.0, y_top + (1 - 0.4272 / 0.50) * (y_bot - y_top),
                              "0.43", C_GOLD)
         ev += _static_scale_block(
-            off + 35.0, off + master_dur, "P(0)", "q=31 QPU",
+            off + 60.0, off + master_dur, "P(0)", "q=31 QPU",
             [(0.0, "1.00", C_GOLD), (0.20, "0.80", None), (0.40, "0.60", None),
              (0.60, "0.40", None), (0.80, "0.20", None), (1.0, "0.00", None)],
         )
+        ev += _static_scale_block(
+            off + 35.0, off + 60.0, "P(0)", "EXP 063",
+            [(0.0, "1.00", C_GOLD), (0.50, "0.50", None), (1.0, "0.00", None)],
+        )
+        ev += _moving_marker(off + 35.0, off + 60.0,
+                             y_top + (1 - 0.9808) * (y_bot - y_top), "0.981", C_GOLD)
         # Live markers for ibm_fez invariant/orthogonal weights
-        for sec in range(35, int(master_dur)):
+        for sec in range(60, int(master_dur)):
             tf = sec / master_dur
             mb = min(1.0, max(0.0, (tf - 0.62) / 0.25))
             ms = mb * mb * (3.0 - 2.0 * mb)
@@ -702,7 +724,7 @@ def write_side_scale_events(act_n: int, m_dur: float, b_dur: float,
         ev += _static_scale_block(
             0.0, off + master_dur, "P(bin)", "32 bins",
             [(0.0, "0.12", C_CYAN), (0.25, "0.09", None), (0.50, "0.06", C_GOLD),
-             (0.74, "1/32*", C_SOFT_WHITE), (1.0, "0.00", None)],
+             (0.74, "1/32", C_SOFT_WHITE), (1.0, "0.00", None)],
         )
         ev += _moving_marker(off, off + master_dur, y_top + (1 - 0.03125 / 0.12) * (y_bot - y_top),
                              "unif", C_SOFT_WHITE)
@@ -834,10 +856,10 @@ MAP_SEGMENTS = {
     "intro": {
         "file": "map_intro.mp4",
         "narr": (
-            "Every prime number leaves a fingerprint inside the zeros of the Riemann zeta function. "
-            "Directly over the integers, our best analytic tools shatter. "
+            "Primes and the zeros of the Riemann zeta function are linked by explicit formulas. "
+            "Ordinary polynomial differentiation does not transfer directly to integers. "
             "So we ask a sharper question: what happens if we shrink the problem to a finite clock face, "
-            "verify every step by machine, and run its symmetry on real quantum chips? "
+            "verify local identities by machine, and test finite symmetry on real quantum chips? "
             "This map links all six parts of that journey."
         ),
     },
@@ -858,7 +880,7 @@ MAP_SEGMENTS = {
     "3to4": {
         "file": "map_3to4.mp4",
         "narr": (
-            "Only two directions survive that collapse, and they now drive a quantum walk "
+            "Two invariant directions survive; a separate finite symmetry experiment explores a quantum walk "
             "across two IBM quantum chips in part four."
         ),
     },
@@ -872,7 +894,7 @@ MAP_SEGMENTS = {
     "5to6": {
         "file": "map_5to6.mp4",
         "narr": (
-            "Finally, spectral statistics meet the thirty-one-qubit quantum hardware from part four: "
+            "Finally, return to the quantum tests at arithmetic size thirty-one: "
             "ibm fez and ibm kingston."
         ),
     },
@@ -880,7 +902,7 @@ MAP_SEGMENTS = {
         "file": "map_outro.mp4",
         "narr": (
             "Zooming all the way out: the finite fiber is machine-verified, "
-            "while the global Riemann hypothesis and the hardware noise gap stay honestly open."
+            "while this project has not proved global Riemann hypothesis or closed the hardware noise gap."
         ),
     },
 }
@@ -898,22 +920,22 @@ ACTS = [
             "Over the integers, discrete differences break the product rule and shatter that control. "
             "To be sure our finite-field bridge had no hidden flaws, we translated it into Lean, "
             "a computer proof assistant where an unproven step is marked sorry. "
-            "Checking an early draft exposed one hundred twenty-two counterexamples hiding behind a gap. "
-            "So we rebuilt the proofs from scratch until the machine verified nearly five thousand theorems with zero gaps left."
+            "An audit rejected incorrect candidate identities, so the model was corrected. "
+            "The current corpus records four thousand eight hundred seventy-six theorems, zero proof placeholders, and two hundred ninety-eight tracked assumptions."
         ),
         "bridge_s": 4.0,
         "bridge_text": "Curling vectors → axis → 3D waves",
-        "bridge_narr": "Now we watch this structure unfold live in phase space.",
+        "bridge_narr": "Now watch the structure unfold in phase space.",
         "bridge_src": "loops/fast_act1_loop_1080p30.mp4",
         "master_file": "unified/master_1080p30_clean/act1_1080p30_clean.mp4",
         "hud_ass": "unified/hud_only/hud_only_act1.ass",
         "master_beats": [
             {"start": 0.5, "text":
-                "Each golden node along this glowing critical line marks a non-trivial zeta zero, "
+                "The golden nodes illustrate zeta zeros on the critical line, "
                 "conjectured to sit at real part one half."},
             {"start": 11.8, "text":
-                "Classic theorems confirm that more than two thirds of these zeros are simple, "
-                "and more than five sixths are distinct."},
+                "Zeta23 establishes asymptotic lower bounds: two thirds simple on-line, "
+                "and five sixths are distinct, in the stated counting conventions."},
             {"start": 22.5, "text":
                 "On the left, over finite-field polynomials, formal differentiation stays smooth: "
                 "the curve and its derivatives descend cleanly."},
@@ -925,10 +947,10 @@ ACTS = [
                 "while the integers escape."},
             {"start": 58.5, "text":
                 "To trust the finite-field foundation, we put it into Lean. "
-                "In our early draft, one hundred twenty-two counterexamples erupted from an unproven placeholder."},
+                "An unsupported identity was removed after exact counterexamples."},
             {"start": 73.0, "text":
-                "Rebuilding the proofs from the ground up cleared every gap: "
-                "nearly five thousand machine-checked theorems, with zero sorry placeholders remaining."},
+                "The corrected corpus contains no unproved placeholders in its library sources: "
+                "tracked hypotheses remain hypotheses; this is not a global proof."},
         ],
     },
     {
@@ -956,7 +978,7 @@ ACTS = [
                 "Now the discrete turns continuous. We sample the unit circle at modular clock points: "
                 "five, seven, eleven, and thirteen."},
             {"start": 10.95, "text":
-                "Each chord is a discrete Fourier mode: as q grows, the polygon hugs the circle more closely."},
+                "Fourier chords sample the circle; more points give finer sampling."},
             {"start": 17.3, "text":
                 "At q equals thirteen, quadratic Gauss phases lift the paths into three-dimensional helices, "
                 "each ending at magnitude one."},
@@ -978,7 +1000,7 @@ ACTS = [
         "manim_file": "Act3Rank2Collapse.mp4",
         "manim_trim_out": 14.15,
         "narr_manim": (
-            "Here is the master operator W q: a Galois symmetry projector followed by a quadratic phase and a finite Fourier transform, "
+            "Here is the master operator W q: a finite Fourier transform, then a quadratic phase, then Galois averaging, "
             "shown here for q equals thirteen. "
             "Before averaging, all thirteen singular values equal one. "
             "Switching on the Galois average over all non-zero scalings collapses eleven fluctuation modes to zero. "
@@ -987,7 +1009,7 @@ ACTS = [
         ),
         "bridge_s": 4.0,
         "bridge_text": "Two surviving modes → quantum walk",
-        "bridge_narr": "From two golden modes, symmetry drives a quantum walk.",
+        "bridge_narr": "Next, symmetry drives a quantum walk.",
         "bridge_src": "loops/fast_act3_loop_4k60.mp4",
         "master_file": "unified/master_1080p30_clean/act3_1080p30_clean.mp4",
         "hud_ass": "unified/hud_only/hud_only_act3.ass",
@@ -1015,16 +1037,16 @@ ACTS = [
         "manim_trim_out": 15.45,
         "narr_manim": (
             "Next we turn symmetry into a quantum walk. "
-            "On a five-by-five grid at depth two, the walker concentrates at forty-two point seven percent "
-            "on the symmetric gold sector, far above twenty-five percent uniform noise. "
-            "On the ibm fez quantum chip, that depth-two peak reaches ninety-eight point one percent. "
-            "Scaling to thirty-one qubits on two chips — ibm fez on the left and ibm kingston on the right — "
+            "On a five-by-five grid, an ideal model predicts forty-two point seven percent at depth two "
+            "on the symmetric sector, above its twenty-five percent reference. "
+            "In a separate depth-two hardware circuit on ibm fez, the zero-sector probability reaches ninety-eight point one percent. "
+            "At arithmetic size thirty-one, on two chips — ibm fez on the left and ibm kingston on the right — "
             "the gold invariant sector stays sharply separated from the violet orthogonal sector, "
             "with a gap of zero point four nine on fez and zero point six one on kingston."
         ),
         "bridge_s": 4.5,
         "bridge_text": "Quantum orbits → random spectra",
-        "bridge_narr": "From the walk, we turn to the statistics of exponential sums.",
+        "bridge_narr": "Next, the statistics of exponential sums.",
         "bridge_src": "loops/fast_act4_loop_4k60.mp4",
         "master_file": "unified/master_1080p30_clean/act4_1080p30_clean.mp4",
         "hud_ass": "unified/hud_only/hud_only_act4.ass",
@@ -1033,13 +1055,13 @@ ACTS = [
                 "Act four starts with a quantum walk on a five-by-five grid; "
                 "the gold pillar marks the symmetric zero sector."},
             {"start": 11.0, "text":
-                "At step depth two, resonance peaks at forty-two point seven percent, "
-                "well above twenty-five percent uniform noise."},
+                "The ideal depth-two prediction is forty-two point seven percent, "
+                "above its twenty-five percent reference."},
             {"start": 24.0, "text":
-                "On the ibm fez quantum chip, that depth-two peak holds at ninety-eight point one percent "
-                "with phase errors under half a percent."},
+                "In a separate depth-two hardware circuit on ibm fez, the zero-sector probability is ninety-eight point one percent "
+                "and experiment sixty-seven separately reports small phase errors."},
             {"start": 39.5, "text":
-                "Now we scale to thirty-one orbits on two real chips: ibm fez on the left ring, ibm kingston on the right ring."},
+                "Now the arithmetic size is thirty-one, on two real chips: ibm fez on the left ring, ibm kingston on the right ring."},
             {"start": 51.5, "text":
                 "In both rings, the tall gold pillar is the invariant sector, and the shorter violet pillar is the orthogonal sector."},
             {"start": 61.0, "text":
@@ -1059,11 +1081,11 @@ ACTS = [
             "separating every winding path cleanly in space. "
             "Up to primes around one thousand, the moments match Wigner's semicircle, with a special jump when q is one mod three. "
             "Turning to fifty-two unfolded Riemann zeros, nearby spacings repel each other: "
-            "no pair falls below zero point two, and the prime-zero correlation reaches one point four nine."
+            "no sampled spacing falls below zero point two, and the reported prime-zero statistic is one point four nine."
         ),
         "bridge_s": 4.0,
         "bridge_text": "Deligne cylinder → physical frontier",
-        "bridge_narr": "Now down to the physical frontier at thirty-one qubits.",
+        "bridge_narr": "Next: hardware at N equals thirty-one.",
         "bridge_src": "loops/fast_act5_loop_4k60.mp4",
         "master_file": "unified/master_1080p30_clean/act5_1080p30_clean_v2.mp4",
         "hud_ass": "unified/hud_only/hud_only_act5.ass",
@@ -1073,17 +1095,17 @@ ACTS = [
             {"start": 11.5, "text":
                 "At q equals fifty-three, each winding sum unfolds inside; pairing x with minus x keeps every endpoint on the real axis."},
             {"start": 27.0, "text":
-                "Viewed slightly from the side, every path stays inside the bound: the largest slice, at a equals forty-three, reaches zero point nine four."},
+                "Viewed slightly from the side, the endpoints obey the bound: the largest slice, at a equals forty-three, reaches zero point nine four."},
             {"start": 43.2, "text":
                 "Across primes up to one thousand nine, the moments match Wigner's semicircle: one quarter, one eighth, and five sixty-fourths."},
             {"start": 55.0, "text":
                 "The third moment jumps whenever q is one modulo three. Notice the stacked paths beginning to stretch upward along parameter a."},
             {"start": 68.0, "text":
-                "For fifty-two unfolded Riemann zeros, short spacings vanish completely: the chance of a gap below zero point two drops to zero."},
+                "Of the fifty-one spacings between fifty-two unfolded Riemann zeros, none is below zero point two."},
             {"start": 80.0, "text":
                 "Unfolding parameter a along the vertical scale from zero to fifty-two turns the flat disk into an open spiral cylinder."},
             {"start": 94.0, "text":
-                "Every slice breathes separately inside the bound, with the peak gold path at forty-three, while the high-genus limit remains open."},
+                "Each path illustrates partial sums; its endpoint obeys the bound, with the peak gold path at forty-three, while the high-genus limit remains open."},
         ],
     },
     {
@@ -1092,12 +1114,12 @@ ACTS = [
         "manim_file": "Act6NonMarkovianHorizon.mp4",
         "manim_trim_out": 10.35,
         "narr_manim": (
-            "Finally, the thirty-one-qubit hardware test at circuit depth around nine hundred forty. "
+            "Finally, the order-finding test for N equals thirty-one, at circuit depth around nine hundred forty. "
             "We look at two rows of thirty-two frequency bins: ibm fez in front and ibm kingston behind. "
-            "Five golden bars mark the expected signal peaks, while twenty-seven red bars carry hardware noise. "
+            "Five gold bins are the expected peaks; red bins are off-target outcomes. "
             "With error mitigation, the five-peak signal rises from zero point one seven to zero point one nine on fez, "
-            "and from zero point two one to zero point two six on kingston — well above the three percent random-guess line, "
-            "yet still short of the cyan Markovian noise prediction."
+            "and from zero point two one to zero point two six on kingston — above the five-bin uniform baseline of fifteen point six percent, "
+            "yet below the cyan Markovian model prediction."
         ),
         "bridge_s": 4.0,
         "bridge_text": "The open horizon",
@@ -1107,27 +1129,27 @@ ACTS = [
         "hud_ass": "unified/hud_only/hud_only_act6.ass",
         "master_beats": [
             {"start": 0.5, "text":
-                "Our final act runs on two real thirty-one-qubit processors at circuit depth around nine hundred forty: "
+                "The final order-finding test uses N equals thirty-one and ten physical qubits per layout: "
                 "ibm fez in the front row, ibm kingston in the back row."},
             {"start": 14.5, "text":
-                "Each row has thirty-two frequency bins; the dashed white line at roughly three percent marks pure uniform random guessing."},
+                "Uniform guessing gives one thirty-second per bin and five thirty-seconds across the five targets."},
             {"start": 25.5, "text":
-                "Five golden bars are the target signal peaks; the twenty-seven red bars are background noise, "
+                "Five gold bars mark target bins; twenty-seven red bars show off-target results, "
                 "and the cyan curve is the standard Markovian prediction."},
             {"start": 44.0, "text":
-                "Listen closely: the hiss you hear is driven directly by that correlated chip noise — "
+                "The synthetic hiss maps the measured signal and model gap — "
                 "ibm fez in the left ear, ibm kingston in the right ear."},
             {"start": 57.8, "text":
-                "As error mitigation engages, a five-note chord rises out of the hiss, "
-                "mirroring the five golden peaks growing above the noise floor."},
+                "As error mitigation engages, a five-note chord rises out of the hiss; "
+                "its strength maps to the measured five-bin probability."},
             {"start": 67.2, "text":
-                "On ibm fez in front, the five-peak share climbs from zero point one seven to zero point one nine, "
-                "reaching z-score six point three."},
+                "Fez: five-bin mass rises from point one seven to point one nine, "
+                "with a readout-corrected z-score of six point three."},
             {"start": 76.2, "text":
-                "On ibm kingston behind, it climbs from zero point two one to zero point two six, "
-                "reaching z-score eighteen point seven."},
+                "Kingston: from point two one to point two six, "
+                "with a readout-corrected z-score of eighteen point seven."},
             {"start": 85.5, "text":
-                "Both chips beat random noise decisively, yet the hiss never vanishes: "
+                "Both mitigated results exceed the uniform five-bin baseline, yet the hiss remains: "
                 "the gap to the cyan Markovian curve remains open."},
             {"start": 94.0, "text":
                 "And bridging that finite fiber to the global continuum remains the open horizon."},
@@ -1537,13 +1559,35 @@ def audit_no_camera_language():
     print("Narration audit OK: zero 'camera' references.")
 
 
+def review_script() -> str:
+    """A source-derived editorial script, not a measured SRT timeline."""
+    lines = ["# The Finite Fiber — revised narration", "",
+             "English voiceover; times below are offsets within the master act. "
+             "Map and Manim cue lengths are determined by the actual TTS render.",
+             "Historical SRT/manifest files must be regenerated with the revised source.", "",
+             "Evidence key: exact finite identity / illustrative or numerical finite model / "
+             "measured hardware shots / open global question.", ""]
+    for act in ACTS:
+        n = act["n"]
+        key = "intro" if n == 1 else f"{n-1}to{n}"
+        lines += [f"## {act['title']}", "", f"**Map:** {MAP_SEGMENTS[key]['narr']}", "",
+                  f"**Explanation:** {act['narr_manim']}", "",
+                  f"**Bridge ({act['bridge_s']} s):** {act['bridge_narr']}", "",
+                  "**Master sequence**", ""]
+        lines.extend(f"- {b['start']:.2f} s — {b['text']}" for b in act["master_beats"])
+        lines.append("")
+    lines += ["## Outro", "", MAP_SEGMENTS["outro"]["narr"], ""]
+    return "\n".join(lines)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--nvenc", action="store_true")
     ap.add_argument("--crf", type=int, default=22)
     ap.add_argument("--preset", default="medium")
-    ap.add_argument("--only-act", type=int, default=None)
+    ap.add_argument("--only-act", type=int, choices=range(1, 7), default=None)
+    ap.add_argument("--script-review", type=Path, help="Export authoritative revised narration and timing slots as Markdown; no media or TTS needed")
     ap.add_argument("--skip-final-concat", action="store_true")
     ap.add_argument("--dry-run", action="store_true", help="Synthesize TTS & audit timings/gaps only")
     ap.add_argument("--tts-backend", choices=("gemini", "espeak"), default="espeak")
@@ -1554,6 +1598,9 @@ def main():
     print(f"TTS backend: {TTS_BACKEND}" + (f" ({GEMINI_TTS_MODEL}, voice={GEMINI_TTS_VOICE})" if TTS_BACKEND == "gemini" else ""))
 
     audit_no_camera_language()
+    if args.script_review:
+        args.script_review.write_text(review_script(), encoding="utf-8")
+        return
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     SEG_DIR.mkdir(parents=True, exist_ok=True)
     tts_dir = SEG_DIR / "tts"

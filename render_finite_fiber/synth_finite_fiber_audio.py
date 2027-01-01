@@ -19,6 +19,7 @@ import json
 import math
 import os
 import struct
+from pathlib import Path
 import numpy as np
 
 SR = 48000
@@ -37,16 +38,16 @@ EXP089_DEFAULTS = {
     "fez": {
         "galois_inv_base": 0.82400, "galois_ortho_base": 0.22125,
         "galois_inv_mit": 0.78400,  "galois_ortho_mit": 0.29750,
-        "markov_exact5": 0.43079,
-        "base_exact5": 0.16946,
-        "mit_exact5": 0.19262,
+        "markov_exact5": 0.4195,
+        "base_exact5": 0.17075,
+        "mit_exact5": 0.19200,
     },
     "kingston": {
         "galois_inv_base": 0.86975, "galois_ortho_base": 0.15950,
         "galois_inv_mit": 0.85075,  "galois_ortho_mit": 0.24275,
-        "markov_exact5": 0.52477,
-        "base_exact5": 0.20976,
-        "mit_exact5": 0.26383,
+        "markov_exact5": 0.50225,
+        "base_exact5": 0.20850,
+        "mit_exact5": 0.25975,
     },
 }
 
@@ -55,72 +56,29 @@ EXP089_DEFAULTS = {
 # 1. DATA LOADER & MATHEMATICS
 # ============================================================================
 
+try:
+    from .exp089_counts import decode_counts, load_archived_counts, MARKOV_RAW
+except ImportError:  # standalone script entry point
+    from exp089_counts import decode_counts, load_archived_counts, MARKOV_RAW
+
+
 def _counts_to_exact5(counts_dict: dict) -> float:
-    total, hit = 0.0, 0.0
-    for k, v in counts_dict.items():
-        if isinstance(k, str):
-            kc = k.strip().split()[-1]
-            idx = int(kc, 2) if set(kc) <= {"0", "1"} else int(kc)
-        else:
-            idx = int(k)
-        if 0 <= idx < 32:
-            total += float(v)
-            if idx in QPE31_PEAK_BINS:
-                hit += float(v)
-    return hit / total if total > 0 else 0.0
+    counts = decode_counts(counts_dict, 5)
+    return sum(counts[i] for i in QPE31_PEAK_BINS) / sum(counts)
 
 
 def load_qpu_audio_data(json_path: str | None, backend_key: str) -> dict:
+    """Use the same canonical raw counts as the visual pipeline."""
+    raw = load_archived_counts(backend_key, json_path)
     d = dict(EXP089_DEFAULTS[backend_key])
-    if not json_path or not os.path.isfile(json_path):
-        return d
-    try:
-        with open(json_path, "r", encoding="utf-8") as f:
-            raw = json.load(f)
-        for src_key, dst_key in [
-            ("baseline_arm0_counts", "base_exact5"),
-            ("mitigated_arm0_counts", "mit_exact5"),
-            ("arm0_baseline", "base_exact5"),
-            ("arm0_mitigated", "mit_exact5"),
-        ]:
-            if src_key in raw and isinstance(raw[src_key], dict):
-                d[dst_key] = _counts_to_exact5(raw[src_key])
-        if "baseline" in raw and isinstance(raw["baseline"], dict):
-            b_arm = raw["baseline"].get("arm0", raw["baseline"])
-            if isinstance(b_arm, dict) and "counts" in b_arm:
-                d["base_exact5"] = _counts_to_exact5(b_arm["counts"])
-        if "mitigated" in raw and isinstance(raw["mitigated"], dict):
-            m_arm = raw["mitigated"].get("arm0", raw["mitigated"])
-            if isinstance(m_arm, dict) and "counts" in m_arm:
-                d["mit_exact5"] = _counts_to_exact5(m_arm["counts"])
-        for k in ("galois_inv_base", "galois_ortho_base", "galois_inv_mit", "galois_ortho_mit"):
-            if k in raw:
-                d[k] = float(raw[k])
-
-        # EXP-089 real schema: raw_counts_baseline / raw_counts_xy4_twirl
-        rb = raw.get("raw_counts_baseline")
-        rm = raw.get("raw_counts_xy4_twirl")
-        if isinstance(rb, dict) and isinstance(rb.get("arm0_n31_qpe_opt"), dict):
-            d["base_exact5"] = _counts_to_exact5(rb["arm0_n31_qpe_opt"])
-        if isinstance(rm, dict) and isinstance(rm.get("arm0_n31_qpe_opt"), dict):
-            d["mit_exact5"] = _counts_to_exact5(rm["arm0_n31_qpe_opt"])
-
-        def _p0_arm(block, arm):
-            counts = block.get(arm) if isinstance(block, dict) else None
-            if not isinstance(counts, dict):
-                return None
-            total = sum(float(v) for v in counts.values())
-            return float(counts.get("0", 0)) / total if total > 0 else None
-
-        for block, suffix in ((rb, "base"), (rm, "mit")):
-            inv = _p0_arm(block, "arm2_q31_galois_inv")
-            ort = _p0_arm(block, "arm3_q31_galois_ortho_k2")
-            if inv is not None:
-                d[f"galois_inv_{suffix}"] = inv
-            if ort is not None:
-                d[f"galois_ortho_{suffix}"] = ort
-    except Exception as exc:
-        print(f"[Warning] Audio loader fallback for {json_path} ({exc})")
+    for suffix in ("base", "mit"):
+        d[f"{suffix}_exact5"] = raw[f"raw_{suffix}_exact5"]
+        for label in ("inv", "ortho"):
+            d[f"galois_{label}_{suffix}"] = raw[f"galois_{label}_{suffix}"]
+    d.update({"source": raw["source"], "input_sha256": raw["input_sha256"],
+              "markov_exact5": MARKOV_RAW[backend_key]})
+    print(f"EXP-089 {backend_key}: raw measured count probabilities from {raw['source']}; "
+          "noise carrier synthesized, Markov benchmark from ledger")
     return d
 
 
@@ -219,6 +177,7 @@ def write_wav_float32(path: str, stereo: np.ndarray):
     peak = np.max(np.abs(stereo)) + 1e-12
     stereo = (stereo / peak) * 0.89125  # safety scale before loudnorm
     data = stereo.astype(np.float32).tobytes()
+    raw_path = None
     try:
         with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
             raw_path = tf.name
@@ -236,8 +195,8 @@ def write_wav_float32(path: str, stereo: np.ndarray):
             "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
             "-ar", str(SR), "-ac", "2", "-c:a", "pcm_f32le", path,
         ], check=True)
-        os.remove(raw_path)
-    except Exception:
+    except (OSError, subprocess.CalledProcessError) as exc:
+        print(f"Warning: loudnorm unavailable ({exc}); writing peak-limited audio, not LUFS-normalized.")
         with open(path, "wb") as f:
             f.write(b"RIFF")
             f.write(struct.pack("<I", 36 + len(data)))
@@ -246,6 +205,9 @@ def write_wav_float32(path: str, stereo: np.ndarray):
             f.write(b"data")
             f.write(struct.pack("<I", len(data)))
             f.write(data)
+    finally:
+        if raw_path and os.path.exists(raw_path):
+            os.remove(raw_path)
 
 
 # ============================================================================
@@ -628,7 +590,7 @@ def synth_act6(duration_s: float, fez: dict, kingston: dict) -> np.ndarray:
     peak_freqs = [110.0 * (2.0 ** (b / 16.0)) for b in QPE31_PEAK_BINS]
 
     for seed, pan_pos, data in [(8901, -0.65, fez), (8902, 0.65, kingston)]:
-        # Correlated non-Markovian noise (drops under XY4 but never vanishes completely!)
+        # Synthetic correlated-noise illustration, modulated by measured masses (not recorded chip audio)
         nm_noise = correlated_nonmarkovian_noise(n_samples, seed=seed, alpha_mem=0.968)
         # Honest remaining gap to the Markovian prediction sets the residual noise floor
         gap_ratio = max(0.25, 1.0 - (data["mit_exact5"] / max(1e-6, data["markov_exact5"])))
@@ -681,8 +643,9 @@ if __name__ == "__main__":
     tag = "full" if args.full else ("2160p60" if args.uhd else "1080p30")
     out_wav = args.out or f"finite_fiber_act{args.act}_{tag}.wav"
 
-    fez_data = load_qpu_audio_data(args.json_fez, "fez")
-    king_data = load_qpu_audio_data(args.json_kingston, "kingston")
+    if args.act in (4, 6):
+        fez_data = load_qpu_audio_data(args.json_fez, "fez")
+        king_data = load_qpu_audio_data(args.json_kingston, "kingston")
 
     print(f"Synthesising Act {args.act} ({dur:.1f}s @ {SR} Hz stereo) -> {out_wav}")
     if args.act == 1:

@@ -27,6 +27,9 @@ import argparse
 import json
 import math
 import os
+from pathlib import Path
+import hashlib
+from functools import lru_cache
 import subprocess
 import numpy as np
 import moderngl
@@ -56,20 +59,15 @@ EXP089_DEFAULTS = {
 }
 
 
+try:
+    from .exp089_counts import decode_counts, load_archived_counts, MARKOV_RAW, MARKOV_RO
+except ImportError:  # standalone script entry point
+    from exp089_counts import decode_counts, load_archived_counts, MARKOV_RAW, MARKOV_RO
+
+
 def _counts_to_32bins(counts_dict: dict) -> np.ndarray:
-    """Convert Qiskit counts (bit strings or integer keys) to a normalised 32-bin array."""
-    arr = np.zeros(32, dtype=np.float64)
-    total = 0.0
-    for k, v in counts_dict.items():
-        if isinstance(k, str):
-            k_clean = k.strip().split()[-1]
-            idx = int(k_clean, 2) if set(k_clean) <= {"0", "1"} else int(k_clean)
-        else:
-            idx = int(k)
-        if 0 <= idx < 32:
-            arr[idx] += float(v)
-            total += float(v)
-    return arr / total if total > 0 else arr
+    counts = np.asarray(decode_counts(counts_dict, 5), dtype=np.float64)
+    return counts / counts.sum()
 
 
 def _synthetic_32bins_from_exact5(exact5_mass: float, seed: int) -> np.ndarray:
@@ -91,79 +89,21 @@ def _synthetic_32bins_from_exact5(exact5_mass: float, seed: int) -> np.ndarray:
 
 
 def load_qpu_backend_data(json_path: str | None, backend_key: str) -> dict:
-    """Load real EXP-089 raw data if present; otherwise fall back to documented ledger values."""
+    """Real raw bins and separately labelled illustrative model bins."""
     d = dict(EXP089_DEFAULTS[backend_key])
+    raw = load_archived_counts(backend_key, json_path)
+    for suffix in ("base", "mit"):
+        counts = np.asarray(raw[f"counts_{suffix}"], dtype=np.float64)
+        d[f"bins_{suffix}"] = counts / counts.sum()
+        d[f"raw_{suffix}_exact5"] = raw[f"raw_{suffix}_exact5"]
+        for label in ("inv", "ortho"):
+            d[f"galois_{label}_{suffix}"] = raw[f"galois_{label}_{suffix}"]
+    d.update({"source": raw["source"], "input_sha256": raw["input_sha256"],
+              "markov_exact5": MARKOV_RAW[backend_key],
+              "markov_ro_exact5": MARKOV_RO[backend_key],
+              "markov_source": "illustrative per-bin distribution constrained to raw model exact-five mass"})
     seed_base = 101 if backend_key == "fez" else 202
-    d["bins_base"] = _synthetic_32bins_from_exact5(d["base_exact5"], seed_base)
-    d["bins_mit"] = _synthetic_32bins_from_exact5(d["mit_exact5"], seed_base + 1)
     d["bins_markov"] = _synthetic_32bins_from_exact5(d["markov_exact5"], seed_base + 2)
-    d["source"] = "embedded EXP-089 ledger"
-
-    if not json_path or not os.path.isfile(json_path):
-        return d
-
-    try:
-        with open(json_path, "r", encoding="utf-8") as f:
-            raw = json.load(f)
-
-        for src_key, dst_key in [
-            ("baseline_arm0_counts", "bins_base"),
-            ("mitigated_arm0_counts", "bins_mit"),
-            ("arm0_baseline", "bins_base"),
-            ("arm0_mitigated", "bins_mit"),
-        ]:
-            if src_key in raw and isinstance(raw[src_key], dict):
-                d[dst_key] = _counts_to_32bins(raw[src_key])
-                d["source"] = os.path.basename(json_path)
-
-        if "baseline" in raw and isinstance(raw["baseline"], dict):
-            b_arm = raw["baseline"].get("arm0", raw["baseline"])
-            if isinstance(b_arm, dict) and "counts" in b_arm:
-                d["bins_base"] = _counts_to_32bins(b_arm["counts"])
-                d["source"] = os.path.basename(json_path)
-        if "mitigated" in raw and isinstance(raw["mitigated"], dict):
-            m_arm = raw["mitigated"].get("arm0", raw["mitigated"])
-            if isinstance(m_arm, dict) and "counts" in m_arm:
-                d["bins_mit"] = _counts_to_32bins(m_arm["counts"])
-                d["source"] = os.path.basename(json_path)
-
-        for k in ("galois_inv_base", "galois_ortho_base", "galois_inv_mit", "galois_ortho_mit"):
-            if k in raw:
-                d[k] = float(raw[k])
-
-        # EXP-089 raw schema: raw_counts_baseline / raw_counts_xy4_twirl
-        rb = raw.get("raw_counts_baseline")
-        rm = raw.get("raw_counts_xy4_twirl")
-        if isinstance(rb, dict) and isinstance(rb.get("arm0_n31_qpe_opt"), dict):
-            d["bins_base"] = _counts_to_32bins(rb["arm0_n31_qpe_opt"])
-            d["source"] = os.path.basename(json_path)
-        if isinstance(rm, dict) and isinstance(rm.get("arm0_n31_qpe_opt"), dict):
-            d["bins_mit"] = _counts_to_32bins(rm["arm0_n31_qpe_opt"])
-            d["source"] = os.path.basename(json_path)
-
-        # Exact-5 masses from raw counts (4000 shots per arm)
-        if isinstance(rb, dict) and isinstance(rb.get("arm0_n31_qpe_opt"), dict):
-            d["raw_base_exact5"] = float(sum(d["bins_base"][b] for b in QPE31_PEAK_BINS))
-        if isinstance(rm, dict) and isinstance(rm.get("arm0_n31_qpe_opt"), dict):
-            d["raw_mit_exact5"] = float(sum(d["bins_mit"][b] for b in QPE31_PEAK_BINS))
-
-        def _p0_arm(block, arm):
-            counts = block.get(arm) if isinstance(block, dict) else None
-            if not isinstance(counts, dict):
-                return None
-            total = sum(float(v) for v in counts.values())
-            return float(counts.get("0", 0)) / total if total > 0 else None
-
-        for block, suffix in ((rb, "base"), (rm, "mit")):
-            inv = _p0_arm(block, "arm2_q31_galois_inv")
-            ort = _p0_arm(block, "arm3_q31_galois_ortho_k2")
-            if inv is not None:
-                d[f"galois_inv_{suffix}"] = inv
-            if ort is not None:
-                d[f"galois_ortho_{suffix}"] = ort
-    except Exception as exc:
-        print(f"[Warning] Could not fully parse {json_path} ({exc}) -> fallback active.")
-
     return d
 
 
@@ -612,28 +552,52 @@ def build_act2_geometry(t: float) -> np.ndarray:
     return np.vstack(chunks).astype(np.float32) if chunks else np.zeros((0, 11), dtype=np.float32)
 
 
+@lru_cache(maxsize=8)
+def _act3_modes(q: int):
+    """Fixed projector-adapted left basis avoids arbitrary SVD swaps/phases.
+
+    For prime q, P projects onto delta_0 and the uniform nonzero orbit.
+    M(alpha) = ((1-alpha)I+alpha P) U, U unitary, so its singular
+    values are 1,1 and 1-alpha. Helmert contrasts span the complement.
+    """
+    if q < 2:
+        raise ValueError("q >= 2 required")
+    basis = np.zeros((q, q), dtype=np.float64)
+    basis[0, 0] = 1.0
+    basis[1:, 1] = 1.0 / math.sqrt(q - 1)
+    for k in range(2, q):
+        basis[1:k, k] = 1.0 / math.sqrt(k * (k - 1))
+        basis[k, k] = -(k - 1) / math.sqrt(k * (k - 1))
+    basis.setflags(write=False)
+    return basis
+
+
+@lru_cache(maxsize=8)
+def _act3_curves(q: int):
+    theta = np.linspace(0.0, 2.0 * np.pi, 240, dtype=np.float64)
+    modes = np.exp(1j * np.outer(theta, np.arange(1, q + 1))) @ _act3_modes(q)
+    theta.setflags(write=False)
+    modes.setflags(write=False)
+    return theta, modes
+
+
 def build_act3_geometry(q: int, alpha: float) -> np.ndarray:
     """
     Act 3: Master operator W_q = Pi_G * D_1 * F_q and rank-2 collapse.
     Helices use n_curve = 256 points via Catmull-Rom interpolation (Turn-11 spec).
     HDR budget: core invariants (modes 0, 1) 2.4-3.8, fluctuations 0.3-0.8.
     """
-    U, W_q = build_weil_operators(q)
-    M_t = (1.0 - alpha) * U + alpha * W_q
-    u_mat, s_vals, _ = np.linalg.svd(M_t)
-
+    if not 0 <= alpha <= 1:
+        raise ValueError("alpha must be in [0,1]")
+    th_ctrl, curves = _act3_curves(q)
     n_curve = 512
-    n_ctrl = 240
-    th_ctrl = np.linspace(0.0, 2.0 * np.pi, n_ctrl, dtype=np.float64)
-    exp_mat = np.exp(1j * np.outer(th_ctrl, np.arange(1, q + 1, dtype=np.float64)))
 
     segments = []
     for mode_idx in range(q):
-        sigma = float(s_vals[mode_idx])
+        sigma = 1.0 if mode_idx < 2 else 1.0 - alpha
         if sigma < 1e-4:
             continue
-        vec = u_mat[:, mode_idx]
-        val_ctrl = exp_mat @ vec
+        val_ctrl = curves[:, mode_idx]
         ang_off = 2.0 * np.pi * mode_idx / q
         ca, sa = math.cos(ang_off), math.sin(ang_off)
         r_sc = 0.95 * sigma
@@ -659,14 +623,14 @@ def build_act3_geometry(q: int, alpha: float) -> np.ndarray:
 def build_act4_geometry(t: float, fez: dict, kingston: dict) -> np.ndarray:
     """
     Act 4:
-      t in [0.0, 0.45): q=5 QuQuint walk (peak at L=2 -> 42.72% vs 25% noise)
-      t in [0.45, 1.0]: q=31 dual-QPU Galois separation (ibm_fez left, ibm_kingston right)
+      q=5 until the 0.55–0.67 fade: QuQuint walk (peak at L=2 -> 42.72% vs 25% noise)
+      q=31 from the 0.59–0.71 fade: dual-QPU Galois separation (ibm_fez left, ibm_kingston right)
     Includes a subtle reference plane at y = -0.8 (HDR energy 0.055).
     """
     segments = []
 
-    w_q5 = max(0.0, 1.0 - max(0.0, (t - 0.38) / 0.12))
-    w_q31 = min(1.0, max(0.0, (t - 0.42) / 0.12))
+    w_q5 = max(0.0, 1.0 - max(0.0, (t - 0.55) / 0.12))
+    w_q31 = min(1.0, max(0.0, (t - 0.59) / 0.12))
 
     if w_q5 > 0.01 or w_q31 > 0.01:
         ref_col = (0.30, 0.45, 0.65)
@@ -720,6 +684,18 @@ def build_act4_geometry(t: float, fez: dict, kingston: dict) -> np.ndarray:
     return np.vstack(segments) if segments else np.zeros((0, 11), dtype=np.float32)
 
 
+@lru_cache(maxsize=8)
+def _act5_partial_sums(q: int):
+    x = np.arange(q, dtype=np.int64)
+    a = np.arange(q, dtype=np.int64)
+    phases = ((x ** 3)[None, :] + a[:, None] * x[None, :]) % q
+    steps = np.exp(2j * np.pi * phases / q)
+    path = np.concatenate([np.zeros((q, 1), dtype=np.complex128), np.cumsum(steps, axis=1)], axis=1)
+    path /= 2.0 * math.sqrt(q)
+    path.setflags(write=False)
+    return path
+
+
 def build_act5_geometry(q: int, progress: float, t: float = 0.0) -> np.ndarray:
     """
     Act 5: Artin-Schreier sums S(x^3 + a*x) inside the Deligne cylinder |S| <= 2*sqrt(q) (q = 53).
@@ -730,10 +706,7 @@ def build_act5_geometry(q: int, progress: float, t: float = 0.0) -> np.ndarray:
     Deligne rings/cage = theory layer, Artin-Schreier paths = fluctuations, a=43 peak + real-axis
     endpoint spine = core invariants.
     """
-    x = np.arange(q, dtype=np.int64)
     a_arr = np.arange(q, dtype=np.int64)
-    bound = 2.0 * math.sqrt(q)
-    scale = 1.0 / bound
     max_step = max(1, int(progress * q))
 
     # Smooth vertical stretch: 0.55 during frontal intro -> 3.10 full cylinder by t = 0.90
@@ -772,9 +745,7 @@ def build_act5_geometry(q: int, progress: float, t: float = 0.0) -> np.ndarray:
             segments.append(_pack_segs([[-tw, 0.0, zt]], [[tw, 0.0, zt]],
                                        (0.78, 0.88, 0.98), 0.50 * stretch, 0.004))
 
-    phases = ((x ** 3)[None, :] + a_arr[:, None] * x[None, :]) % q
-    steps = np.exp(2j * np.pi * phases / q)
-    path = np.concatenate([np.zeros((q, 1), dtype=np.complex128), np.cumsum(steps, axis=1)], axis=1) * scale
+    path = _act5_partial_sums(q)
 
     u_arr = a_arr / max(1, q - 1)
     cols = np.column_stack([
@@ -1326,6 +1297,12 @@ def _dump_png(raw_f16: bytes, width: int, height: int, path: str):
     Image.fromarray(arr8, mode="RGB").save(path)
 
 
+def _rgbf16_to_rgb48(raw: bytes) -> bytes:
+    """Convert tonemapped 0..1 RGB to portable packed unsigned 16-bit RGB."""
+    arr = np.frombuffer(raw, dtype=np.float16).astype(np.float32)
+    return np.rint(np.clip(np.nan_to_num(arr, nan=0., posinf=1., neginf=0.), 0., 1.) * 65535).astype("<u2").tobytes()
+
+
 def render_video(
     act: int,
     width: int,
@@ -1341,6 +1318,12 @@ def render_video(
     dump_path: str | None = None,
     ass_path: str | None = None,
 ):
+    if width <= 0 or height <= 0 or width % 2 or height % 2 or fps <= 0 or not math.isfinite(duration_s) or duration_s <= 0:
+        raise ValueError("positive even dimensions, fps and duration required")
+    if round(fps * duration_s) < 1:
+        raise ValueError("duration must include at least one frame")
+    if dump_frame is not None and not 0 <= dump_frame <= 1:
+        raise ValueError("dump frame must be in [0,1]")
     fez_data = load_qpu_backend_data(json_fez, "fez")
     king_data = load_qpu_backend_data(json_kingston, "kingston")
     if act in (4, 6):
@@ -1382,34 +1365,48 @@ def render_video(
         # libass overlays are composited after ACES tonemapping on the raw HDR frames.
         vf_args = ["-vf", f"subtitles={ass_path}"]
 
+    target = Path(out_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    temporary = target.with_name(target.stem + ".partial" + target.suffix)
     proc = subprocess.Popen([
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-        "-f", "rawvideo", "-pix_fmt", "rgbf16le",
+        "-f", "rawvideo", "-pix_fmt", "rgb48le",
         "-s", f"{width}x{height}", "-r", str(fps), "-i", "pipe:0",
         *vf_args,
         *vcodec,
         "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
-        "-movflags", "+faststart", out_path,
+        "-movflags", "+faststart", str(temporary),
     ], stdin=subprocess.PIPE)
 
     print(f"Rendering Act {act} ({width}x{height} @ {fps} fps, {total_frames} frames, "
           f"{duration_s:.1f} s) -> {out_path}")
 
-    for frame in range(total_frames):
-        t = frame / max(1, total_frames - 1)
-        _render_one_frame(ctx, pipeline, prog_fil, quad_vbo, act, t, width, height, duration_s,
-                          fez_data, king_data)
-        raw = pipeline.read_rgb_f16()
-        proc.stdin.write(raw)
-
-        if (frame + 1) % (fps * 5) == 0 or frame == total_frames - 1:
-            print(f"  Frame {frame + 1}/{total_frames} ({100.0 * (frame + 1) / total_frames:.1f}%)", flush=True)
-
-    proc.stdin.close()
-    rc = proc.wait()
-    ctx.release()
-    if rc != 0:
-        raise RuntimeError(f"ffmpeg exited with code {rc} for {out_path}")
+    try:
+        for frame in range(total_frames):
+            t = frame / max(1, total_frames - 1)
+            _render_one_frame(ctx, pipeline, prog_fil, quad_vbo, act, t, width, height, duration_s,
+                              fez_data, king_data)
+            proc.stdin.write(_rgbf16_to_rgb48(pipeline.read_rgb_f16()))
+            if (frame + 1) % (fps * 5) == 0 or frame == total_frames - 1:
+                print(f"  Frame {frame + 1}/{total_frames} ({100.0 * (frame + 1) / total_frames:.1f}%)", flush=True)
+        proc.stdin.close()
+        if proc.wait() != 0:
+            raise RuntimeError(f"ffmpeg exited with code {proc.returncode} for {out_path}")
+        temporary.replace(target)
+        manifest = {"act": act, "width": width, "height": height, "fps": fps,
+                    "frames": total_frames, "duration": total_frames / fps,
+                    "encoder": "hevc_nvenc" if use_nvenc else "libx265",
+                    "sources": {name: {k: data[k] for k in ("source", "markov_source", "input_sha256") if k in data}
+                                for name, data in (("fez", fez_data), ("kingston", king_data))}}
+        target.with_suffix(target.suffix + ".json").write_text(json.dumps(manifest, indent=2) + "\n")
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+            proc.wait()
+        if proc.stdin and not proc.stdin.closed:
+            proc.stdin.close()
+        ctx.release()
+        temporary.unlink(missing_ok=True)
     print(f"Done: {out_path}")
 
 
@@ -1468,6 +1465,7 @@ if __name__ == "__main__":
     p.add_argument("--json-kingston", type=str, default=None, help="Path to EXP-089 ibm_kingston raw JSON")
     p.add_argument("--qp", type=int, default=20, help="HEVC quantization parameter (constqp / crf)")
     p.add_argument("--out", type=str, default=None, help="Explicit output path")
+    p.add_argument("--size", help="Override dimensions WxH (e.g. 640x360 for QA)")
     p.add_argument("--fps", type=int, default=None, help="Override frame rate")
     p.add_argument("--duration", type=float, default=None, help="Override duration in seconds")
     p.add_argument("--dump-frame", type=float, default=None, help="Dump a single frame at t_fraction (0..1) as PNG")
@@ -1476,6 +1474,11 @@ if __name__ == "__main__":
     args = p.parse_args()
 
     w, h, fps, dur = (3840, 2160, 60, 12.0) if args.uhd else (1920, 1080, 30, 8.0)
+    if args.size:
+        try:
+            w, h = map(int, args.size.lower().split("x"))
+        except ValueError:
+            p.error("--size must be WIDTHxHEIGHT")
     if args.full:
         dur = ACT_FULL_DURATIONS[args.act]
     if args.fps is not None:

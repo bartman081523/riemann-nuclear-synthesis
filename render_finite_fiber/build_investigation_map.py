@@ -41,26 +41,9 @@ SOFT_WHITE = (242, 246, 251)
 MUTED = (138, 162, 184)
 GRID = (20, 34, 48)
 
-# 6-node connected layout in normalized map coordinates (centered around 0,0)
-# Designed as a graceful serpentine / fiber-arc spanning [-690, +690] x [-190, +190]
+# Six-node serpentine layout. Links denote investigation themes, not proof implications.
 NODES = [
-    {"n": 1, "code": "01", "title": "Multiplicity\nBarrier", "tag": "F_q[T] vs Z · Lean 4",
-     "pos": (-640.0, -110.0), "kind": "THEORY"},
-    {"n": 2, "code": "02", "title": "Adelic\nBridge", "tag": "AddCircle 1 · Gauss helices",
-     "pos": (-220.0, 130.0), "kind": "GEOMETRY"},
-    {"n": 3, "code": "03", "title": "Rank-2\nCollapse", "tag": "W_q = Π_G D_1 F_q",
-     "pos": (190.0, -135.0), "kind": "OPERATOR"},
-    {"n": 4, "code": "04", "title": "Walk &\nGalois", "tag": "q=5, 31 · IBM QPUs",
-     "pos": (610.0, 105.0), "kind": "QUANTUM"},
-    {"n": 5, "code": "05", "title": "Deligne ·\nWigner · GUE", "tag": "|S|≤2√q · 52 zeros",
-     "pos": (195.0, 215.0), "kind": "SPECTRUM"},
-    {"n": 6, "code": "06", "title": "Non-Markovian\nHorizon", "tag": "N=31 · 337 CZ · QPE",
-     "pos": (-295.0, -185.0), "kind": "HARDWARE"},
-]
-
-#Wait: make left-to-right flow super intuitive (2 rows of 3, reading clearly!)
-NODES = [
-    {"n": 1, "code": "01", "title": "Multiplicity Barrier", "tag": "F_q[T] vs Z · 0 sorry",
+    {"n": 1, "code": "01", "title": "Multiplicity Barrier", "tag": "F_q[T] vs Z · proof boundaries",
      "pos": (-620.0, -145.0), "kind": "THEORY"},
     {"n": 2, "code": "02", "title": "Adelic Bridge", "tag": "Gauss helices · L² waves",
      "pos": (0.0, -195.0), "kind": "GEOMETRY"},
@@ -75,9 +58,9 @@ NODES = [
 ]
 
 PRIMARY_EDGES = [
-    (1, 2, "smooth derivatives → phase sampling"),
+    (1, 2, "from derivatives to phase sampling"),
     (2, 3, "Gauss phases → operator W_q"),
-    (3, 4, "rank-2 invariant → quantum walk"),
+    (3, 4, "rank-2 invariant & quantum walk"),
     (4, 5, "orbit symmetry → exponential sums"),
     (5, 6, "spectral statistics → N = 31 hardware"),
 ]
@@ -97,15 +80,18 @@ def _font(size: int, bold: bool = False, mono: bool = False) -> ImageFont.FreeTy
             "/usr/share/fonts/TTF/JetBrainsMono-Bold.ttf" if bold else "/usr/share/fonts/TTF/JetBrainsMono-Regular.ttf",
             "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Regular.ttf",
             "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf" if bold else "/usr/share/fonts/TTF/DejaVuSansMono.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
         ]
     cands += [
         "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/TTF/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "/usr/share/fonts/noto/NotoSans-Bold.ttf" if bold else "/usr/share/fonts/noto/NotoSans-Regular.ttf",
     ]
     for p in cands:
         if Path(p).exists():
             return ImageFont.truetype(p, size)
-    return ImageFont.load_default()
+    # Pillow's built-in scalable font is preferable to a tiny bitmap fallback.
+    return ImageFont.load_default(size=size)
 
 
 FONT_TITLE = _font(32, bold=True)
@@ -440,15 +426,15 @@ def main():
     # 2. Transitions 1->2, 2->3, 3->4, 4->5, 5->6 (6.0 s each)
     transitions = [
         (1, 2, "01 → 02 · Smooth Derivatives Become Phase Sampling",
-         "Finite differentiation sets up the Fourier circle & 3D Gauss helices", None),
+         "A separate finite Fourier construction explores phase sampling", None),
         (2, 3, "02 → 03 · Gauss Phases Form the Operator W_q",
          "Combining D_1 · F_q with Galois averaging collapses rank to 2", (1, 3)),
-        (3, 4, "03 → 04 · Two Invariant Directions Drive a Walk",
-         "The rank-2 subspace turns into a q=5 walk and q=31 QPU orbits", None),
+        (3, 4, "03 → 04 · Two Directions and Quantum Walks",
+         "Compare rank-2 structure with q=5 walks and q=31 QPU orbits", None),
         (4, 5, "04 → 05 · Symmetry Opens Into Exponential Sums",
          "Echoes Part 02: a 3rd axis unfolds planar sums into a tall 3D stack", (2, 5)),
         (5, 6, "05 → 06 · Statistics Meet the IBM Quantum Frontier",
-         "Same chips as Part 04 (fez & kingston): N=31, 337 CZ vs Markov", (4, 6)),
+         "Fez and Kingston: N=31, 337 CZ, compared with a Markov model", (4, 6)),
     ]
     dur_tr = 6.0
     for a, b, rel_title, rel_sub, pulse in transitions:

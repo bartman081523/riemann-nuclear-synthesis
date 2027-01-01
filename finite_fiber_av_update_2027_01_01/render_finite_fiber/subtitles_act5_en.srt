@@ -1,0 +1,18 @@
+1
+00:00:00,000 --> 00:00:35,000
+05 · Artin–Schreier
+|S(x³ + ax)| ≤ 2√q (EXP 064, Deligne bound). Pairing x with −x makes the final sum real;
+the endpoint obeys the bound, not each partial sum.
+
+2
+00:00:35,000 --> 00:01:10,000
+05 · Wigner Semicircle
+EXP 066 up to q = 1009: m₂ = 1/4, m₄ = 1/8, m₆ = 5/64, with μ₃ ramification at q ≡ 1 (mod
+3).
+H-WST-1..3 confirmed; H-WST-4 refuted (max D_KS = 0.0517).
+
+3
+00:01:10,000 --> 00:01:50,000
+05 · GUE Level Spacing
+EXP 068–071: No spacing below 0.2 observed; C = 1.491 against the 1-parameter curve.
+The high-genus limit g → ∞ remains the boundary.

@@ -1,7 +1,7 @@
 1
 00:00:00,500 --> 00:00:10,000
-The Finite Fiber — Every zeta zero sits on Re(s) = 1/2.
-Zeta23: more than 2/3 simple, more than 5/6 distinct.
+The Finite Fiber — RH conjectures all nontrivial zeros lie on Re(s) = 1/2.
+Zeta23: asymptotically ≥2/3 simple on-line, ≥5/6 distinct.
 
 2
 00:00:22,000 --> 00:00:54,000
@@ -16,4 +16,4 @@ MasterKernel.lean · 122 counterexamples exposed at c = 2.
 4
 00:01:14,000 --> 00:01:34,500
 Lean-4 Corpus · Zero-sorry Transition:
-340 files · 4,876 theorems · 0 sorry · 0 custom axioms · 298/298 Prop fields.
+340 library files · 4,876 theorems · 0 sorry · 298 tracked assumptions.

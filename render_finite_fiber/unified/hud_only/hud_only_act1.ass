@@ -28,7 +28,7 @@ Dialogue: 1,0:00:22.00,0:00:55.00,HUD,,0,0,0,,{\an7\pos(192,240)\fs48\1c&HF2B82E
 Dialogue: 1,0:00:22.00,0:00:55.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs54\1c&HF5EEE8&}Stepanov 1969 · d^k/dx^k smooth vs. discrete lattice
 Dialogue: 1,0:00:55.00,0:01:35.00,HUD,,0,0,0,,{\an7\pos(192,130)\fs68}01 · Machine-Checked Proof (Lean 4)
 Dialogue: 1,0:00:55.00,0:01:35.00,HUD,,0,0,0,,{\an7\pos(192,240)\fs54\1c&HF2B82E&}Every algebraic step verified down to core logic
-Dialogue: 1,0:00:55.00,0:01:13.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs50\1c&H243DF2&}Early draft: 122 counterexamples hiding behind 'sorry' gaps
+Dialogue: 1,0:00:55.00,0:01:13.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs50\1c&H243DF2&}Early c=2 probe: 122 counterexamples to the draft identity
 Dialogue: 1,0:01:13.00,0:01:35.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&H5CC7FF&}Rebuilt proof: 4,876 theorems · 0 'sorry' gaps · 0 custom axioms
 Dialogue: 3,0:00:00.00,0:00:01.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}00:00 / 09:30
 Dialogue: 3,0:00:01.00,0:00:02.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}00:01 / 09:30

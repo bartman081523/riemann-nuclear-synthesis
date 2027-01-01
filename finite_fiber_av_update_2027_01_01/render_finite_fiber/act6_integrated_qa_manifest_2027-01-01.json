@@ -1,0 +1,21 @@
+{
+  "act": 6,
+  "width": 640,
+  "height": 360,
+  "fps": 3,
+  "frames": 3,
+  "duration": 1.0,
+  "encoder": "libx265",
+  "sources": {
+    "fez": {
+      "source": "pt_qpu_nonmarkovian_089_raw_fez.json",
+      "markov_source": "illustrative per-bin distribution constrained to raw model exact-five mass",
+      "input_sha256": "da3806a7c11ad6246a2c45f76cd628885b4a82457b569bd55d1bc2f84bdda7f4"
+    },
+    "kingston": {
+      "source": "pt_qpu_nonmarkovian_089_raw_kingston.json",
+      "markov_source": "illustrative per-bin distribution constrained to raw model exact-five mass",
+      "input_sha256": "6a53363e47c2792d0176032bad10a2010ae2b1c70bf83c981fed2ab73c1cd4b4"
+    }
+  }
+}

@@ -1,10 +1,10 @@
 1
-00:00:00,000 --> 00:00:18,000
+00:00:00,000 --> 00:00:20,000
 03 · The Master Operator
 W_q = Π_G · D_1 · F_q (EXP 073). First U = D_1 F_q acts unitarily: every mode has σ_i = 1.
 
 2
-00:00:18,000 --> 00:00:55,000
+00:00:20,000 --> 00:00:55,000
 03 · The Rank-2 Collapse
 q = 5 → 7 → 11 → 13. Averaging over all q−1 Galois scalings leaves exactly rank 2:
 σ = [1, 1, 0, …, 0], rest < 10^-15.
@@ -22,7 +22,7 @@ On q = 5, the depth L = ⌊√5⌋ = 2 resonance holds 42.72 % vs. 25 % uniform 
 5
 00:01:55,000 --> 00:02:20,000
 04 · ibm_fez Hardware
-ibm_fez confirms the peak: EXP 063 gives P[L=2](q_0=0) = 98.08 %; EXP 067 sees Δθ between 0.07 and 0.38 %.
+Separate ibm_fez experiment 063 gives P[L=2](q_0=0) = 98.08 %; EXP 067 sees Δθ between 0.07 and 0.38 %.
 
 6
 00:02:20,000 --> 00:02:55,000
@@ -33,7 +33,7 @@ separation drops from 0.60275 → 0.48650 on fez and 0.71025 → 0.60800 on king
 7
 00:02:55,000 --> 00:03:30,000
 05 · Artin–Schreier
-|S(x³ + ax)| ≤ 2√q (EXP 064, Deligne bound). Pairing x with −x returns every path to the real axis inside the Deligne circle.
+|S(x³ + ax)| ≤ 2√q (EXP 064, Deligne bound). Pairing x with −x makes the final sum real; the endpoint obeys the bound, not each partial sum.
 
 8
 00:03:30,000 --> 00:04:05,000
@@ -44,17 +44,17 @@ H-WST-1..3 confirmed; H-WST-4 refuted (max D_KS = 0.0517).
 9
 00:04:05,000 --> 00:04:45,000
 05 · GUE Level Spacing
-EXP 068–071: P(s < 0.2) = 0.00 and C = 1.491 against the 1-parameter curve. The high-genus limit g → ∞ remains the boundary.
+EXP 068–071: No spacing below 0.2 observed; C = 1.491 against the 1-parameter curve. The high-genus limit g → ∞ remains the boundary.
 
 10
 00:04:45,000 --> 00:05:20,000
 06 · Physical Frontier (N = 31)
-EXP 088 / 089 on 337 CZ (depth 942 / 944). Uniform 1/32 = 0.03125; Markovian ghost line 0.431 / 0.525 [RO]; fez baseline 0.169, z = 2.30.
+EXP 089 · 337 CZ · depth 942 / 944. N=31, 10 physical layout qubits. Uniform five-bin mass 5/32 = 0.15625; raw bars and corrected summaries.
 
 11
 00:05:20,000 --> 00:05:55,000
 06 · XY4 + Pauli Twirling + RO
-Peak bins [0, 6, 13, 19, 26] lift to 0.193 / 0.264 (z = 6.33 / 18.74) — above 1/32, yet still far from the Markovian prediction (H_089_nm_sim_closer_to_088 = False).
+Peak bins [0, 6, 13, 19, 26]: corrected mass 0.193 / 0.264 (z = 6.33 / 18.74), above 5/32; still below the corrected Markovian benchmark (H_089_nm_sim_closer_to_088 = False).
 
 12
 00:05:55,000 --> 00:06:30,000

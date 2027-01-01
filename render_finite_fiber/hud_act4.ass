@@ -22,10 +22,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.00,0:01:35.00,HUD,,0,0,0,,{\an7\pos(192,1900)\p1\1c&HF5EEE8&\1a&B3&}m 0 0 l 560 0 l 560 2 l 0 2{\p0}
 Dialogue: 1,0:00:00.00,0:00:35.00,HUD,,0,0,0,,{\an7\pos(192,130)\fs68}04 · Quantum Random Walk
 Dialogue: 1,0:00:00.00,0:00:35.00,HUD,,0,0,0,,{\an7\pos(192,240)\fs52\1c&HF2B82E&}5×5 walk grid · depth L = 2 · peak 42.7% vs. 25% uniform noise
-Dialogue: 1,0:00:00.00,0:00:35.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs54\1c&HF5EEE8&}statevector resonance at depth L = 2
+Dialogue: 1,0:00:00.00,0:00:35.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs54\1c&HF5EEE8&}statevector resonance L = 2 · pillars are schematic
 Dialogue: 1,0:00:35.00,0:01:00.00,HUD,,0,0,0,,{\an7\pos(192,130)\fs68}04 · ibm_fez Hardware
 Dialogue: 1,0:00:35.00,0:01:00.00,HUD,,0,0,0,,{\an7\pos(192,240)\fs52\1c&H5CC7FF&}depth-2 peak: 98.1% · phase error 0.07–0.38%
-Dialogue: 1,0:00:35.00,0:01:00.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}real IBM quantum processor readout (q = 5)
+Dialogue: 1,0:00:35.00,0:01:00.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}IBM depth-2 statistic · animation remains schematic
 Dialogue: 1,0:01:00.00,0:01:35.00,HUD,,0,0,0,,{\an7\pos(192,130)\fs68}04 · Dual-Chip Galois Separation
 Dialogue: 1,0:01:00.00,0:01:35.00,HUD,,0,0,0,,{\an7\pos(192,240)\fs50\1c&HF2B82E&}q = 31 · Left ring: ibm_fez  |  Right ring: ibm_kingston
 Dialogue: 1,0:01:00.00,0:01:35.00,HUD,,0,0,0,,{\an7\pos(192,1834)\p1\1c&H5CC7FF&\1a&00&}m 0 0 l 28 0 l 28 28 l 0 28{\p0}
@@ -165,5 +165,5 @@ Dialogue: 3,0:01:32.00,0:01:33.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C
 Dialogue: 3,0:01:33.00,0:01:34.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}05:53 / 09:30
 Dialogue: 3,0:01:34.00,0:01:35.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}05:54 / 09:30
 Dialogue: 2,0:00:00.00,0:00:35.00,Sub,,0,0,0,,{\an2\pos(1920,2030)\fs72}04 · Quantum Random Walk\NOn q = 5, the depth L = ⌊√5⌋ = 2 resonance holds 42.72 % vs.\N25 % uniform noise (EXP 060, statevector).
-Dialogue: 2,0:00:35.00,0:01:00.00,Sub,,0,0,0,,{\an2\pos(1920,2030)\fs72}04 · ibm_fez Hardware\Nibm_fez confirms the peak: EXP 063 gives P[L=2](q_0=0) = 98.08 %;\NEXP 067 sees Δθ between 0.07 and 0.38 %.
+Dialogue: 2,0:00:35.00,0:01:00.00,Sub,,0,0,0,,{\an2\pos(1920,2030)\fs72}04 · ibm_fez Hardware\NSeparate ibm_fez experiment 063 gives P[L=2](q_0=0) = 98.08 %;\NEXP 067 sees Δθ between 0.07 and 0.38 %.
 Dialogue: 2,0:01:00.00,0:01:35.00,Sub,,0,0,0,,{\an2\pos(1920,2030)\fs64}04 · Dual-QPU Galois Separation\NAt q = 31, the k=0 orbit (gold) is invariant and k=2 (violet) orthogonal:\Nseparation drops from 0.60275 → 0.48650 on fez and 0.71025 → 0.60800 on kingston.

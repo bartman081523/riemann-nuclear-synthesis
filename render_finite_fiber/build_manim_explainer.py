@@ -61,8 +61,8 @@ ACTS = [
             "are simple and more than five sixths are distinct. "
             "Over the finite polynomial ring F q of T, formal derivation is smooth and controllable. "
             "Over the ordinary integers Z, discrete differences shatter that structure: the product rule fails. "
-            "To make the proof machine-checked, 122 counterexamples in the legacy kernel are eliminated, "
-            "turning three hundred forty Lean files and 4,876 theorems into a zero-sorry assembly."
+            "The project uses Lean to check scoped claims and refute false identities. "
+            "The finite-field core is not an unconditional proof of the Riemann hypothesis."
         ),
     },
     {
@@ -106,7 +106,7 @@ ACTS = [
             "From a walk on the group, take q equals five. "
             "The depth L equals floor square root of five, that is two, and the resonance holds nearly forty-three percent "
             "against twenty-five percent uniform noise. "
-            "On the ibm fez quantum processor, the peak survives at ninety-eight point zero eight percent, with angle deviations from zero point zero seven to zero point three eight percent. "
+            "A separate ibm fez experiment reports ninety-eight point zero eight percent, with angle deviations from zero point zero seven to zero point three eight percent. "
             "Scaling to q equals thirty-one on two quantum processors, "
             "the invariant orbit and the orthogonal orbit separate cleanly, and the separation drops to zero point four eight six five on fez "
             "and zero point six hundred eight on kingston."
@@ -125,7 +125,7 @@ ACTS = [
             "visually echoing Harrison Wolf's Into the Eye. "
             "Up to q over one thousand, the moments match the semicircle, with a ramification at q congruent to one mod three. "
             "For the fifty-two unfolded Riemann zeros of experiment zero seventy-one, "
-            "the nearest spacings repel: the probability below zero point two vanishes, "
+            "none of the observed spacings is below zero point two, "
             "and the prime-zero cross-correlation reaches one point four nine one, "
             "with an early spectral form-factor dip of zero point zero one one two."
         ),
@@ -143,7 +143,8 @@ ACTS = [
             "z scores two point three and nine point three. "
             "With XY4 dynamical decoupling, Pauli twirling and readout, they rise to one hundred ninety-three and two hundred sixty-four thousandths, "
             "z scores six point three and eighteen point seven. "
-            "The signal clears uniform noise, yet the gap to the Markovian prediction remains open."
+            "The raw bars show measured counts; the reported exact-five masses are readout corrected. "
+            "The uniform five-bin mass is five over thirty-two. A gap to the Markovian prediction remains."
         ),
     },
 ]
@@ -250,7 +251,8 @@ def split_chunks(text: str, max_len: int = 66):
 
 
 def find_font() -> str:
-    for cand in (FONT, FONT_BOLD, "/usr/share/fonts/noto/NotoSans-Regular.ttf"):
+    for cand in (FONT, FONT_BOLD, "/usr/share/fonts/noto/NotoSans-Regular.ttf",
+                 "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
         if Path(cand).exists():
             return cand
     raise FileNotFoundError("no usable TrueType font found")
@@ -288,7 +290,9 @@ def main():
         want_play = lead_s + adur + tail_s
 
         trim_out = min(act["trim_out"], vdur - 0.02)
-        eff = max(0.5, trim_out - trim_in)
+        if trim_out - trim_in < 0.5:
+            raise ValueError(f"{vpath}: source clip too short after trim")
+        eff = trim_out - trim_in
         ratio = eff / want_play
         speed = max(min_speed, min(1.0, ratio))
         play_dur = eff / speed
@@ -436,15 +440,17 @@ def main():
 
     fc = []
     vprev = "[0:v]"
-    aprev = "[0:a]"
+    # Use sample-aligned audio mixing instead of chaining acrossfade timestamps.
+    from build_fast_loops import _aligned_audio_mix, validate_stream_durations
+    for i, duration in enumerate(durs):
+        fc.append(f"[{i}:a]aresample=48000,apad=whole_dur={duration:.6f},atrim=duration={duration:.6f}[a{i}]")
     offset = 0.0
     for i in range(1, n_seg):
         offset += durs[i - 1] - crossfade
         vout = f"[v{i}]"
-        aout = f"[a{i}]"
         fc.append(f"{vprev}[{i}:v]xfade=transition=fade:duration={crossfade}:offset={offset:.4f}{vout}")
-        fc.append(f"{aprev}[{i}:a]acrossfade=d={crossfade}:c1=tri:c2=tri{aout}")
-        vprev, aprev = vout, aout
+        vprev = vout
+    aprev = _aligned_audio_mix(fc, durs, crossfade)
 
     # First pass with loudnorm on the assembled mix
     total_expected = sum(durs) - crossfade * (n_seg - 1)
@@ -460,6 +466,7 @@ def main():
         "-t", f"{total_expected:.3f}", "-movflags", "+faststart", str(final),
     ])
 
+    validate_stream_durations(final, total_expected, 30)
     # --- Global SRT ---
     srt_path = final.with_suffix(".srt")
     global_entries.sort(key=lambda e: e[0])

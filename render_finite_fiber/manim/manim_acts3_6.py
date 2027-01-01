@@ -25,6 +25,8 @@ import numpy as np
 from manim import *
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from exp089_counts import decode_counts, load_archived_counts, MARKOV_RAW
 from manim_safe import fit_in_safe, fit_width, fit_height, keep_inside, SAFE_W, SAFE_H
 
 # Unified HDR-inspired colour palette (matches render_finite_fiber_proto.py)
@@ -120,19 +122,8 @@ def artin_schreier_cos_angles(q: int) -> np.ndarray:
 
 
 def _counts_to_32bins(counts_dict: dict) -> np.ndarray:
-    """Convert Qiskit 5-bit counts into a normalised 32-bin probability vector."""
-    arr = np.zeros(32, dtype=np.float64)
-    total = 0.0
-    for k, v in counts_dict.items():
-        if isinstance(k, str):
-            kc = k.strip().split()[-1]
-            idx = int(kc, 2) if set(kc) <= {"0", "1"} else int(kc)
-        else:
-            idx = int(k)
-        if 0 <= idx < 32:
-            arr[idx] += float(v)
-            total += float(v)
-    return arr / total if total > 0 else arr
+    counts = np.asarray(decode_counts(counts_dict, 5), dtype=np.float64)
+    return counts / counts.sum()
 
 
 def _bins_from_exact5(exact5_mass: float, seed: int) -> np.ndarray:
@@ -158,77 +149,29 @@ def _json_candidates(filename: str) -> list[str]:
         os.path.join(here, "..", filename),
         os.path.join(here, filename),
         os.path.join(os.getcwd(), filename),
-        os.path.join("/run/media/julian/ML4/riemann", filename),
-        os.path.join("/run/media/julian/ML4/riemann/render_finite_fiber", filename),
     ]
 
 
 def load_exp089_data(backend_key: str):
-    """Return (baseline_32bins, mitigated_32bins, markov_32bins, source) for a backend key."""
-    info = EXP089_DATA[backend_key]
-    seed = info["seed"]
-    b_base = _bins_from_exact5(info["raw_base_exact5"], seed)
-    b_mit = _bins_from_exact5(info["raw_mit_exact5"], seed + 1)
-    b_mark = _bins_from_exact5(info["markov_exact5"], seed + 2)
-    src = "EXP-089 ledger fallback"
-
-    for path in _json_candidates(f"pt_qpu_nonmarkovian_089_raw_{backend_key}.json"):
-        if not os.path.isfile(path):
-            continue
-        try:
-            with open(path, "r", encoding="utf-8") as f:
-                raw = json.load(f)
-        except Exception:
-            continue
-        rb = raw.get("raw_counts_baseline")
-        rm = raw.get("raw_counts_xy4_twirl")
-        if isinstance(rb, dict) and isinstance(rb.get("arm0_n31_qpe_opt"), dict):
-            b_base = _counts_to_32bins(rb["arm0_n31_qpe_opt"])
-            src = path
-        if isinstance(rm, dict) and isinstance(rm.get("arm0_n31_qpe_opt"), dict):
-            b_mit = _counts_to_32bins(rm["arm0_n31_qpe_opt"])
-            src = path
-        # Legacy schema support
-        for block, dst in ((raw.get("baseline"), "base"), (raw.get("mitigated"), "mit")):
-            if isinstance(block, dict):
-                arm = block.get("arm0", block)
-                if isinstance(arm, dict) and isinstance(arm.get("counts"), dict):
-                    arr = _counts_to_32bins(arm["counts"])
-                    if dst == "base":
-                        b_base = arr
-                    else:
-                        b_mit = arr
-                    src = path
-        break
-    return b_base, b_mit, b_mark, src
+    """Shared raw counts; model shape remains an explicit illustration."""
+    raw = load_archived_counts(backend_key)
+    b_base = np.asarray(raw["counts_base"], dtype=np.float64)
+    b_mit = np.asarray(raw["counts_mit"], dtype=np.float64)
+    b_mark = _bins_from_exact5(MARKOV_RAW[backend_key], EXP089_DATA[backend_key]["seed"] + 2)
+    return b_base / b_base.sum(), b_mit / b_mit.sum(), b_mark, raw["source"]
 
 
 def load_exp071_spacings() -> tuple[np.ndarray, str]:
-    """Return the consecutive spacings of the 52 unfolded Riemann zeros from EXP 071."""
-    here = os.path.dirname(os.path.abspath(__file__))
-    candidates = [
-        os.path.join(here, "..", "pt_prime_gue_071_raw.json"),
-        os.path.join(here, "pt_prime_gue_071_raw.json"),
-        os.path.join(os.getcwd(), "pt_prime_gue_071_raw.json"),
-        "/run/media/julian/ML4/riemann/pt_prime_gue_071_raw.json",
-    ]
-    for path in candidates:
-        if not os.path.isfile(path):
-            continue
-        try:
-            with open(path, "r", encoding="utf-8") as f:
-                raw = json.load(f)
-            zeros = np.asarray(raw["results"]["unfolded_zeros"], dtype=np.float64)
-            if zeros.ndim == 1 and len(zeros) > 2:
-                return np.diff(np.sort(zeros)), path
-        except Exception:
-            continue
-
-    # Deterministic fallback sampled from the GUE Wigner surmise P(s) = (32/pi^2) s^2 exp(-4 s^2 / pi).
-    # With s = sqrt(Y), Y ~ Gamma(shape=3/2, scale=pi/4) reproduces this density exactly.
-    rng = np.random.default_rng(71)
-    samples = np.sqrt(rng.gamma(shape=1.5, scale=math.pi / 4.0, size=51))
-    return np.asarray(samples, dtype=np.float64), "fallback GUE Wigner surmise"
+    """Load the archived 52 zeros; never label a synthetic histogram EXP 071."""
+    path = Path(__file__).resolve().parents[2] / "pt_prime_gue_071_raw.json"
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    zeros = np.asarray(raw["results"]["unfolded_zeros"], dtype=np.float64)
+    if zeros.shape != (52,) or not np.isfinite(zeros).all():
+        raise ValueError(f"Invalid EXP-071 zeros: {path.name}")
+    spacings = np.diff(np.sort(zeros))
+    if not (spacings > 0).all():
+        raise ValueError("EXP-071 zeros must have positive consecutive spacings")
+    return spacings, path.name
 
 
 def make_timecode(tc_str: str) -> Text:
@@ -495,7 +438,7 @@ class Act4QuantumWalkAndGalois(ThreeDScene):
 
         eq_q31 = fit_width(
             MathTex(
-                r"\text{31-qubit chips } (q = 31): \quad \text{fez sep } = 0.49 \quad|\quad \text{kingston sep } = 0.61",
+                r"\text{Dual-QPU Galois rings } (q = 31): \quad \text{fez sep } = 0.49 \quad|\quad \text{kingston sep } = 0.61",
                 font_size=25,
                 color=C_GOLD,
             ),
@@ -696,7 +639,7 @@ class Act5DeligneWignerGUE(Scene):
             stroke_width=3.5,
         )
 
-        # Empirical histogram from the 52 unfolded Riemann-zero spacings (EXP 071)
+        # Empirical histogram of 51 spacings from 52 unfolded Riemann zeros (EXP 071)
         spacings, spacing_src = load_exp071_spacings()
         edges = np.linspace(0.0, 3.0, 16)
         hist, _ = np.histogram(spacings, bins=edges, density=True)
@@ -774,24 +717,26 @@ class Act6NonMarkovianHorizon(Scene):
         self.play(FadeIn(title, shift=DOWN * 0.2), FadeIn(tc), FadeIn(subtitle), run_time=0.8)
 
         # --- Two side-by-side 32-bin spectra (ibm_fez left, ibm_kingston right) ---
-        y_max = 0.12
+        datasets = {key: load_exp089_data(key) for key in ("fez", "kingston")}
+        peak = max(float(np.max(b)) for data in datasets.values() for b in data[:2])
+        y_max = max(0.12, math.ceil((peak + 0.005) / 0.03) * 0.03)
         panels = []
         for idx_panel, (key, x_shift) in enumerate((("fez", -3.45), ("kingston", 3.45))):
             info = EXP089_DATA[key]
-            b_base, b_mit, b_mark, src = load_exp089_data(key)
+            b_base, b_mit, b_mark, src = datasets[key]
 
             ax = Axes(
-                x_range=[0, 31, 5],
-                y_range=[0, y_max, 0.02],
+                x_range=[-0.5, 31.5, 5],
+                y_range=[0, y_max, 0.03],
                 x_length=3.35,
                 y_length=2.45,
                 axis_config={"color": GREY_B, "include_tip": False, "font_size": 16},
                 x_axis_config={"numbers_to_include": [0, 5, 10, 15, 20, 25, 30]},
-                y_axis_config={"numbers_to_include": [0, 0.03, 0.06, 0.09, 0.12]},
+                y_axis_config={"numbers_to_include": np.arange(0, y_max + 0.001, 0.03).tolist()},
             ).move_to(np.array([x_shift, -0.80, 0.0]))
 
             panel_title = fit_width(
-                Text(info["label"], font_size=22, color=C_SOFT_WHITE, weight=LIGHT), 3.4
+                Text(info["label"] + (" · raw"), font_size=22, color=C_SOFT_WHITE, weight=LIGHT), 3.4
             ).next_to(ax, UP, buff=0.10)
             x_lbl = fit_width(MathTex(r"\text{QPE bin } b", font_size=19), 2.1).next_to(ax, DOWN, buff=0.18)
             y_lbl = fit_width(MathTex(r"P(b)", font_size=20), 0.9).next_to(ax, LEFT, buff=0.72)
@@ -851,7 +796,7 @@ class Act6NonMarkovianHorizon(Scene):
             VGroup(Square(side_length=0.20, fill_color=C_CYAN, fill_opacity=0.45, stroke_color=C_CYAN, stroke_width=0.8),
                    Text("Baseline", font_size=19, color=C_CYAN)).arrange(RIGHT, buff=0.10),
             VGroup(Square(side_length=0.20, fill_color=C_TEAL_LIGHT, fill_opacity=0.75, stroke_color=C_TEAL_LIGHT, stroke_width=0.8),
-                   Text("XY4 + Pauli Twirling + RO", font_size=19, color=C_TEAL_LIGHT)).arrange(RIGHT, buff=0.10),
+                   Text("XY4 + Pauli Twirling (raw bars)", font_size=19, color=C_TEAL_LIGHT)).arrange(RIGHT, buff=0.10),
             VGroup(Square(side_length=0.20, fill_color=C_ORANGE, fill_opacity=0.80, stroke_color=C_ORANGE, stroke_width=0.8),
                    Text("exact-5 peak bins [0, 6, 13, 19, 26]", font_size=19, color=C_ORANGE)).arrange(RIGHT, buff=0.10),
         ).arrange(RIGHT, buff=0.30)
@@ -879,7 +824,7 @@ class Act6NonMarkovianHorizon(Scene):
         ).next_to(legend, DOWN, buff=0.10)
         metric_line2 = fit_width(
             MathTex(
-                r"\text{Hardware exact-5: } 0.17 \to 0.19\ (\text{fez},\ z: 2.3 \to 6.3) \quad|\quad 0.21 \to 0.26\ (\text{kingston},\ z: 9.3 \to 18.7)",
+                r"\text{RO-corrected exact-5: } 0.17 \to 0.19\ (\text{fez},\ z: 2.3 \to 6.3) \quad|\quad 0.21 \to 0.26\ (\text{kingston},\ z: 9.3 \to 18.7)",
                 font_size=18,
                 color=C_SOFT_WHITE,
             ),
@@ -899,7 +844,7 @@ class Act6NonMarkovianHorizon(Scene):
         footer_txt = VGroup(
             fit_width(
                 Text(
-                    "Hardware signal rises clearly above the ~3% uniform baseline,",
+                    "Exact-five mass exceeds uniform 5/32 = 15.625%,",
                     font_size=18,
                     color=C_SOFT_WHITE,
                 ),
@@ -907,7 +852,7 @@ class Act6NonMarkovianHorizon(Scene):
             ),
             fit_width(
                 Text(
-                    "yet a wide gap remains to the Markovian noise prediction.",
+                    "yet a gap remains to the Markovian noise prediction.",
                     font_size=18,
                     color=C_SOFT_WHITE,
                 ),
