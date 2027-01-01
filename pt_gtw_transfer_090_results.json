@@ -1,0 +1,317 @@
+{
+ "experiment": "EXPERIMENT 090",
+ "hypothesis_id": "H-GTW-090",
+ "evaluated_at": "2026-12-20T10:30:18+0100",
+ "prereg_sha256": "8f272e8c814d56f390812837694862f16f76fb4ec2c4c3ef281e77e2f6bfdd87",
+ "verdicts": [
+  {
+   "arm": "arm_a_gtw_lexicon_collapse",
+   "verdict": "H_090_GTW_LEXICON_COLLAPSE_CONFIRMED",
+   "null_hypothesis": "GTW-Lexika bewahren semantische Vielfalt (Zitat-Eindeutigkeitsverhältnis > 0.20 oder > 100 eindeutige Definitionen oder Top-Definitionsanteil < 0.30 oder kein befördertes Nullformel-Wort).",
+   "thresholds": {
+    "max_quote_unique_ratio_per_entry": 0.2,
+    "max_unique_definitions": 100,
+    "min_top_definition_share": 0.3,
+    "min_promoted_zero_words": 1
+   },
+   "checks": [
+    {
+     "threshold": "max_quote_unique_ratio_per_entry",
+     "limit": 0.2,
+     "value": 0.11677078327727054,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_unique_definitions",
+     "limit": 100,
+     "value": 31,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_top_definition_share",
+     "limit": 0.3,
+     "value": 0.3706,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_promoted_zero_words",
+     "limit": 1,
+     "value": 5,
+     "relation": ">=",
+     "satisfied": true
+    }
+   ],
+   "measurements": {
+    "max_quote_unique_ratio_per_entry": 0.11677078327727054,
+    "max_unique_definitions": 31,
+    "min_top_definition_share": 0.3706,
+    "min_promoted_zero_words": 5
+   },
+   "reason": "alle Schwellen erfuellt"
+  },
+  {
+   "arm": "arm_b_gtw_no_quantum_or_zeta_channel",
+   "verdict": "H_090_GTW_HEURISTIC_ONLY_CONFIRMED",
+   "null_hypothesis": "Die GTW-Skripte implementieren oder referenzieren Quantenschaltkreise/QPU oder Zeta-/Riemann-Routinen.",
+   "thresholds": {
+    "min_audited_scripts": 24,
+    "max_qiskit_import_lines": 0,
+    "max_quantum_token_hits": 0,
+    "max_zeta_token_hits": 0
+   },
+   "checks": [
+    {
+     "threshold": "min_audited_scripts",
+     "limit": 24,
+     "value": 24,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_qiskit_import_lines",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_quantum_token_hits",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_zeta_token_hits",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    }
+   ],
+   "measurements": {
+    "min_audited_scripts": 24,
+    "max_qiskit_import_lines": 0,
+    "max_quantum_token_hits": 0,
+    "max_zeta_token_hits": 0
+   },
+   "reason": "alle Schwellen erfuellt"
+  },
+  {
+   "arm": "arm_c_dimresonance_artifact",
+   "verdict": "H_090_8D_LAYOUT_ARTIFACT_CONFIRMED",
+   "null_hypothesis": "8D gewinnt auf iid- oder permutierten Daten mit Anteil > 0.35, oder zeilen-aligned 8D-Historie erreicht nicht ≥ 0.90 8D-Siege, oder keine festverdrahtete 8D-Synthese-Regel existiert.",
+   "thresholds": {
+    "max_iid_8d_win_fraction": 0.35,
+    "max_permuted_8d_win_fraction": 0.35,
+    "min_row8_history_8d_win_fraction": 0.9,
+    "min_n_seeds": 400,
+    "min_hardcoded_synthesis_occurrences": 1
+   },
+   "checks": [
+    {
+     "threshold": "max_iid_8d_win_fraction",
+     "limit": 0.35,
+     "value": 0.21,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_permuted_8d_win_fraction",
+     "limit": 0.35,
+     "value": 0.29,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_row8_history_8d_win_fraction",
+     "limit": 0.9,
+     "value": 0.9575,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_n_seeds",
+     "limit": 400,
+     "value": 400,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_hardcoded_synthesis_occurrences",
+     "limit": 1,
+     "value": 1,
+     "relation": ">=",
+     "satisfied": true
+    }
+   ],
+   "measurements": {
+    "max_iid_8d_win_fraction": 0.21,
+    "max_permuted_8d_win_fraction": 0.29,
+    "min_row8_history_8d_win_fraction": 0.9575,
+    "min_n_seeds": 400,
+    "min_hardcoded_synthesis_occurrences": 1
+   },
+   "reason": "alle Schwellen erfuellt"
+  },
+  {
+   "arm": "arm_d_inherited_evidence_status",
+   "verdict": "H_090_INHERITED_STATUS_MIXED_CONFIRMED",
+   "null_hypothesis": "Die geerbten Logs bestätigen durchgängig mit starken Kontrollen, „psychomotor“ existiert im Quellcode, es gibt keine manuelle Hardcodierung, oder die Inquiry-23-Innovationsrate liegt > 0.05.",
+   "thresholds": {
+    "min_falsified_or_ambiguous_logs": 3,
+    "max_psychomotor_source_hits": 0,
+    "min_hardcoded_score10_occurrences": 1,
+    "max_inquiry23_innovation_rate": 0.05,
+    "max_swift_null_variance": 0.02,
+    "min_swift_alt_variance": 0.2
+   },
+   "checks": [
+    {
+     "threshold": "min_falsified_or_ambiguous_logs",
+     "limit": 3,
+     "value": 3,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_psychomotor_source_hits",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_hardcoded_score10_occurrences",
+     "limit": 1,
+     "value": 1,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_inquiry23_innovation_rate",
+     "limit": 0.05,
+     "value": 0.01,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_swift_null_variance",
+     "limit": 0.02,
+     "value": 0.005012150886505186,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_swift_alt_variance",
+     "limit": 0.2,
+     "value": 0.2837972723943552,
+     "relation": ">=",
+     "satisfied": true
+    }
+   ],
+   "measurements": {
+    "min_falsified_or_ambiguous_logs": 3,
+    "max_psychomotor_source_hits": 0,
+    "min_hardcoded_score10_occurrences": 1,
+    "max_inquiry23_innovation_rate": 0.01,
+    "max_swift_null_variance": 0.005012150886505186,
+    "min_swift_alt_variance": 0.2837972723943552
+   },
+   "reason": "alle Schwellen erfuellt"
+  },
+  {
+   "arm": "arm_e_lean_transfer_discipline",
+   "verdict": "H_090_LEAN_TRANSFER_DISCIPLINE_CONFIRMED",
+   "null_hypothesis": "Die neuen Module verletzen die Kernel-Disziplin (sorry/axiom), verändern die 298/298-Buchführung, oder die geforderten Transfer-Theoreme fehlen.",
+   "thresholds": {
+    "min_new_verified_modules": 2,
+    "max_new_modules_sorries": 0,
+    "max_new_modules_axioms": 0,
+    "min_transfer_theorems": 33,
+    "min_inherited_theorems": 15,
+    "min_corpus_theorems": 4876,
+    "min_corpus_files": 340,
+    "max_corpus_assumed_props": 298
+   },
+   "checks": [
+    {
+     "threshold": "min_new_verified_modules",
+     "limit": 2,
+     "value": 2,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_new_modules_sorries",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_new_modules_axioms",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_transfer_theorems",
+     "limit": 33,
+     "value": 33,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_inherited_theorems",
+     "limit": 15,
+     "value": 15,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_corpus_theorems",
+     "limit": 4876,
+     "value": 4876,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_corpus_files",
+     "limit": 340,
+     "value": 340,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_corpus_assumed_props",
+     "limit": 298,
+     "value": 298,
+     "relation": "<=",
+     "satisfied": true
+    }
+   ],
+   "measurements": {
+    "min_new_verified_modules": 2,
+    "max_new_modules_sorries": 0,
+    "max_new_modules_axioms": 0,
+    "min_transfer_theorems": 33,
+    "min_inherited_theorems": 15,
+    "min_corpus_theorems": 4876,
+    "min_corpus_files": 340,
+    "max_corpus_assumed_props": 298
+   },
+   "reason": "alle Schwellen erfuellt"
+  }
+ ],
+ "summary": {
+  "n_arms": 5,
+  "confirmed": 5,
+  "refuted": 0,
+  "unmeasured": 0
+ }
+}

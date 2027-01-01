@@ -1,0 +1,132 @@
+{
+ "experiment": "EXPERIMENT 090",
+ "hypothesis_id": "H-GTW-090",
+ "purpose": "Preregistrierter Audit der GTW-(Gödel–Turing–Wittgenstein)-Lexikon-/Zitat-Pipeline und ihrer „geerbten“ Phänomene sowie Nachweis der sauberen Transferdisziplin zu Lean 4. Geprüft wird NICHT, ob GTW-Outputs eine Riemann-Hypothese oder andere Millennium-Probleme beweisen (zirkuläre Herleitung ausgeschlossen), sondern (1) wie stark Lexikon/Zitat-Kanäle kollabieren, (2) ob GTW-Skripte überhaupt Quanten-/Zeta-Kanäle enthalten, (3) ob „8D-Dimensionsresonanz“ ein Layout-Artefakt mit festverdrahteter Synthese-Regel ist, (4) welchen empirischen Status die geerbten Logs (Inquiry 23, 125, 161, 99) wirklich haben, und (5) dass zwei neue Lean-4-Module die Transfer-Gates und analytischen Phänomen-Kerne axiom-/sorry-frei mit unveränderter 298/298-Annahmenbuchführung zertifizieren.",
+ "status": "PREREGISTERED_BEFORE_MEASUREMENT",
+ "date_locked": "2026-12-20T10:27:33+0100",
+ "frozen_thresholds_note": "Die Schwellen in diesem Block sind VOR dem offiziellen EXP-090-Lauf fixiert. Nach der Messung werden sie nicht angepasst (Einstufung statt Re-Decide).",
+ "known_prior_exposure": "Vor dem Freeze waren exploratorische Sondierungen der GTW-Artefakte und der Experimental-Logs bekannt (u. a. 2116 Lexikon-Einträge in uni_267, 2081×4 Perspektivenpaare in uni_272 mit 243 Sätzen, 5000 Einträge/31 Definitionen in uni_277, 0 Qiskit-/Quanten-/Zeta-Token in 24 GTW-Skripten, 400-Seed-Dimensionsresonanz-Baselines, Inquiry-23-Notebook-Output RESULT: FALSIFIED mit Innovationsrate 0.01, 126a-Hardcoding score=10, 161 AMBIGUOUS, 125 FALSIFIED, 99 CORROBORATED gegen schwache Null, 0 „psychomotor“-Quelltreffer, 340 Lean-Dateien/4876 Theoreme/298 assumed Props nach Anlage der zwei neuen Module). Der Freeze fixiert die SCHWELLEN für das reproduzierbare Skript, nicht Blindheit der Explorationsphase.",
+ "scope_exclusion": [
+  "Kein zirkulärer Beweis der Riemann-Hypothese oder anderer Millennium-Probleme aus philosophischen Zitaten oder GTW-Formeln.",
+  "Keine Gleichsetzung des GTW-Symbolismus (SymPy-Formeln, Lexikon-Konstrukte) mit realen Quantenschaltkreisen oder QPU-Experimenten.",
+  "Keine empirisch-kosmologische oder neurowissenschaftliche Behauptung aus geerbten Spielzeug-Logs; nur Algebra-/Kern-Aussagen in Lean.",
+  "Kernel-Verifikation der neuen Lean-Module beweist nur die formalen Statements unter Standardaxiomen, nicht deren empirische Wahrheit."
+ ],
+ "source_roots_note": "GTW-Artefakte liegen extern unter /run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine (Override: GTW_SOURCE_ROOT); Inquiry-23-Notebook und 126a-Quelle unter /run/media/julian/ML3/faizal-rebuttal/Causal-Integrity (Override: GTW_NOTEBOOK / GTW_CAUSAL_INTEGRITY_ROOT). Das offizielle Messskript pt_gtw_transfer_090.py zeichnet SHA-256 aller vermessenen Quelldateien im Raw-Snapshot auf und ist deterministisch aus diesen Dateien reproduzierbar.",
+ "arms": {
+  "arm_a_gtw_lexicon_collapse": {
+   "claim": "GTW-Philosophie-/Definitionslexika kollabieren semantisch: das Verhältnis eindeutiger Zitate pro Lexikoneintrag in uni_272 ist ≤ 0.20; uni_277 enthält über 5000 Einträge hinweg höchstens 100 eindeutige Definitionen (Top-Definition ≥ 0.30 Anteil); und die als Wörter beförderten Einträge in uni_267 umfassen mindestens einen Nullformel-Eintrag.",
+   "null_hypothesis": "GTW-Lexika bewahren semantische Vielfalt (Zitat-Eindeutigkeitsverhältnis > 0.20 oder > 100 eindeutige Definitionen oder Top-Definitionsanteil < 0.30 oder kein befördertes Nullformel-Wort).",
+   "observables": [
+    "max_quote_unique_ratio_per_entry",
+    "max_unique_definitions",
+    "min_top_definition_share",
+    "min_promoted_zero_words"
+   ],
+   "thresholds": {
+    "max_quote_unique_ratio_per_entry": 0.2,
+    "max_unique_definitions": 100,
+    "min_top_definition_share": 0.3,
+    "min_promoted_zero_words": 1
+   },
+   "verdict_ids": {
+    "confirmed": "H_090_GTW_LEXICON_COLLAPSE_CONFIRMED",
+    "refuted": "H_090_GTW_LEXICON_COLLAPSE_REFUTED"
+   }
+  },
+  "arm_b_gtw_no_quantum_or_zeta_channel": {
+   "claim": "Über 24 audierte GTW-Maschinenskripte hinweg gibt es null Qiskit-Importzeilen, null Quanten-/QPU-Token (qiskit, QuantumCircuit, Statevector, AerSimulator, ibmq, IBMQ, qpu) und null Zeta-/Riemann-Token (zeta, riemann, von_mangoldt, dirichlet, mobius, nontrivial zero); die GTW-Pipeline ist rein symbolisch-lexikalische Heuristik.",
+   "null_hypothesis": "Die GTW-Skripte implementieren oder referenzieren Quantenschaltkreise/QPU oder Zeta-/Riemann-Routinen.",
+   "observables": [
+    "min_audited_scripts",
+    "max_qiskit_import_lines",
+    "max_quantum_token_hits",
+    "max_zeta_token_hits"
+   ],
+   "thresholds": {
+    "min_audited_scripts": 24,
+    "max_qiskit_import_lines": 0,
+    "max_quantum_token_hits": 0,
+    "max_zeta_token_hits": 0
+   },
+   "verdict_ids": {
+    "confirmed": "H_090_GTW_HEURISTIC_ONLY_CONFIRMED",
+    "refuted": "H_090_GTW_HEURISTIC_ONLY_REFUTED"
+   }
+  },
+  "arm_c_dimresonance_artifact": {
+   "claim": "DimensionalResonance favorisiert 8D nicht intrinsisch: über 400 iid-Traces (800 Werte) und 400 permutierte Traces (linspace-Permutation) gewinnt 8D nur mit Anteil ≤ 0.35; nur eine zeilen-aligned 8D-Zustandshistorie der uni_241-Dynamik gewinnt ≥ 0.90; GrandSynthesisEngine enthält die festverdrahtete Regel has_conservation and best_dim == 8 -> grade A.",
+   "null_hypothesis": "8D gewinnt auf iid- oder permutierten Daten mit Anteil > 0.35, oder zeilen-aligned 8D-Historie erreicht nicht ≥ 0.90 8D-Siege, oder keine festverdrahtete 8D-Synthese-Regel existiert.",
+   "observables": [
+    "max_iid_8d_win_fraction",
+    "max_permuted_8d_win_fraction",
+    "min_row8_history_8d_win_fraction",
+    "min_n_seeds",
+    "min_hardcoded_synthesis_occurrences"
+   ],
+   "thresholds": {
+    "max_iid_8d_win_fraction": 0.35,
+    "max_permuted_8d_win_fraction": 0.35,
+    "min_row8_history_8d_win_fraction": 0.9,
+    "min_n_seeds": 400,
+    "min_hardcoded_synthesis_occurrences": 1
+   },
+   "verdict_ids": {
+    "confirmed": "H_090_8D_LAYOUT_ARTIFACT_CONFIRMED",
+    "refuted": "H_090_8D_LAYOUT_ARTIFACT_REFUTED"
+   }
+  },
+  "arm_d_inherited_evidence_status": {
+   "claim": "Die geerbten empirischen Logs sind gemischt/schwach: mindestens 3 der 5 kuratierten Logs (Inquiry 23, 125_ego_genesis, 161_binding_problem, 99_swift_hohenberg, 13_galileo_test) sind FALSIFIED oder AMBIGUOUS; der Inquiry-23-Notebook-Lauf hat Innovationsrate ≤ 0.05; in den Experiment-Quellen (.py/.log.txt) gibt es null Treffer für „psychomotor“; 126a enthält mindestens eine manuelle score=10-Zuweisung; Swift–Hohenberg bestätigt nur gegen eine schwache Zufalls-Drift-Null (Varianz ≤ 0.02 vs. ≥ 0.20).",
+   "null_hypothesis": "Die geerbten Logs bestätigen durchgängig mit starken Kontrollen, „psychomotor“ existiert im Quellcode, es gibt keine manuelle Hardcodierung, oder die Inquiry-23-Innovationsrate liegt > 0.05.",
+   "observables": [
+    "min_falsified_or_ambiguous_logs",
+    "max_psychomotor_source_hits",
+    "min_hardcoded_score10_occurrences",
+    "max_inquiry23_innovation_rate",
+    "max_swift_null_variance",
+    "min_swift_alt_variance"
+   ],
+   "thresholds": {
+    "min_falsified_or_ambiguous_logs": 3,
+    "max_psychomotor_source_hits": 0,
+    "min_hardcoded_score10_occurrences": 1,
+    "max_inquiry23_innovation_rate": 0.05,
+    "max_swift_null_variance": 0.02,
+    "min_swift_alt_variance": 0.2
+   },
+   "verdict_ids": {
+    "confirmed": "H_090_INHERITED_STATUS_MIXED_CONFIRMED",
+    "refuted": "H_090_INHERITED_STATUS_MIXED_REFUTED"
+   }
+  },
+  "arm_e_lean_transfer_discipline": {
+   "claim": "Zwei neue Lean-4-Module (TransferDisciplineVerified import-frei: 33 Theoreme; InheritedPhenomenaVerified mit Mathlib: 15 Theoreme) sind sorry- und axiom-frei, halten die 298/298-Annahmenbuchführung unverändert, und beweisen, dass Quote-/Lookup-Token niemals kernelCertified erreichen; der Korpus umfasst 340 Dateien und 4876 Theoreme.",
+   "null_hypothesis": "Die neuen Module verletzen die Kernel-Disziplin (sorry/axiom), verändern die 298/298-Buchführung, oder die geforderten Transfer-Theoreme fehlen.",
+   "observables": [
+    "min_new_verified_modules",
+    "max_new_modules_sorries",
+    "max_new_modules_axioms",
+    "min_transfer_theorems",
+    "min_inherited_theorems",
+    "min_corpus_theorems",
+    "min_corpus_files",
+    "max_corpus_assumed_props"
+   ],
+   "thresholds": {
+    "min_new_verified_modules": 2,
+    "max_new_modules_sorries": 0,
+    "max_new_modules_axioms": 0,
+    "min_transfer_theorems": 33,
+    "min_inherited_theorems": 15,
+    "min_corpus_theorems": 4876,
+    "min_corpus_files": 340,
+    "max_corpus_assumed_props": 298
+   },
+   "verdict_ids": {
+    "confirmed": "H_090_LEAN_TRANSFER_DISCIPLINE_CONFIRMED",
+    "refuted": "H_090_LEAN_TRANSFER_DISCIPLINE_REFUTED"
+   }
+  }
+ }
+}

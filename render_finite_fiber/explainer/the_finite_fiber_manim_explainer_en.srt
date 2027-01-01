@@ -1,0 +1,179 @@
+1
+00:00:00,500 --> 00:00:07,014
+Every non-trivial zero of the Riemann zeta function is conjectured to sit on the
+
+2
+00:00:07,014 --> 00:00:13,993
+critical line, real part one half. Zeta twenty-three tells us more than two thirds are
+
+3
+00:00:13,993 --> 00:00:21,903
+simple and more than five sixths are distinct. Over the finite polynomial ring F q of T,
+
+4
+00:00:21,903 --> 00:00:27,486
+formal derivation is smooth and controllable. Over the ordinary integers Z, discrete
+
+5
+00:00:27,486 --> 00:00:33,069
+differences shatter that structure: the product rule fails. To make the proof
+
+6
+00:00:33,069 --> 00:00:38,187
+machine-checked, 122 counterexamples in the legacy kernel are eliminated, turning three
+
+7
+00:00:38,187 --> 00:00:43,305
+hundred forty Lean files and 4,876 theorems into a zero-sorry assembly.
+
+8
+00:00:44,305 --> 00:00:46,605
+→ Breaking the barrier: from multiplicity to phase
+
+9
+00:00:46,805 --> 00:00:53,514
+Now we bridge the discrete and the continuous. A circle, AddCircle one, is sampled at
+
+10
+00:00:53,514 --> 00:00:59,775
+torsion points for q equals five, seven, eleven and thirteen; the Fourier chords fill
+
+11
+00:00:59,775 --> 00:01:05,589
+the ring. At q equals thirteen, quadratic Gauss phases twist the steps into
+
+12
+00:01:05,589 --> 00:01:10,509
+three-dimensional Fresnel helices, each returning to the unit circle with normalized
+
+13
+00:01:10,509 --> 00:01:16,770
+magnitude one. But a finite prime torus beyond q equals thirteen never saturates the
+
+14
+00:01:16,770 --> 00:01:22,137
+whole L-two space: the missing modes keep pulsing as expanding wave rings.
+
+15
+00:01:23,137 --> 00:01:25,437
+→ Projecting onto two degrees of freedom
+
+16
+00:01:25,637 --> 00:01:33,256
+Here is the master operator W q, the Galois projector Pi G composed with D one times F
+
+17
+00:01:33,256 --> 00:01:39,181
+q, tested at q equals thirteen in experiment zero seven three. Unitary first: all
+
+18
+00:01:39,181 --> 00:01:45,530
+thirteen singular values equal one. Turning on the average over all q minus one scalings
+
+19
+00:01:45,530 --> 00:01:51,033
+collapses every fluctuation mode below ten to the minus fifteen. Only two directions
+
+20
+00:01:51,033 --> 00:01:57,805
+survive: singular values one, one, and zero for the rest. This holds in the finite space
+
+21
+00:01:57,805 --> 00:02:02,884
+C to the q; the global Riemann hypothesis remains out of scope.
+
+22
+00:02:03,884 --> 00:02:06,184
+→ Two directions become a walk
+
+23
+00:02:06,384 --> 00:02:13,928
+From a walk on the group, take q equals five. The depth L equals floor square root of
+
+24
+00:02:13,928 --> 00:02:18,957
+five, that is two, and the resonance holds nearly forty-three percent against
+
+25
+00:02:18,957 --> 00:02:24,406
+twenty-five percent uniform noise. On the ibm fez quantum processor, the peak survives
+
+26
+00:02:24,406 --> 00:02:29,854
+at ninety-eight percent, and a difference angle below zero point four percent. Scaling
+
+27
+00:02:29,854 --> 00:02:35,722
+to q equals thirty-one on two quantum processors, the invariant orbit and the orthogonal
+
+28
+00:02:35,722 --> 00:02:42,009
+orbit separate cleanly, and the separation drops to zero point four eight six five on
+
+29
+00:02:42,009 --> 00:02:45,781
+fez and zero point six hundred eight on kingston.
+
+30
+00:02:46,781 --> 00:02:49,081
+→ From discrete symmetry to random spectra
+
+31
+00:02:49,281 --> 00:02:56,568
+Now for the statistics. Artin Schreier sums S of x cubed plus a x are bounded by Deligne
+
+32
+00:02:56,568 --> 00:03:03,450
+at two square root of q. Up to q over one thousand, the moments match the semicircle,
+
+33
+00:03:03,450 --> 00:03:09,523
+with a ramification at q congruent to one mod three. For the fifty-two unfolded Riemann
+
+34
+00:03:09,523 --> 00:03:14,381
+zeros of experiment zero seventy-one, the nearest spacings repel: the probability below
+
+35
+00:03:14,381 --> 00:03:20,858
+zero point two vanishes, and the coefficient sits near one point four nine one, close to
+
+36
+00:03:20,858 --> 00:03:23,692
+random-matrix prediction zero point nine eight one.
+
+37
+00:03:24,692 --> 00:03:26,992
+→ Beyond the spectrum: memory at the horizon
+
+38
+00:03:27,192 --> 00:03:33,084
+Finally, the physical horizon: thirty-one qubits, depth nine hundred forty-two over nine
+
+39
+00:03:33,084 --> 00:03:39,468
+hundred forty-four. The five expected peaks sit at bins zero, six, thirteen, nineteen
+
+40
+00:03:39,468 --> 00:03:45,361
+and twenty-six. Baseline hardware gives one hundred sixty-nine thousandths on fez and
+
+41
+00:03:45,361 --> 00:03:53,218
+two hundred ten on kingston, z scores two point three and nine point three. With XY4
+
+42
+00:03:53,218 --> 00:03:59,110
+dynamical decoupling, Pauli twirling and readout, they rise to one hundred ninety-three
+
+43
+00:03:59,110 --> 00:04:05,494
+and two hundred sixty-four thousandths, z scores six point three and eighteen point
+
+44
+00:04:05,494 --> 00:04:12,369
+seven. The signal clears uniform noise, yet the gap to the Markovian prediction remains
+
+45
+00:04:13,860 --> 00:04:16,160
+→ The open horizon

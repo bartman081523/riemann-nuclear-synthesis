@@ -1,0 +1,2495 @@
+{
+ "experiment": "EXPERIMENT 091",
+ "hypothesis_id": "H-GTW-091",
+ "measured_at": "2026-12-20T12:51:49+0100",
+ "source_root": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine",
+ "lean_root": "/run/media/julian/ML4/riemann/zeta-23-lean-review",
+ "note": "RAW record. Contains measurements, deterministic mapping details and source hashes only; NO verdicts. Verdicts are assigned by pt_gtw_backtranslation_091_evaluate.py against the frozen prereg. The quote side is lexical quoteHeuristic only, never kernelCertified and never a proof of RH/GRH/Millennium problems; the formal side is the Zeta23 critical-line proof ladder (partial theorems A-E + lemmas), not full RH/GRH.",
+ "epistemic_status": {
+  "formal_side": "Zeta23 critical-line proof ladder (Theorems A-E partial bounds + lemmas; not full RH/GRH)",
+  "quote_side": "quoteHeuristic (deterministic lexical atom co-occurrence + IDF tie-break)",
+  "circular_proof_claimed": false,
+  "kernel_certified_quote_claims": 0,
+  "real_quantum_or_qpu_claimed": false,
+  "quote_ranking_claims_truth": false
+ },
+ "method": {
+  "corpus_order": [
+   "Leibniz",
+   "Plato",
+   "Spinoza",
+   "Wittgenstein"
+  ],
+  "skip_phrases": [
+   "Project Gutenberg",
+   "eBook",
+   "License",
+   "United States",
+   "Section",
+   "Chapter",
+   "End of the Project",
+   "http"
+  ],
+  "header_regex": "^(?:Title:|Author:|Translator:|TIMAEUS\\s+INTRODUCTION|Tractatus Logico-Philosophicus \\||Leibniz's Monadology.*Source|Monadology Source)",
+  "split_regex": "(?<!\\w\\.\\w.)(?<![A-Z][a-z]\\.)(?<=\\.|\\?)\\s",
+  "token_regex": "[^\\W\\d_]+",
+  "min_quote_chars": 40,
+  "min_quote_tokens": 6,
+  "candidate_cap": 120,
+  "atoms": {
+   "ZERO": [
+    "zero",
+    "nothing",
+    "absence",
+    "negation",
+    "empty",
+    "emptiness",
+    "void",
+    "nought",
+    "none",
+    "null",
+    "nichts"
+   ],
+   "ONE": [
+    "one",
+    "unity",
+    "single",
+    "unitary",
+    "identical",
+    "identity",
+    "same",
+    "undivided",
+    "whole",
+    "eins",
+    "einheit"
+   ],
+   "MANY": [
+    "many",
+    "multitude",
+    "number",
+    "numbers",
+    "plurality",
+    "collection",
+    "aggregate",
+    "variety",
+    "diversity",
+    "repetition",
+    "plural",
+    "vielheit",
+    "viele"
+   ],
+   "PART": [
+    "part",
+    "parts",
+    "portion",
+    "member",
+    "members",
+    "mode",
+    "modes",
+    "element",
+    "elements",
+    "component",
+    "components",
+    "teil",
+    "teile"
+   ],
+   "SIMPLE": [
+    "simple",
+    "indivisible",
+    "uncompounded",
+    "elementary",
+    "atoms",
+    "monad",
+    "monads",
+    "atom",
+    "einfach"
+   ],
+   "DISTINCT": [
+    "distinct",
+    "different",
+    "differ",
+    "separate",
+    "separated",
+    "various",
+    "diverse",
+    "distinction",
+    "difference",
+    "verschieden"
+   ],
+   "LINE": [
+    "line",
+    "middle",
+    "midpoint",
+    "half",
+    "centre",
+    "center",
+    "axis",
+    "intermediate",
+    "mean",
+    "equidistant",
+    "between",
+    "linie",
+    "mitte"
+   ],
+   "LIMIT": [
+    "limit",
+    "limits",
+    "bound",
+    "bounds",
+    "bounded",
+    "finite",
+    "infinite",
+    "unbounded",
+    "terminate",
+    "termination",
+    "boundary",
+    "confine",
+    "endless",
+    "limited",
+    "grenze",
+    "unendlich",
+    "endlich"
+   ],
+   "ORDER": [
+    "order",
+    "ordered",
+    "arrangement",
+    "rank",
+    "series",
+    "succession",
+    "sequence",
+    "degree",
+    "degrees",
+    "hierarchy",
+    "disposition",
+    "arrange",
+    "successive",
+    "reihe",
+    "ordnung"
+   ],
+   "PROPORTION": [
+    "proportion",
+    "proportions",
+    "ratio",
+    "ratios",
+    "measure",
+    "measures",
+    "fraction",
+    "equal",
+    "equality",
+    "analogy",
+    "correspondence",
+    "relations",
+    "verhältnis",
+    "gleich"
+   ],
+   "COUNT": [
+    "count",
+    "counts",
+    "counting",
+    "number",
+    "numbers",
+    "enumerate",
+    "reckon",
+    "calculate",
+    "sum",
+    "sums",
+    "compute",
+    "arithmetic",
+    "enumerated",
+    "reckoning",
+    "calculation",
+    "zahl",
+    "zahlen",
+    "rechnen"
+   ],
+   "PROOF": [
+    "proof",
+    "proofs",
+    "prove",
+    "proves",
+    "proved",
+    "demonstration",
+    "demonstrate",
+    "deduction",
+    "deduce",
+    "argument",
+    "reasoning",
+    "reason",
+    "establish",
+    "evident",
+    "beweis",
+    "beweisen"
+   ],
+   "PROPOSITION": [
+    "proposition",
+    "propositions",
+    "theorem",
+    "assertion",
+    "statement",
+    "affirmation",
+    "axiom",
+    "principle",
+    "law",
+    "satz",
+    "sätze"
+   ],
+   "TRUTH": [
+    "truth",
+    "true",
+    "certainty",
+    "certain",
+    "evident",
+    "evidence",
+    "fact",
+    "reality",
+    "real",
+    "veracity",
+    "falsehood",
+    "error",
+    "wahrheit",
+    "wahr"
+   ],
+   "FORM": [
+    "form",
+    "forms",
+    "shape",
+    "figure",
+    "structure",
+    "pattern",
+    "species",
+    "nature",
+    "essence",
+    "configuration",
+    "gestalt"
+   ],
+   "TIME": [
+    "time",
+    "duration",
+    "moment",
+    "eternal",
+    "eternity",
+    "everlasting",
+    "always",
+    "immutable",
+    "permanent",
+    "necessary",
+    "necessity",
+    "succession",
+    "zeit",
+    "ewig"
+   ],
+   "SUBSTANCE": [
+    "substance",
+    "substances",
+    "being",
+    "existence",
+    "exist",
+    "exists",
+    "ground",
+    "foundation",
+    "entity",
+    "entities",
+    "thing",
+    "things",
+    "independent",
+    "substanz",
+    "ding",
+    "wesen"
+   ],
+   "CAUSE": [
+    "cause",
+    "causes",
+    "causation",
+    "origin",
+    "source",
+    "produce",
+    "produces",
+    "derive",
+    "effect",
+    "effects",
+    "depends",
+    "ursache"
+   ],
+   "SYMMETRY": [
+    "same",
+    "equal",
+    "equality",
+    "like",
+    "alike",
+    "correspondence",
+    "reflection",
+    "reciprocal",
+    "symmetry",
+    "agreement",
+    "similar",
+    "resembl",
+    "proportional",
+    "spiegel"
+   ],
+   "CONTRADICTION": [
+    "contradiction",
+    "contradictory",
+    "impossible",
+    "absurd",
+    "cannot",
+    "negation",
+    "deny",
+    "denied",
+    "opposite",
+    "contrary",
+    "conflict",
+    "inconsistent",
+    "repugnant",
+    "widerspruch"
+   ],
+   "SIGN": [
+    "sign",
+    "signs",
+    "symbol",
+    "symbols",
+    "mark",
+    "expression",
+    "notation",
+    "word",
+    "words",
+    "name",
+    "names",
+    "language",
+    "propositional",
+    "ideograph",
+    "zeichen"
+   ],
+   "LOGIC": [
+    "logic",
+    "logical",
+    "inference",
+    "infer",
+    "follows",
+    "follow",
+    "consequence",
+    "consequent",
+    "entail",
+    "implies",
+    "implication",
+    "deductive",
+    "logik",
+    "folge"
+   ],
+   "OBJECT": [
+    "object",
+    "objects",
+    "thing",
+    "things",
+    "world",
+    "worlds",
+    "universe",
+    "reality",
+    "external",
+    "matter",
+    "body",
+    "gegenstand"
+   ],
+   "VARIABLE": [
+    "variable",
+    "variables",
+    "unknown",
+    "indeterminate",
+    "arbitrary",
+    "general",
+    "place",
+    "substituted"
+   ],
+   "FINITE": [
+    "finite",
+    "infinite",
+    "infinity",
+    "unbounded",
+    "boundless",
+    "unlimited",
+    "endless",
+    "terminate",
+    "confined",
+    "unendlich",
+    "endlich"
+   ],
+   "COMBINE": [
+    "compound",
+    "compounds",
+    "combination",
+    "combine",
+    "composed",
+    "composition",
+    "aggregate",
+    "sum",
+    "whole",
+    "together",
+    "joined",
+    "union",
+    "collection",
+    "aggregatum",
+    "zusammengesetzt"
+   ],
+   "DIVIDE": [
+    "divide",
+    "divided",
+    "division",
+    "partition",
+    "separate",
+    "separated",
+    "split",
+    "distribute",
+    "distribution",
+    "parts",
+    "portion",
+    "divisible",
+    "divisibility",
+    "teilen"
+   ],
+   "NECESSITY": [
+    "necessary",
+    "necessarily",
+    "necessity",
+    "possible",
+    "possibility",
+    "contingent",
+    "must",
+    "cannot",
+    "required",
+    "require",
+    "notwendig",
+    "möglich"
+   ],
+   "SELF": [
+    "self",
+    "itself",
+    "same",
+    "own",
+    "reflection",
+    "reflected",
+    "mirror",
+    "reciprocal"
+   ],
+   "UNIVERSAL": [
+    "all",
+    "every",
+    "any",
+    "universal",
+    "general",
+    "whatever",
+    "each",
+    "everything"
+   ],
+   "OPTIMAL": [
+    "best",
+    "optimum",
+    "optimal",
+    "perfect",
+    "greatest",
+    "maximum",
+    "supreme",
+    "exact",
+    "perfect"
+   ]
+  },
+  "nodes": [
+   {
+    "node_id": "S01_chebyshev",
+    "label": "Chebyshev/Mertens-Stufe",
+    "lean_file": "Zeta23/Chebyshev.lean",
+    "declaration": "chebyshevMertens",
+    "probe": "ChebyshevMertens",
+    "atoms": [
+     "COUNT",
+     "LIMIT",
+     "ORDER",
+     "PROOF"
+    ]
+   },
+   {
+    "node_id": "S02_explicit_formula",
+    "label": "Explizite Formel (zetaEF)",
+    "lean_file": "Zeta23/Final.lean",
+    "declaration": "zetaEF",
+    "probe": "EF_lit",
+    "atoms": [
+     "SYMMETRY",
+     "COUNT",
+     "LOGIC",
+     "PROOF",
+     "SELF"
+    ]
+   },
+   {
+    "node_id": "S03_rvm",
+    "label": "Riemann–von Mangoldt (Zeta)",
+    "lean_file": "Zeta23/Final.lean",
+    "declaration": "riemannVonMangoldt_zeta",
+    "probe": "RiemannVonMangoldt",
+    "atoms": [
+     "COUNT",
+     "ORDER",
+     "LIMIT",
+     "TIME",
+     "LOGIC"
+    ]
+   },
+   {
+    "node_id": "S04_mv",
+    "label": "Montgomery–Vaughan / Hilbert-Ungleichung",
+    "lean_file": "Zeta23/MV/Final.lean",
+    "declaration": "mv_hilbert",
+    "probe": "MVHilbert",
+    "atoms": [
+     "PROPORTION",
+     "ORDER",
+     "LIMIT",
+     "SYMMETRY",
+     "PROOF"
+    ]
+   },
+   {
+    "node_id": "S05_trivial_chain",
+    "label": "Triviale Nullstellen-Kette",
+    "lean_file": "Zeta23/Statement.lean",
+    "declaration": "trivial_chain",
+    "probe": "N0star",
+    "atoms": [
+     "PART",
+     "MANY",
+     "COUNT",
+     "ORDER",
+     "LOGIC",
+     "DIVIDE"
+    ]
+   },
+   {
+    "node_id": "S06_lemmaR",
+    "label": "Lemma R (TightMult)",
+    "lean_file": "Zeta23/ZeroSide/TightMult.lean",
+    "declaration": "lemmaR_tight",
+    "probe": "rtrace",
+    "atoms": [
+     "PART",
+     "SIMPLE",
+     "MANY",
+     "COUNT",
+     "PROPORTION",
+     "PROOF"
+    ]
+   },
+   {
+    "node_id": "S07_master_assembly",
+    "label": "Master-Assembly (Zertifikat = Strafen + Paarquadrat)",
+    "lean_file": "Zeta23/Weil/MasterAssemblyVerified.lean",
+    "declaration": "cert_eq_penalties",
+    "probe": "penalties",
+    "atoms": [
+     "COUNT",
+     "PART",
+     "PROOF",
+     "PROPOSITION",
+     "TRUTH",
+     "SYMMETRY"
+    ]
+   },
+   {
+    "node_id": "S08_traces",
+    "label": "Spuren-Satz (PrimeSideB)",
+    "lean_file": "Zeta23/PrimeSideB/Final.lean",
+    "declaration": "thm_traces",
+    "probe": "ThmTracesHyp",
+    "atoms": [
+     "COUNT",
+     "ORDER",
+     "PROPORTION",
+     "LIMIT",
+     "CAUSE"
+    ]
+   },
+   {
+    "node_id": "S09_certificate",
+    "label": "Zertifikats-Zaehlung",
+    "lean_file": "Zeta23/Assembly/Certificate.lean",
+    "declaration": "count_certificate",
+    "probe": "lower T",
+    "atoms": [
+     "PROOF",
+     "LIMIT",
+     "COUNT",
+     "PROPORTION",
+     "LOGIC"
+    ]
+   },
+   {
+    "node_id": "S10_seam_mult2",
+    "label": "Seam-A-Multiplizitaet c=2 (simple)",
+    "lean_file": "Zeta23/Assembly/SeamMult.lean",
+    "declaration": "seamA_mult2",
+    "probe": "N0s",
+    "atoms": [
+     "SIMPLE",
+     "LINE",
+     "COUNT",
+     "PART",
+     "TRUTH",
+     "DIVIDE"
+    ]
+   },
+   {
+    "node_id": "S11_seam_mult3",
+    "label": "Seam-A-Multiplizitaet c=3 (distinct)",
+    "lean_file": "Zeta23/Assembly/SeamMult.lean",
+    "declaration": "seamA_mult3",
+    "probe": "Nd",
+    "atoms": [
+     "DISTINCT",
+     "MANY",
+     "COUNT",
+     "PROOF",
+     "TRUTH",
+     "DIVIDE"
+    ]
+   },
+   {
+    "node_id": "S12_kfun",
+    "label": "Hfun = 2 - kfun",
+    "lean_file": "Zeta23/FinalMult.lean",
+    "declaration": "Hfun_eq_two_sub_kfun",
+    "probe": "kfun",
+    "atoms": [
+     "PROPORTION",
+     "COUNT",
+     "LIMIT",
+     "FORM",
+     "SYMMETRY"
+    ]
+   },
+   {
+    "node_id": "S13_Gfun",
+    "label": "Gfun-Untergrenze nahe 1",
+    "lean_file": "Zeta23/FinalMult.lean",
+    "declaration": "Gfun_ge_near_one",
+    "probe": "Gfun",
+    "atoms": [
+     "PROPORTION",
+     "LIMIT",
+     "COUNT",
+     "TRUTH",
+     "PROOF",
+     "OPTIMAL"
+    ]
+   },
+   {
+    "node_id": "S14_thmA",
+    "label": "Theorem A: 2/3-eps distinct on-line",
+    "lean_file": "Zeta23/Final.lean",
+    "declaration": "thmA₀",
+    "probe": "2 / 3",
+    "atoms": [
+     "PROPORTION",
+     "LINE",
+     "ZERO",
+     "COUNT",
+     "LIMIT",
+     "TRUTH",
+     "DISTINCT"
+    ]
+   },
+   {
+    "node_id": "S15_thmB_mult",
+    "label": "Theorem B_mult: 2/3-eps simple on-line",
+    "lean_file": "Zeta23/FinalMult.lean",
+    "declaration": "thmB₀_mult",
+    "probe": "2 / 3",
+    "atoms": [
+     "PROPORTION",
+     "SIMPLE",
+     "LINE",
+     "ZERO",
+     "COUNT",
+     "TRUTH"
+    ]
+   },
+   {
+    "node_id": "S16_thmC_mult",
+    "label": "Theorem C_mult: 5/6-eps distinct on-line",
+    "lean_file": "Zeta23/FinalMult.lean",
+    "declaration": "thmC₀_mult",
+    "probe": "5 / 6",
+    "atoms": [
+     "PROPORTION",
+     "DISTINCT",
+     "MANY",
+     "ZERO",
+     "COUNT",
+     "TRUTH"
+    ]
+   },
+   {
+    "node_id": "S17_thmD",
+    "label": "Theorem D: HD=1-eps (Montgomery-Taylor)",
+    "lean_file": "Zeta23/ThmD/Final.lean",
+    "declaration": "thmD₀",
+    "probe": "HD 1",
+    "atoms": [
+     "PROPORTION",
+     "LINE",
+     "LIMIT",
+     "ORDER",
+     "TRUTH",
+     "SYMMETRY",
+     "OPTIMAL"
+    ]
+   },
+   {
+    "node_id": "S18_thmE",
+    "label": "Theorem E (Dirichlet-L): 5/6 distinct / 2/3 simple",
+    "lean_file": "Zeta23/ThmE/Mult.lean",
+    "declaration": "thmE_C₀_mult",
+    "probe": "NdistL",
+    "atoms": [
+     "ONE",
+     "PROPORTION",
+     "DISTINCT",
+     "MANY",
+     "TRUTH",
+     "PROOF",
+     "UNIVERSAL"
+    ]
+   }
+  ],
+  "score": "atom coverage primary; then integer atom-IDF (1e6 // (atom_df+1)), term-IDF (1e6 // (df+1)), deterministic sentence-length/philosopher/index/quote_id tie-breaks; 1:1 unique greedy matching over top 121 candidates per node; reverse walk scores all 18 nodes"
+ },
+ "source_files": {
+  "corpora": {
+   "leibniz_monadology.txt": {
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/leibniz_monadology.txt",
+    "present": true,
+    "bytes": 34963,
+    "sha256": "d6b2b505581ca6f3e1c92d428d0dc645bd3590d683365e50455f6bc596a2e01b",
+    "expected_sha256": "d6b2b505581ca6f3e1c92d428d0dc645bd3590d683365e50455f6bc596a2e01b",
+    "sha256_match": true
+   },
+   "plato_timaeus.txt": {
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/plato_timaeus.txt",
+    "present": true,
+    "bytes": 475731,
+    "sha256": "149ad25c3a8a72e9d41457b953cf8fb0f3a88a7b312bf2d90f849ce66755abe4",
+    "expected_sha256": "149ad25c3a8a72e9d41457b953cf8fb0f3a88a7b312bf2d90f849ce66755abe4",
+    "sha256_match": true
+   },
+   "spinoza_ethics.txt": {
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/spinoza_ethics.txt",
+    "present": true,
+    "bytes": 531724,
+    "sha256": "5839e85a9e142c5709ce579a43b5929b2c56d86e82030ac5f279b73e5fd12fe0",
+    "expected_sha256": "5839e85a9e142c5709ce579a43b5929b2c56d86e82030ac5f279b73e5fd12fe0",
+    "sha256_match": true
+   },
+   "wittgenstein_tractatus.txt": {
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/wittgenstein_tractatus.txt",
+    "present": true,
+    "bytes": 453806,
+    "sha256": "c732aaf8029096bb08835a8f4fb9aaa88117e40a6e049cd863ea325d8b8b6b6f",
+    "expected_sha256": "c732aaf8029096bb08835a8f4fb9aaa88117e40a6e049cd863ea325d8b8b6b6f",
+    "sha256_match": true
+   }
+  },
+  "gtw_lexica_control_only": {
+   "uni_267_lexicon.json": {
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/uni_267_lexicon.json",
+    "bytes": 601094,
+    "sha256": "2102a71d764944124e365abdcd58118a7e6c89588d2aa79fdb1e543f10c00db4"
+   },
+   "uni_272_clarified_lexicon_poly.json": {
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/uni_272_clarified_lexicon_poly.json",
+    "bytes": 2500732,
+    "sha256": "90b8d05f26917b0fe9da4fca9a7af4216c5a2cd65ed556fb02e842273a17129d"
+   },
+   "uni_277_clarified_global_lexicon.json": {
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/uni_277_clarified_global_lexicon.json",
+    "bytes": 1698524,
+    "sha256": "a6d9530fffb2e434ad5607d0d4d2da4de9d627aa2a682c5f384d98f0d1d22484"
+   }
+  }
+ },
+ "extraction": {
+  "per_philosopher": {
+   "Leibniz": {
+    "source_file": "leibniz_monadology.txt",
+    "sha256": "d6b2b505581ca6f3e1c92d428d0dc645bd3590d683365e50455f6bc596a2e01b",
+    "bytes": 34963,
+    "raw_split_segments": 294,
+    "kept_quotes": 197
+   },
+   "Plato": {
+    "source_file": "plato_timaeus.txt",
+    "sha256": "149ad25c3a8a72e9d41457b953cf8fb0f3a88a7b312bf2d90f849ce66755abe4",
+    "bytes": 475731,
+    "raw_split_segments": 2168,
+    "kept_quotes": 2040
+   },
+   "Spinoza": {
+    "source_file": "spinoza_ethics.txt",
+    "sha256": "5839e85a9e142c5709ce579a43b5929b2c56d86e82030ac5f279b73e5fd12fe0",
+    "bytes": 531724,
+    "raw_split_segments": 4992,
+    "kept_quotes": 3023
+   },
+   "Wittgenstein": {
+    "source_file": "wittgenstein_tractatus.txt",
+    "sha256": "c732aaf8029096bb08835a8f4fb9aaa88117e40a6e049cd863ea325d8b8b6b6f",
+    "bytes": 453806,
+    "raw_split_segments": 4192,
+    "kept_quotes": 3324
+   }
+  },
+  "raw_quotes": 8584,
+  "unique_quote_ids": 8584,
+  "duplicate_quote_ids": 0,
+  "philosophers_with_quotes": 4,
+  "reversed_order_per_philosopher": {
+   "Wittgenstein": {
+    "source_file": "wittgenstein_tractatus.txt",
+    "sha256": "c732aaf8029096bb08835a8f4fb9aaa88117e40a6e049cd863ea325d8b8b6b6f",
+    "bytes": 453806,
+    "raw_split_segments": 4192,
+    "kept_quotes": 3324
+   },
+   "Spinoza": {
+    "source_file": "spinoza_ethics.txt",
+    "sha256": "5839e85a9e142c5709ce579a43b5929b2c56d86e82030ac5f279b73e5fd12fe0",
+    "bytes": 531724,
+    "raw_split_segments": 4992,
+    "kept_quotes": 3023
+   },
+   "Plato": {
+    "source_file": "plato_timaeus.txt",
+    "sha256": "149ad25c3a8a72e9d41457b953cf8fb0f3a88a7b312bf2d90f849ce66755abe4",
+    "bytes": 475731,
+    "raw_split_segments": 2168,
+    "kept_quotes": 2040
+   },
+   "Leibniz": {
+    "source_file": "leibniz_monadology.txt",
+    "sha256": "d6b2b505581ca6f3e1c92d428d0dc645bd3590d683365e50455f6bc596a2e01b",
+    "bytes": 34963,
+    "raw_split_segments": 294,
+    "kept_quotes": 197
+   }
+  },
+  "replay_identical": 1,
+  "replay_mismatches": 0
+ },
+ "alignment": {
+  "top1": {
+   "S01_chebyshev": {
+    "quote_id": "f42095c82ff9cfa8",
+    "philosopher": "Spinoza",
+    "sentence_index": 1606,
+    "sentence": "To the first objection I answer, that I admit that the will has a wider scope than the understanding, if by the understanding be meant only clear and distinct ideas; but I deny that the will has a wider scope than the perceptions, and the faculty of forming conceptions; nor do I see why the faculty of volition should be called infinite, any more than the faculty of feeling: for, as we are able by the same faculty of volition to affirm an infinite number of things (one after the other, for we cannot affirm an infinite number simultaneously), so also can we, by the same faculty of feeling, feel or perceive (in succession) an infinite number of bodies.",
+    "coverage": 0.75,
+    "coverage_numerator": 3,
+    "coverage_denominator": 4,
+    "matched_atoms": [
+     "COUNT",
+     "LIMIT",
+     "ORDER"
+    ],
+    "idf": 9506,
+    "tidf": 211925,
+    "ntok": 119,
+    "evidence_tier": "quoteHeuristic"
+   },
+   "S02_explicit_formula": {
+    "quote_id": "8ef9d999973042dc",
+    "philosopher": "Spinoza",
+    "sentence_index": 328,
+    "sentence": "xvi.), that solely from the necessity of the divine nature, or, what is the same thing, solely from the laws of his nature, an infinite number of things absolutely follow in an infinite number of ways; and we proved (in Prop.",
+    "coverage": 1.0,
+    "coverage_numerator": 5,
+    "coverage_denominator": 5,
+    "matched_atoms": [
+     "SYMMETRY",
+     "COUNT",
+     "LOGIC",
+     "PROOF",
+     "SELF"
+    ],
+    "idf": 8269,
+    "tidf": 41910,
+    "ntok": 41,
+    "evidence_tier": "quoteHeuristic"
+   },
+   "S03_rvm": {
+    "quote_id": "f42095c82ff9cfa8",
+    "philosopher": "Spinoza",
+    "sentence_index": 1606,
+    "sentence": "To the first objection I answer, that I admit that the will has a wider scope than the understanding, if by the understanding be meant only clear and distinct ideas; but I deny that the will has a wider scope than the perceptions, and the faculty of forming conceptions; nor do I see why the faculty of volition should be called infinite, any more than the faculty of feeling: for, as we are able by the same faculty of volition to affirm an infinite number of things (one after the other, for we cannot affirm an infinite number simultaneously), so also can we, by the same faculty of feeling, feel or perceive (in succession) an infinite number of bodies.",
+    "coverage": 0.8,
+    "coverage_numerator": 4,
+    "coverage_denominator": 5,
+    "matched_atoms": [
+     "COUNT",
+     "ORDER",
+     "LIMIT",
+     "TIME"
+    ],
+    "idf": 11037,
+    "tidf": 211925,
+    "ntok": 119,
+    "evidence_tier": "quoteHeuristic"
+   },
+   "S04_mv": {
+    "quote_id": "879464dbbaa09712",
+    "philosopher": "Spinoza",
+    "sentence_index": 829,
+    "sentence": "Corollary.--Hence God's power of thinking is equal to his realized power of action--that is, whatsoever follows from the infinite nature of God in the world of extension (formaliter), follows without exception in the same order and connection from the idea of God in the world of thought (objective).",
+    "coverage": 0.8,
+    "coverage_numerator": 4,
+    "coverage_denominator": 5,
+    "matched_atoms": [
+     "PROPORTION",
+     "ORDER",
+     "LIMIT",
+     "SYMMETRY"
+    ],
+    "idf": 10274,
+    "tidf": 25653,
+    "ntok": 51,
+    "evidence_tier": "quoteHeuristic"
+   },
+   "S05_trivial_chain": {
+    "quote_id": "b4e5d6a89db4e777",
+    "philosopher": "Plato",
+    "sentence_index": 185,
+    "sentence": "Having made a compound of all the three, he proceeded to divide the entire mass into portions related to one another in the ratios of 1, 2, 3, 4, 9, 8, 27, and proceeded to fill up the double and triple intervals thus— - over 1, 4/3, 3/2, - over 2, 8/3, 3, - over 4, 16/3, 6, - over 8: - over 1, 3/2, 2, - over 3, 9/2, 6, - over 9, 27/2, 18, - over 27; in which double series of numbers are two kinds of means; the one exceeds and is exceeded by equal parts of the extremes, e.g. 1, 4/3, 2; the other kind of mean is one which is equidistant from the extremes—2, 4, 6.",
+    "coverage": 0.8333333333333334,
+    "coverage_numerator": 5,
+    "coverage_denominator": 6,
+    "matched_atoms": [
+     "PART",
+     "MANY",
+     "COUNT",
+     "ORDER",
+     "DIVIDE"
+    ],
+    "idf": 13812,
+    "tidf": 160327,
+    "ntok": 82,
+    "evidence_tier": "quoteHeuristic"
+   },
+   "S06_lemmaR": {
+    "quote_id": "82986951e8afe8f9",
+    "philosopher": "Spinoza",
+    "sentence_index": 3597,
+    "sentence": "Again, whatsoever brings about a change in the aforesaid proportion causes the human body to assume another specific character, in other words (see Preface to this Part towards the end, though the point is indeed self--evident), to be destroyed, and consequently totally incapable of being affected in an increased numbers of ways; therefore it is bad.",
+    "coverage": 0.8333333333333334,
+    "coverage_numerator": 5,
+    "coverage_denominator": 6,
+    "matched_atoms": [
+     "PART",
+     "MANY",
+     "COUNT",
+     "PROPORTION",
+     "PROOF"
+    ],
+    "idf": 12272,
+    "tidf": 48191,
+    "ntok": 57,
+    "evidence_tier": "quoteHeuristic"
+   },
+   "S07_master_assembly": {
+    "quote_id": "dec82b6e0eca4710",
+    "philosopher": "Plato",
+    "sentence_index": 68,
+    "sentence": "With Heracleitus, he acknowledges the perpetual flux; like Anaxagoras, he asserts the predominance of mind, although admitting an element of necessity which reason is incapable of subduing; like the Pythagoreans he supposes the mystery of the world to be contained in number.",
+    "coverage": 0.6666666666666666,
+    "coverage_numerator": 4,
+    "coverage_denominator": 6,
+    "matched_atoms": [
+     "COUNT",
+     "PART",
+     "PROOF",
+     "SYMMETRY"
+    ],
+    "idf": 7528,
+    "tidf": 29933,
+    "ntok": 42,
+    "evidence_tier": "quoteHeuristic"
+   },
+   "S08_traces": {
+    "quote_id": "f19f1b87d0c16b4c",
+    "philosopher": "Plato",
+    "sentence_index": 1577,
+    "sentence": "Mankind, with hardly an exception, have not remarked the periods of the other stars, and they have no name for them, and do not measure them against one another by the help of number, and hence they can scarcely be said to know that their wanderings, being infinite in number and admirable for their variety, make up time.",
+    "coverage": 0.6,
+    "coverage_numerator": 3,
+    "coverage_denominator": 5,
+    "matched_atoms": [
+     "COUNT",
+     "PROPORTION",
+     "LIMIT"
+    ],
+    "idf": 10491,
+    "tidf": 70748,
+    "ntok": 58,
+    "evidence_tier": "quoteHeuristic"
+   },
+   "S09_certificate": {
+    "quote_id": "4569e64eaa7ea436",
+    "philosopher": "Spinoza",
+    "sentence_index": 349,
+    "sentence": "xvi.), that from God's supreme power, or infinite nature, an infinite number of things--that is, all things have necessarily flowed forth in an infinite number of ways, or always flow from the same necessity; in the same way as from the nature of a triangle it follows from eternity and for eternity, that its three interior angles are equal to two right angles.",
+    "coverage": 0.8,
+    "coverage_numerator": 4,
+    "coverage_denominator": 5,
+    "matched_atoms": [
+     "LIMIT",
+     "COUNT",
+     "PROPORTION",
+     "LOGIC"
+    ],
+    "idf": 11758,
+    "tidf": 30292,
+    "ntok": 65,
+    "evidence_tier": "quoteHeuristic"
+   },
+   "S10_seam_mult2": {
+    "quote_id": "b135185043f05646",
+    "philosopher": "Plato",
+    "sentence_index": 1539,
+    "sentence": "And he made her out of the following elements and on this wise: Out of the indivisible and unchangeable, and also out of that which is divisible and has to do with material bodies, he compounded a third and intermediate kind of essence, partaking of the nature of the same and of the other, and this compound he placed accordingly in a mean between the indivisible, and the divisible and material.",
+    "coverage": 0.6666666666666666,
+    "coverage_numerator": 4,
+    "coverage_denominator": 6,
+    "matched_atoms": [
+     "SIMPLE",
+     "LINE",
+     "PART",
+     "DIVIDE"
+    ],
+    "idf": 12570,
+    "tidf": 255842,
+    "ntok": 71,
+    "evidence_tier": "quoteHeuristic"
+   },
+   "S11_seam_mult3": {
+    "quote_id": "fcdc7c139b0e10bf",
+    "philosopher": "Spinoza",
+    "sentence_index": 996,
+    "sentence": "If from a body or individual, compounded of several bodies, certain bodies be separated, and if, at the same time, an equal number of other bodies of the same nature take their place, the individual will preserve its nature as before, without any change in its actuality (forma).",
+    "coverage": 0.8333333333333334,
+    "coverage_numerator": 5,
+    "coverage_denominator": 6,
+    "matched_atoms": [
+     "DISTINCT",
+     "MANY",
+     "COUNT",
+     "TRUTH",
+     "DIVIDE"
+    ],
+    "idf": 13630,
+    "tidf": 59393,
+    "ntok": 48,
+    "evidence_tier": "quoteHeuristic"
+   },
+   "S12_kfun": {
+    "quote_id": "4569e64eaa7ea436",
+    "philosopher": "Spinoza",
+    "sentence_index": 349,
+    "sentence": "xvi.), that from God's supreme power, or infinite nature, an infinite number of things--that is, all things have necessarily flowed forth in an infinite number of ways, or always flow from the same necessity; in the same way as from the nature of a triangle it follows from eternity and for eternity, that its three interior angles are equal to two right angles.",
+    "coverage": 1.0,
+    "coverage_numerator": 5,
+    "coverage_denominator": 5,
+    "matched_atoms": [
+     "PROPORTION",
+     "COUNT",
+     "LIMIT",
+     "FORM",
+     "SYMMETRY"
+    ],
+    "idf": 12285,
+    "tidf": 28902,
+    "ntok": 65,
+    "evidence_tier": "quoteHeuristic"
+   },
+   "S13_Gfun": {
+    "quote_id": "4569e64eaa7ea436",
+    "philosopher": "Spinoza",
+    "sentence_index": 349,
+    "sentence": "xvi.), that from God's supreme power, or infinite nature, an infinite number of things--that is, all things have necessarily flowed forth in an infinite number of ways, or always flow from the same necessity; in the same way as from the nature of a triangle it follows from eternity and for eternity, that its three interior angles are equal to two right angles.",
+    "coverage": 0.6666666666666666,
+    "coverage_numerator": 4,
+    "coverage_denominator": 6,
+    "matched_atoms": [
+     "PROPORTION",
+     "LIMIT",
+     "COUNT",
+     "OPTIMAL"
+    ],
+    "idf": 15567,
+    "tidf": 125438,
+    "ntok": 65,
+    "evidence_tier": "quoteHeuristic"
+   },
+   "S14_thmA": {
+    "quote_id": "739d8e11c57c8d80",
+    "philosopher": "Plato",
+    "sentence_index": 769,
+    "sentence": "But to this explanation of Martin’s it may be objected, (1) that Plato nowhere says that his proportion is to be limited to prime numbers; (2) that the limitation of surfaces to squares is also not to be found in his words; nor (3) is there any evidence to show that the distinction of prime from other numbers was known to him.",
+    "coverage": 0.7142857142857143,
+    "coverage_numerator": 5,
+    "coverage_denominator": 7,
+    "matched_atoms": [
+     "PROPORTION",
+     "COUNT",
+     "LIMIT",
+     "TRUTH",
+     "DISTINCT"
+    ],
+    "idf": 14220,
+    "tidf": 187463,
+    "ntok": 60,
+    "evidence_tier": "quoteHeuristic"
+   },
+   "S15_thmB_mult": {
+    "quote_id": "26e185ae53ae04bf",
+    "philosopher": "Wittgenstein",
+    "sentence_index": 2934,
+    "sentence": "Russell said that there were simple relations between different numbers of things (individuals).",
+    "coverage": 0.6666666666666666,
+    "coverage_numerator": 4,
+    "coverage_denominator": 6,
+    "matched_atoms": [
+     "PROPORTION",
+     "SIMPLE",
+     "LINE",
+     "COUNT"
+    ],
+    "idf": 14604,
+    "tidf": 58931,
+    "ntok": 13,
+    "evidence_tier": "quoteHeuristic"
+   },
+   "S16_thmC_mult": {
+    "quote_id": "739d8e11c57c8d80",
+    "philosopher": "Plato",
+    "sentence_index": 769,
+    "sentence": "But to this explanation of Martin’s it may be objected, (1) that Plato nowhere says that his proportion is to be limited to prime numbers; (2) that the limitation of surfaces to squares is also not to be found in his words; nor (3) is there any evidence to show that the distinction of prime from other numbers was known to him.",
+    "coverage": 0.8333333333333334,
+    "coverage_numerator": 5,
+    "coverage_denominator": 6,
+    "matched_atoms": [
+     "PROPORTION",
+     "DISTINCT",
+     "MANY",
+     "COUNT",
+     "TRUTH"
+    ],
+    "idf": 13315,
+    "tidf": 157160,
+    "ntok": 60,
+    "evidence_tier": "quoteHeuristic"
+   },
+   "S17_thmD": {
+    "quote_id": "4569e64eaa7ea436",
+    "philosopher": "Spinoza",
+    "sentence_index": 349,
+    "sentence": "xvi.), that from God's supreme power, or infinite nature, an infinite number of things--that is, all things have necessarily flowed forth in an infinite number of ways, or always flow from the same necessity; in the same way as from the nature of a triangle it follows from eternity and for eternity, that its three interior angles are equal to two right angles.",
+    "coverage": 0.5714285714285714,
+    "coverage_numerator": 4,
+    "coverage_denominator": 7,
+    "matched_atoms": [
+     "PROPORTION",
+     "LIMIT",
+     "SYMMETRY",
+     "OPTIMAL"
+    ],
+    "idf": 12863,
+    "tidf": 121669,
+    "ntok": 65,
+    "evidence_tier": "quoteHeuristic"
+   },
+   "S18_thmE": {
+    "quote_id": "fcdc7c139b0e10bf",
+    "philosopher": "Spinoza",
+    "sentence_index": 996,
+    "sentence": "If from a body or individual, compounded of several bodies, certain bodies be separated, and if, at the same time, an equal number of other bodies of the same nature take their place, the individual will preserve its nature as before, without any change in its actuality (forma).",
+    "coverage": 0.8571428571428571,
+    "coverage_numerator": 6,
+    "coverage_denominator": 7,
+    "matched_atoms": [
+     "ONE",
+     "PROPORTION",
+     "DISTINCT",
+     "MANY",
+     "TRUTH",
+     "UNIVERSAL"
+    ],
+    "idf": 10793,
+    "tidf": 77171,
+    "ntok": 48,
+    "evidence_tier": "quoteHeuristic"
+   }
+  },
+  "top1_mean_coverage": 0.7718253968253967,
+  "top1_distinct_quotes": 12,
+  "top1_collisions": {
+   "4569e64eaa7ea436": [
+    "S09_certificate",
+    "S12_kfun",
+    "S13_Gfun",
+    "S17_thmD"
+   ],
+   "739d8e11c57c8d80": [
+    "S14_thmA",
+    "S16_thmC_mult"
+   ],
+   "f42095c82ff9cfa8": [
+    "S01_chebyshev",
+    "S03_rvm"
+   ],
+   "fcdc7c139b0e10bf": [
+    "S11_seam_mult3",
+    "S18_thmE"
+   ]
+  },
+  "unique_assignment": {
+   "S01_chebyshev": {
+    "node_id": "S01_chebyshev",
+    "label": "Chebyshev/Mertens-Stufe",
+    "atoms": [
+     "COUNT",
+     "LIMIT",
+     "ORDER",
+     "PROOF"
+    ],
+    "quote_id": "a23263da68de55e7",
+    "philosopher": "Wittgenstein",
+    "sentence_index": 2222,
+    "sentence": "All truth-functions are results of successive applications to elementary propositions of a finite number of truth-operations.",
+    "ntok": 18,
+    "matched_atoms": [
+     "COUNT",
+     "LIMIT",
+     "ORDER"
+    ],
+    "matched_terms": [
+     "finite",
+     "number",
+     "successive"
+    ],
+    "coverage": 0.75,
+    "coverage_numerator": 3,
+    "coverage_denominator": 4,
+    "idf": 9506,
+    "tidf": 87792,
+    "top1": false,
+    "candidate_rank": 3,
+    "reverse_rank": 1,
+    "reverse_top1": true,
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S02_explicit_formula": {
+    "node_id": "S02_explicit_formula",
+    "label": "Explizite Formel (zetaEF)",
+    "atoms": [
+     "SYMMETRY",
+     "COUNT",
+     "LOGIC",
+     "PROOF",
+     "SELF"
+    ],
+    "quote_id": "8ef9d999973042dc",
+    "philosopher": "Spinoza",
+    "sentence_index": 328,
+    "sentence": "xvi.), that solely from the necessity of the divine nature, or, what is the same thing, solely from the laws of his nature, an infinite number of things absolutely follow in an infinite number of ways; and we proved (in Prop.",
+    "ntok": 41,
+    "matched_atoms": [
+     "SYMMETRY",
+     "COUNT",
+     "LOGIC",
+     "PROOF",
+     "SELF"
+    ],
+    "matched_terms": [
+     "follow",
+     "number",
+     "proved",
+     "same"
+    ],
+    "coverage": 1.0,
+    "coverage_numerator": 5,
+    "coverage_denominator": 5,
+    "idf": 8269,
+    "tidf": 41910,
+    "top1": true,
+    "candidate_rank": 1,
+    "reverse_rank": 1,
+    "reverse_top1": true,
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S03_rvm": {
+    "node_id": "S03_rvm",
+    "label": "Riemann–von Mangoldt (Zeta)",
+    "atoms": [
+     "COUNT",
+     "ORDER",
+     "LIMIT",
+     "TIME",
+     "LOGIC"
+    ],
+    "quote_id": "f42095c82ff9cfa8",
+    "philosopher": "Spinoza",
+    "sentence_index": 1606,
+    "sentence": "To the first objection I answer, that I admit that the will has a wider scope than the understanding, if by the understanding be meant only clear and distinct ideas; but I deny that the will has a wider scope than the perceptions, and the faculty of forming conceptions; nor do I see why the faculty of volition should be called infinite, any more than the faculty of feeling: for, as we are able by the same faculty of volition to affirm an infinite number of things (one after the other, for we cannot affirm an infinite number simultaneously), so also can we, by the same faculty of feeling, feel or perceive (in succession) an infinite number of bodies.",
+    "ntok": 119,
+    "matched_atoms": [
+     "COUNT",
+     "ORDER",
+     "LIMIT",
+     "TIME"
+    ],
+    "matched_terms": [
+     "infinite",
+     "number",
+     "succession"
+    ],
+    "coverage": 0.8,
+    "coverage_numerator": 4,
+    "coverage_denominator": 5,
+    "idf": 11037,
+    "tidf": 211925,
+    "top1": true,
+    "candidate_rank": 1,
+    "reverse_rank": 1,
+    "reverse_top1": true,
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S04_mv": {
+    "node_id": "S04_mv",
+    "label": "Montgomery–Vaughan / Hilbert-Ungleichung",
+    "atoms": [
+     "PROPORTION",
+     "ORDER",
+     "LIMIT",
+     "SYMMETRY",
+     "PROOF"
+    ],
+    "quote_id": "879464dbbaa09712",
+    "philosopher": "Spinoza",
+    "sentence_index": 829,
+    "sentence": "Corollary.--Hence God's power of thinking is equal to his realized power of action--that is, whatsoever follows from the infinite nature of God in the world of extension (formaliter), follows without exception in the same order and connection from the idea of God in the world of thought (objective).",
+    "ntok": 51,
+    "matched_atoms": [
+     "PROPORTION",
+     "ORDER",
+     "LIMIT",
+     "SYMMETRY"
+    ],
+    "matched_terms": [
+     "equal",
+     "infinite",
+     "order",
+     "same"
+    ],
+    "coverage": 0.8,
+    "coverage_numerator": 4,
+    "coverage_denominator": 5,
+    "idf": 10274,
+    "tidf": 25653,
+    "top1": true,
+    "candidate_rank": 1,
+    "reverse_rank": 1,
+    "reverse_top1": true,
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S05_trivial_chain": {
+    "node_id": "S05_trivial_chain",
+    "label": "Triviale Nullstellen-Kette",
+    "atoms": [
+     "PART",
+     "MANY",
+     "COUNT",
+     "ORDER",
+     "LOGIC",
+     "DIVIDE"
+    ],
+    "quote_id": "b4e5d6a89db4e777",
+    "philosopher": "Plato",
+    "sentence_index": 185,
+    "sentence": "Having made a compound of all the three, he proceeded to divide the entire mass into portions related to one another in the ratios of 1, 2, 3, 4, 9, 8, 27, and proceeded to fill up the double and triple intervals thus— - over 1, 4/3, 3/2, - over 2, 8/3, 3, - over 4, 16/3, 6, - over 8: - over 1, 3/2, 2, - over 3, 9/2, 6, - over 9, 27/2, 18, - over 27; in which double series of numbers are two kinds of means; the one exceeds and is exceeded by equal parts of the extremes, e.g. 1, 4/3, 2; the other kind of mean is one which is equidistant from the extremes—2, 4, 6.",
+    "ntok": 82,
+    "matched_atoms": [
+     "PART",
+     "MANY",
+     "COUNT",
+     "ORDER",
+     "DIVIDE"
+    ],
+    "matched_terms": [
+     "divide",
+     "numbers",
+     "parts",
+     "series"
+    ],
+    "coverage": 0.8333333333333334,
+    "coverage_numerator": 5,
+    "coverage_denominator": 6,
+    "idf": 13812,
+    "tidf": 160327,
+    "top1": true,
+    "candidate_rank": 1,
+    "reverse_rank": 1,
+    "reverse_top1": true,
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S06_lemmaR": {
+    "node_id": "S06_lemmaR",
+    "label": "Lemma R (TightMult)",
+    "atoms": [
+     "PART",
+     "SIMPLE",
+     "MANY",
+     "COUNT",
+     "PROPORTION",
+     "PROOF"
+    ],
+    "quote_id": "82986951e8afe8f9",
+    "philosopher": "Spinoza",
+    "sentence_index": 3597,
+    "sentence": "Again, whatsoever brings about a change in the aforesaid proportion causes the human body to assume another specific character, in other words (see Preface to this Part towards the end, though the point is indeed self--evident), to be destroyed, and consequently totally incapable of being affected in an increased numbers of ways; therefore it is bad.",
+    "ntok": 57,
+    "matched_atoms": [
+     "PART",
+     "MANY",
+     "COUNT",
+     "PROPORTION",
+     "PROOF"
+    ],
+    "matched_terms": [
+     "evident",
+     "numbers",
+     "part",
+     "proportion"
+    ],
+    "coverage": 0.8333333333333334,
+    "coverage_numerator": 5,
+    "coverage_denominator": 6,
+    "idf": 12272,
+    "tidf": 48191,
+    "top1": true,
+    "candidate_rank": 1,
+    "reverse_rank": 1,
+    "reverse_top1": true,
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S07_master_assembly": {
+    "node_id": "S07_master_assembly",
+    "label": "Master-Assembly (Zertifikat = Strafen + Paarquadrat)",
+    "atoms": [
+     "COUNT",
+     "PART",
+     "PROOF",
+     "PROPOSITION",
+     "TRUTH",
+     "SYMMETRY"
+    ],
+    "quote_id": "dec82b6e0eca4710",
+    "philosopher": "Plato",
+    "sentence_index": 68,
+    "sentence": "With Heracleitus, he acknowledges the perpetual flux; like Anaxagoras, he asserts the predominance of mind, although admitting an element of necessity which reason is incapable of subduing; like the Pythagoreans he supposes the mystery of the world to be contained in number.",
+    "ntok": 42,
+    "matched_atoms": [
+     "COUNT",
+     "PART",
+     "PROOF",
+     "SYMMETRY"
+    ],
+    "matched_terms": [
+     "element",
+     "like",
+     "number",
+     "reason"
+    ],
+    "coverage": 0.6666666666666666,
+    "coverage_numerator": 4,
+    "coverage_denominator": 6,
+    "idf": 7528,
+    "tidf": 29933,
+    "top1": true,
+    "candidate_rank": 1,
+    "reverse_rank": 2,
+    "reverse_top1": false,
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S08_traces": {
+    "node_id": "S08_traces",
+    "label": "Spuren-Satz (PrimeSideB)",
+    "atoms": [
+     "COUNT",
+     "ORDER",
+     "PROPORTION",
+     "LIMIT",
+     "CAUSE"
+    ],
+    "quote_id": "f19f1b87d0c16b4c",
+    "philosopher": "Plato",
+    "sentence_index": 1577,
+    "sentence": "Mankind, with hardly an exception, have not remarked the periods of the other stars, and they have no name for them, and do not measure them against one another by the help of number, and hence they can scarcely be said to know that their wanderings, being infinite in number and admirable for their variety, make up time.",
+    "ntok": 58,
+    "matched_atoms": [
+     "COUNT",
+     "PROPORTION",
+     "LIMIT"
+    ],
+    "matched_terms": [
+     "infinite",
+     "measure",
+     "number"
+    ],
+    "coverage": 0.6,
+    "coverage_numerator": 3,
+    "coverage_denominator": 5,
+    "idf": 10491,
+    "tidf": 70748,
+    "top1": true,
+    "candidate_rank": 1,
+    "reverse_rank": 1,
+    "reverse_top1": true,
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S09_certificate": {
+    "node_id": "S09_certificate",
+    "label": "Zertifikats-Zaehlung",
+    "atoms": [
+     "PROOF",
+     "LIMIT",
+     "COUNT",
+     "PROPORTION",
+     "LOGIC"
+    ],
+    "quote_id": "e96dbc5d1e4d0e87",
+    "philosopher": "Spinoza",
+    "sentence_index": 845,
+    "sentence": "The nature of a circle is such that if any number of straight lines intersect within it, the rectangles formed by their segments will be equal to one another; thus, infinite equal rectangles are contained in a circle.",
+    "ntok": 38,
+    "matched_atoms": [
+     "LIMIT",
+     "COUNT",
+     "PROPORTION"
+    ],
+    "matched_terms": [
+     "equal",
+     "infinite",
+     "number"
+    ],
+    "coverage": 0.6,
+    "coverage_numerator": 3,
+    "coverage_denominator": 5,
+    "idf": 10491,
+    "tidf": 25438,
+    "top1": false,
+    "candidate_rank": 5,
+    "reverse_rank": 3,
+    "reverse_top1": false,
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S10_seam_mult2": {
+    "node_id": "S10_seam_mult2",
+    "label": "Seam-A-Multiplizitaet c=2 (simple)",
+    "atoms": [
+     "SIMPLE",
+     "LINE",
+     "COUNT",
+     "PART",
+     "TRUTH",
+     "DIVIDE"
+    ],
+    "quote_id": "b135185043f05646",
+    "philosopher": "Plato",
+    "sentence_index": 1539,
+    "sentence": "And he made her out of the following elements and on this wise: Out of the indivisible and unchangeable, and also out of that which is divisible and has to do with material bodies, he compounded a third and intermediate kind of essence, partaking of the nature of the same and of the other, and this compound he placed accordingly in a mean between the indivisible, and the divisible and material.",
+    "ntok": 71,
+    "matched_atoms": [
+     "SIMPLE",
+     "LINE",
+     "PART",
+     "DIVIDE"
+    ],
+    "matched_terms": [
+     "between",
+     "divisible",
+     "elements",
+     "indivisible",
+     "intermediate",
+     "mean"
+    ],
+    "coverage": 0.6666666666666666,
+    "coverage_numerator": 4,
+    "coverage_denominator": 6,
+    "idf": 12570,
+    "tidf": 255842,
+    "top1": true,
+    "candidate_rank": 1,
+    "reverse_rank": 1,
+    "reverse_top1": true,
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S11_seam_mult3": {
+    "node_id": "S11_seam_mult3",
+    "label": "Seam-A-Multiplizitaet c=3 (distinct)",
+    "atoms": [
+     "DISTINCT",
+     "MANY",
+     "COUNT",
+     "PROOF",
+     "TRUTH",
+     "DIVIDE"
+    ],
+    "quote_id": "d8732885a74e5bda",
+    "philosopher": "Wittgenstein",
+    "sentence_index": 3862,
+    "sentence": "/ [Ogden] The decimal figures as numbers of the separate propositions indicate the logical importance of the propositions, the emphasis laid upon them in my exposition.",
+    "ntok": 25,
+    "matched_atoms": [
+     "DISTINCT",
+     "MANY",
+     "COUNT",
+     "DIVIDE"
+    ],
+    "matched_terms": [
+     "numbers",
+     "separate"
+    ],
+    "coverage": 0.6666666666666666,
+    "coverage_numerator": 4,
+    "coverage_denominator": 6,
+    "idf": 12678,
+    "tidf": 75772,
+    "top1": false,
+    "candidate_rank": 2,
+    "reverse_rank": 1,
+    "reverse_top1": true,
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S12_kfun": {
+    "node_id": "S12_kfun",
+    "label": "Hfun = 2 - kfun",
+    "atoms": [
+     "PROPORTION",
+     "COUNT",
+     "LIMIT",
+     "FORM",
+     "SYMMETRY"
+    ],
+    "quote_id": "4569e64eaa7ea436",
+    "philosopher": "Spinoza",
+    "sentence_index": 349,
+    "sentence": "xvi.), that from God's supreme power, or infinite nature, an infinite number of things--that is, all things have necessarily flowed forth in an infinite number of ways, or always flow from the same necessity; in the same way as from the nature of a triangle it follows from eternity and for eternity, that its three interior angles are equal to two right angles.",
+    "ntok": 65,
+    "matched_atoms": [
+     "PROPORTION",
+     "COUNT",
+     "LIMIT",
+     "FORM",
+     "SYMMETRY"
+    ],
+    "matched_terms": [
+     "equal",
+     "infinite",
+     "nature",
+     "number",
+     "same"
+    ],
+    "coverage": 1.0,
+    "coverage_numerator": 5,
+    "coverage_denominator": 5,
+    "idf": 12285,
+    "tidf": 28902,
+    "top1": true,
+    "candidate_rank": 1,
+    "reverse_rank": 1,
+    "reverse_top1": true,
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S13_Gfun": {
+    "node_id": "S13_Gfun",
+    "label": "Gfun-Untergrenze nahe 1",
+    "atoms": [
+     "PROPORTION",
+     "LIMIT",
+     "COUNT",
+     "TRUTH",
+     "PROOF",
+     "OPTIMAL"
+    ],
+    "quote_id": "1ec3e81644e07b0b",
+    "philosopher": "Spinoza",
+    "sentence_index": 4811,
+    "sentence": "Proof.--In proportion as each thing is more perfect, it possesses more of reality (II.",
+    "ntok": 15,
+    "matched_atoms": [
+     "PROPORTION",
+     "TRUTH",
+     "PROOF",
+     "OPTIMAL"
+    ],
+    "matched_terms": [
+     "perfect",
+     "proof",
+     "proportion",
+     "reality"
+    ],
+    "coverage": 0.6666666666666666,
+    "coverage_numerator": 4,
+    "coverage_denominator": 6,
+    "idf": 10762,
+    "tidf": 32353,
+    "top1": false,
+    "candidate_rank": 3,
+    "reverse_rank": 1,
+    "reverse_top1": true,
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S14_thmA": {
+    "node_id": "S14_thmA",
+    "label": "Theorem A: 2/3-eps distinct on-line",
+    "atoms": [
+     "PROPORTION",
+     "LINE",
+     "ZERO",
+     "COUNT",
+     "LIMIT",
+     "TRUTH",
+     "DISTINCT"
+    ],
+    "quote_id": "7e8f4c49646a738a",
+    "philosopher": "Plato",
+    "sentence_index": 288,
+    "sentence": "Next, we must determine what are the four most beautiful figures which are unlike one another and yet sometimes capable of resolution into one another...Of the two kinds of triangles the equal-sided has but one form, the unequal-sided has an infinite variety of forms; and there is none more beautiful than that which forms the half of an equilateral triangle.",
+    "ntok": 63,
+    "matched_atoms": [
+     "PROPORTION",
+     "LINE",
+     "ZERO",
+     "LIMIT"
+    ],
+    "matched_terms": [
+     "equal",
+     "half",
+     "infinite",
+     "none"
+    ],
+    "coverage": 0.5714285714285714,
+    "coverage_numerator": 4,
+    "coverage_denominator": 7,
+    "idf": 12255,
+    "tidf": 108069,
+    "top1": false,
+    "candidate_rank": 3,
+    "reverse_rank": 3,
+    "reverse_top1": false,
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S15_thmB_mult": {
+    "node_id": "S15_thmB_mult",
+    "label": "Theorem B_mult: 2/3-eps simple on-line",
+    "atoms": [
+     "PROPORTION",
+     "SIMPLE",
+     "LINE",
+     "ZERO",
+     "COUNT",
+     "TRUTH"
+    ],
+    "quote_id": "26e185ae53ae04bf",
+    "philosopher": "Wittgenstein",
+    "sentence_index": 2934,
+    "sentence": "Russell said that there were simple relations between different numbers of things (individuals).",
+    "ntok": 13,
+    "matched_atoms": [
+     "PROPORTION",
+     "SIMPLE",
+     "LINE",
+     "COUNT"
+    ],
+    "matched_terms": [
+     "between",
+     "numbers",
+     "relations",
+     "simple"
+    ],
+    "coverage": 0.6666666666666666,
+    "coverage_numerator": 4,
+    "coverage_denominator": 6,
+    "idf": 14604,
+    "tidf": 58931,
+    "top1": true,
+    "candidate_rank": 1,
+    "reverse_rank": 1,
+    "reverse_top1": true,
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S16_thmC_mult": {
+    "node_id": "S16_thmC_mult",
+    "label": "Theorem C_mult: 5/6-eps distinct on-line",
+    "atoms": [
+     "PROPORTION",
+     "DISTINCT",
+     "MANY",
+     "ZERO",
+     "COUNT",
+     "TRUTH"
+    ],
+    "quote_id": "739d8e11c57c8d80",
+    "philosopher": "Plato",
+    "sentence_index": 769,
+    "sentence": "But to this explanation of Martin’s it may be objected, (1) that Plato nowhere says that his proportion is to be limited to prime numbers; (2) that the limitation of surfaces to squares is also not to be found in his words; nor (3) is there any evidence to show that the distinction of prime from other numbers was known to him.",
+    "ntok": 60,
+    "matched_atoms": [
+     "PROPORTION",
+     "DISTINCT",
+     "MANY",
+     "COUNT",
+     "TRUTH"
+    ],
+    "matched_terms": [
+     "distinction",
+     "evidence",
+     "numbers",
+     "proportion"
+    ],
+    "coverage": 0.8333333333333334,
+    "coverage_numerator": 5,
+    "coverage_denominator": 6,
+    "idf": 13315,
+    "tidf": 157160,
+    "top1": true,
+    "candidate_rank": 1,
+    "reverse_rank": 1,
+    "reverse_top1": true,
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S17_thmD": {
+    "node_id": "S17_thmD",
+    "label": "Theorem D: HD=1-eps (Montgomery-Taylor)",
+    "atoms": [
+     "PROPORTION",
+     "LINE",
+     "LIMIT",
+     "ORDER",
+     "TRUTH",
+     "SYMMETRY",
+     "OPTIMAL"
+    ],
+    "quote_id": "6e10f1dd821cb10a",
+    "philosopher": "Plato",
+    "sentence_index": 1514,
+    "sentence": "In order then that the world might be solitary, like the perfect animal, the creator made not two worlds or an infinite number of them; but there is and ever will be one only-begotten and created heaven.",
+    "ntok": 38,
+    "matched_atoms": [
+     "LIMIT",
+     "ORDER",
+     "SYMMETRY",
+     "OPTIMAL"
+    ],
+    "matched_terms": [
+     "infinite",
+     "like",
+     "order",
+     "perfect"
+    ],
+    "coverage": 0.5714285714285714,
+    "coverage_numerator": 4,
+    "coverage_denominator": 7,
+    "idf": 11878,
+    "tidf": 25290,
+    "top1": false,
+    "candidate_rank": 2,
+    "reverse_rank": 6,
+    "reverse_top1": false,
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S18_thmE": {
+    "node_id": "S18_thmE",
+    "label": "Theorem E (Dirichlet-L): 5/6 distinct / 2/3 simple",
+    "atoms": [
+     "ONE",
+     "PROPORTION",
+     "DISTINCT",
+     "MANY",
+     "TRUTH",
+     "PROOF",
+     "UNIVERSAL"
+    ],
+    "quote_id": "fcdc7c139b0e10bf",
+    "philosopher": "Spinoza",
+    "sentence_index": 996,
+    "sentence": "If from a body or individual, compounded of several bodies, certain bodies be separated, and if, at the same time, an equal number of other bodies of the same nature take their place, the individual will preserve its nature as before, without any change in its actuality (forma).",
+    "ntok": 48,
+    "matched_atoms": [
+     "ONE",
+     "PROPORTION",
+     "DISTINCT",
+     "MANY",
+     "TRUTH",
+     "UNIVERSAL"
+    ],
+    "matched_terms": [
+     "any",
+     "certain",
+     "equal",
+     "number",
+     "same",
+     "separated"
+    ],
+    "coverage": 0.8571428571428571,
+    "coverage_numerator": 6,
+    "coverage_denominator": 7,
+    "idf": 10793,
+    "tidf": 77171,
+    "top1": true,
+    "candidate_rank": 1,
+    "reverse_rank": 1,
+    "reverse_top1": true,
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   }
+  },
+  "assigned_nodes": 18,
+  "distinct_assigned_quotes": 18,
+  "assigned_quote_reuse": 1,
+  "unique_mean_coverage": 0.7435185185185185,
+  "unique_min_node_coverage": 0.5714285714285714,
+  "top1_kept": 12,
+  "null_baseline": {
+   "per_node": {
+    "S01_chebyshev": 0.051345526561043804,
+    "S02_explicit_formula": 0.09061043802423113,
+    "S03_rvm": 0.05619757688723206,
+    "S04_mv": 0.06337371854613234,
+    "S05_trivial_chain": 0.05519959614787201,
+    "S06_lemmaR": 0.052384280832556696,
+    "S07_master_assembly": 0.09702159055607332,
+    "S08_traces": 0.04308014911463187,
+    "S09_certificate": 0.05678005591798695,
+    "S10_seam_mult2": 0.05508310034172103,
+    "S11_seam_mult3": 0.061199130164647404,
+    "S12_kfun": 0.07383504193849022,
+    "S13_Gfun": 0.05618981050015533,
+    "S14_thmA": 0.049793636000532555,
+    "S15_thmB_mult": 0.04960779745262504,
+    "S16_thmC_mult": 0.05397639018328673,
+    "S17_thmD": 0.058331114365597125,
+    "S18_thmE": 0.10196711489814939
+   },
+   "mean_overall": 0.06255422602405361,
+   "max_node": 0.10196711489814939,
+   "gap": 0.6809642924944649
+  },
+  "reverse": {
+   "ranks": {
+    "S01_chebyshev": 1,
+    "S02_explicit_formula": 1,
+    "S03_rvm": 1,
+    "S04_mv": 1,
+    "S05_trivial_chain": 1,
+    "S06_lemmaR": 1,
+    "S07_master_assembly": 2,
+    "S08_traces": 1,
+    "S09_certificate": 3,
+    "S10_seam_mult2": 1,
+    "S11_seam_mult3": 1,
+    "S12_kfun": 1,
+    "S13_Gfun": 1,
+    "S14_thmA": 3,
+    "S15_thmB_mult": 1,
+    "S16_thmC_mult": 1,
+    "S17_thmD": 6,
+    "S18_thmE": 1
+   },
+   "top1_correct": 14,
+   "top1_fraction": 0.7777777777777778,
+   "mrr": 0.8518518518518517,
+   "misses": {
+    "S07_master_assembly": 2,
+    "S09_certificate": 3,
+    "S14_thmA": 3,
+    "S17_thmD": 6
+   }
+  },
+  "assignment_replay_identical": 1,
+  "assignment_replay_mismatches": 0
+ },
+ "gtw_lexicon_collapse_control": {
+  "files": {
+   "uni_267_lexicon.json": {
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/uni_267_lexicon.json",
+    "bytes": 601094,
+    "sha256": "2102a71d764944124e365abdcd58118a7e6c89588d2aa79fdb1e543f10c00db4"
+   },
+   "uni_272_clarified_lexicon_poly.json": {
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/uni_272_clarified_lexicon_poly.json",
+    "bytes": 2500732,
+    "sha256": "90b8d05f26917b0fe9da4fca9a7af4216c5a2cd65ed556fb02e842273a17129d"
+   },
+   "uni_277_clarified_global_lexicon.json": {
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/uni_277_clarified_global_lexicon.json",
+    "bytes": 1698524,
+    "sha256": "a6d9530fffb2e434ad5607d0d4d2da4de9d627aa2a682c5f384d98f0d1d22484"
+   }
+  },
+  "uni_267": {
+   "word_entries": 31,
+   "construct_entries": 2085,
+   "promoted_words": 6,
+   "promoted_zero_words": 5
+  },
+  "uni_272": {
+   "entries": 2081,
+   "perspective_pairs": 8324,
+   "unique_sentences": 243,
+   "quote_unique_ratio_per_entry": 0.11677078327727054
+  },
+  "uni_277": {
+   "entries": 5000,
+   "unique_definitions": 31,
+   "top_definition_count": 1853,
+   "top_definition_share": 0.3706
+  }
+ },
+ "lean_provenance": {
+  "nodes": [
+   {
+    "node_id": "S01_chebyshev",
+    "lean_file": "Zeta23/Chebyshev.lean",
+    "declaration": "chebyshevMertens",
+    "atoms": [
+     "COUNT",
+     "LIMIT",
+     "ORDER",
+     "PROOF"
+    ],
+    "declaration_found": true,
+    "line": 1196,
+    "probe": "ChebyshevMertens",
+    "probe_matched": true,
+    "file_sha256": "daa9a056ca00730d6318fc12f6587cb420c31b8c0426b3b851c993731e47c270",
+    "declaration_excerpt": "theorem chebyshevMertens : ChebyshevMertens where"
+   },
+   {
+    "node_id": "S02_explicit_formula",
+    "lean_file": "Zeta23/Final.lean",
+    "declaration": "zetaEF",
+    "atoms": [
+     "SYMMETRY",
+     "COUNT",
+     "LOGIC",
+     "PROOF",
+     "SELF"
+    ],
+    "declaration_found": true,
+    "line": 288,
+    "probe": "EF_lit",
+    "probe_matched": true,
+    "file_sha256": "46ffcd80ca80b3d5021c08b9829ac1c03a371fee7cecbbc9eeb76fcc1fb1cae6",
+    "declaration_excerpt": "theorem zetaEF : EF.EF_lit zetaZeroConfig := WeilEF.EF_lit_zetaZeroConfig"
+   },
+   {
+    "node_id": "S03_rvm",
+    "lean_file": "Zeta23/Final.lean",
+    "declaration": "riemannVonMangoldt_zeta",
+    "atoms": [
+     "COUNT",
+     "ORDER",
+     "LIMIT",
+     "TIME",
+     "LOGIC"
+    ],
+    "declaration_found": true,
+    "line": 235,
+    "probe": "RiemannVonMangoldt",
+    "probe_matched": true,
+    "file_sha256": "46ffcd80ca80b3d5021c08b9829ac1c03a371fee7cecbbc9eeb76fcc1fb1cae6",
+    "declaration_excerpt": "theorem riemannVonMangoldt_zeta : RiemannVonMangoldt zetaZeroConfig :="
+   },
+   {
+    "node_id": "S04_mv",
+    "lean_file": "Zeta23/MV/Final.lean",
+    "declaration": "mv_hilbert",
+    "atoms": [
+     "PROPORTION",
+     "ORDER",
+     "LIMIT",
+     "SYMMETRY",
+     "PROOF"
+    ],
+    "declaration_found": true,
+    "line": 30,
+    "probe": "MVHilbert",
+    "probe_matched": true,
+    "file_sha256": "d25c97590ba882c9acf73112a5e306b5885c9dca5bfa50d35f7d120993d0c941",
+    "declaration_excerpt": "theorem mv_hilbert : ∃ C : ℝ, 0 < C ∧ MVHilbert C :="
+   },
+   {
+    "node_id": "S05_trivial_chain",
+    "lean_file": "Zeta23/Statement.lean",
+    "declaration": "trivial_chain",
+    "atoms": [
+     "PART",
+     "MANY",
+     "COUNT",
+     "ORDER",
+     "LOGIC",
+     "DIVIDE"
+    ],
+    "declaration_found": true,
+    "line": 157,
+    "probe": "N0star",
+    "probe_matched": true,
+    "file_sha256": "3458af8531decf948319517543f731dcdc2c5a7de47e9339f9a443530e60d205",
+    "declaration_excerpt": "theorem trivial_chain (hs : ZetaSeam) (T₁ T₂ : ℝ) :\n    N0simple T₁ T₂ ≤ N0star T₁ T₂ ∧ N0star T₁ T₂ ≤ N0 T₁ T₂ ∧ N0 T₁ T₂ ≤ Ncount T₁ T₂ ∧\n    N0simple T₁ T₂ ≤ Nsimple T₁ T₂ ∧ Nsimple T₁ T₂ ≤ Ndist T₁ T₂ ∧ Ndist T₁ T₂ ≤ Ncount T₁ T₂ := by"
+   },
+   {
+    "node_id": "S06_lemmaR",
+    "lean_file": "Zeta23/ZeroSide/TightMult.lean",
+    "declaration": "lemmaR_tight",
+    "atoms": [
+     "PART",
+     "SIMPLE",
+     "MANY",
+     "COUNT",
+     "PROPORTION",
+     "PROOF"
+    ],
+    "declaration_found": true,
+    "line": 93,
+    "probe": "rtrace",
+    "probe_matched": true,
+    "file_sha256": "8ddcf8ef79ba80b4034b5609184ac334dd80a58e4b05470167697dd29f8c4cbf",
+    "declaration_excerpt": "theorem lemmaR_tight (hc : 0 < c) (hm : ∀ j, (m j : ℝ) ≤ c) :\n    2 * c * rtrace (Pmat (𝕜 := ℝ) (mR r m) (v r b) + Q r b c) - frobSq (Pmat (𝕜 := ℝ) (mR r m) (v r b) + Q r b c)"
+   },
+   {
+    "node_id": "S07_master_assembly",
+    "lean_file": "Zeta23/Weil/MasterAssemblyVerified.lean",
+    "declaration": "cert_eq_penalties",
+    "atoms": [
+     "COUNT",
+     "PART",
+     "PROOF",
+     "PROPOSITION",
+     "TRUTH",
+     "SYMMETRY"
+    ],
+    "declaration_found": true,
+    "line": 103,
+    "probe": "penalties",
+    "probe_matched": true,
+    "file_sha256": "5b38a473644243a09c04fe81bd4e2617cf5287fb20e02a4060b7f800079a9fdd",
+    "declaration_excerpt": "theorem cert_eq_penalties (c b : Int) (ms : List Int) :\n    cert c b ms = penalties c ms + pairSq c b := by"
+   },
+   {
+    "node_id": "S08_traces",
+    "lean_file": "Zeta23/PrimeSideB/Final.lean",
+    "declaration": "thm_traces",
+    "atoms": [
+     "COUNT",
+     "ORDER",
+     "PROPORTION",
+     "LIMIT",
+     "CAUSE"
+    ],
+    "declaration_found": true,
+    "line": 28,
+    "probe": "ThmTracesHyp",
+    "probe_matched": true,
+    "file_sha256": "879226ec5632ac4f4430512b8535f801ad443423cf68450c0fbabec293831a90",
+    "declaration_excerpt": "theorem thm_traces {P : Params} {Z : ZeroConfig} (hP : P.Valid) (inp : PaperInputs Z) : ThmTracesHyp P Z :="
+   },
+   {
+    "node_id": "S09_certificate",
+    "lean_file": "Zeta23/Assembly/Certificate.lean",
+    "declaration": "count_certificate",
+    "atoms": [
+     "PROOF",
+     "LIMIT",
+     "COUNT",
+     "PROPORTION",
+     "LOGIC"
+    ],
+    "declaration_found": true,
+    "line": 39,
+    "probe": "lower T",
+    "probe_matched": true,
+    "file_sha256": "b8307fb1e879d8bf50c9afcc14ae9ed17ac7ea39a10d650704c0c64f5c5bb081",
+    "declaration_excerpt": "theorem count_certificate (Z : ZeroConfig) (P : Params) (κ : ℝ) (lower : ℝ → ℝ)\n    (θ₀ : ℝ → ℝ)\n    (h0 : ∀ᶠ T in atTop, 4 * rtrace (P.hat T (Z.Gz P T)) - frobSq (P.hat T (Z.Gz P T))\n      - 2 * (Z.N T (2 * T) : ℝ) - 3 * (NII Z T : ℝ)\n      - θ₀ T / (P.a T * P.L T)\n          * (4 + 2 * Real.sqrt (frobSq (P.hat T (Z.Gz P T))) + θ₀ T / (P.a T * P.L T))\n      ≤ lower T)\n    (hB0 : ∀ᶠ T in atTop, 0 ≤ θ₀ T / (P.a T * P.L T))\n    (hBto : Tendsto (fun T => θ₀ T / (P.a T * P.L T)) atTop (𝓝 0))\n    (hNII_o : (fun T => (NII Z T : ℝ)) =o[atTop] (fun T => (Z.N T (2 * T) : ℝ)))"
+   },
+   {
+    "node_id": "S10_seam_mult2",
+    "lean_file": "Zeta23/Assembly/SeamMult.lean",
+    "declaration": "seamA_mult2",
+    "atoms": [
+     "SIMPLE",
+     "LINE",
+     "COUNT",
+     "PART",
+     "TRUTH",
+     "DIVIDE"
+    ],
+    "declaration_found": true,
+    "line": 46,
+    "probe": "N0s",
+    "probe_matched": true,
+    "file_sha256": "578d12241b3d0de69905c59f29130d55148d55b33c5b8796659433f8225aaf8f",
+    "declaration_excerpt": "theorem seamA_mult2 (hT : 0 ≤ T) (hconj : ZeroSide.PhiHatConj T P)\n    (hreal : ZeroSide.PhiHatReal T P) (hPois : ZeroSide.PoissonSq T P)\n    {θ₀ : ℝ} (hTl : TailInputs Z P T θ₀) (ha : 0 < P.a T) (hL : 0 < P.L T) :\n    4 * rtrace (P.hat T (Z.Gz P T)) - frobSq (P.hat T (Z.Gz P T)) - 2 * (Z.N T (2 * T) : ℝ)\n      - 3 * (NII Z T : ℝ)\n      - θ₀ / (P.a T * P.L T)\n          * (4 + 2 * Real.sqrt (frobSq (P.hat T (Z.Gz P T))) + θ₀ / (P.a T * P.L T))\n      ≤ Z.N0s T (2 * T) := by"
+   },
+   {
+    "node_id": "S11_seam_mult3",
+    "lean_file": "Zeta23/Assembly/SeamMult.lean",
+    "declaration": "seamA_mult3",
+    "atoms": [
+     "DISTINCT",
+     "MANY",
+     "COUNT",
+     "PROOF",
+     "TRUTH",
+     "DIVIDE"
+    ],
+    "declaration_found": true,
+    "line": 69,
+    "probe": "Nd",
+    "probe_matched": true,
+    "file_sha256": "578d12241b3d0de69905c59f29130d55148d55b33c5b8796659433f8225aaf8f",
+    "declaration_excerpt": "theorem seamA_mult3 (hT : 0 ≤ T) (hconj : ZeroSide.PhiHatConj T P)\n    (hreal : ZeroSide.PhiHatReal T P) (hPois : ZeroSide.PoissonSq T P)\n    {θ₀ : ℝ} (hTl : TailInputs Z P T θ₀) (ha : 0 < P.a T) (hL : 0 < P.L T) :\n    6 * rtrace (P.hat T (Z.Gz P T)) - frobSq (P.hat T (Z.Gz P T)) - 3 * (Z.N T (2 * T) : ℝ)\n      - 5 * (NII Z T : ℝ)\n      - θ₀ / (P.a T * P.L T)\n          * (6 + 2 * Real.sqrt (frobSq (P.hat T (Z.Gz P T))) + θ₀ / (P.a T * P.L T))\n      ≤ 2 * (Z.Nd T (2 * T) : ℝ) := by"
+   },
+   {
+    "node_id": "S12_kfun",
+    "lean_file": "Zeta23/FinalMult.lean",
+    "declaration": "Hfun_eq_two_sub_kfun",
+    "atoms": [
+     "PROPORTION",
+     "COUNT",
+     "LIMIT",
+     "FORM",
+     "SYMMETRY"
+    ],
+    "declaration_found": true,
+    "line": 39,
+    "probe": "kfun",
+    "probe_matched": true,
+    "file_sha256": "ce5f72526219ba85ade4aa870c71ca3f72e7e39f32e5b595a07798bd4fbf568c",
+    "declaration_excerpt": "lemma Hfun_eq_two_sub_kfun (lam : ℝ) : Hfun lam = 2 - kfun lam := by"
+   },
+   {
+    "node_id": "S13_Gfun",
+    "lean_file": "Zeta23/FinalMult.lean",
+    "declaration": "Gfun_ge_near_one",
+    "atoms": [
+     "PROPORTION",
+     "LIMIT",
+     "COUNT",
+     "TRUTH",
+     "PROOF",
+     "OPTIMAL"
+    ],
+    "declaration_found": true,
+    "line": 43,
+    "probe": "Gfun",
+    "probe_matched": true,
+    "file_sha256": "ce5f72526219ba85ade4aa870c71ca3f72e7e39f32e5b595a07798bd4fbf568c",
+    "declaration_excerpt": "lemma Gfun_ge_near_one (lam : ℝ) (h1 : 1 / 2 ≤ lam) (h2 : lam ≤ 1) :\n    5 / 6 - (1 - lam) ≤ Gfun lam := by"
+   },
+   {
+    "node_id": "S14_thmA",
+    "lean_file": "Zeta23/Final.lean",
+    "declaration": "thmA₀",
+    "atoms": [
+     "PROPORTION",
+     "LINE",
+     "ZERO",
+     "COUNT",
+     "LIMIT",
+     "TRUTH",
+     "DISTINCT"
+    ],
+    "declaration_found": true,
+    "line": 296,
+    "probe": "2 / 3",
+    "probe_matched": true,
+    "file_sha256": "46ffcd80ca80b3d5021c08b9829ac1c03a371fee7cecbbc9eeb76fcc1fb1cae6",
+    "declaration_excerpt": "theorem thmA₀ :\n    ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, (2 / 3 - ε) * (Ncount T (2 * T) : ℝ) ≤ N0star T (2 * T) :="
+   },
+   {
+    "node_id": "S15_thmB_mult",
+    "lean_file": "Zeta23/FinalMult.lean",
+    "declaration": "thmB₀_mult",
+    "atoms": [
+     "PROPORTION",
+     "SIMPLE",
+     "LINE",
+     "ZERO",
+     "COUNT",
+     "TRUTH"
+    ],
+    "declaration_found": true,
+    "line": 350,
+    "probe": "2 / 3",
+    "probe_matched": true,
+    "file_sha256": "ce5f72526219ba85ade4aa870c71ca3f72e7e39f32e5b595a07798bd4fbf568c",
+    "declaration_excerpt": "theorem thmB₀_mult :\n    ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, (2 / 3 - ε) * (Ncount T (2 * T) : ℝ) ≤ N0simple T (2 * T) :="
+   },
+   {
+    "node_id": "S16_thmC_mult",
+    "lean_file": "Zeta23/FinalMult.lean",
+    "declaration": "thmC₀_mult",
+    "atoms": [
+     "PROPORTION",
+     "DISTINCT",
+     "MANY",
+     "ZERO",
+     "COUNT",
+     "TRUTH"
+    ],
+    "declaration_found": true,
+    "line": 358,
+    "probe": "5 / 6",
+    "probe_matched": true,
+    "file_sha256": "ce5f72526219ba85ade4aa870c71ca3f72e7e39f32e5b595a07798bd4fbf568c",
+    "declaration_excerpt": "theorem thmC₀_mult :\n    ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, (5 / 6 - ε) * (Ncount T (2 * T) : ℝ) ≤ Ndist T (2 * T) :="
+   },
+   {
+    "node_id": "S17_thmD",
+    "lean_file": "Zeta23/ThmD/Final.lean",
+    "declaration": "thmD₀",
+    "atoms": [
+     "PROPORTION",
+     "LINE",
+     "LIMIT",
+     "ORDER",
+     "TRUTH",
+     "SYMMETRY",
+     "OPTIMAL"
+    ],
+    "declaration_found": true,
+    "line": 105,
+    "probe": "HD 1",
+    "probe_matched": true,
+    "file_sha256": "1f14ae1d267bb82fe43a38c9ea0db37211f46d8c78d71fa145902dd7dfbb612c",
+    "declaration_excerpt": "theorem thmD₀ :\n    ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, (HD 1 - ε) * (Ncount T (2 * T) : ℝ) ≤ N0star T (2 * T) :="
+   },
+   {
+    "node_id": "S18_thmE",
+    "lean_file": "Zeta23/ThmE/Mult.lean",
+    "declaration": "thmE_C₀_mult",
+    "atoms": [
+     "ONE",
+     "PROPORTION",
+     "DISTINCT",
+     "MANY",
+     "TRUTH",
+     "PROOF",
+     "UNIVERSAL"
+    ],
+    "declaration_found": true,
+    "line": 333,
+    "probe": "NdistL",
+    "probe_matched": true,
+    "file_sha256": "b2f75e48a77ccfa01d0d5ae5527dea85fa9f923ee5b1b7874219b2a49c2c624e",
+    "declaration_excerpt": "theorem thmE_C₀_mult (hq : 1 < q) (hprim : χ.IsPrimitive) :\n    ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀,\n      (5 / 6 - ε) * (NcountL χ T (2 * T) : ℝ) ≤ NdistL χ T (2 * T) :="
+   }
+  ],
+  "lean_nodes_present": 18,
+  "lean_node_probes_matched": 18,
+  "corpus_summary": {
+   "n_files": 340,
+   "n_theorems": 4876,
+   "n_defs": 787,
+   "n_assumed_props": 298,
+   "n_sorries": 0,
+   "n_axioms": 0,
+   "n_mathlib_imports": 318,
+   "n_files_with_mathlib": 121,
+   "distinct_mathlib_modules": 167
+  }
+ },
+ "arm_a_deterministic_extraction": {
+  "measurements": {
+   "min_corpora_present": 4,
+   "max_missing_corpora": 0,
+   "min_corpus_sha256_matches": 4,
+   "min_raw_quotes": 8584,
+   "max_raw_quotes": 8584,
+   "min_philosophers_with_quotes": 4,
+   "max_duplicate_quote_ids": 0,
+   "min_replay_identical": 1,
+   "max_replay_mismatches": 0
+  }
+ },
+ "arm_b_atom_alignment_above_null": {
+  "measurements": {
+   "min_unique_mean_coverage": 0.7435185185185185,
+   "min_unique_min_node_coverage": 0.5714285714285714,
+   "min_top1_mean_coverage": 0.7718253968253967,
+   "max_null_mean_coverage": 0.06255422602405361,
+   "max_null_max_node_coverage": 0.10196711489814939,
+   "min_alignment_gap": 0.6809642924944649
+  }
+ },
+ "arm_c_unique_assignment_and_reverse": {
+  "measurements": {
+   "min_assigned_nodes": 18,
+   "min_distinct_assigned_quotes": 18,
+   "max_assigned_quote_reuse": 1,
+   "min_reverse_top1_fraction": 0.7777777777777778,
+   "min_reverse_mrr": 0.8518518518518517,
+   "min_assignment_replay_identical": 1,
+   "max_assignment_replay_mismatches": 0
+  }
+ },
+ "arm_d_gtw_lexicon_collapse_control": {
+  "measurements": {
+   "max_gtw_quote_unique_ratio_per_entry": 0.11677078327727054,
+   "max_gtw_unique_definitions": 31,
+   "min_gtw_top_definition_share": 0.3706,
+   "min_gtw_promoted_zero_words": 5,
+   "min_raw_quotes": 8584,
+   "max_quotes_sourced_from_gtw_lexica": 0
+  }
+ },
+ "arm_e_lean_provenance_and_discipline": {
+  "measurements": {
+   "min_lean_nodes_present": 18,
+   "min_lean_node_probes_matched": 18,
+   "min_corpus_files": 340,
+   "max_corpus_files": 340,
+   "min_corpus_theorems": 4876,
+   "max_corpus_theorems": 4876,
+   "min_corpus_assumed_props": 298,
+   "max_corpus_assumed_props": 298,
+   "max_corpus_sorries": 0,
+   "max_corpus_axioms": 0,
+   "max_kernel_certified_quote_claims": 0,
+   "min_quote_heuristic_assigned_nodes": 18
+  }
+ }
+}

@@ -1,0 +1,15 @@
+1
+00:00:00,500 --> 00:00:15,200
+02 · Adelic Continuous Bridge
+AddCircle 1 sampled on Z/qZ (q = 5, 7, 11, 13) — discrete Fourier chords approach the
+continuous circle.
+
+2
+00:00:15,700 --> 00:00:32,600
+02 · Quadratic Gauss Phases
+D_1 · F_13 in Z[ζ_13]: normalized Gauss-sum helices unfold in 3D with |G_k(13)| = 1.
+
+3
+00:00:33,000 --> 00:01:24,500
+02 · Finite Torus vs. L²
+finite_prime_torus_does_not_saturate_L2: fast pulsing fourierLp modes beyond q = 13.

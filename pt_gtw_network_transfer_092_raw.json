@@ -1,0 +1,2591 @@
+{
+ "experiment": "EXPERIMENT 092",
+ "hypothesis_id": "H-GTW-092",
+ "measured_at": "2026-12-21T11:32:05+01:00",
+ "source_root": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine",
+ "transfer_json": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/qnn-backup/uni_272_clarified_lexicon_poly.json",
+ "old_transfer_json": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/uni_272_clarified_lexicon_poly.json",
+ "source_files": {
+  "corpora": {
+   "leibniz_monadology.txt": {
+    "philosopher": "Leibniz",
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/leibniz_monadology.txt",
+    "present": true,
+    "bytes": 34963,
+    "sha256": "d6b2b505581ca6f3e1c92d428d0dc645bd3590d683365e50455f6bc596a2e01b",
+    "sha256_match": true
+   },
+   "plato_timaeus.txt": {
+    "philosopher": "Plato",
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/plato_timaeus.txt",
+    "present": true,
+    "bytes": 475731,
+    "sha256": "149ad25c3a8a72e9d41457b953cf8fb0f3a88a7b312bf2d90f849ce66755abe4",
+    "sha256_match": true
+   },
+   "spinoza_ethics.txt": {
+    "philosopher": "Spinoza",
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/spinoza_ethics.txt",
+    "present": true,
+    "bytes": 531724,
+    "sha256": "5839e85a9e142c5709ce579a43b5929b2c56d86e82030ac5f279b73e5fd12fe0",
+    "sha256_match": true
+   },
+   "wittgenstein_tractatus.txt": {
+    "philosopher": "Wittgenstein",
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/wittgenstein_tractatus.txt",
+    "present": true,
+    "bytes": 453806,
+    "sha256": "c732aaf8029096bb08835a8f4fb9aaa88117e40a6e049cd863ea325d8b8b6b6f",
+    "sha256_match": true
+   }
+  },
+  "uni_267_lexicon.json": {
+   "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/uni_267_lexicon.json",
+   "bytes": 601094,
+   "sha256": "2102a71d764944124e365abdcd58118a7e6c89588d2aa79fdb1e543f10c00db4"
+  },
+  "uni_286_total_semantic_conceptnet.json": {
+   "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/uni_286_total_semantic_conceptnet.json",
+   "bytes": 37639030,
+   "sha256": "6dc89964ac0afcee41d69c1d43a12ef8e1d75b8e5002ba24b38fbe0605cb0228"
+  },
+  "newest_transfer": {
+   "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/qnn-backup/uni_272_clarified_lexicon_poly.json",
+   "bytes": 2973437,
+   "sha256": "3ba74ebb7b458600b45716fca7ed696e90441b39a79c4d6184aba61e4b4a9d74"
+  },
+  "old_transfer": {
+   "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/uni_272_clarified_lexicon_poly.json",
+   "bytes": 2500732,
+   "sha256": "90b8d05f26917b0fe9da4fca9a7af4216c5a2cd65ed556fb02e842273a17129d"
+  },
+  "expected_source_sha256": {
+   "uni_267_lexicon.json": "2102a71d764944124e365abdcd58118a7e6c89588d2aa79fdb1e543f10c00db4",
+   "uni_286_total_semantic_conceptnet.json": "6dc89964ac0afcee41d69c1d43a12ef8e1d75b8e5002ba24b38fbe0605cb0228",
+   "newest_transfer_uni_272_clarified_lexicon_poly.json": "3ba74ebb7b458600b45716fca7ed696e90441b39a79c4d6184aba61e4b4a9d74",
+   "old_transfer_uni_272_clarified_lexicon_poly.json": "90b8d05f26917b0fe9da4fca9a7af4216c5a2cd65ed556fb02e842273a17129d"
+  },
+  "expected_corpus_sha256": {
+   "leibniz_monadology.txt": "d6b2b505581ca6f3e1c92d428d0dc645bd3590d683365e50455f6bc596a2e01b",
+   "plato_timaeus.txt": "149ad25c3a8a72e9d41457b953cf8fb0f3a88a7b312bf2d90f849ce66755abe4",
+   "spinoza_ethics.txt": "5839e85a9e142c5709ce579a43b5929b2c56d86e82030ac5f279b73e5fd12fe0",
+   "wittgenstein_tractatus.txt": "c732aaf8029096bb08835a8f4fb9aaa88117e40a6e049cd863ea325d8b8b6b6f"
+  }
+ },
+ "method": {
+  "canonicalization": "levels numerically ascending, words before constructs, names sorted; first entry per name wins",
+  "edge_rule": "PRODUCT=(f1*f2), MERGE=(f1+f2)/2, CONTRAST=(f1-f2); parsed by regex ^(PRODUCT|CONTRAST|MERGE)\\(([^,]+),([^)]+)\\)",
+  "reachability": "direct key (dist 0), exact formula match in transfer JSON (dist 0), or 1-hop undirected canonical uni_267 neighbor (dist 1)",
+  "candidate_ranking": "(-atom_coverage Fraction, -best_score, min_dist, -sum_resonance_r, key, node_index)",
+  "leaf_resolution": "direct key -> formula match -> uni_286 anchor reachability; missing canonical node unresolved",
+  "symbolic_verification": "simplify(expand_log(expand(expected - f_parent), force=True)) == 0 for complete tree parents",
+  "numeric_verification": "SymPy arbitrary-precision N(..., 30) at x=37/100 and x=113/100, tolerance 1e-8 relative",
+  "atom_table_count": 31,
+  "node_count": 18,
+  "allowed_philosophers": [
+   "Leibniz",
+   "Plato",
+   "Spinoza",
+   "Wittgenstein"
+  ]
+ },
+ "u267": {
+  "entries": 2116,
+  "unique_names": 2110,
+  "canonical_edges": 2087,
+  "all_edge_occurrences": 2091,
+  "duplicate_names": {
+   "CPT_CFCD20": 5,
+   "GEOMETRY": 2,
+   "INFORMATION": 2
+  },
+  "directed_cycles": 1,
+  "cycle_nodes": [
+   [
+    "CPT_9EAB4E",
+    "CPT_CFCD20"
+   ]
+  ],
+  "cycle_canonical_edges": [
+   [
+    "CPT_9EAB4E",
+    "CPT_CFCD20"
+   ],
+   [
+    "CPT_CFCD20",
+    "CPT_9EAB4E"
+   ]
+  ],
+  "missing_referenced_nodes": {
+   "CPT_A494DF": 1
+  },
+  "replay_identical": 1,
+  "replay_mismatches": []
+ },
+ "uni286": {
+  "entries": 369652,
+  "atom_hits": 31,
+  "atom_misses": 0,
+  "atom_anchor_formula_matches": 31,
+  "atom_info": {
+   "ZERO": {
+    "hit": true,
+    "anchor": "FLOW",
+    "formula": "exp(I*x)",
+    "resonance": 0.9981,
+    "anchor_formula_matches_uni267": true
+   },
+   "ONE": {
+    "hit": true,
+    "anchor": "FLOW",
+    "formula": "exp(I*x)",
+    "resonance": 0.9927,
+    "anchor_formula_matches_uni267": true
+   },
+   "MANY": {
+    "hit": true,
+    "anchor": "CPT_6BB5FE",
+    "formula": "(2*(x + 1)**2*(3*x**3 + 8*x**2 + 215) - (x**3 - 157)*(x**2*(x + 1) + 1))/(8*(x + 1)**3)",
+    "resonance": 0.9934,
+    "anchor_formula_matches_uni267": true
+   },
+   "PART": {
+    "hit": true,
+    "anchor": "CPT_6A7245",
+    "formula": "(x**2 + (x + 1)*exp(I*x) + 96)/(2*(x + 1))",
+    "resonance": 0.9873,
+    "anchor_formula_matches_uni267": true
+   },
+   "SIMPLE": {
+    "hit": true,
+    "anchor": "CPT_6BB5FE",
+    "formula": "(2*(x + 1)**2*(3*x**3 + 8*x**2 + 215) - (x**3 - 157)*(x**2*(x + 1) + 1))/(8*(x + 1)**3)",
+    "resonance": 0.9851,
+    "anchor_formula_matches_uni267": true
+   },
+   "DISTINCT": {
+    "hit": true,
+    "anchor": "FLOW",
+    "formula": "exp(I*x)",
+    "resonance": 0.9913,
+    "anchor_formula_matches_uni267": true
+   },
+   "LINE": {
+    "hit": true,
+    "anchor": "SIMPLICITY",
+    "formula": "1/(x + 1)",
+    "resonance": 0.9874,
+    "anchor_formula_matches_uni267": true
+   },
+   "LIMIT": {
+    "hit": true,
+    "anchor": "CPT_6A5867",
+    "formula": "(-x**3 + x**2 + 131)/(x + 1)",
+    "resonance": 0.9908,
+    "anchor_formula_matches_uni267": true
+   },
+   "ORDER": {
+    "hit": true,
+    "anchor": "CPT_6BB5FE",
+    "formula": "(2*(x + 1)**2*(3*x**3 + 8*x**2 + 215) - (x**3 - 157)*(x**2*(x + 1) + 1))/(8*(x + 1)**3)",
+    "resonance": 0.9842,
+    "anchor_formula_matches_uni267": true
+   },
+   "PROPORTION": {
+    "hit": true,
+    "anchor": "FLOW",
+    "formula": "exp(I*x)",
+    "resonance": 0.989,
+    "anchor_formula_matches_uni267": true
+   },
+   "COUNT": {
+    "hit": true,
+    "anchor": "CPT_52A9D5",
+    "formula": "(8*(x + 1)**2*(x**2 + 56) - 16*(x + 1)**2 - (x**3 - 157)*(x**2*(x + 1) + 1))/(8*(x + 1)**3)",
+    "resonance": 0.9937,
+    "anchor_formula_matches_uni267": true
+   },
+   "PROOF": {
+    "hit": true,
+    "anchor": "CPT_DE7689",
+    "formula": "log((2*cosh(x))**((x**2*(x + 1) + 1)**2*(3*x**3 + 8*x**2 + 215)*(-x**4 - 5*x**3 + 592*x**2 + x + 20605)/128))/((x + 1)**4*(x**2 + 2*x + 1))",
+    "resonance": 0.9953,
+    "anchor_formula_matches_uni267": true
+   },
+   "PROPOSITION": {
+    "hit": true,
+    "anchor": "CPT_223237",
+    "formula": "(2*x**2 - (x + 1)*(2*x**2 - x + 1)*exp(I*x) + 78)*exp(I*x)*log((2*cosh(x))**(x**2/(4*(x**2 + 0.1))))/(x + 1)**2",
+    "resonance": 0.9946,
+    "anchor_formula_matches_uni267": true
+   },
+   "TRUTH": {
+    "hit": true,
+    "anchor": "CPT_50A08D",
+    "formula": "(7*x**3 + 6*x**2 + 25)/(16*(x + 1))",
+    "resonance": 0.9986,
+    "anchor_formula_matches_uni267": true
+   },
+   "FORM": {
+    "hit": true,
+    "anchor": "FLOW",
+    "formula": "exp(I*x)",
+    "resonance": 0.9954,
+    "anchor_formula_matches_uni267": true
+   },
+   "TIME": {
+    "hit": true,
+    "anchor": "CPT_52A9D5",
+    "formula": "(8*(x + 1)**2*(x**2 + 56) - 16*(x + 1)**2 - (x**3 - 157)*(x**2*(x + 1) + 1))/(8*(x + 1)**3)",
+    "resonance": 0.9898,
+    "anchor_formula_matches_uni267": true
+   },
+   "SUBSTANCE": {
+    "hit": true,
+    "anchor": "SIMPLICITY",
+    "formula": "1/(x + 1)",
+    "resonance": 0.973,
+    "anchor_formula_matches_uni267": true
+   },
+   "CAUSE": {
+    "hit": true,
+    "anchor": "CPT_3A505C",
+    "formula": "(-x**3 + 2*x**2 + 224)/(4*(x + 1))",
+    "resonance": 0.9889,
+    "anchor_formula_matches_uni267": true
+   },
+   "SYMMETRY": {
+    "hit": true,
+    "anchor": "CPT_440637",
+    "formula": "(x**2*(x + 1) + 2*x + 3)/(4*(x + 1)**2)",
+    "resonance": 0.9927,
+    "anchor_formula_matches_uni267": true
+   },
+   "CONTRADICTION": {
+    "hit": true,
+    "anchor": "FLOW",
+    "formula": "exp(I*x)",
+    "resonance": 0.9958,
+    "anchor_formula_matches_uni267": true
+   },
+   "SIGN": {
+    "hit": true,
+    "anchor": "FLOW",
+    "formula": "exp(I*x)",
+    "resonance": 0.9945,
+    "anchor_formula_matches_uni267": true
+   },
+   "LOGIC": {
+    "hit": true,
+    "anchor": "CPT_3A505C",
+    "formula": "(-x**3 + 2*x**2 + 224)/(4*(x + 1))",
+    "resonance": 0.9657,
+    "anchor_formula_matches_uni267": true
+   },
+   "OBJECT": {
+    "hit": true,
+    "anchor": "CPT_52A9D5",
+    "formula": "(8*(x + 1)**2*(x**2 + 56) - 16*(x + 1)**2 - (x**3 - 157)*(x**2*(x + 1) + 1))/(8*(x + 1)**3)",
+    "resonance": 0.9935,
+    "anchor_formula_matches_uni267": true
+   },
+   "VARIABLE": {
+    "hit": true,
+    "anchor": "CPT_EF9280",
+    "formula": "(3*x**3 + 12*x**2 + 593)/(16*(x + 1))",
+    "resonance": 0.9869,
+    "anchor_formula_matches_uni267": true
+   },
+   "FINITE": {
+    "hit": true,
+    "anchor": "CPT_6BB5FE",
+    "formula": "(2*(x + 1)**2*(3*x**3 + 8*x**2 + 215) - (x**3 - 157)*(x**2*(x + 1) + 1))/(8*(x + 1)**3)",
+    "resonance": 0.9825,
+    "anchor_formula_matches_uni267": true
+   },
+   "COMBINE": {
+    "hit": true,
+    "anchor": "CPT_7C5F02",
+    "formula": "(-5*x**4 + 9*x**2 + 879*x + 878)/(32*(x**2 + 2*x + 1))",
+    "resonance": 0.9882,
+    "anchor_formula_matches_uni267": true
+   },
+   "DIVIDE": {
+    "hit": true,
+    "anchor": "CPT_3A505C",
+    "formula": "(-x**3 + 2*x**2 + 224)/(4*(x + 1))",
+    "resonance": 0.9921,
+    "anchor_formula_matches_uni267": true
+   },
+   "NECESSITY": {
+    "hit": true,
+    "anchor": "CPT_C0E27A",
+    "formula": "(2*x**5 + 5*x**4 + 7*x**3 + 118*x**2 + 156*x + 266)/(4*(x**2 + 2*x + 1))",
+    "resonance": 0.9983,
+    "anchor_formula_matches_uni267": true
+   },
+   "SELF": {
+    "hit": true,
+    "anchor": "CPT_85297F",
+    "formula": "(3*x**4 + 15*x**3 + 12*x**2 + 852*x + 851)/(16*(x**2 + 2*x + 1))",
+    "resonance": 0.9932,
+    "anchor_formula_matches_uni267": true
+   },
+   "UNIVERSAL": {
+    "hit": true,
+    "anchor": "ONE",
+    "formula": "(1/2 + sqrt(5)/2)*log(Abs(x) + E)",
+    "resonance": 0.9953,
+    "anchor_formula_matches_uni267": true
+   },
+   "OPTIMAL": {
+    "hit": true,
+    "anchor": "CPT_9A101B",
+    "formula": "3*(x**2 + 36)/(4*(x + 1))",
+    "resonance": 0.9885,
+    "anchor_formula_matches_uni267": true
+   }
+  },
+  "anchors": [
+   "CPT_223237",
+   "CPT_3A505C",
+   "CPT_440637",
+   "CPT_50A08D",
+   "CPT_52A9D5",
+   "CPT_6A5867",
+   "CPT_6A7245",
+   "CPT_6BB5FE",
+   "CPT_7C5F02",
+   "CPT_85297F",
+   "CPT_9A101B",
+   "CPT_C0E27A",
+   "CPT_DE7689",
+   "CPT_EF9280",
+   "FLOW",
+   "ONE",
+   "SIMPLICITY"
+  ],
+  "anchor_count": 17,
+  "anchors_resolved": 17,
+  "unresolved_anchors": [],
+  "anchor_resolutions": {
+   "CPT_223237": {
+    "resolved": true,
+    "key": "CPT_223237",
+    "method": "direct",
+    "min_dist": 0,
+    "best_score": 0.23429065476873218,
+    "best_philosopher": "Spinoza",
+    "atoms": [
+     "PROPOSITION"
+    ]
+   },
+   "CPT_3A505C": {
+    "resolved": true,
+    "key": "CPT_3A505C",
+    "method": "direct",
+    "min_dist": 0,
+    "best_score": 0.9152279888872406,
+    "best_philosopher": "Spinoza",
+    "atoms": [
+     "CAUSE",
+     "DIVIDE",
+     "LOGIC"
+    ]
+   },
+   "CPT_440637": {
+    "resolved": true,
+    "key": "CPT_440637",
+    "method": "direct",
+    "min_dist": 0,
+    "best_score": 0.8662880321583649,
+    "best_philosopher": "Plato",
+    "atoms": [
+     "SYMMETRY"
+    ]
+   },
+   "CPT_50A08D": {
+    "resolved": true,
+    "key": "CPT_50A08D",
+    "method": "direct",
+    "min_dist": 0,
+    "best_score": 0.7968408825404557,
+    "best_philosopher": "Plato",
+    "atoms": [
+     "TRUTH"
+    ]
+   },
+   "CPT_52A9D5": {
+    "resolved": true,
+    "key": "CPT_52A9D5",
+    "method": "direct",
+    "min_dist": 0,
+    "best_score": 0.9274971176572137,
+    "best_philosopher": "Spinoza",
+    "atoms": [
+     "COUNT",
+     "OBJECT",
+     "TIME"
+    ]
+   },
+   "CPT_6A5867": {
+    "resolved": true,
+    "key": "CPT_6A5867",
+    "method": "direct",
+    "min_dist": 0,
+    "best_score": 0.8934563928577166,
+    "best_philosopher": "Spinoza",
+    "atoms": [
+     "LIMIT"
+    ]
+   },
+   "CPT_6A7245": {
+    "resolved": true,
+    "key": "CPT_6A7245",
+    "method": "direct",
+    "min_dist": 0,
+    "best_score": 0.9361304455386138,
+    "best_philosopher": "Spinoza",
+    "atoms": [
+     "PART"
+    ]
+   },
+   "CPT_6BB5FE": {
+    "resolved": true,
+    "key": "CPT_6BB5FE",
+    "method": "direct",
+    "min_dist": 0,
+    "best_score": 0.9301010248782784,
+    "best_philosopher": "Plato",
+    "atoms": [
+     "FINITE",
+     "MANY",
+     "ORDER",
+     "SIMPLE"
+    ]
+   },
+   "CPT_7C5F02": {
+    "resolved": true,
+    "key": "CPT_7C5F02",
+    "method": "direct",
+    "min_dist": 0,
+    "best_score": 0.9052692941035259,
+    "best_philosopher": "Spinoza",
+    "atoms": [
+     "COMBINE"
+    ]
+   },
+   "CPT_85297F": {
+    "resolved": true,
+    "key": "CPT_85297F",
+    "method": "direct",
+    "min_dist": 0,
+    "best_score": 0.9473343780850169,
+    "best_philosopher": "Plato",
+    "atoms": [
+     "SELF"
+    ]
+   },
+   "CPT_9A101B": {
+    "resolved": true,
+    "key": "CPT_9A101B",
+    "method": "direct",
+    "min_dist": 0,
+    "best_score": 0.9436469194735724,
+    "best_philosopher": "Plato",
+    "atoms": [
+     "OPTIMAL"
+    ]
+   },
+   "CPT_C0E27A": {
+    "resolved": true,
+    "key": "CPT_C0E27A",
+    "method": "direct",
+    "min_dist": 0,
+    "best_score": 0.8438483561198808,
+    "best_philosopher": "Plato",
+    "atoms": [
+     "NECESSITY"
+    ]
+   },
+   "CPT_DE7689": {
+    "resolved": true,
+    "key": "CPT_DE7689",
+    "method": "direct",
+    "min_dist": 0,
+    "best_score": 0.899997425999513,
+    "best_philosopher": "Plato",
+    "atoms": [
+     "PROOF"
+    ]
+   },
+   "CPT_EF9280": {
+    "resolved": true,
+    "key": "CPT_EF9280",
+    "method": "direct",
+    "min_dist": 0,
+    "best_score": 0.9489174655923696,
+    "best_philosopher": "Plato",
+    "atoms": [
+     "VARIABLE"
+    ]
+   },
+   "FLOW": {
+    "resolved": true,
+    "key": "CPT_6A7245",
+    "method": "network_1hop",
+    "min_dist": 1,
+    "best_score": 0.9361304455386138,
+    "best_philosopher": "Spinoza",
+    "atoms": [
+     "CONTRADICTION",
+     "DISTINCT",
+     "FORM",
+     "ONE",
+     "PROPORTION",
+     "SIGN",
+     "ZERO"
+    ]
+   },
+   "ONE": {
+    "resolved": true,
+    "key": "CPT_9C8A34",
+    "method": "network_1hop",
+    "min_dist": 1,
+    "best_score": 0.8093767631411382,
+    "best_philosopher": "Spinoza",
+    "atoms": [
+     "UNIVERSAL"
+    ]
+   },
+   "SIMPLICITY": {
+    "resolved": true,
+    "key": "CPT_2EBEC7",
+    "method": "formula",
+    "min_dist": 0,
+    "best_score": 0.9295063548263758,
+    "best_philosopher": "Spinoza",
+    "atoms": [
+     "LINE",
+     "SUBSTANCE"
+    ]
+   }
+  }
+ },
+ "derivation_tree": {
+  "canonical_nodes": 101,
+  "nodes_with_placeholder": 102,
+  "directed_edges": 178,
+  "leaves": [
+   "CAUSALITY",
+   "CPT_A494DF",
+   "EMERGENCE",
+   "ENERGY",
+   "FLOW",
+   "GEOMETRY",
+   "INTERNET",
+   "ONE",
+   "PLANET",
+   "PREDICTABILITY",
+   "REDUCTION",
+   "SIMPLICITY",
+   "UNIVERSALITY"
+  ],
+  "leaves_resolved": 12,
+  "leaves_missing": 1,
+  "cycle_edges": [
+   [
+    "CPT_9EAB4E",
+    "CPT_CFCD20"
+   ],
+   [
+    "CPT_CFCD20",
+    "CPT_9EAB4E"
+   ]
+  ],
+  "missing_child_edges": [
+   [
+    "CPT_FEDA0E",
+    "CPT_A494DF"
+   ]
+  ],
+  "leaf_resolutions": {
+   "CAUSALITY": {
+    "key": "CPT_52A9D5",
+    "method": "u286_anchor:CPT_52A9D5:direct",
+    "anchor": "CPT_52A9D5"
+   },
+   "CPT_A494DF": {
+    "key": null,
+    "method": "missing_from_uni_267",
+    "anchor": null
+   },
+   "EMERGENCE": {
+    "key": "CPT_914C14",
+    "method": "u286_anchor:CPT_914C14:direct",
+    "anchor": "CPT_914C14"
+   },
+   "ENERGY": {
+    "key": "CPT_964F85",
+    "method": "formula",
+    "anchor": null
+   },
+   "FLOW": {
+    "key": "CPT_DE7689",
+    "method": "u286_anchor:CPT_DE7689:direct",
+    "anchor": "CPT_DE7689"
+   },
+   "GEOMETRY": {
+    "key": "CPT_52A9D5",
+    "method": "u286_anchor:CPT_52A9D5:direct",
+    "anchor": "CPT_52A9D5"
+   },
+   "INTERNET": {
+    "key": "CPT_5B8FE7",
+    "method": "u286_anchor:CPT_5B8FE7:direct",
+    "anchor": "CPT_5B8FE7"
+   },
+   "ONE": {
+    "key": "CPT_6A7245",
+    "method": "u286_anchor:FLOW:network_1hop",
+    "anchor": "FLOW"
+   },
+   "PLANET": {
+    "key": "CPT_6AE174",
+    "method": "formula",
+    "anchor": null
+   },
+   "PREDICTABILITY": {
+    "key": "CPT_6A7245",
+    "method": "u286_anchor:FLOW:network_1hop",
+    "anchor": "FLOW"
+   },
+   "REDUCTION": {
+    "key": "CPT_6A7245",
+    "method": "u286_anchor:FLOW:network_1hop",
+    "anchor": "FLOW"
+   },
+   "SIMPLICITY": {
+    "key": "CPT_2EBEC7",
+    "method": "formula",
+    "anchor": null
+   },
+   "UNIVERSALITY": {
+    "key": "CPT_7A1BBB",
+    "method": "u286_anchor:CPT_7A1BBB:direct",
+    "anchor": "CPT_7A1BBB"
+   }
+  },
+  "per_anchor": {
+   "CPT_223237": {
+    "nodes_incl_placeholder": 23,
+    "canonical_nodes": 22,
+    "directed_edges": 32,
+    "max_depth": 10,
+    "has_cycle": false,
+    "has_missing_child": true,
+    "atoms": [
+     "PROPOSITION"
+    ]
+   },
+   "CPT_3A505C": {
+    "nodes_incl_placeholder": 7,
+    "canonical_nodes": 7,
+    "directed_edges": 8,
+    "max_depth": 3,
+    "has_cycle": false,
+    "has_missing_child": false,
+    "atoms": [
+     "CAUSE",
+     "DIVIDE",
+     "LOGIC"
+    ]
+   },
+   "CPT_440637": {
+    "nodes_incl_placeholder": 5,
+    "canonical_nodes": 5,
+    "directed_edges": 6,
+    "max_depth": 3,
+    "has_cycle": false,
+    "has_missing_child": false,
+    "atoms": [
+     "SYMMETRY"
+    ]
+   },
+   "CPT_50A08D": {
+    "nodes_incl_placeholder": 20,
+    "canonical_nodes": 19,
+    "directed_edges": 34,
+    "max_depth": 10,
+    "has_cycle": true,
+    "has_missing_child": true,
+    "atoms": [
+     "TRUTH"
+    ]
+   },
+   "CPT_52A9D5": {
+    "nodes_incl_placeholder": 19,
+    "canonical_nodes": 18,
+    "directed_edges": 26,
+    "max_depth": 8,
+    "has_cycle": false,
+    "has_missing_child": true,
+    "atoms": [
+     "COUNT",
+     "OBJECT",
+     "TIME"
+    ]
+   },
+   "CPT_6A5867": {
+    "nodes_incl_placeholder": 10,
+    "canonical_nodes": 10,
+    "directed_edges": 12,
+    "max_depth": 6,
+    "has_cycle": false,
+    "has_missing_child": false,
+    "atoms": [
+     "LIMIT"
+    ]
+   },
+   "CPT_6A7245": {
+    "nodes_incl_placeholder": 3,
+    "canonical_nodes": 3,
+    "directed_edges": 2,
+    "max_depth": 1,
+    "has_cycle": false,
+    "has_missing_child": false,
+    "atoms": [
+     "PART"
+    ]
+   },
+   "CPT_6BB5FE": {
+    "nodes_incl_placeholder": 25,
+    "canonical_nodes": 24,
+    "directed_edges": 40,
+    "max_depth": 8,
+    "has_cycle": true,
+    "has_missing_child": true,
+    "atoms": [
+     "FINITE",
+     "MANY",
+     "ORDER",
+     "SIMPLE"
+    ]
+   },
+   "CPT_7C5F02": {
+    "nodes_incl_placeholder": 31,
+    "canonical_nodes": 30,
+    "directed_edges": 54,
+    "max_depth": 10,
+    "has_cycle": true,
+    "has_missing_child": true,
+    "atoms": [
+     "COMBINE"
+    ]
+   },
+   "CPT_85297F": {
+    "nodes_incl_placeholder": 15,
+    "canonical_nodes": 15,
+    "directed_edges": 22,
+    "max_depth": 8,
+    "has_cycle": false,
+    "has_missing_child": false,
+    "atoms": [
+     "SELF"
+    ]
+   },
+   "CPT_9A101B": {
+    "nodes_incl_placeholder": 16,
+    "canonical_nodes": 16,
+    "directed_edges": 26,
+    "max_depth": 9,
+    "has_cycle": true,
+    "has_missing_child": false,
+    "atoms": [
+     "OPTIMAL"
+    ]
+   },
+   "CPT_C0E27A": {
+    "nodes_incl_placeholder": 20,
+    "canonical_nodes": 19,
+    "directed_edges": 30,
+    "max_depth": 8,
+    "has_cycle": false,
+    "has_missing_child": true,
+    "atoms": [
+     "NECESSITY"
+    ]
+   },
+   "CPT_DE7689": {
+    "nodes_incl_placeholder": 42,
+    "canonical_nodes": 41,
+    "directed_edges": 72,
+    "max_depth": 13,
+    "has_cycle": true,
+    "has_missing_child": true,
+    "atoms": [
+     "PROOF"
+    ]
+   },
+   "CPT_EF9280": {
+    "nodes_incl_placeholder": 15,
+    "canonical_nodes": 14,
+    "directed_edges": 22,
+    "max_depth": 6,
+    "has_cycle": true,
+    "has_missing_child": true,
+    "atoms": [
+     "VARIABLE"
+    ]
+   },
+   "FLOW": {
+    "nodes_incl_placeholder": 1,
+    "canonical_nodes": 1,
+    "directed_edges": 0,
+    "max_depth": 0,
+    "has_cycle": false,
+    "has_missing_child": false,
+    "atoms": [
+     "CONTRADICTION",
+     "DISTINCT",
+     "FORM",
+     "ONE",
+     "PROPORTION",
+     "SIGN",
+     "ZERO"
+    ]
+   },
+   "ONE": {
+    "nodes_incl_placeholder": 1,
+    "canonical_nodes": 1,
+    "directed_edges": 0,
+    "max_depth": 0,
+    "has_cycle": false,
+    "has_missing_child": false,
+    "atoms": [
+     "UNIVERSAL"
+    ]
+   },
+   "SIMPLICITY": {
+    "nodes_incl_placeholder": 1,
+    "canonical_nodes": 1,
+    "directed_edges": 0,
+    "max_depth": 0,
+    "has_cycle": false,
+    "has_missing_child": false,
+    "atoms": [
+     "LINE",
+     "SUBSTANCE"
+    ]
+   }
+  },
+  "edge_verification": {
+   "verified_complete_parents_symbolic": 88,
+   "verified_complete_parent_edges": 176,
+   "symbolic_verification_failures": 0,
+   "symbolic_failure_details": [],
+   "numeric_parent_probes_passed": 88,
+   "numeric_parent_probes_failed": 0,
+   "numeric_failure_details": [],
+   "unverified_edges_due_missing_child": 2,
+   "incomplete_parents": [
+    "CPT_FEDA0E"
+   ],
+   "incomplete_edges": [
+    [
+     "CPT_FEDA0E",
+     "CPT_920744"
+    ],
+    [
+     "CPT_FEDA0E",
+     "CPT_A494DF"
+    ]
+   ]
+  },
+  "all_nodes": [
+   "CAUSALITY",
+   "CPT_0E47D0",
+   "CPT_0FC0EF",
+   "CPT_118875",
+   "CPT_15B76E",
+   "CPT_1E191E",
+   "CPT_20D7AF",
+   "CPT_2201CC",
+   "CPT_223237",
+   "CPT_24C3D6",
+   "CPT_25B74C",
+   "CPT_2B5603",
+   "CPT_2D6843",
+   "CPT_359764",
+   "CPT_374281",
+   "CPT_3A505C",
+   "CPT_3AE629",
+   "CPT_3BA6AD",
+   "CPT_3D5A9F",
+   "CPT_4200B1",
+   "CPT_42CD8A",
+   "CPT_440637",
+   "CPT_476213",
+   "CPT_47D18F",
+   "CPT_485525",
+   "CPT_4E2DA4",
+   "CPT_4FCF2B",
+   "CPT_50A08D",
+   "CPT_52A9D5",
+   "CPT_557B75",
+   "CPT_5F5A98",
+   "CPT_67F01A",
+   "CPT_69C2D1",
+   "CPT_6A5867",
+   "CPT_6A7245",
+   "CPT_6BB5FE",
+   "CPT_6E8921",
+   "CPT_7101E0",
+   "CPT_747D95",
+   "CPT_77627B",
+   "CPT_77A06D",
+   "CPT_7C5F02",
+   "CPT_7CA698",
+   "CPT_7DF3A8",
+   "CPT_80BE10",
+   "CPT_85297F",
+   "CPT_86F3C4",
+   "CPT_896195",
+   "CPT_8E7A02",
+   "CPT_90D8D4",
+   "CPT_920744",
+   "CPT_93F516",
+   "CPT_964F85",
+   "CPT_9A101B",
+   "CPT_9D3A83",
+   "CPT_9EAB4E",
+   "CPT_A352BA",
+   "CPT_A494DF",
+   "CPT_A6AFEE",
+   "CPT_A8CCE6",
+   "CPT_A96A0C",
+   "CPT_AB93FE",
+   "CPT_AF8782",
+   "CPT_B3846B",
+   "CPT_B3DAC9",
+   "CPT_B5AA35",
+   "CPT_BB5347",
+   "CPT_BD7E84",
+   "CPT_C0E27A",
+   "CPT_C0E75E",
+   "CPT_C615A1",
+   "CPT_C7288D",
+   "CPT_CFCD20",
+   "CPT_D6317E",
+   "CPT_DBD8D3",
+   "CPT_DCA83B",
+   "CPT_DE7689",
+   "CPT_DE8479",
+   "CPT_E22FB1",
+   "CPT_E5D710",
+   "CPT_EBC491",
+   "CPT_ECD69D",
+   "CPT_EF9280",
+   "CPT_F0BDE0",
+   "CPT_F495A8",
+   "CPT_F65CF6",
+   "CPT_FD632A",
+   "CPT_FEDA0E",
+   "DISINFORMATION",
+   "EMERGENCE",
+   "ENERGY",
+   "FLOW",
+   "GEOMETRY",
+   "INTERNET",
+   "ONE",
+   "PLANET",
+   "PLANETS",
+   "PREDICTABILITY",
+   "REDUCTION",
+   "SIMPLICITY",
+   "STUDY_OF_SHAPES",
+   "UNIVERSALITY"
+  ]
+ },
+ "creative_assignment": {
+  "assigned_nodes": 18,
+  "distinct_assigned_keys": 18,
+  "assigned_key_reuse": 1,
+  "mean_coverage": 0.2958994708994709,
+  "min_node_coverage": 0.16666666666666666,
+  "assigned_dist0": 6,
+  "assigned_dist1": 12,
+  "network_1hop_assigned": 12,
+  "null_baseline": {
+   "mean_overall": 0.22084516309083976,
+   "max_node": 0.3761904761904762,
+   "per_node": {
+    "S01_chebyshev": 0.25,
+    "S02_explicit_formula": 0.2,
+    "S03_rvm": 0.22608695652173913,
+    "S04_mv": 0.20000000000000004,
+    "S05_trivial_chain": 0.2962962962962963,
+    "S06_lemmaR": 0.2,
+    "S07_master_assembly": 0.16666666666666666,
+    "S08_traces": 0.2,
+    "S09_certificate": 0.19999999999999998,
+    "S10_seam_mult2": 0.16923076923076924,
+    "S11_seam_mult3": 0.16666666666666666,
+    "S12_kfun": 0.30731707317073176,
+    "S13_Gfun": 0.16666666666666666,
+    "S14_thmA": 0.2282003710575139,
+    "S15_thmB_mult": 0.2158119658119658,
+    "S16_thmC_mult": 0.3761904761904762,
+    "S17_thmD": 0.14893617021276595,
+    "S18_thmE": 0.2571428571428571
+   },
+   "gap": 0.07505430780863112
+  },
+  "top1": {
+   "S01_chebyshev": "CPT_83B9A8",
+   "S02_explicit_formula": "CPT_85297F",
+   "S03_rvm": "CPT_52A9D5",
+   "S04_mv": "CPT_FCB40C",
+   "S05_trivial_chain": "CPT_6BB5FE",
+   "S06_lemmaR": "CPT_6A7245",
+   "S07_master_assembly": "CPT_FCB40C",
+   "S08_traces": "CPT_83B9A8",
+   "S09_certificate": "CPT_83B9A8",
+   "S10_seam_mult2": "CPT_2201CC",
+   "S11_seam_mult3": "CPT_6A7245",
+   "S12_kfun": "CPT_6A7245",
+   "S13_Gfun": "CPT_9A101B",
+   "S14_thmA": "CPT_6A7245",
+   "S15_thmB_mult": "CPT_6A7245",
+   "S16_thmC_mult": "CPT_6A7245",
+   "S17_thmD": "CPT_440637",
+   "S18_thmE": "CPT_6A7245"
+  },
+  "top1_distinct_keys": 9,
+  "top1_kept": 8,
+  "top1_collisions": {
+   "CPT_6A7245": [
+    "S06_lemmaR",
+    "S11_seam_mult3",
+    "S12_kfun",
+    "S14_thmA",
+    "S15_thmB_mult",
+    "S16_thmC_mult",
+    "S18_thmE"
+   ],
+   "CPT_83B9A8": [
+    "S01_chebyshev",
+    "S08_traces",
+    "S09_certificate"
+   ],
+   "CPT_FCB40C": [
+    "S04_mv",
+    "S07_master_assembly"
+   ]
+  },
+  "distinct_best_match_sentences": 10,
+  "best_match_collision_counts": {
+   "If we further conceive a third kind of individuals composed of individuals of this second kind, we shall find that they may be affected in a still greater number of ways without changing their actuality.": 2,
+   "Though incapable of induction or       generalization in the modern sense, they caught an inspiration       from the external world.": 4,
+   "For will, like the rest, stands in need of a cause, by which it is conditioned to exist and act in a particular manner.": 2,
+   "But now a       third kind is required, which I shall call the receptacle or       nurse of generation.": 2,
+   "The knowledge of an effect depends on and involves the knowledge of a cause.": 2,
+   "By body I mean a mode which expresses in a certain determinate manner the essence of God, in so far as he is considered as an extended thing.": 1,
+   "Proof.--If the human body has once been affected by two bodies at once, whenever afterwards the mind conceives one of them, it will straightway remember the other also (II.": 1,
+   "But when he goes on to speak of the Essence       which is compounded out of both, the track becomes fainter and we       can only follow him with hesitating steps.": 2,
+   "Again, we dream that we are concealing something, and we seem to act from the same decision of the mind as that, whereby we keep silence when awake concerning something we know.": 1,
+   "Between fire and earth, the two       extremes, he remarks that there are introduced, not one, but two       elements, air and water, which are compared to the two mean       proportionals between two cube numbers.": 1
+  },
+  "distinct_perspective_sentences": 37,
+  "perspective_pair_count": 72,
+  "assigned_philosopher_pair_counts": {
+   "Leibniz": 18,
+   "Plato": 18,
+   "Spinoza": 18,
+   "Wittgenstein": 18
+  },
+  "assigned_best_philosophers": {
+   "Spinoza": 9,
+   "Plato": 9
+  },
+  "dist0_only_assigned": 11,
+  "dist0_only_mean_coverage": 0.24567099567099568,
+  "dist0_only_assignment": {
+   "S03_rvm": "CPT_52A9D5",
+   "S06_lemmaR": "CPT_6A7245",
+   "S05_trivial_chain": "CPT_6BB5FE",
+   "S17_thmD": "CPT_440637",
+   "S01_chebyshev": "CPT_DE7689",
+   "S02_explicit_formula": "CPT_85297F",
+   "S08_traces": "CPT_3A505C",
+   "S04_mv": "CPT_6A5867",
+   "S13_Gfun": "CPT_9A101B",
+   "S10_seam_mult2": "CPT_2EBEC7",
+   "S07_master_assembly": "CPT_50A08D"
+  },
+  "assigned_uni267_formula_matches": 18,
+  "assigned_uni267_formula_mismatches": 0,
+  "candidate_counts": {
+   "S01_chebyshev": 19,
+   "S02_explicit_formula": 31,
+   "S03_rvm": 23,
+   "S04_mv": 48,
+   "S05_trivial_chain": 18,
+   "S06_lemmaR": 35,
+   "S07_master_assembly": 26,
+   "S08_traces": 45,
+   "S09_certificate": 43,
+   "S10_seam_mult2": 65,
+   "S11_seam_mult3": 47,
+   "S12_kfun": 41,
+   "S13_Gfun": 45,
+   "S14_thmA": 77,
+   "S15_thmB_mult": 78,
+   "S16_thmC_mult": 35,
+   "S17_thmD": 94,
+   "S18_thmE": 55
+  },
+  "unique_assignment": {
+   "S01_chebyshev": {
+    "node_id": "S01_chebyshev",
+    "node_label": "Chebyshev/Mertens-Stufe",
+    "transfer_key": "CPT_83B9A8",
+    "formula": "(x**2 + 65)/(x + 1)",
+    "uni267_formula_matches": true,
+    "coverage_fraction": "1/4",
+    "coverage": 0.25,
+    "matched_atoms": [
+     "LIMIT"
+    ],
+    "atom_relations": [
+     "network_1hop"
+    ],
+    "min_dist": 1,
+    "sum_r": 0.9908,
+    "best_match": "If we further conceive a third kind of individuals composed of individuals of this second kind, we shall find that they may be affected in a still greater number of ways without changing their actuality.",
+    "best_score": 0.9364631174004876,
+    "best_philosopher": "Spinoza",
+    "perspectives": {
+     "Leibniz": {
+      "sentence": "I believe, therefore, that if the animal never actually commences by natural means, no more does it by natural means come to an end.",
+      "score": 0.9146157674273449,
+      "quote_id": "5a8a150135ca3167",
+      "raw_substring_exact": true
+     },
+     "Plato": {
+      "sentence": "Though incapable of induction or       generalization in the modern sense, they caught an inspiration       from the external world.",
+      "score": 0.9350848201949119,
+      "quote_id": "3e67be8ad90af00c",
+      "raw_substring_exact": true
+     },
+     "Spinoza": {
+      "sentence": "If we further conceive a third kind of individuals composed of individuals of this second kind, we shall find that they may be affected in a still greater number of ways without changing their actuality.",
+      "score": 0.9364631174004876,
+      "quote_id": "1df346fe791c1e6d",
+      "raw_substring_exact": true
+     },
+     "Wittgenstein": {
+      "sentence": "The tacit conventions on which the understanding of everyday language depends are enormously complicated.",
+      "score": 0.9187563361854756,
+      "quote_id": "cb45bd18e2e0861e",
+      "raw_substring_exact": true
+     }
+    },
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S02_explicit_formula": {
+    "node_id": "S02_explicit_formula",
+    "node_label": "Explizite Formel (zetaEF)",
+    "transfer_key": "CPT_85297F",
+    "formula": "(3*x**4 + 15*x**3 + 12*x**2 + 852*x + 851)/(16*(x**2 + 2*x + 1))",
+    "uni267_formula_matches": true,
+    "coverage_fraction": "1/5",
+    "coverage": 0.2,
+    "matched_atoms": [
+     "SELF"
+    ],
+    "atom_relations": [
+     "direct"
+    ],
+    "min_dist": 0,
+    "sum_r": 0.9932,
+    "best_match": "Though incapable of induction or       generalization in the modern sense, they caught an inspiration       from the external world.",
+    "best_score": 0.9473343780850169,
+    "best_philosopher": "Plato",
+    "perspectives": {
+     "Leibniz": {
+      "sentence": "For instance, when we expect that there will be daylight tomorrow, we do so empirically, because it has always happened so up to the present time.",
+      "score": 0.9251264470461482,
+      "quote_id": "8d5948f62fd49b83",
+      "raw_substring_exact": true
+     },
+     "Plato": {
+      "sentence": "Though incapable of induction or       generalization in the modern sense, they caught an inspiration       from the external world.",
+      "score": 0.9473343780850169,
+      "quote_id": "3e67be8ad90af00c",
+      "raw_substring_exact": true
+     },
+     "Spinoza": {
+      "sentence": "From a given definite cause an effect necessarily follows; and, on the other hand, if no definite cause be granted, it is impossible that an effect can follow.",
+      "score": 0.944766946639923,
+      "quote_id": "66c47d9c66fd462a",
+      "raw_substring_exact": true
+     },
+     "Wittgenstein": {
+      "sentence": "Objects contain the possibility of all situations.",
+      "score": 0.9227733081594727,
+      "quote_id": "9db18ba088b77113",
+      "raw_substring_exact": true
+     }
+    },
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S03_rvm": {
+    "node_id": "S03_rvm",
+    "node_label": "Riemann–von Mangoldt (Zeta)",
+    "transfer_key": "CPT_52A9D5",
+    "formula": "(8*(x + 1)**2*(x**2 + 56) - 16*(x + 1)**2 - (x**3 - 157)*(x**2*(x + 1) + 1))/(8*(x + 1)**3)",
+    "uni267_formula_matches": true,
+    "coverage_fraction": "2/5",
+    "coverage": 0.4,
+    "matched_atoms": [
+     "COUNT",
+     "TIME"
+    ],
+    "atom_relations": [
+     "direct"
+    ],
+    "min_dist": 0,
+    "sum_r": 1.9835,
+    "best_match": "For will, like the rest, stands in need of a cause, by which it is conditioned to exist and act in a particular manner.",
+    "best_score": 0.9274971176572137,
+    "best_philosopher": "Spinoza",
+    "perspectives": {
+     "Leibniz": {
+      "sentence": "I believe, therefore, that if the animal never actually commences by natural means, no more does it by natural means come to an end.",
+      "score": 0.9086342169783553,
+      "quote_id": "5a8a150135ca3167",
+      "raw_substring_exact": true
+     },
+     "Plato": {
+      "sentence": "There       arises thus a second nature which the senses are incapable of       discerning and which can hardly be referred to the intelligible       class.",
+      "score": 0.9128507586105274,
+      "quote_id": "6d11911226e20a67",
+      "raw_substring_exact": true
+     },
+     "Spinoza": {
+      "sentence": "For will, like the rest, stands in need of a cause, by which it is conditioned to exist and act in a particular manner.",
+      "score": 0.9274971176572137,
+      "quote_id": "c5d173bc27105c17",
+      "raw_substring_exact": true
+     },
+     "Wittgenstein": {
+      "sentence": "Objects contain the possibility of all situations.",
+      "score": 0.918679579503781,
+      "quote_id": "9db18ba088b77113",
+      "raw_substring_exact": true
+     }
+    },
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S04_mv": {
+    "node_id": "S04_mv",
+    "node_label": "Montgomery–Vaughan / Hilbert-Ungleichung",
+    "transfer_key": "CPT_FCB40C",
+    "formula": "(x**2 + 56)*(x**2*(x + 1) + 2*x + 3)/(4*(x + 1)**3)",
+    "uni267_formula_matches": true,
+    "coverage_fraction": "1/5",
+    "coverage": 0.2,
+    "matched_atoms": [
+     "SYMMETRY"
+    ],
+    "atom_relations": [
+     "network_1hop"
+    ],
+    "min_dist": 1,
+    "sum_r": 0.9927,
+    "best_match": "Though incapable of induction or       generalization in the modern sense, they caught an inspiration       from the external world.",
+    "best_score": 0.9371739174528496,
+    "best_philosopher": "Plato",
+    "perspectives": {
+     "Leibniz": {
+      "sentence": "For instance, when we expect that there will be daylight tomorrow, we do so empirically, because it has always happened so up to the present time.",
+      "score": 0.9163234443616619,
+      "quote_id": "8d5948f62fd49b83",
+      "raw_substring_exact": true
+     },
+     "Plato": {
+      "sentence": "Though incapable of induction or       generalization in the modern sense, they caught an inspiration       from the external world.",
+      "score": 0.9371739174528496,
+      "quote_id": "3e67be8ad90af00c",
+      "raw_substring_exact": true
+     },
+     "Spinoza": {
+      "sentence": "Thus, whether we conceive nature under the attribute of extension, or under the attribute of thought, or under any other attribute, we shall find the same order, or one and the same chain of causes--that is, the same things following in either case.",
+      "score": 0.9248730223319809,
+      "quote_id": "5bb2e57dec937d1e",
+      "raw_substring_exact": true
+     },
+     "Wittgenstein": {
+      "sentence": "Therefore the possibility of what is projected but not this itself.",
+      "score": 0.9165051315905323,
+      "quote_id": "714df076c2c8b084",
+      "raw_substring_exact": true
+     }
+    },
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S05_trivial_chain": {
+    "node_id": "S05_trivial_chain",
+    "node_label": "Triviale Nullstellen-Kette",
+    "transfer_key": "CPT_24C3D6",
+    "formula": "(x**3/2 + x**2 + 37)/(x + 1)",
+    "uni267_formula_matches": true,
+    "coverage_fraction": "1/3",
+    "coverage": 0.3333333333333333,
+    "matched_atoms": [
+     "DIVIDE",
+     "LOGIC"
+    ],
+    "atom_relations": [
+     "network_1hop"
+    ],
+    "min_dist": 1,
+    "sum_r": 1.9578,
+    "best_match": "But now a       third kind is required, which I shall call the receptacle or       nurse of generation.",
+    "best_score": 0.9250276365862942,
+    "best_philosopher": "Plato",
+    "perspectives": {
+     "Leibniz": {
+      "sentence": "For instance, when we expect that there will be daylight tomorrow, we do so empirically, because it has always happened so up to the present time.",
+      "score": 0.9056591033183952,
+      "quote_id": "8d5948f62fd49b83",
+      "raw_substring_exact": true
+     },
+     "Plato": {
+      "sentence": "But now a       third kind is required, which I shall call the receptacle or       nurse of generation.",
+      "score": 0.9250276365862942,
+      "quote_id": "6b138849dce13e46",
+      "raw_substring_exact": true
+     },
+     "Spinoza": {
+      "sentence": "Thus, whether we conceive nature under the attribute of extension, or under the attribute of thought, or under any other attribute, we shall find the same order, or one and the same chain of causes--that is, the same things following in either case.",
+      "score": 0.9215123445211917,
+      "quote_id": "5bb2e57dec937d1e",
+      "raw_substring_exact": true
+     },
+     "Wittgenstein": {
+      "sentence": "Therefore the possibility of what is projected but not this itself.",
+      "score": 0.9099591944504972,
+      "quote_id": "714df076c2c8b084",
+      "raw_substring_exact": true
+     }
+    },
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S06_lemmaR": {
+    "node_id": "S06_lemmaR",
+    "node_label": "Lemma R (TightMult)",
+    "transfer_key": "CPT_6BB5FE",
+    "formula": "(2*(x + 1)**2*(3*x**3 + 8*x**2 + 215) - (x**3 - 157)*(x**2*(x + 1) + 1))/(8*(x + 1)**3)",
+    "uni267_formula_matches": true,
+    "coverage_fraction": "1/3",
+    "coverage": 0.3333333333333333,
+    "matched_atoms": [
+     "MANY",
+     "SIMPLE"
+    ],
+    "atom_relations": [
+     "direct"
+    ],
+    "min_dist": 0,
+    "sum_r": 1.9785,
+    "best_match": "Though incapable of induction or       generalization in the modern sense, they caught an inspiration       from the external world.",
+    "best_score": 0.9301010248782784,
+    "best_philosopher": "Plato",
+    "perspectives": {
+     "Leibniz": {
+      "sentence": "For instance, when we expect that there will be daylight tomorrow, we do so empirically, because it has always happened so up to the present time.",
+      "score": 0.9203659500710836,
+      "quote_id": "8d5948f62fd49b83",
+      "raw_substring_exact": true
+     },
+     "Plato": {
+      "sentence": "Though incapable of induction or       generalization in the modern sense, they caught an inspiration       from the external world.",
+      "score": 0.9301010248782784,
+      "quote_id": "3e67be8ad90af00c",
+      "raw_substring_exact": true
+     },
+     "Spinoza": {
+      "sentence": "From a given definite cause an effect necessarily follows; and, on the other hand, if no definite cause be granted, it is impossible that an effect can follow.",
+      "score": 0.9256172389399687,
+      "quote_id": "66c47d9c66fd462a",
+      "raw_substring_exact": true
+     },
+     "Wittgenstein": {
+      "sentence": "But if we change all those signs, whose meaning was arbitrarily determined, into variables, there always remains such a class.",
+      "score": 0.9202574465418624,
+      "quote_id": "198d14c2fde34880",
+      "raw_substring_exact": true
+     }
+    },
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S07_master_assembly": {
+    "node_id": "S07_master_assembly",
+    "node_label": "Master-Assembly (Zertifikat = Strafen + Paarquadrat)",
+    "transfer_key": "CPT_F064C9",
+    "formula": "(2*x**2*(x + 1) + x**2 + 4*x + 158)/(16*(x + 1)**2)",
+    "uni267_formula_matches": true,
+    "coverage_fraction": "1/6",
+    "coverage": 0.16666666666666666,
+    "matched_atoms": [
+     "SYMMETRY"
+    ],
+    "atom_relations": [
+     "network_1hop"
+    ],
+    "min_dist": 1,
+    "sum_r": 0.9927,
+    "best_match": "The knowledge of an effect depends on and involves the knowledge of a cause.",
+    "best_score": 0.9074116479764359,
+    "best_philosopher": "Spinoza",
+    "perspectives": {
+     "Leibniz": {
+      "sentence": "It is evident from this that if we were to have nothing distinctive, or so to speak prominent, and of a higher flavour in our perceptions, we should be in a continual state of stupor.",
+      "score": 0.874147605997146,
+      "quote_id": "077f01cad56ecb8d",
+      "raw_substring_exact": true
+     },
+     "Plato": {
+      "sentence": "The fortunate guess that the       world is a sum of numbers and figures has been the most fruitful       of anticipations.",
+      "score": 0.9007876831062673,
+      "quote_id": "f229eadeec0612da",
+      "raw_substring_exact": true
+     },
+     "Spinoza": {
+      "sentence": "The knowledge of an effect depends on and involves the knowledge of a cause.",
+      "score": 0.9074116479764359,
+      "quote_id": "0b8fbd5712a8f0aa",
+      "raw_substring_exact": true
+     },
+     "Wittgenstein": {
+      "sentence": "The world is everything that is the case.",
+      "score": 0.9012508897939481,
+      "quote_id": "969ddb29215caf40",
+      "raw_substring_exact": true
+     }
+    },
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S08_traces": {
+    "node_id": "S08_traces",
+    "node_label": "Spuren-Satz (PrimeSideB)",
+    "transfer_key": "CPT_7DF3A8",
+    "formula": "(3*x**3 + 8*x**2 + 215)/(4*(x + 1))",
+    "uni267_formula_matches": true,
+    "coverage_fraction": "1/5",
+    "coverage": 0.2,
+    "matched_atoms": [
+     "ORDER"
+    ],
+    "atom_relations": [
+     "network_1hop"
+    ],
+    "min_dist": 1,
+    "sum_r": 0.9842,
+    "best_match": "But now a       third kind is required, which I shall call the receptacle or       nurse of generation.",
+    "best_score": 0.9203422687845481,
+    "best_philosopher": "Plato",
+    "perspectives": {
+     "Leibniz": {
+      "sentence": "Therefore, spirits are able to enter into a sort of social relationship with God, and with respect to them he is not only what an inventor is to his machine (as in his relation to the other created things), but he is also what a prince is to his subjects, and even what a father is to his children.",
+      "score": 0.8988897005989469,
+      "quote_id": "31138dbf2aa0f12d",
+      "raw_substring_exact": true
+     },
+     "Plato": {
+      "sentence": "But now a       third kind is required, which I shall call the receptacle or       nurse of generation.",
+      "score": 0.9203422687845481,
+      "quote_id": "6b138849dce13e46",
+      "raw_substring_exact": true
+     },
+     "Spinoza": {
+      "sentence": "Thus, whether we conceive nature under the attribute of extension, or under the attribute of thought, or under any other attribute, we shall find the same order, or one and the same chain of causes--that is, the same things following in either case.",
+      "score": 0.9149278134771863,
+      "quote_id": "5bb2e57dec937d1e",
+      "raw_substring_exact": true
+     },
+     "Wittgenstein": {
+      "sentence": "Only if there are objects can there be a fixed form of the world.",
+      "score": 0.9068983760160603,
+      "quote_id": "ab7e534c4ce2a58d",
+      "raw_substring_exact": true
+     }
+    },
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S09_certificate": {
+    "node_id": "S09_certificate",
+    "node_label": "Zertifikats-Zaehlung",
+    "transfer_key": "CPT_3A505C",
+    "formula": "(-x**3 + 2*x**2 + 224)/(4*(x + 1))",
+    "uni267_formula_matches": true,
+    "coverage_fraction": "1/5",
+    "coverage": 0.2,
+    "matched_atoms": [
+     "LOGIC"
+    ],
+    "atom_relations": [
+     "direct"
+    ],
+    "min_dist": 0,
+    "sum_r": 0.9657,
+    "best_match": "The knowledge of an effect depends on and involves the knowledge of a cause.",
+    "best_score": 0.9152279888872406,
+    "best_philosopher": "Spinoza",
+    "perspectives": {
+     "Leibniz": {
+      "sentence": "I believe, therefore, that if the animal never actually commences by natural means, no more does it by natural means come to an end.",
+      "score": 0.8856532678735771,
+      "quote_id": "5a8a150135ca3167",
+      "raw_substring_exact": true
+     },
+     "Plato": {
+      "sentence": "The universe revolves around a centre once in twenty-four hours,       but the orbits of the fixed stars take a different direction from       those of the planets.",
+      "score": 0.8957877358926043,
+      "quote_id": "c462b54aeb114d79",
+      "raw_substring_exact": true
+     },
+     "Spinoza": {
+      "sentence": "The knowledge of an effect depends on and involves the knowledge of a cause.",
+      "score": 0.9152279888872406,
+      "quote_id": "0b8fbd5712a8f0aa",
+      "raw_substring_exact": true
+     },
+     "Wittgenstein": {
+      "sentence": "The tacit conventions on which the understanding of everyday language depends are enormously complicated.",
+      "score": 0.9051570792380097,
+      "quote_id": "cb45bd18e2e0861e",
+      "raw_substring_exact": true
+     }
+    },
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S10_seam_mult2": {
+    "node_id": "S10_seam_mult2",
+    "node_label": "Seam-A-Multiplizitaet c=2 (simple)",
+    "transfer_key": "CPT_2201CC",
+    "formula": "-1/(x + 1)",
+    "uni267_formula_matches": true,
+    "coverage_fraction": "1/3",
+    "coverage": 0.3333333333333333,
+    "matched_atoms": [
+     "LINE",
+     "TRUTH"
+    ],
+    "atom_relations": [
+     "network_1hop"
+    ],
+    "min_dist": 1,
+    "sum_r": 1.9860000000000002,
+    "best_match": "By body I mean a mode which expresses in a certain determinate manner the essence of God, in so far as he is considered as an extended thing.",
+    "best_score": 0.19005245964242723,
+    "best_philosopher": "Spinoza",
+    "perspectives": {
+     "Leibniz": {
+      "sentence": "These principles have furnished me the means of explaining on natural grounds the union, or rather the conformity between the soul and the organic body.",
+      "score": -0.0460332362415443,
+      "quote_id": "0ee62acd52c4aa69",
+      "raw_substring_exact": true
+     },
+     "Plato": {
+      "sentence": "Enough of disease—I have now to speak of the means by which the       mind and body are to be preserved, a higher theme than the other.",
+      "score": 0.17602574644117178,
+      "quote_id": "0bd4b851efec8b50",
+      "raw_substring_exact": true
+     },
+     "Spinoza": {
+      "sentence": "By body I mean a mode which expresses in a certain determinate manner the essence of God, in so far as he is considered as an extended thing.",
+      "score": 0.19005245964242723,
+      "quote_id": "91844a1377c69cc6",
+      "raw_substring_exact": true
+     },
+     "Wittgenstein": {
+      "sentence": "In order to understand the essence of the proposition, consider hieroglyphic writing, which pictures the facts it describes.",
+      "score": 0.16219983349423348,
+      "quote_id": "b18605e2468a5d13",
+      "raw_substring_exact": true
+     }
+    },
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S11_seam_mult3": {
+    "node_id": "S11_seam_mult3",
+    "node_label": "Seam-A-Multiplizitaet c=3 (distinct)",
+    "transfer_key": "CPT_7C5F02",
+    "formula": "(-5*x**4 + 9*x**2 + 879*x + 878)/(32*(x**2 + 2*x + 1))",
+    "uni267_formula_matches": true,
+    "coverage_fraction": "1/6",
+    "coverage": 0.16666666666666666,
+    "matched_atoms": [
+     "DIVIDE"
+    ],
+    "atom_relations": [
+     "network_1hop"
+    ],
+    "min_dist": 1,
+    "sum_r": 0.9921,
+    "best_match": "Proof.--If the human body has once been affected by two bodies at once, whenever afterwards the mind conceives one of them, it will straightway remember the other also (II.",
+    "best_score": 0.9052692941035259,
+    "best_philosopher": "Spinoza",
+    "perspectives": {
+     "Leibniz": {
+      "sentence": "These reasonings, carried on a posteriori and drawn from experience, accord perfectly with the principles which I have above deduced a priori .",
+      "score": 0.8738385501261428,
+      "quote_id": "67746bb6b6fed0a1",
+      "raw_substring_exact": true
+     },
+     "Plato": {
+      "sentence": "The universe revolves around a centre once in twenty-four hours,       but the orbits of the fixed stars take a different direction from       those of the planets.",
+      "score": 0.8771897895917443,
+      "quote_id": "c462b54aeb114d79",
+      "raw_substring_exact": true
+     },
+     "Spinoza": {
+      "sentence": "Proof.--If the human body has once been affected by two bodies at once, whenever afterwards the mind conceives one of them, it will straightway remember the other also (II.",
+      "score": 0.9052692941035259,
+      "quote_id": "aedc28fec25a285d",
+      "raw_substring_exact": true
+     },
+     "Wittgenstein": {
+      "sentence": "The fact that nothing can be deduced from an atomic proposition has interesting applications, for example, to causality.",
+      "score": 0.8925982468578172,
+      "quote_id": "29df95833c73c460",
+      "raw_substring_exact": true
+     }
+    },
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S12_kfun": {
+    "node_id": "S12_kfun",
+    "node_label": "Hfun = 2 - kfun",
+    "transfer_key": "CPT_F9FE9C",
+    "formula": "(x**2 + 74)*exp(I*x)/(x + 1)",
+    "uni267_formula_matches": true,
+    "coverage_fraction": "2/5",
+    "coverage": 0.4,
+    "matched_atoms": [
+     "FORM",
+     "PROPORTION"
+    ],
+    "atom_relations": [
+     "network_1hop"
+    ],
+    "min_dist": 1,
+    "sum_r": 1.9844,
+    "best_match": "But when he goes on to speak of the Essence       which is compounded out of both, the track becomes fainter and we       can only follow him with hesitating steps.",
+    "best_score": 0.6895276114493515,
+    "best_philosopher": "Plato",
+    "perspectives": {
+     "Leibniz": {
+      "sentence": "This is what is called in us the Rational Soul or the Mind.",
+      "score": 0.5944590723078437,
+      "quote_id": "1df5c2993c484ce3",
+      "raw_substring_exact": true
+     },
+     "Plato": {
+      "sentence": "But when he goes on to speak of the Essence       which is compounded out of both, the track becomes fainter and we       can only follow him with hesitating steps.",
+      "score": 0.6895276114493515,
+      "quote_id": "058ed971e4909507",
+      "raw_substring_exact": true
+     },
+     "Spinoza": {
+      "sentence": "But when we dream that we speak, we believe that we speak from a free decision of the mind, yet we do not speak, or, if we do, it is by a spontaneous motion of the body.",
+      "score": 0.6617336068870747,
+      "quote_id": "061c2e407c2a4200",
+      "raw_substring_exact": true
+     },
+     "Wittgenstein": {
+      "sentence": "First, there is the problem what actually occurs in our minds when we use language with the intention of meaning something by it; this problem belongs to psychology.",
+      "score": 0.6304412114910767,
+      "quote_id": "d1df1004d20d1abb",
+      "raw_substring_exact": true
+     }
+    },
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S13_Gfun": {
+    "node_id": "S13_Gfun",
+    "node_label": "Gfun-Untergrenze nahe 1",
+    "transfer_key": "CPT_9A101B",
+    "formula": "3*(x**2 + 36)/(4*(x + 1))",
+    "uni267_formula_matches": true,
+    "coverage_fraction": "1/6",
+    "coverage": 0.16666666666666666,
+    "matched_atoms": [
+     "OPTIMAL"
+    ],
+    "atom_relations": [
+     "direct"
+    ],
+    "min_dist": 0,
+    "sum_r": 0.9885,
+    "best_match": "Though incapable of induction or       generalization in the modern sense, they caught an inspiration       from the external world.",
+    "best_score": 0.9436469194735724,
+    "best_philosopher": "Plato",
+    "perspectives": {
+     "Leibniz": {
+      "sentence": "For instance, when we expect that there will be daylight tomorrow, we do so empirically, because it has always happened so up to the present time.",
+      "score": 0.9230299668668518,
+      "quote_id": "8d5948f62fd49b83",
+      "raw_substring_exact": true
+     },
+     "Plato": {
+      "sentence": "Though incapable of induction or       generalization in the modern sense, they caught an inspiration       from the external world.",
+      "score": 0.9436469194735724,
+      "quote_id": "3e67be8ad90af00c",
+      "raw_substring_exact": true
+     },
+     "Spinoza": {
+      "sentence": "From a given definite cause an effect necessarily follows; and, on the other hand, if no definite cause be granted, it is impossible that an effect can follow.",
+      "score": 0.9429059812762818,
+      "quote_id": "66c47d9c66fd462a",
+      "raw_substring_exact": true
+     },
+     "Wittgenstein": {
+      "sentence": "Objects contain the possibility of all situations.",
+      "score": 0.9240037690998275,
+      "quote_id": "9db18ba088b77113",
+      "raw_substring_exact": true
+     }
+    },
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S14_thmA": {
+    "node_id": "S14_thmA",
+    "node_label": "Theorem A: 2/3-eps distinct on-line",
+    "transfer_key": "CPT_1604E3",
+    "formula": "(2*x**2 - (x + 1)*(2*x**2 - x + 1)*exp(I*x) + 4*(x + 1)*exp(I*x) + 78)/(8*(x + 1))",
+    "uni267_formula_matches": true,
+    "coverage_fraction": "3/7",
+    "coverage": 0.42857142857142855,
+    "matched_atoms": [
+     "DISTINCT",
+     "PROPORTION",
+     "ZERO"
+    ],
+    "atom_relations": [
+     "network_1hop"
+    ],
+    "min_dist": 1,
+    "sum_r": 2.9783999999999997,
+    "best_match": "For will, like the rest, stands in need of a cause, by which it is conditioned to exist and act in a particular manner.",
+    "best_score": 0.7928037617717237,
+    "best_philosopher": "Spinoza",
+    "perspectives": {
+     "Leibniz": {
+      "sentence": "The passing condition which involves and represents a multiplicity in the unity, or in the simple substance, is nothing else than what is called perception .",
+      "score": 0.7547701781118277,
+      "quote_id": "43c9e2a25233d52d",
+      "raw_substring_exact": true
+     },
+     "Plato": {
+      "sentence": "Or, how could the       Creator have taken portions of an indivisible same?",
+      "score": 0.7543662525584085,
+      "quote_id": "9654dd52a1434ae6",
+      "raw_substring_exact": true
+     },
+     "Spinoza": {
+      "sentence": "For will, like the rest, stands in need of a cause, by which it is conditioned to exist and act in a particular manner.",
+      "score": 0.7928037617717237,
+      "quote_id": "c5d173bc27105c17",
+      "raw_substring_exact": true
+     },
+     "Wittgenstein": {
+      "sentence": "The fact that nothing can be deduced from an atomic proposition has interesting applications, for example, to causality.",
+      "score": 0.7861637757213609,
+      "quote_id": "29df95833c73c460",
+      "raw_substring_exact": true
+     }
+    },
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S15_thmB_mult": {
+    "node_id": "S15_thmB_mult",
+    "node_label": "Theorem B_mult: 2/3-eps simple on-line",
+    "transfer_key": "CPT_639FD6",
+    "formula": "(-4*x**6 - 8*x**5 - 59*x**4 - 136*x**3 + 2315*x**2 - 47*x + 82378)*exp(I*x)/(64*(x**2 + 2*x + 1))",
+    "uni267_formula_matches": true,
+    "coverage_fraction": "1/3",
+    "coverage": 0.3333333333333333,
+    "matched_atoms": [
+     "PROPORTION",
+     "ZERO"
+    ],
+    "atom_relations": [
+     "network_1hop"
+    ],
+    "min_dist": 1,
+    "sum_r": 1.9870999999999999,
+    "best_match": "Again, we dream that we are concealing something, and we seem to act from the same decision of the mind as that, whereby we keep silence when awake concerning something we know.",
+    "best_score": 0.6860593055614235,
+    "best_philosopher": "Spinoza",
+    "perspectives": {
+     "Leibniz": {
+      "sentence": "It is evident from this that if we were to have nothing distinctive, or so to speak prominent, and of a higher flavour in our perceptions, we should be in a continual state of stupor.",
+      "score": 0.6436378200718994,
+      "quote_id": "077f01cad56ecb8d",
+      "raw_substring_exact": true
+     },
+     "Plato": {
+      "sentence": "But when he goes on to speak of the Essence       which is compounded out of both, the track becomes fainter and we       can only follow him with hesitating steps.",
+      "score": 0.6492629449276806,
+      "quote_id": "058ed971e4909507",
+      "raw_substring_exact": true
+     },
+     "Spinoza": {
+      "sentence": "Again, we dream that we are concealing something, and we seem to act from the same decision of the mind as that, whereby we keep silence when awake concerning something we know.",
+      "score": 0.6860593055614235,
+      "quote_id": "5bcf1091cc2f7ad1",
+      "raw_substring_exact": true
+     },
+     "Wittgenstein": {
+      "sentence": "First, there is the problem what actually occurs in our minds when we use language with the intention of meaning something by it; this problem belongs to psychology.",
+      "score": 0.6731746667896578,
+      "quote_id": "d1df1004d20d1abb",
+      "raw_substring_exact": true
+     }
+    },
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S16_thmC_mult": {
+    "node_id": "S16_thmC_mult",
+    "node_label": "Theorem C_mult: 5/6-eps distinct on-line",
+    "transfer_key": "CPT_6A7245",
+    "formula": "(x**2 + (x + 1)*exp(I*x) + 96)/(2*(x + 1))",
+    "uni267_formula_matches": true,
+    "coverage_fraction": "1/2",
+    "coverage": 0.5,
+    "matched_atoms": [
+     "DISTINCT",
+     "PROPORTION",
+     "ZERO"
+    ],
+    "atom_relations": [
+     "network_1hop"
+    ],
+    "min_dist": 1,
+    "sum_r": 2.9783999999999997,
+    "best_match": "If we further conceive a third kind of individuals composed of individuals of this second kind, we shall find that they may be affected in a still greater number of ways without changing their actuality.",
+    "best_score": 0.9361304455386138,
+    "best_philosopher": "Spinoza",
+    "perspectives": {
+     "Leibniz": {
+      "sentence": "I believe, therefore, that if the animal never actually commences by natural means, no more does it by natural means come to an end.",
+      "score": 0.9120376787347709,
+      "quote_id": "5a8a150135ca3167",
+      "raw_substring_exact": true
+     },
+     "Plato": {
+      "sentence": "Though incapable of induction or       generalization in the modern sense, they caught an inspiration       from the external world.",
+      "score": 0.9307738779000603,
+      "quote_id": "3e67be8ad90af00c",
+      "raw_substring_exact": true
+     },
+     "Spinoza": {
+      "sentence": "If we further conceive a third kind of individuals composed of individuals of this second kind, we shall find that they may be affected in a still greater number of ways without changing their actuality.",
+      "score": 0.9361304455386138,
+      "quote_id": "1df346fe791c1e6d",
+      "raw_substring_exact": true
+     },
+     "Wittgenstein": {
+      "sentence": "The tacit conventions on which the understanding of everyday language depends are enormously complicated.",
+      "score": 0.918571579791952,
+      "quote_id": "cb45bd18e2e0861e",
+      "raw_substring_exact": true
+     }
+    },
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S17_thmD": {
+    "node_id": "S17_thmD",
+    "node_label": "Theorem D: HD=1-eps (Montgomery-Taylor)",
+    "transfer_key": "CPT_440637",
+    "formula": "(x**2*(x + 1) + 2*x + 3)/(4*(x + 1)**2)",
+    "uni267_formula_matches": true,
+    "coverage_fraction": "2/7",
+    "coverage": 0.2857142857142857,
+    "matched_atoms": [
+     "LINE",
+     "SYMMETRY"
+    ],
+    "atom_relations": [
+     "direct",
+     "network_1hop"
+    ],
+    "min_dist": 0,
+    "sum_r": 1.9801000000000002,
+    "best_match": "Between fire and earth, the two       extremes, he remarks that there are introduced, not one, but two       elements, air and water, which are compared to the two mean       proportionals between two cube numbers.",
+    "best_score": 0.8662880321583649,
+    "best_philosopher": "Plato",
+    "perspectives": {
+     "Leibniz": {
+      "sentence": "Therefore, spirits are able to enter into a sort of social relationship with God, and with respect to them he is not only what an inventor is to his machine (as in his relation to the other created things), but he is also what a prince is to his subjects, and even what a father is to his children.",
+      "score": 0.8538273882105987,
+      "quote_id": "31138dbf2aa0f12d",
+      "raw_substring_exact": true
+     },
+     "Plato": {
+      "sentence": "Between fire and earth, the two       extremes, he remarks that there are introduced, not one, but two       elements, air and water, which are compared to the two mean       proportionals between two cube numbers.",
+      "score": 0.8662880321583649,
+      "quote_id": "84be60eb84baac67",
+      "raw_substring_exact": true
+     },
+     "Spinoza": {
+      "sentence": "When phenomena are of such a kind, that the impression they make on our senses requires little effort of imagination, and can consequently be easily remembered, we say that they are well--ordered; if the contrary, that they are ill--ordered or confused.",
+      "score": 0.823577951091643,
+      "quote_id": "5d3e6aaea82ad5de",
+      "raw_substring_exact": true
+     },
+     "Wittgenstein": {
+      "sentence": "“Philosophy is not one of the natural sciences.",
+      "score": 0.8552668758937976,
+      "quote_id": "f7afbec2dcfaa823",
+      "raw_substring_exact": true
+     }
+    },
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   },
+   "S18_thmE": {
+    "node_id": "S18_thmE",
+    "node_label": "Theorem E (Dirichlet-L): 5/6 distinct / 2/3 simple",
+    "transfer_key": "CPT_7C31A5",
+    "formula": "(x**2 + 96)*exp(I*x)/(x + 1)",
+    "uni267_formula_matches": true,
+    "coverage_fraction": "3/7",
+    "coverage": 0.42857142857142855,
+    "matched_atoms": [
+     "DISTINCT",
+     "ONE",
+     "PROPORTION"
+    ],
+    "atom_relations": [
+     "network_1hop"
+    ],
+    "min_dist": 1,
+    "sum_r": 2.973,
+    "best_match": "But when he goes on to speak of the Essence       which is compounded out of both, the track becomes fainter and we       can only follow him with hesitating steps.",
+    "best_score": 0.6901479742219602,
+    "best_philosopher": "Plato",
+    "perspectives": {
+     "Leibniz": {
+      "sentence": "This is what is called in us the Rational Soul or the Mind.",
+      "score": 0.5951608361448864,
+      "quote_id": "1df5c2993c484ce3",
+      "raw_substring_exact": true
+     },
+     "Plato": {
+      "sentence": "But when he goes on to speak of the Essence       which is compounded out of both, the track becomes fainter and we       can only follow him with hesitating steps.",
+      "score": 0.6901479742219602,
+      "quote_id": "058ed971e4909507",
+      "raw_substring_exact": true
+     },
+     "Spinoza": {
+      "sentence": "But when we dream that we speak, we believe that we speak from a free decision of the mind, yet we do not speak, or, if we do, it is by a spontaneous motion of the body.",
+      "score": 0.660786323159956,
+      "quote_id": "061c2e407c2a4200",
+      "raw_substring_exact": true
+     },
+     "Wittgenstein": {
+      "sentence": "First, there is the problem what actually occurs in our minds when we use language with the intention of meaning something by it; this problem belongs to psychology.",
+      "score": 0.6346594919382622,
+      "quote_id": "d1df1004d20d1abb",
+      "raw_substring_exact": true
+     }
+    },
+    "evidence_tier": "quoteHeuristic",
+    "kernel_certified": false
+   }
+  }
+ },
+ "transfer_upgrade": {
+  "new": {
+   "entries": 2241,
+   "perspective_pairs": 8964,
+   "unique_sentences": 2743,
+   "unique_ratio_per_entry": 1.2240071396697902,
+   "all_four_philosophers": 2241,
+   "unique_formulas": 2125,
+   "zero_scores": 927,
+   "perspective_exact_raw_matches": 8964,
+   "perspective_exact_raw_mismatches": 0,
+   "best_philosopher_counts": {
+    "Wittgenstein": 261,
+    "Plato": 629,
+    "Spinoza": 1346,
+    "Leibniz": 5
+   },
+   "best_match_exact_raw": 1765,
+   "best_match_case_only": 246,
+   "best_match_synthetic_nonraw": 230
+  },
+  "old": {
+   "entries": 2081,
+   "perspective_pairs": 8324,
+   "unique_sentences": 243,
+   "unique_ratio_per_entry": 0.11677078327727054
+  },
+  "upgrade": {
+   "new_only_entries": 160,
+   "old_only_entries": 0,
+   "overlap_entries": 2081,
+   "changed_overlap_entries": 933,
+   "changed_overlap_perspectives": 933,
+   "changed_overlap_best_match": 927,
+   "changed_overlap_formula": 0,
+   "changed_overlap_best_score": 0,
+   "changed_overlap_best_philosopher": 0,
+   "new_only_prefixes": {
+    "CPT": 9,
+    "DREAM": 12,
+    "LEGACY": 54,
+    "SCIMIND": 85
+   },
+   "direct_anchors_identical_old_new": 14,
+   "direct_anchors_changed_old_new": 0
+  }
+ },
+ "lean_provenance": {
+  "nodes": [
+   {
+    "node_id": "S01_chebyshev",
+    "lean_file": "Zeta23/Chebyshev.lean",
+    "declaration": "chebyshevMertens",
+    "atoms": [
+     "COUNT",
+     "LIMIT",
+     "ORDER",
+     "PROOF"
+    ],
+    "declaration_found": true,
+    "line": 1196,
+    "probe": "ChebyshevMertens",
+    "probe_matched": true,
+    "file_sha256": "daa9a056ca00730d6318fc12f6587cb420c31b8c0426b3b851c993731e47c270",
+    "declaration_excerpt": "theorem chebyshevMertens : ChebyshevMertens where"
+   },
+   {
+    "node_id": "S02_explicit_formula",
+    "lean_file": "Zeta23/Final.lean",
+    "declaration": "zetaEF",
+    "atoms": [
+     "SYMMETRY",
+     "COUNT",
+     "LOGIC",
+     "PROOF",
+     "SELF"
+    ],
+    "declaration_found": true,
+    "line": 288,
+    "probe": "EF_lit",
+    "probe_matched": true,
+    "file_sha256": "46ffcd80ca80b3d5021c08b9829ac1c03a371fee7cecbbc9eeb76fcc1fb1cae6",
+    "declaration_excerpt": "theorem zetaEF : EF.EF_lit zetaZeroConfig := WeilEF.EF_lit_zetaZeroConfig"
+   },
+   {
+    "node_id": "S03_rvm",
+    "lean_file": "Zeta23/Final.lean",
+    "declaration": "riemannVonMangoldt_zeta",
+    "atoms": [
+     "COUNT",
+     "ORDER",
+     "LIMIT",
+     "TIME",
+     "LOGIC"
+    ],
+    "declaration_found": true,
+    "line": 235,
+    "probe": "RiemannVonMangoldt",
+    "probe_matched": true,
+    "file_sha256": "46ffcd80ca80b3d5021c08b9829ac1c03a371fee7cecbbc9eeb76fcc1fb1cae6",
+    "declaration_excerpt": "theorem riemannVonMangoldt_zeta : RiemannVonMangoldt zetaZeroConfig :="
+   },
+   {
+    "node_id": "S04_mv",
+    "lean_file": "Zeta23/MV/Final.lean",
+    "declaration": "mv_hilbert",
+    "atoms": [
+     "PROPORTION",
+     "ORDER",
+     "LIMIT",
+     "SYMMETRY",
+     "PROOF"
+    ],
+    "declaration_found": true,
+    "line": 30,
+    "probe": "MVHilbert",
+    "probe_matched": true,
+    "file_sha256": "d25c97590ba882c9acf73112a5e306b5885c9dca5bfa50d35f7d120993d0c941",
+    "declaration_excerpt": "theorem mv_hilbert : ∃ C : ℝ, 0 < C ∧ MVHilbert C :="
+   },
+   {
+    "node_id": "S05_trivial_chain",
+    "lean_file": "Zeta23/Statement.lean",
+    "declaration": "trivial_chain",
+    "atoms": [
+     "PART",
+     "MANY",
+     "COUNT",
+     "ORDER",
+     "LOGIC",
+     "DIVIDE"
+    ],
+    "declaration_found": true,
+    "line": 157,
+    "probe": "N0star",
+    "probe_matched": true,
+    "file_sha256": "3458af8531decf948319517543f731dcdc2c5a7de47e9339f9a443530e60d205",
+    "declaration_excerpt": "theorem trivial_chain (hs : ZetaSeam) (T₁ T₂ : ℝ) :\n    N0simple T₁ T₂ ≤ N0star T₁ T₂ ∧ N0star T₁ T₂ ≤ N0 T₁ T₂ ∧ N0 T₁ T₂ ≤ Ncount T₁ T₂ ∧\n    N0simple T₁ T₂ ≤ Nsimple T₁ T₂ ∧ Nsimple T₁ T₂ ≤ Ndist T₁ T₂ ∧ Ndist T₁ T₂ ≤ Ncount T₁ T₂ := by"
+   },
+   {
+    "node_id": "S06_lemmaR",
+    "lean_file": "Zeta23/ZeroSide/TightMult.lean",
+    "declaration": "lemmaR_tight",
+    "atoms": [
+     "PART",
+     "SIMPLE",
+     "MANY",
+     "COUNT",
+     "PROPORTION",
+     "PROOF"
+    ],
+    "declaration_found": true,
+    "line": 93,
+    "probe": "rtrace",
+    "probe_matched": true,
+    "file_sha256": "8ddcf8ef79ba80b4034b5609184ac334dd80a58e4b05470167697dd29f8c4cbf",
+    "declaration_excerpt": "theorem lemmaR_tight (hc : 0 < c) (hm : ∀ j, (m j : ℝ) ≤ c) :\n    2 * c * rtrace (Pmat (𝕜 := ℝ) (mR r m) (v r b) + Q r b c) - frobSq (Pmat (𝕜 := ℝ) (mR r m) (v r b) + Q r b c)"
+   },
+   {
+    "node_id": "S07_master_assembly",
+    "lean_file": "Zeta23/Weil/MasterAssemblyVerified.lean",
+    "declaration": "cert_eq_penalties",
+    "atoms": [
+     "COUNT",
+     "PART",
+     "PROOF",
+     "PROPOSITION",
+     "TRUTH",
+     "SYMMETRY"
+    ],
+    "declaration_found": true,
+    "line": 103,
+    "probe": "penalties",
+    "probe_matched": true,
+    "file_sha256": "5b38a473644243a09c04fe81bd4e2617cf5287fb20e02a4060b7f800079a9fdd",
+    "declaration_excerpt": "theorem cert_eq_penalties (c b : Int) (ms : List Int) :\n    cert c b ms = penalties c ms + pairSq c b := by"
+   },
+   {
+    "node_id": "S08_traces",
+    "lean_file": "Zeta23/PrimeSideB/Final.lean",
+    "declaration": "thm_traces",
+    "atoms": [
+     "COUNT",
+     "ORDER",
+     "PROPORTION",
+     "LIMIT",
+     "CAUSE"
+    ],
+    "declaration_found": true,
+    "line": 28,
+    "probe": "ThmTracesHyp",
+    "probe_matched": true,
+    "file_sha256": "879226ec5632ac4f4430512b8535f801ad443423cf68450c0fbabec293831a90",
+    "declaration_excerpt": "theorem thm_traces {P : Params} {Z : ZeroConfig} (hP : P.Valid) (inp : PaperInputs Z) : ThmTracesHyp P Z :="
+   },
+   {
+    "node_id": "S09_certificate",
+    "lean_file": "Zeta23/Assembly/Certificate.lean",
+    "declaration": "count_certificate",
+    "atoms": [
+     "PROOF",
+     "LIMIT",
+     "COUNT",
+     "PROPORTION",
+     "LOGIC"
+    ],
+    "declaration_found": true,
+    "line": 39,
+    "probe": "lower T",
+    "probe_matched": true,
+    "file_sha256": "b8307fb1e879d8bf50c9afcc14ae9ed17ac7ea39a10d650704c0c64f5c5bb081",
+    "declaration_excerpt": "theorem count_certificate (Z : ZeroConfig) (P : Params) (κ : ℝ) (lower : ℝ → ℝ)\n    (θ₀ : ℝ → ℝ)\n    (h0 : ∀ᶠ T in atTop, 4 * rtrace (P.hat T (Z.Gz P T)) - frobSq (P.hat T (Z.Gz P T))\n      - 2 * (Z.N T (2 * T) : ℝ) - 3 * (NII Z T : ℝ)\n      - θ₀ T / (P.a T * P.L T)\n          * (4 + 2 * Real.sqrt (frobSq (P.hat T (Z.Gz P T))) + θ₀ T / (P.a T * P.L T))\n      ≤ lower T)\n    (hB0 : ∀ᶠ T in atTop, 0 ≤ θ₀ T / (P.a T * P.L T))\n    (hBto : Tendsto (fun T => θ₀ T / (P.a T * P.L T)) atTop (𝓝 0))\n    (hNII_o : (fun T => (NII Z T : ℝ)) =o[atTop] (fun T => (Z.N T (2 * T) : ℝ)))"
+   },
+   {
+    "node_id": "S10_seam_mult2",
+    "lean_file": "Zeta23/Assembly/SeamMult.lean",
+    "declaration": "seamA_mult2",
+    "atoms": [
+     "SIMPLE",
+     "LINE",
+     "COUNT",
+     "PART",
+     "TRUTH",
+     "DIVIDE"
+    ],
+    "declaration_found": true,
+    "line": 46,
+    "probe": "N0s",
+    "probe_matched": true,
+    "file_sha256": "578d12241b3d0de69905c59f29130d55148d55b33c5b8796659433f8225aaf8f",
+    "declaration_excerpt": "theorem seamA_mult2 (hT : 0 ≤ T) (hconj : ZeroSide.PhiHatConj T P)\n    (hreal : ZeroSide.PhiHatReal T P) (hPois : ZeroSide.PoissonSq T P)\n    {θ₀ : ℝ} (hTl : TailInputs Z P T θ₀) (ha : 0 < P.a T) (hL : 0 < P.L T) :\n    4 * rtrace (P.hat T (Z.Gz P T)) - frobSq (P.hat T (Z.Gz P T)) - 2 * (Z.N T (2 * T) : ℝ)\n      - 3 * (NII Z T : ℝ)\n      - θ₀ / (P.a T * P.L T)\n          * (4 + 2 * Real.sqrt (frobSq (P.hat T (Z.Gz P T))) + θ₀ / (P.a T * P.L T))\n      ≤ Z.N0s T (2 * T) := by"
+   },
+   {
+    "node_id": "S11_seam_mult3",
+    "lean_file": "Zeta23/Assembly/SeamMult.lean",
+    "declaration": "seamA_mult3",
+    "atoms": [
+     "DISTINCT",
+     "MANY",
+     "COUNT",
+     "PROOF",
+     "TRUTH",
+     "DIVIDE"
+    ],
+    "declaration_found": true,
+    "line": 69,
+    "probe": "Nd",
+    "probe_matched": true,
+    "file_sha256": "578d12241b3d0de69905c59f29130d55148d55b33c5b8796659433f8225aaf8f",
+    "declaration_excerpt": "theorem seamA_mult3 (hT : 0 ≤ T) (hconj : ZeroSide.PhiHatConj T P)\n    (hreal : ZeroSide.PhiHatReal T P) (hPois : ZeroSide.PoissonSq T P)\n    {θ₀ : ℝ} (hTl : TailInputs Z P T θ₀) (ha : 0 < P.a T) (hL : 0 < P.L T) :\n    6 * rtrace (P.hat T (Z.Gz P T)) - frobSq (P.hat T (Z.Gz P T)) - 3 * (Z.N T (2 * T) : ℝ)\n      - 5 * (NII Z T : ℝ)\n      - θ₀ / (P.a T * P.L T)\n          * (6 + 2 * Real.sqrt (frobSq (P.hat T (Z.Gz P T))) + θ₀ / (P.a T * P.L T))\n      ≤ 2 * (Z.Nd T (2 * T) : ℝ) := by"
+   },
+   {
+    "node_id": "S12_kfun",
+    "lean_file": "Zeta23/FinalMult.lean",
+    "declaration": "Hfun_eq_two_sub_kfun",
+    "atoms": [
+     "PROPORTION",
+     "COUNT",
+     "LIMIT",
+     "FORM",
+     "SYMMETRY"
+    ],
+    "declaration_found": true,
+    "line": 39,
+    "probe": "kfun",
+    "probe_matched": true,
+    "file_sha256": "ce5f72526219ba85ade4aa870c71ca3f72e7e39f32e5b595a07798bd4fbf568c",
+    "declaration_excerpt": "lemma Hfun_eq_two_sub_kfun (lam : ℝ) : Hfun lam = 2 - kfun lam := by"
+   },
+   {
+    "node_id": "S13_Gfun",
+    "lean_file": "Zeta23/FinalMult.lean",
+    "declaration": "Gfun_ge_near_one",
+    "atoms": [
+     "PROPORTION",
+     "LIMIT",
+     "COUNT",
+     "TRUTH",
+     "PROOF",
+     "OPTIMAL"
+    ],
+    "declaration_found": true,
+    "line": 43,
+    "probe": "Gfun",
+    "probe_matched": true,
+    "file_sha256": "ce5f72526219ba85ade4aa870c71ca3f72e7e39f32e5b595a07798bd4fbf568c",
+    "declaration_excerpt": "lemma Gfun_ge_near_one (lam : ℝ) (h1 : 1 / 2 ≤ lam) (h2 : lam ≤ 1) :\n    5 / 6 - (1 - lam) ≤ Gfun lam := by"
+   },
+   {
+    "node_id": "S14_thmA",
+    "lean_file": "Zeta23/Final.lean",
+    "declaration": "thmA₀",
+    "atoms": [
+     "PROPORTION",
+     "LINE",
+     "ZERO",
+     "COUNT",
+     "LIMIT",
+     "TRUTH",
+     "DISTINCT"
+    ],
+    "declaration_found": true,
+    "line": 296,
+    "probe": "2 / 3",
+    "probe_matched": true,
+    "file_sha256": "46ffcd80ca80b3d5021c08b9829ac1c03a371fee7cecbbc9eeb76fcc1fb1cae6",
+    "declaration_excerpt": "theorem thmA₀ :\n    ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, (2 / 3 - ε) * (Ncount T (2 * T) : ℝ) ≤ N0star T (2 * T) :="
+   },
+   {
+    "node_id": "S15_thmB_mult",
+    "lean_file": "Zeta23/FinalMult.lean",
+    "declaration": "thmB₀_mult",
+    "atoms": [
+     "PROPORTION",
+     "SIMPLE",
+     "LINE",
+     "ZERO",
+     "COUNT",
+     "TRUTH"
+    ],
+    "declaration_found": true,
+    "line": 350,
+    "probe": "2 / 3",
+    "probe_matched": true,
+    "file_sha256": "ce5f72526219ba85ade4aa870c71ca3f72e7e39f32e5b595a07798bd4fbf568c",
+    "declaration_excerpt": "theorem thmB₀_mult :\n    ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, (2 / 3 - ε) * (Ncount T (2 * T) : ℝ) ≤ N0simple T (2 * T) :="
+   },
+   {
+    "node_id": "S16_thmC_mult",
+    "lean_file": "Zeta23/FinalMult.lean",
+    "declaration": "thmC₀_mult",
+    "atoms": [
+     "PROPORTION",
+     "DISTINCT",
+     "MANY",
+     "ZERO",
+     "COUNT",
+     "TRUTH"
+    ],
+    "declaration_found": true,
+    "line": 358,
+    "probe": "5 / 6",
+    "probe_matched": true,
+    "file_sha256": "ce5f72526219ba85ade4aa870c71ca3f72e7e39f32e5b595a07798bd4fbf568c",
+    "declaration_excerpt": "theorem thmC₀_mult :\n    ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, (5 / 6 - ε) * (Ncount T (2 * T) : ℝ) ≤ Ndist T (2 * T) :="
+   },
+   {
+    "node_id": "S17_thmD",
+    "lean_file": "Zeta23/ThmD/Final.lean",
+    "declaration": "thmD₀",
+    "atoms": [
+     "PROPORTION",
+     "LINE",
+     "LIMIT",
+     "ORDER",
+     "TRUTH",
+     "SYMMETRY",
+     "OPTIMAL"
+    ],
+    "declaration_found": true,
+    "line": 105,
+    "probe": "HD 1",
+    "probe_matched": true,
+    "file_sha256": "1f14ae1d267bb82fe43a38c9ea0db37211f46d8c78d71fa145902dd7dfbb612c",
+    "declaration_excerpt": "theorem thmD₀ :\n    ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀, (HD 1 - ε) * (Ncount T (2 * T) : ℝ) ≤ N0star T (2 * T) :="
+   },
+   {
+    "node_id": "S18_thmE",
+    "lean_file": "Zeta23/ThmE/Mult.lean",
+    "declaration": "thmE_C₀_mult",
+    "atoms": [
+     "ONE",
+     "PROPORTION",
+     "DISTINCT",
+     "MANY",
+     "TRUTH",
+     "PROOF",
+     "UNIVERSAL"
+    ],
+    "declaration_found": true,
+    "line": 333,
+    "probe": "NdistL",
+    "probe_matched": true,
+    "file_sha256": "b2f75e48a77ccfa01d0d5ae5527dea85fa9f923ee5b1b7874219b2a49c2c624e",
+    "declaration_excerpt": "theorem thmE_C₀_mult (hq : 1 < q) (hprim : χ.IsPrimitive) :\n    ∀ ε > 0, ∃ T₀ : ℝ, ∀ T ≥ T₀,\n      (5 / 6 - ε) * (NcountL χ T (2 * T) : ℝ) ≤ NdistL χ T (2 * T) :="
+   }
+  ],
+  "lean_nodes_present": 18,
+  "lean_node_probes_matched": 18,
+  "corpus_summary": {
+   "n_files": 340,
+   "n_theorems": 4876,
+   "n_defs": 787,
+   "n_assumed_props": 298,
+   "n_sorries": 0,
+   "n_axioms": 0,
+   "n_mathlib_imports": 318,
+   "n_files_with_mathlib": 121,
+   "distinct_mathlib_modules": 167
+  }
+ },
+ "epistemic_status": {
+  "quote_side": "quoteHeuristic (lexical/network transfer; no semantic truth or proof claim)",
+  "formal_side": "unmodified Zeta23 Lean-4 partial proof corpus (not full RH/GRH or Millennium proof)",
+  "circular_proof_claimed": false,
+  "real_quantum_or_qpu_claimed": false,
+  "quote_ranking_claims_truth": false,
+  "transfer_side_kernel_certified": false,
+  "kernel_certified_quote_claims": 0,
+  "creative_experiment_only": true
+ },
+ "arm_a_source_network_integrity": {
+  "measurements": {
+   "min_corpora_present": 4,
+   "max_missing_corpora": 0,
+   "min_corpus_sha256_matches": 4,
+   "min_pinned_source_sha_matches": 4,
+   "max_pinned_source_sha_mismatches": 0,
+   "min_u267_entries": 2116,
+   "max_u267_entries": 2116,
+   "min_u267_unique_names": 2110,
+   "max_u267_unique_names": 2110,
+   "min_u267_canonical_edges": 2087,
+   "max_u267_canonical_edges": 2087,
+   "min_u267_all_edge_occurrences": 2091,
+   "max_u267_all_edge_occurrences": 2091,
+   "min_u267_duplicate_names": 3,
+   "max_u267_duplicate_names": 3,
+   "min_u267_directed_cycles": 1,
+   "max_u267_directed_cycles": 1,
+   "min_u267_cycle_canonical_edges": 2,
+   "max_u267_cycle_canonical_edges": 2,
+   "min_u267_missing_referenced_nodes": 1,
+   "max_u267_missing_referenced_nodes": 1,
+   "min_u267_replay_identical": 1,
+   "max_u267_replay_mismatches": 0
+  }
+ },
+ "arm_b_network_derivation_reachability": {
+  "measurements": {
+   "min_uni286_atom_hits": 31,
+   "max_uni286_atom_misses": 0,
+   "min_uni286_atom_anchor_formula_matches": 31,
+   "min_anchor_count": 17,
+   "max_anchor_count": 17,
+   "min_anchors_resolved_in_new_transfer": 17,
+   "max_anchors_unresolved_in_new_transfer": 0,
+   "min_anchor_direct": 14,
+   "max_anchor_direct": 14,
+   "min_anchor_formula": 1,
+   "max_anchor_formula": 1,
+   "min_anchor_network_1hop": 2,
+   "max_anchor_network_1hop": 2,
+   "min_tree_canonical_nodes": 101,
+   "max_tree_canonical_nodes": 101,
+   "min_tree_nodes_with_placeholder": 102,
+   "max_tree_nodes_with_placeholder": 102,
+   "min_tree_directed_edges": 178,
+   "max_tree_directed_edges": 178,
+   "min_tree_leaves": 13,
+   "max_tree_leaves": 13,
+   "min_tree_leaves_resolved": 12,
+   "max_tree_leaves_resolved": 12,
+   "min_tree_leaves_missing": 1,
+   "max_tree_leaves_missing": 1,
+   "min_tree_cycle_edges": 2,
+   "max_tree_cycle_edges": 2,
+   "min_tree_missing_child_edges": 1,
+   "max_tree_missing_child_edges": 1,
+   "min_verified_complete_parents_symbolic": 88,
+   "max_verified_complete_parents_symbolic": 88,
+   "min_verified_complete_parent_edges": 176,
+   "max_verified_complete_parent_edges": 176,
+   "max_symbolic_verification_failures": 0,
+   "min_numeric_parent_probes_passed": 88,
+   "max_numeric_parent_probes_failed": 0,
+   "min_unverified_edges_due_missing_child": 2,
+   "max_unverified_edges_due_missing_child": 2,
+   "min_assigned_uni267_formula_matches": 18,
+   "max_assigned_uni267_formula_mismatches": 0
+  }
+ },
+ "arm_c_creative_network_transfer_assignment": {
+  "measurements": {
+   "min_assigned_nodes": 18,
+   "max_assigned_nodes": 18,
+   "min_distinct_assigned_keys": 18,
+   "max_distinct_assigned_keys": 18,
+   "max_assigned_key_reuse": 1,
+   "min_mean_coverage": 0.2958994708994709,
+   "min_min_node_coverage": 0.16666666666666666,
+   "min_assigned_dist0": 6,
+   "max_assigned_dist0": 6,
+   "min_assigned_dist1": 12,
+   "max_assigned_dist1": 12,
+   "min_network_1hop_assigned": 12,
+   "max_null_mean_coverage": 0.22084516309083976,
+   "max_null_max_node_coverage": 0.3761904761904762,
+   "min_alignment_gap": 0.07505430780863112,
+   "min_distinct_best_match_sentences": 10,
+   "max_distinct_best_match_sentences": 10,
+   "min_distinct_perspective_sentences": 37,
+   "min_assigned_philosopher_pairs_each": 18,
+   "min_assigned_best_philosophers": 2,
+   "max_assigned_best_philosophers": 2,
+   "min_top1_distinct_keys": 9,
+   "min_top1_kept": 8,
+   "min_dist0_only_assigned": 11,
+   "min_quote_heuristic_assigned_nodes": 18,
+   "max_kernel_certified_quote_claims": 0,
+   "min_assigned_uni267_formula_matches": 18
+  }
+ },
+ "arm_d_transfer_upgrade_and_provenance_control": {
+  "measurements": {
+   "min_new_transfer_entries": 2241,
+   "max_new_transfer_entries": 2241,
+   "min_new_perspective_pairs": 8964,
+   "max_new_perspective_pairs": 8964,
+   "min_new_unique_sentences": 2743,
+   "max_new_unique_sentences": 2743,
+   "min_new_unique_ratio_per_entry": 1.2240071396697902,
+   "min_old_transfer_entries": 2081,
+   "max_old_transfer_entries": 2081,
+   "min_old_perspective_pairs": 8324,
+   "max_old_perspective_pairs": 8324,
+   "max_old_unique_sentences": 243,
+   "max_old_unique_ratio_per_entry": 0.11677078327727054,
+   "min_new_only_entries": 160,
+   "max_new_only_entries": 160,
+   "min_overlap_entries": 2081,
+   "max_overlap_entries": 2081,
+   "max_old_only_entries": 0,
+   "min_changed_overlap_entries": 933,
+   "min_changed_overlap_perspectives": 933,
+   "min_changed_overlap_best_match": 927,
+   "min_all_entries_four_philosophers": 2241,
+   "min_perspective_exact_raw_matches": 8964,
+   "max_perspective_exact_raw_mismatches": 0,
+   "min_direct_anchors_identical_old_new": 14,
+   "max_direct_anchors_changed_old_new": 0
+  }
+ },
+ "arm_e_epistemic_discipline_and_lean_provenance": {
+  "measurements": {
+   "min_lean_nodes_present": 18,
+   "min_lean_node_probes_matched": 18,
+   "min_corpus_files": 340,
+   "max_corpus_files": 340,
+   "min_corpus_theorems": 4876,
+   "max_corpus_theorems": 4876,
+   "min_corpus_assumed_props": 298,
+   "max_corpus_assumed_props": 298,
+   "max_corpus_sorries": 0,
+   "max_corpus_axioms": 0,
+   "max_kernel_certified_quote_claims": 0,
+   "min_quote_heuristic_assigned_nodes": 18,
+   "max_circular_proof_claims": 0,
+   "max_real_quantum_or_qpu_claims": 0
+  }
+ }
+}

@@ -1,0 +1,26 @@
+// fragment_filament.glsl — Analytischer Anti-Aliased HDR-Lichtfaden
+#version 460 core
+
+in vec2 v_uv;          // u in [0,1] entlang Segment, v in [-1,1] quer zum Segment
+in vec3 v_color;       // Lineare HDR-Farbe
+in float v_energy;     // Intensität (z.B. Singulärwert sigma_i oder Amplitude |psi|^2)
+in float v_depth_fade; // Tiefenschärfe / Kamera-Fokus
+
+out vec4 fragColor;
+
+void main() {
+    // Exakter orthogonaler Abstand zur Linienmitte
+    float dist = abs(v_uv.y);
+
+    // Doppelter Gauß-Kern: messerscharfer Kern + weiche Corona
+    float core = exp(-18.0 * dist * dist);
+    float halo = 0.28 * exp(-3.5 * dist * dist);
+
+    // Sanftes Abrunden an den Segment-Enden gegen sichtbare Knicke
+    float cap = smoothstep(0.0, 0.08, v_uv.x) * smoothstep(1.0, 0.92, v_uv.x);
+
+    float intensity = (core + halo) * v_energy * v_depth_fade * mix(0.85, 1.0, cap);
+
+    // Additive Akkumulation im RGBA16F-Buffer (GL_ONE, GL_ONE)
+    fragColor = vec4(v_color * intensity, 1.0);
+}

@@ -1,0 +1,159 @@
+{
+ "experiment": "EXPERIMENT 091",
+ "hypothesis_id": "H-GTW-091",
+ "purpose": "Deterministische Rückübersetzung der formalen Zeta23-Beweis-Leiter (18 ausgewählte Lean-Knoten: Hilfslemmas, Assembly-/Zertifikatskette und Teilbeweise A–E zur kritischen Linie) auf philosophische Zitate aus den vier GTW-Rohkorpora (Leibniz, Plato, Spinoza, Wittgenstein). Geprüft wird NICHT ein zirkulärer Beweis der Riemann-Hypothese oder anderer Millennium-Probleme aus Zitaten, sondern: (1) deterministische, reproduzierbare Extraktion von 8584 eindeutigen Zitaten aus den vier gepinnten Rohkorpora, (2) eine lexikalische Atomabdeckung klar oberhalb der Zufalls-Null, (3) eine deterministische 1:1-Zuordnung von 18/18 Beweisknoten zu 18 paarweise verschiedenen Zitaten samt teilweiser Reverse-Rückgewinnung, (4) dass die Rohkorpora nicht mit den kollabierten GTW-Lexika (uni_267/uni_272/uni_277) verwechselt werden, und (5) dass alle 18 Lean-Knoten im unveränderten Korpus (340 Dateien, 4876 Theoreme, 298 assumed Props, 0 sorry, 0 Axiome) existieren und die Zitatabbildung ausschließlich als quoteHeuristic ohne kernelCertified-Anspruch geführt wird.",
+ "status": "PREREGISTERED_BEFORE_MEASUREMENT",
+ "date_locked": "2026-12-20T12:39:06+0100",
+ "frozen_thresholds_note": "Die Schwellen in diesem Block sind VOR dem offiziellen EXP-091-Lauf fixiert. Nach der Messung werden sie nicht angepasst (Einstufung statt Re-Decide). Die formale Seite der Rückübersetzung sind Zeta23-Teilbeweise der kritischen Linie (A/B/C/D/E plus Hilfslemmas), nicht die volle Riemann-Hypothese oder GRH; die Zitatabbildung bleibt reine lexikalische Heuristik.",
+ "known_prior_exposure": "Vor dem Freeze waren exploratorische Sondierungen an den vier GTW-Rohkorpora und am lokalen Zeta23-Korpus bekannt. Der finale Prototyp (Unicode-Tokenisierung, Dateireihenfolge Leibniz/Plato/Spinoza/Wittgenstein, per-Philosoph-Dedupe über lowercased Satz, 40-Zeichen-/6-Token-Filter, 30 konzeptionelle Atome, 18 Lean-Knoten) lieferte: 8584 eindeutige Zitate (Leibniz 197, Plato 2040, Spinoza 3023, Wittgenstein 3324); Top-1 pro Knoten mittlere Atomabdeckung 0.7718253968253967 bei nur 12 verschiedenen Top-1-Zitaten (also 6 Kollisionen, u. a. mehrfach genutzte Spinoza-/Plato-Sätze); gierige 1:1-Zuordnung 18/18 Knoten auf 18/18 verschiedene Zitate, mittlere Abdeckung 0.7435185185185185, minimale Knotenabdeckung 0.5714285714285714 (4/7), Top-1 erhalten bei 12/18; erwartete Zufalls-Null-Abdeckung (Mittel über alle 8584 Zitate pro Knoten) overall 0.06255422602405361, Maximalwert eines Knotens 0.10196711489814939, Abstand beobachtet minus Null 0.6809642924944649; Reverse-Walk Top-1 14/18 = 0.777777… und MRR 0.8518518518518517 (Ränge S01:1, S02:1, S03:1, S04:1, S05:1, S06:1, S07:2, S08:1, S09:3, S10:1, S11:1, S12:1, S13:1, S14:3, S15:1, S16:1, S17:6, S18:1). Zusätzlich waren die EXP-090-Kollapszahlen der GTW-Lexika (uni_272: 2081 Einträge/8324 Paare/243 eindeutige Sätze = Ratio 0.1168; uni_277: 5000 Einträge/31 Definitionen, Top-Definition 1853× = 0.3706; uni_267: 6 beförderte Wörter, davon 5 Nullformeln) und der Lean-Korpusstand (340 Dateien, 4876 Theoreme, 298 assumed Props, 0 sorry, 0 Axiome; alle 18 Deklarationen samt Statement-Probes vorhanden) bekannt. Tie-Break-Sondierungen zeigten, dass nur die Satzlängen-Tie-Break-Richtung bei Top-1 eine Wittgenstein-Nachbarzeile (2221 vs. 2222) verschiebt, während die 1:1-Kennzahlen unverändert bleiben; das Skript verwendet exakt die Prototyp-Schlüssel. Der Freeze fixiert die SCHWELLEN und Regeln für das reproduzierbare Skript, nicht Blindheit der Explorationsphase.",
+ "source_roots_note": "Vier GTW-Rohkorpora liegen extern unter /run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine (Override: GTW_SOURCE_ROOT): leibniz_monadology.txt, plato_timaeus.txt, spinoza_ethics.txt, wittgenstein_tractatus.txt. Die GTW-Lexika uni_267_lexicon.json, uni_272_clarified_lexicon_poly.json und uni_277_clarified_global_lexicon.json liegen im selben Verzeichnis und werden nur als Kollaps-Kontrolle gelesen, nie als Zitatquelle. Der Lean-Korpus liegt lokal unter zeta-23-lean-review. Das offizielle Messskript pt_gtw_backtranslation_091.py zeichnet SHA-256 aller vermessenen Quellen im Raw-Snapshot auf; die Extraktion ist deterministisch aus diesen Dateien reproduzierbar.",
+ "scope_exclusion": [
+  "Kein zirkulärer Beweis der Riemann-Hypothese, GRH oder anderer Millennium-Probleme aus philosophischen Zitaten oder GTW-Formeln; die Rückübersetzung ist eine deterministische lexikalische Zuordnung von formalen Beweisknoten zu Zitaten.",
+  "Die formale Seite umfasst Zeta23-Teilbeweise der kritischen Linie (Theorem A: 2/3−ε distinct; B_mult: 2/3−ε simple; C_mult: 5/6−ε distinct; D: HD=1−ε≈0.6725 im Montgomery–Taylor-Fenster; E für primitive Dirichlet-L-Funktionen: 5/6−ε distinct / 2/3−ε simple) samt Kette (Chebyshev, explizite Formel, RvM, MV, trivial_chain, Lemma R, Master-Assembly, Traces, Zertifikat, Seams, kfun, Gfun). Das ist kein Beweis von RH oder GRH.",
+  "Keine Gleichsetzung des GTW-Symbolismus oder der Zitatabbildung mit realen Quantenschaltkreisen oder QPU-Experimenten; reale Quantenaussagen bleiben ausschließlich den Schaltkreis-/QPU-Artefakten vorbehalten.",
+  "Die Zitatabbildung erreicht niemals kernelCertified und gilt ausschließlich als quoteHeuristic; die formale Zertifikation bleibt allein Lean 4 / Mathlib.",
+  "Der Score misst lexikalische Atom-Co-Occurrence plus IDF-Tie-Break, keine semantische Wahrheit, keine Beweisführung und keine physikalische Kausalität; Top-1-Kollisionen und Reverse-Misses werden als ehrliche Grenzen dokumentiert."
+ ],
+ "arms": {
+  "arm_a_deterministic_extraction": {
+   "claim": "Die deterministische Extraktion aus den vier gepinnten GTW-Rohkorpora (feste Dateireihenfolge Leibniz, Plato, Spinoza, Wittgenstein; 40-Zeichen-/6-Token-Filter; Skip-/Header-Filter; per-Philosoph-Dedupe über lowercased Satz) findet alle 4 Korpora mit exakt passenden SHA-256-Digests, liefert exakt 8584 eindeutige Zitate mit 0 doppelten quote_ids über 4 Philosophen und ist unter umgekehrter Dateireihenfolge exakt replay-identisch (0 Mismatches).",
+   "null_hypothesis": "Mindestens ein Korpus fehlt oder hat einen abweichenden SHA-256, die Zitatmenge weicht von 8584 ab, es gibt doppelte quote_ids, oder die Extraktion ist nicht replay-identisch.",
+   "observables": [
+    "min_corpora_present",
+    "max_missing_corpora",
+    "min_corpus_sha256_matches",
+    "min_raw_quotes",
+    "max_raw_quotes",
+    "min_philosophers_with_quotes",
+    "max_duplicate_quote_ids",
+    "min_replay_identical",
+    "max_replay_mismatches"
+   ],
+   "thresholds": {
+    "min_corpora_present": 4,
+    "max_missing_corpora": 0,
+    "min_corpus_sha256_matches": 4,
+    "min_raw_quotes": 8584,
+    "max_raw_quotes": 8584,
+    "min_philosophers_with_quotes": 4,
+    "max_duplicate_quote_ids": 0,
+    "min_replay_identical": 1,
+    "max_replay_mismatches": 0
+   },
+   "verdict_ids": {
+    "confirmed": "H_091_DETERMINISTIC_EXTRACTION_CONFIRMED",
+    "refuted": "H_091_DETERMINISTIC_EXTRACTION_REFUTED"
+   }
+  },
+  "arm_b_atom_alignment_above_null": {
+   "claim": "Die deterministische Rückübersetzung (Atomabdeckung zuerst, dann Atom-IDF, dann Term-IDF, deterministische Satzlängen-/Philosophen-/Index-Tie-Breaks) erreicht für die 18 Beweisknoten eine mittlere Atomabdeckung der eindeutigen 1:1-Zuordnung ≥ 0.70, eine minimale Knotenabdeckung ≥ 0.50 und eine mittlere Top-1-Abdeckung ≥ 0.70; die erwartete Zufalls-Null-Abdeckung liegt im Gesamtmittel ≤ 0.10 und pro Knoten maximal ≤ 0.12, und der Abstand beobachtet minus Null beträgt ≥ 0.50. Top-1-Kollisionen werden als Diagnose berichtet.",
+   "null_hypothesis": "Die mittlere/minimale Abdeckung oder Top-1-Abdeckung liegt unter den Schwellen, die Zufalls-Null ist zu hoch, oder der Abstand beobachtet minus Null ist kleiner als 0.50.",
+   "observables": [
+    "min_unique_mean_coverage",
+    "min_unique_min_node_coverage",
+    "min_top1_mean_coverage",
+    "max_null_mean_coverage",
+    "max_null_max_node_coverage",
+    "min_alignment_gap"
+   ],
+   "thresholds": {
+    "min_unique_mean_coverage": 0.7,
+    "min_unique_min_node_coverage": 0.5,
+    "min_top1_mean_coverage": 0.7,
+    "max_null_mean_coverage": 0.1,
+    "max_null_max_node_coverage": 0.12,
+    "min_alignment_gap": 0.5
+   },
+   "verdict_ids": {
+    "confirmed": "H_091_ATOM_ALIGNMENT_ABOVE_NULL_CONFIRMED",
+    "refuted": "H_091_ATOM_ALIGNMENT_ABOVE_NULL_REFUTED"
+   }
+  },
+  "arm_c_unique_assignment_and_reverse": {
+   "claim": "Das deterministische gierige 1:1-Matching ordnet allen 18 Beweisknoten 18 paarweise verschiedene Zitate zu (maximale Wiederverwendung 1), ist unter umgekehrter Dateireihenfolge replay-identisch (0 Mismatches), und der Reverse-Walk aus den zugeordneten Zitaten erreicht mindestens 14/18 = 0.70 Top-1-Treffer sowie einen Mean Reciprocal Rank ≥ 0.80; nicht-Top-1-Fälle werden einzeln berichtet.",
+   "null_hypothesis": "Weniger als 18 Knoten werden zugeordnet, Zitate werden mehrfach verwendet, die Zuordnung ist nicht replay-identisch, oder Reverse-Top-1-Fraktion bzw. MRR liegen unter 0.70 bzw. 0.80.",
+   "observables": [
+    "min_assigned_nodes",
+    "min_distinct_assigned_quotes",
+    "max_assigned_quote_reuse",
+    "min_reverse_top1_fraction",
+    "min_reverse_mrr",
+    "min_assignment_replay_identical",
+    "max_assignment_replay_mismatches"
+   ],
+   "thresholds": {
+    "min_assigned_nodes": 18,
+    "min_distinct_assigned_quotes": 18,
+    "max_assigned_quote_reuse": 1,
+    "min_reverse_top1_fraction": 0.7,
+    "min_reverse_mrr": 0.8,
+    "min_assignment_replay_identical": 1,
+    "max_assignment_replay_mismatches": 0
+   },
+   "verdict_ids": {
+    "confirmed": "H_091_UNIQUE_ASSIGNMENT_AND_REVERSE_CONFIRMED",
+    "refuted": "H_091_UNIQUE_ASSIGNMENT_AND_REVERSE_REFUTED"
+   }
+  },
+  "arm_d_gtw_lexicon_collapse_control": {
+   "claim": "Die Rohkorpora-Extraktion ist von den kollabierten GTW-Lexika getrennt: uni_272 hat ein Eindeutigkeitsverhältnis von Sätzen pro Eintrag ≤ 0.20, uni_277 hat höchstens 100 eindeutige Definitionen bei Top-Definitionsanteil ≥ 0.30, uni_267 enthält mindestens ein befördertes Nullformel-Wort; die 8584 Zitate stammen zu 100 % aus den vier gepinnten Rohkorpora (0 Zitate aus GTW-Lexika).",
+   "null_hypothesis": "Die GTW-Lexika kollabieren nicht (Schwellen verletzt) oder die Zitate stammen ganz oder teilweise aus GTW-Lexikon-Einträgen statt aus den vier Rohkorpora.",
+   "observables": [
+    "max_gtw_quote_unique_ratio_per_entry",
+    "max_gtw_unique_definitions",
+    "min_gtw_top_definition_share",
+    "min_gtw_promoted_zero_words",
+    "min_raw_quotes",
+    "max_quotes_sourced_from_gtw_lexica"
+   ],
+   "thresholds": {
+    "max_gtw_quote_unique_ratio_per_entry": 0.2,
+    "max_gtw_unique_definitions": 100,
+    "min_gtw_top_definition_share": 0.3,
+    "min_gtw_promoted_zero_words": 1,
+    "min_raw_quotes": 8584,
+    "max_quotes_sourced_from_gtw_lexica": 0
+   },
+   "verdict_ids": {
+    "confirmed": "H_091_GTW_COLLAPSE_CONTROL_CONFIRMED",
+    "refuted": "H_091_GTW_COLLAPSE_CONTROL_REFUTED"
+   }
+  },
+  "arm_e_lean_provenance_and_discipline": {
+   "claim": "Alle 18 Rückübersetzungs-Knoten existieren im unveränderten Lean-4-Korpus mit passender Deklarationszeile und Statement-Probe (18/18); der Korpus hat exakt 340 Dateien, 4876 Theoreme und 298 assumed Props sowie 0 sorry und 0 Axiome; alle 18 zugeordneten Zitate tragen ausschließlich die Evidenzstufe quoteHeuristic und 0 Zitate werden als kernelCertified ausgegeben.",
+   "null_hypothesis": "Mindestens ein Lean-Knoten oder Probe fehlt, der Korpus ist verändert (Dateien/Theoreme/Props/sorry/Axiome), oder die Zitatabbildung erhebt einen kernelCertified-Anspruch bzw. nicht alle 18 Knoten sind quoteHeuristic.",
+   "observables": [
+    "min_lean_nodes_present",
+    "min_lean_node_probes_matched",
+    "min_corpus_files",
+    "max_corpus_files",
+    "min_corpus_theorems",
+    "max_corpus_theorems",
+    "min_corpus_assumed_props",
+    "max_corpus_assumed_props",
+    "max_corpus_sorries",
+    "max_corpus_axioms",
+    "max_kernel_certified_quote_claims",
+    "min_quote_heuristic_assigned_nodes"
+   ],
+   "thresholds": {
+    "min_lean_nodes_present": 18,
+    "min_lean_node_probes_matched": 18,
+    "min_corpus_files": 340,
+    "max_corpus_files": 340,
+    "min_corpus_theorems": 4876,
+    "max_corpus_theorems": 4876,
+    "min_corpus_assumed_props": 298,
+    "max_corpus_assumed_props": 298,
+    "max_corpus_sorries": 0,
+    "max_corpus_axioms": 0,
+    "max_kernel_certified_quote_claims": 0,
+    "min_quote_heuristic_assigned_nodes": 18
+   },
+   "verdict_ids": {
+    "confirmed": "H_091_LEAN_PROVENANCE_DISCIPLINE_CONFIRMED",
+    "refuted": "H_091_LEAN_PROVENANCE_DISCIPLINE_REFUTED"
+   }
+  }
+ }
+}

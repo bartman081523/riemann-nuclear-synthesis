@@ -1,0 +1,434 @@
+{
+ "experiment": "EXPERIMENT 091",
+ "hypothesis_id": "H-GTW-091",
+ "evaluated_at": "2026-12-20T12:49:49+0100",
+ "prereg_sha256": "d69020f080b7c50e45f57a60bc627726f666d2409cd0bd2e6238bf84f10d1c7b",
+ "verdicts": [
+  {
+   "arm": "arm_a_deterministic_extraction",
+   "verdict": "H_091_DETERMINISTIC_EXTRACTION_CONFIRMED",
+   "null_hypothesis": "Mindestens ein Korpus fehlt oder hat einen abweichenden SHA-256, die Zitatmenge weicht von 8584 ab, es gibt doppelte quote_ids, oder die Extraktion ist nicht replay-identisch.",
+   "thresholds": {
+    "min_corpora_present": 4,
+    "max_missing_corpora": 0,
+    "min_corpus_sha256_matches": 4,
+    "min_raw_quotes": 8584,
+    "max_raw_quotes": 8584,
+    "min_philosophers_with_quotes": 4,
+    "max_duplicate_quote_ids": 0,
+    "min_replay_identical": 1,
+    "max_replay_mismatches": 0
+   },
+   "checks": [
+    {
+     "threshold": "min_corpora_present",
+     "limit": 4,
+     "value": 4,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_missing_corpora",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_corpus_sha256_matches",
+     "limit": 4,
+     "value": 4,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_raw_quotes",
+     "limit": 8584,
+     "value": 8584,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_raw_quotes",
+     "limit": 8584,
+     "value": 8584,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_philosophers_with_quotes",
+     "limit": 4,
+     "value": 4,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_duplicate_quote_ids",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_replay_identical",
+     "limit": 1,
+     "value": 1,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_replay_mismatches",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    }
+   ],
+   "measurements": {
+    "min_corpora_present": 4,
+    "max_missing_corpora": 0,
+    "min_corpus_sha256_matches": 4,
+    "min_raw_quotes": 8584,
+    "max_raw_quotes": 8584,
+    "min_philosophers_with_quotes": 4,
+    "max_duplicate_quote_ids": 0,
+    "min_replay_identical": 1,
+    "max_replay_mismatches": 0
+   },
+   "reason": "alle Schwellen erfuellt"
+  },
+  {
+   "arm": "arm_b_atom_alignment_above_null",
+   "verdict": "H_091_ATOM_ALIGNMENT_ABOVE_NULL_CONFIRMED",
+   "null_hypothesis": "Die mittlere/minimale Abdeckung oder Top-1-Abdeckung liegt unter den Schwellen, die Zufalls-Null ist zu hoch, oder der Abstand beobachtet minus Null ist kleiner als 0.50.",
+   "thresholds": {
+    "min_unique_mean_coverage": 0.7,
+    "min_unique_min_node_coverage": 0.5,
+    "min_top1_mean_coverage": 0.7,
+    "max_null_mean_coverage": 0.1,
+    "max_null_max_node_coverage": 0.12,
+    "min_alignment_gap": 0.5
+   },
+   "checks": [
+    {
+     "threshold": "min_unique_mean_coverage",
+     "limit": 0.7,
+     "value": 0.7435185185185185,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_unique_min_node_coverage",
+     "limit": 0.5,
+     "value": 0.5714285714285714,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_top1_mean_coverage",
+     "limit": 0.7,
+     "value": 0.7718253968253967,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_null_mean_coverage",
+     "limit": 0.1,
+     "value": 0.06255422602405361,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_null_max_node_coverage",
+     "limit": 0.12,
+     "value": 0.10196711489814939,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_alignment_gap",
+     "limit": 0.5,
+     "value": 0.6809642924944649,
+     "relation": ">=",
+     "satisfied": true
+    }
+   ],
+   "measurements": {
+    "min_unique_mean_coverage": 0.7435185185185185,
+    "min_unique_min_node_coverage": 0.5714285714285714,
+    "min_top1_mean_coverage": 0.7718253968253967,
+    "max_null_mean_coverage": 0.06255422602405361,
+    "max_null_max_node_coverage": 0.10196711489814939,
+    "min_alignment_gap": 0.6809642924944649
+   },
+   "reason": "alle Schwellen erfuellt"
+  },
+  {
+   "arm": "arm_c_unique_assignment_and_reverse",
+   "verdict": "H_091_UNIQUE_ASSIGNMENT_AND_REVERSE_CONFIRMED",
+   "null_hypothesis": "Weniger als 18 Knoten werden zugeordnet, Zitate werden mehrfach verwendet, die Zuordnung ist nicht replay-identisch, oder Reverse-Top-1-Fraktion bzw. MRR liegen unter 0.70 bzw. 0.80.",
+   "thresholds": {
+    "min_assigned_nodes": 18,
+    "min_distinct_assigned_quotes": 18,
+    "max_assigned_quote_reuse": 1,
+    "min_reverse_top1_fraction": 0.7,
+    "min_reverse_mrr": 0.8,
+    "min_assignment_replay_identical": 1,
+    "max_assignment_replay_mismatches": 0
+   },
+   "checks": [
+    {
+     "threshold": "min_assigned_nodes",
+     "limit": 18,
+     "value": 18,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_distinct_assigned_quotes",
+     "limit": 18,
+     "value": 18,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_assigned_quote_reuse",
+     "limit": 1,
+     "value": 1,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_reverse_top1_fraction",
+     "limit": 0.7,
+     "value": 0.7777777777777778,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_reverse_mrr",
+     "limit": 0.8,
+     "value": 0.8518518518518517,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_assignment_replay_identical",
+     "limit": 1,
+     "value": 1,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_assignment_replay_mismatches",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    }
+   ],
+   "measurements": {
+    "min_assigned_nodes": 18,
+    "min_distinct_assigned_quotes": 18,
+    "max_assigned_quote_reuse": 1,
+    "min_reverse_top1_fraction": 0.7777777777777778,
+    "min_reverse_mrr": 0.8518518518518517,
+    "min_assignment_replay_identical": 1,
+    "max_assignment_replay_mismatches": 0
+   },
+   "reason": "alle Schwellen erfuellt"
+  },
+  {
+   "arm": "arm_d_gtw_lexicon_collapse_control",
+   "verdict": "H_091_GTW_COLLAPSE_CONTROL_CONFIRMED",
+   "null_hypothesis": "Die GTW-Lexika kollabieren nicht (Schwellen verletzt) oder die Zitate stammen ganz oder teilweise aus GTW-Lexikon-Einträgen statt aus den vier Rohkorpora.",
+   "thresholds": {
+    "max_gtw_quote_unique_ratio_per_entry": 0.2,
+    "max_gtw_unique_definitions": 100,
+    "min_gtw_top_definition_share": 0.3,
+    "min_gtw_promoted_zero_words": 1,
+    "min_raw_quotes": 8584,
+    "max_quotes_sourced_from_gtw_lexica": 0
+   },
+   "checks": [
+    {
+     "threshold": "max_gtw_quote_unique_ratio_per_entry",
+     "limit": 0.2,
+     "value": 0.11677078327727054,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_gtw_unique_definitions",
+     "limit": 100,
+     "value": 31,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_gtw_top_definition_share",
+     "limit": 0.3,
+     "value": 0.3706,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_gtw_promoted_zero_words",
+     "limit": 1,
+     "value": 5,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_raw_quotes",
+     "limit": 8584,
+     "value": 8584,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_quotes_sourced_from_gtw_lexica",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    }
+   ],
+   "measurements": {
+    "max_gtw_quote_unique_ratio_per_entry": 0.11677078327727054,
+    "max_gtw_unique_definitions": 31,
+    "min_gtw_top_definition_share": 0.3706,
+    "min_gtw_promoted_zero_words": 5,
+    "min_raw_quotes": 8584,
+    "max_quotes_sourced_from_gtw_lexica": 0
+   },
+   "reason": "alle Schwellen erfuellt"
+  },
+  {
+   "arm": "arm_e_lean_provenance_and_discipline",
+   "verdict": "H_091_LEAN_PROVENANCE_DISCIPLINE_CONFIRMED",
+   "null_hypothesis": "Mindestens ein Lean-Knoten oder Probe fehlt, der Korpus ist verändert (Dateien/Theoreme/Props/sorry/Axiome), oder die Zitatabbildung erhebt einen kernelCertified-Anspruch bzw. nicht alle 18 Knoten sind quoteHeuristic.",
+   "thresholds": {
+    "min_lean_nodes_present": 18,
+    "min_lean_node_probes_matched": 18,
+    "min_corpus_files": 340,
+    "max_corpus_files": 340,
+    "min_corpus_theorems": 4876,
+    "max_corpus_theorems": 4876,
+    "min_corpus_assumed_props": 298,
+    "max_corpus_assumed_props": 298,
+    "max_corpus_sorries": 0,
+    "max_corpus_axioms": 0,
+    "max_kernel_certified_quote_claims": 0,
+    "min_quote_heuristic_assigned_nodes": 18
+   },
+   "checks": [
+    {
+     "threshold": "min_lean_nodes_present",
+     "limit": 18,
+     "value": 18,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_lean_node_probes_matched",
+     "limit": 18,
+     "value": 18,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_corpus_files",
+     "limit": 340,
+     "value": 340,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_corpus_files",
+     "limit": 340,
+     "value": 340,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_corpus_theorems",
+     "limit": 4876,
+     "value": 4876,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_corpus_theorems",
+     "limit": 4876,
+     "value": 4876,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_corpus_assumed_props",
+     "limit": 298,
+     "value": 298,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_corpus_assumed_props",
+     "limit": 298,
+     "value": 298,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_corpus_sorries",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_corpus_axioms",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_kernel_certified_quote_claims",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_quote_heuristic_assigned_nodes",
+     "limit": 18,
+     "value": 18,
+     "relation": ">=",
+     "satisfied": true
+    }
+   ],
+   "measurements": {
+    "min_lean_nodes_present": 18,
+    "min_lean_node_probes_matched": 18,
+    "min_corpus_files": 340,
+    "max_corpus_files": 340,
+    "min_corpus_theorems": 4876,
+    "max_corpus_theorems": 4876,
+    "min_corpus_assumed_props": 298,
+    "max_corpus_assumed_props": 298,
+    "max_corpus_sorries": 0,
+    "max_corpus_axioms": 0,
+    "max_kernel_certified_quote_claims": 0,
+    "min_quote_heuristic_assigned_nodes": 18
+   },
+   "reason": "alle Schwellen erfuellt"
+  }
+ ],
+ "summary": {
+  "n_arms": 5,
+  "confirmed": 5,
+  "refuted": 0,
+  "unmeasured": 0
+ }
+}

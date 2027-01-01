@@ -1,0 +1,32 @@
+{
+  "clips": {
+    "intro": {
+      "path": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/map_clips/map_intro.mp4",
+      "duration_s": 4.5
+    },
+    "1to2": {
+      "path": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/map_clips/map_1to2.mp4",
+      "duration_s": 6.0
+    },
+    "2to3": {
+      "path": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/map_clips/map_2to3.mp4",
+      "duration_s": 6.0
+    },
+    "3to4": {
+      "path": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/map_clips/map_3to4.mp4",
+      "duration_s": 6.0
+    },
+    "4to5": {
+      "path": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/map_clips/map_4to5.mp4",
+      "duration_s": 6.0
+    },
+    "5to6": {
+      "path": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/map_clips/map_5to6.mp4",
+      "duration_s": 6.0
+    },
+    "outro": {
+      "path": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/map_clips/map_outro.mp4",
+      "duration_s": 5.0
+    }
+  }
+}

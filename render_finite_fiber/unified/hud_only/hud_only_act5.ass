@@ -1,0 +1,176 @@
+[Script Info]
+Title: The Finite Fiber — 9:30 Master (English HUD)
+ScriptType: v4.00+
+PlayResX: 3840
+PlayResY: 2160
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: HUD,JetBrains Mono,68,&H00F5EEE8,&H000000FF,&H00080503,&H80000000,0,0,0,0,100,100,0,0,1,3,0,7,192,192,120,1
+Style: Counter,JetBrains Mono,54,&H00F5EEE8,&H000000FF,&H00080503,&H80000000,0,0,0,0,100,100,0,0,1,3,0,7,192,192,120,1
+Style: Legend,JetBrains Mono,44,&H00F5EEE8,&H000000FF,&H00080503,&H80000000,0,0,0,0,100,100,0,0,1,2,0,7,192,192,120,1
+Style: Sub,JetBrains Mono,72,&H00F5EEE8,&H000000FF,&H00080503,&H96000000,0,0,0,0,100,100,0,0,3,10,0,2,192,192,90,1
+Style: TC,JetBrains Mono,48,&H00C8B49C,&H000000FF,&H00080503,&H80000000,0,0,0,0,100,100,0,0,1,2,0,9,192,192,120,1
+Style: Bridge,JetBrains Mono,64,&H005CC7FF,&H000000FF,&H00080503,&H00000000,0,0,0,0,100,100,0,0,3,14,0,8,192,192,120,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 0,0:00:00.00,0:01:50.00,HUD,,0,0,0,,{\an7\pos(192,1900)\p1\1c&HF5EEE8&\1a&B3&}m 0 0 l 560 0 l 560 2 l 0 2{\p0}
+Dialogue: 1,0:00:00.00,0:00:35.00,HUD,,0,0,0,,{\an7\pos(192,130)\fs68}05 · Artin–Schreier
+Dialogue: 1,0:00:00.00,0:00:35.00,HUD,,0,0,0,,{\an7\pos(192,240)\fs56\1c&HF2B82E&}|S(x³ + ax)| ≤ 2√q · Deligne bound (EXP 064)
+Dialogue: 1,0:00:00.00,0:00:01.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 00/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:01.00,0:00:02.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 01/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:02.00,0:00:03.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 01/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:03.00,0:00:04.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 02/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:04.00,0:00:05.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 03/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:05.00,0:00:06.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 03/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:06.00,0:00:07.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 04/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:07.00,0:00:08.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 05/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:08.00,0:00:09.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 05/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:09.00,0:00:10.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 06/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:10.00,0:00:11.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 07/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:11.00,0:00:12.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 07/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:12.00,0:00:13.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 08/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:13.00,0:00:14.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 08/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:14.00,0:00:15.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 09/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:15.00,0:00:16.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 10/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:16.00,0:00:17.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 10/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:17.00,0:00:18.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 11/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:18.00,0:00:19.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 12/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:19.00,0:00:20.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 12/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:20.00,0:00:21.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 13/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:21.00,0:00:22.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 14/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:22.00,0:00:23.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 14/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:23.00,0:00:24.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 15/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:24.00,0:00:25.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 16/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:25.00,0:00:26.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 16/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:26.00,0:00:27.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 17/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:27.00,0:00:28.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 18/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:28.00,0:00:29.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 18/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:29.00,0:00:30.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 19/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:30.00,0:00:31.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 20/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:31.00,0:00:32.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 20/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:32.00,0:00:33.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 21/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:33.00,0:00:34.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 21/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:34.00,0:00:35.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}q = 53 · step 22/53 · peak a=43: 0.94 (Deligne bound ≤ 0.96)
+Dialogue: 1,0:00:35.00,0:01:10.00,HUD,,0,0,0,,{\an7\pos(192,130)\fs68}05 · Wigner Semicircle
+Dialogue: 1,0:00:35.00,0:01:10.00,HUD,,0,0,0,,{\an7\pos(192,240)\fs54\1c&H5CC7FF&}q ≤ 1009 · semicircle moments: 1/4 · 1/8 · 5/64
+Dialogue: 1,0:00:35.00,0:01:10.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}cubic jump at q ≡ 1 (mod 3) · semicircle match (max D_KS = 0.05)
+Dialogue: 1,0:01:10.00,0:01:50.00,HUD,,0,0,0,,{\an7\pos(192,130)\fs68}05 · GUE Level Spacing
+Dialogue: 1,0:01:10.00,0:01:50.00,HUD,,0,0,0,,{\an7\pos(192,240)\fs54\1c&HF2B82E&}52 unfolded Riemann zeros · P(s < 0.2) = 0.00 · C = 1.49
+Dialogue: 1,0:01:08.00,0:01:50.00,Legend,,0,0,0,,{\an7\pos(192,332)\fad(450,0)\fs40\1c&H5CC7FF&}3rd axis: parameter a ∈ [0, 52] separates stacked sums
+Dialogue: 1,0:01:10.00,0:01:50.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs48\1c&HF5EEE8&}52 zeros · mean spacing 1.00 · min spacing 0.39 · form-factor dip 0.01
+Dialogue: 3,0:00:00.00,0:00:01.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}05:55 / 09:30
+Dialogue: 3,0:00:01.00,0:00:02.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}05:56 / 09:30
+Dialogue: 3,0:00:02.00,0:00:03.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}05:57 / 09:30
+Dialogue: 3,0:00:03.00,0:00:04.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}05:58 / 09:30
+Dialogue: 3,0:00:04.00,0:00:05.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}05:59 / 09:30
+Dialogue: 3,0:00:05.00,0:00:06.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:00 / 09:30
+Dialogue: 3,0:00:06.00,0:00:07.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:01 / 09:30
+Dialogue: 3,0:00:07.00,0:00:08.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:02 / 09:30
+Dialogue: 3,0:00:08.00,0:00:09.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:03 / 09:30
+Dialogue: 3,0:00:09.00,0:00:10.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:04 / 09:30
+Dialogue: 3,0:00:10.00,0:00:11.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:05 / 09:30
+Dialogue: 3,0:00:11.00,0:00:12.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:06 / 09:30
+Dialogue: 3,0:00:12.00,0:00:13.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:07 / 09:30
+Dialogue: 3,0:00:13.00,0:00:14.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:08 / 09:30
+Dialogue: 3,0:00:14.00,0:00:15.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:09 / 09:30
+Dialogue: 3,0:00:15.00,0:00:16.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:10 / 09:30
+Dialogue: 3,0:00:16.00,0:00:17.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:11 / 09:30
+Dialogue: 3,0:00:17.00,0:00:18.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:12 / 09:30
+Dialogue: 3,0:00:18.00,0:00:19.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:13 / 09:30
+Dialogue: 3,0:00:19.00,0:00:20.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:14 / 09:30
+Dialogue: 3,0:00:20.00,0:00:21.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:15 / 09:30
+Dialogue: 3,0:00:21.00,0:00:22.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:16 / 09:30
+Dialogue: 3,0:00:22.00,0:00:23.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:17 / 09:30
+Dialogue: 3,0:00:23.00,0:00:24.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:18 / 09:30
+Dialogue: 3,0:00:24.00,0:00:25.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:19 / 09:30
+Dialogue: 3,0:00:25.00,0:00:26.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:20 / 09:30
+Dialogue: 3,0:00:26.00,0:00:27.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:21 / 09:30
+Dialogue: 3,0:00:27.00,0:00:28.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:22 / 09:30
+Dialogue: 3,0:00:28.00,0:00:29.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:23 / 09:30
+Dialogue: 3,0:00:29.00,0:00:30.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:24 / 09:30
+Dialogue: 3,0:00:30.00,0:00:31.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:25 / 09:30
+Dialogue: 3,0:00:31.00,0:00:32.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:26 / 09:30
+Dialogue: 3,0:00:32.00,0:00:33.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:27 / 09:30
+Dialogue: 3,0:00:33.00,0:00:34.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:28 / 09:30
+Dialogue: 3,0:00:34.00,0:00:35.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:29 / 09:30
+Dialogue: 3,0:00:35.00,0:00:36.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:30 / 09:30
+Dialogue: 3,0:00:36.00,0:00:37.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:31 / 09:30
+Dialogue: 3,0:00:37.00,0:00:38.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:32 / 09:30
+Dialogue: 3,0:00:38.00,0:00:39.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:33 / 09:30
+Dialogue: 3,0:00:39.00,0:00:40.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:34 / 09:30
+Dialogue: 3,0:00:40.00,0:00:41.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:35 / 09:30
+Dialogue: 3,0:00:41.00,0:00:42.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:36 / 09:30
+Dialogue: 3,0:00:42.00,0:00:43.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:37 / 09:30
+Dialogue: 3,0:00:43.00,0:00:44.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:38 / 09:30
+Dialogue: 3,0:00:44.00,0:00:45.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:39 / 09:30
+Dialogue: 3,0:00:45.00,0:00:46.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:40 / 09:30
+Dialogue: 3,0:00:46.00,0:00:47.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:41 / 09:30
+Dialogue: 3,0:00:47.00,0:00:48.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:42 / 09:30
+Dialogue: 3,0:00:48.00,0:00:49.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:43 / 09:30
+Dialogue: 3,0:00:49.00,0:00:50.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:44 / 09:30
+Dialogue: 3,0:00:50.00,0:00:51.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:45 / 09:30
+Dialogue: 3,0:00:51.00,0:00:52.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:46 / 09:30
+Dialogue: 3,0:00:52.00,0:00:53.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:47 / 09:30
+Dialogue: 3,0:00:53.00,0:00:54.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:48 / 09:30
+Dialogue: 3,0:00:54.00,0:00:55.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:49 / 09:30
+Dialogue: 3,0:00:55.00,0:00:56.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:50 / 09:30
+Dialogue: 3,0:00:56.00,0:00:57.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:51 / 09:30
+Dialogue: 3,0:00:57.00,0:00:58.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:52 / 09:30
+Dialogue: 3,0:00:58.00,0:00:59.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:53 / 09:30
+Dialogue: 3,0:00:59.00,0:01:00.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:54 / 09:30
+Dialogue: 3,0:01:00.00,0:01:01.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:55 / 09:30
+Dialogue: 3,0:01:01.00,0:01:02.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:56 / 09:30
+Dialogue: 3,0:01:02.00,0:01:03.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:57 / 09:30
+Dialogue: 3,0:01:03.00,0:01:04.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:58 / 09:30
+Dialogue: 3,0:01:04.00,0:01:05.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}06:59 / 09:30
+Dialogue: 3,0:01:05.00,0:01:06.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:00 / 09:30
+Dialogue: 3,0:01:06.00,0:01:07.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:01 / 09:30
+Dialogue: 3,0:01:07.00,0:01:08.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:02 / 09:30
+Dialogue: 3,0:01:08.00,0:01:09.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:03 / 09:30
+Dialogue: 3,0:01:09.00,0:01:10.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:04 / 09:30
+Dialogue: 3,0:01:10.00,0:01:11.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:05 / 09:30
+Dialogue: 3,0:01:11.00,0:01:12.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:06 / 09:30
+Dialogue: 3,0:01:12.00,0:01:13.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:07 / 09:30
+Dialogue: 3,0:01:13.00,0:01:14.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:08 / 09:30
+Dialogue: 3,0:01:14.00,0:01:15.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:09 / 09:30
+Dialogue: 3,0:01:15.00,0:01:16.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:10 / 09:30
+Dialogue: 3,0:01:16.00,0:01:17.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:11 / 09:30
+Dialogue: 3,0:01:17.00,0:01:18.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:12 / 09:30
+Dialogue: 3,0:01:18.00,0:01:19.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:13 / 09:30
+Dialogue: 3,0:01:19.00,0:01:20.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:14 / 09:30
+Dialogue: 3,0:01:20.00,0:01:21.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:15 / 09:30
+Dialogue: 3,0:01:21.00,0:01:22.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:16 / 09:30
+Dialogue: 3,0:01:22.00,0:01:23.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:17 / 09:30
+Dialogue: 3,0:01:23.00,0:01:24.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:18 / 09:30
+Dialogue: 3,0:01:24.00,0:01:25.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:19 / 09:30
+Dialogue: 3,0:01:25.00,0:01:26.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:20 / 09:30
+Dialogue: 3,0:01:26.00,0:01:27.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:21 / 09:30
+Dialogue: 3,0:01:27.00,0:01:28.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:22 / 09:30
+Dialogue: 3,0:01:28.00,0:01:29.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:23 / 09:30
+Dialogue: 3,0:01:29.00,0:01:30.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:24 / 09:30
+Dialogue: 3,0:01:30.00,0:01:31.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:25 / 09:30
+Dialogue: 3,0:01:31.00,0:01:32.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:26 / 09:30
+Dialogue: 3,0:01:32.00,0:01:33.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:27 / 09:30
+Dialogue: 3,0:01:33.00,0:01:34.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:28 / 09:30
+Dialogue: 3,0:01:34.00,0:01:35.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:29 / 09:30
+Dialogue: 3,0:01:35.00,0:01:36.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:30 / 09:30
+Dialogue: 3,0:01:36.00,0:01:37.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:31 / 09:30
+Dialogue: 3,0:01:37.00,0:01:38.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:32 / 09:30
+Dialogue: 3,0:01:38.00,0:01:39.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:33 / 09:30
+Dialogue: 3,0:01:39.00,0:01:40.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:34 / 09:30
+Dialogue: 3,0:01:40.00,0:01:41.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:35 / 09:30
+Dialogue: 3,0:01:41.00,0:01:42.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:36 / 09:30
+Dialogue: 3,0:01:42.00,0:01:43.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:37 / 09:30
+Dialogue: 3,0:01:43.00,0:01:44.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:38 / 09:30
+Dialogue: 3,0:01:44.00,0:01:45.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:39 / 09:30
+Dialogue: 3,0:01:45.00,0:01:46.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:40 / 09:30
+Dialogue: 3,0:01:46.00,0:01:47.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:41 / 09:30
+Dialogue: 3,0:01:47.00,0:01:48.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:42 / 09:30
+Dialogue: 3,0:01:48.00,0:01:49.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:43 / 09:30
+Dialogue: 3,0:01:49.00,0:01:50.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:44 / 09:30

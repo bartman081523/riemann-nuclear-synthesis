@@ -1,0 +1,470 @@
+{
+ "experiment": "EXPERIMENT 090",
+ "hypothesis_id": "H-GTW-090",
+ "measured_at": "2026-12-20T10:30:18+0100",
+ "source_root": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine",
+ "causal_root": "/run/media/julian/ML3/faizal-rebuttal/Causal-Integrity",
+ "soc_root": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778",
+ "note": "RAW record. Contains measurements and source hashes only, no verdicts. Verdicts are assigned in pt_gtw_transfer_090_evaluate.py against the frozen prereg.",
+ "arm_a_gtw_lexicon_collapse": {
+  "files": {
+   "uni_267_lexicon.json": {
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/uni_267_lexicon.json",
+    "bytes": 601094,
+    "sha256": "2102a71d764944124e365abdcd58118a7e6c89588d2aa79fdb1e543f10c00db4"
+   },
+   "uni_272_clarified_lexicon_poly.json": {
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/uni_272_clarified_lexicon_poly.json",
+    "bytes": 2500732,
+    "sha256": "90b8d05f26917b0fe9da4fca9a7af4216c5a2cd65ed556fb02e842273a17129d"
+   },
+   "uni_277_clarified_global_lexicon.json": {
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/uni_277_clarified_global_lexicon.json",
+    "bytes": 1698524,
+    "sha256": "a6d9530fffb2e434ad5607d0d4d2da4de9d627aa2a682c5f384d98f0d1d22484"
+   }
+  },
+  "uni_267": {
+   "levels": 5,
+   "word_entries": 31,
+   "construct_entries": 2085,
+   "total_entries": 2116,
+   "unique_word_names": 29,
+   "unique_constructs": 2081,
+   "unique_total_formulas": 2104,
+   "zero_formula_entries": 10,
+   "promoted_words": 6,
+   "promoted_zero_formula_words": 5
+  },
+  "uni_272": {
+   "entries": 2081,
+   "unique_formulas": 2081,
+   "perspective_pairs": 8324,
+   "unique_sentences": 243,
+   "quote_unique_ratio_per_entry": 0.11677078327727054,
+   "top_sentence": "Title: Ethics  Author: Benedictus de Spinoza  Translator: R.",
+   "top_sentence_count": 927,
+   "top_sentence_share_per_pair": 0.111365,
+   "per_philosopher": {
+    "Leibniz": {
+     "pairs": 2081,
+     "unique_sentences": 43,
+     "top_sentence_count": 927,
+     "top_sentence_share": 0.445459
+    },
+    "Plato": {
+     "pairs": 2081,
+     "unique_sentences": 65,
+     "top_sentence_count": 927,
+     "top_sentence_share": 0.445459
+    },
+    "Spinoza": {
+     "pairs": 2081,
+     "unique_sentences": 65,
+     "top_sentence_count": 927,
+     "top_sentence_share": 0.445459
+    },
+    "Wittgenstein": {
+     "pairs": 2081,
+     "unique_sentences": 70,
+     "top_sentence_count": 927,
+     "top_sentence_share": 0.445459
+    }
+   }
+  },
+  "uni_277": {
+   "entries": 5000,
+   "unique_definitions": 31,
+   "top_definition": "When       more is taken away than flows in, then we decay; and when less,       we grow and increase.",
+   "top_definition_count": 1853,
+   "top_definition_share": 0.3706,
+   "philosophers": {
+    "Plato": 3261,
+    "Spinoza": 1182,
+    "Wittgenstein": 557
+   },
+   "types": {
+    "CPT": 1561,
+    "DERIVED": 3439
+   }
+  },
+  "measurements": {
+   "max_quote_unique_ratio_per_entry": 0.11677078327727054,
+   "max_unique_definitions": 31,
+   "min_top_definition_share": 0.3706,
+   "min_promoted_zero_words": 5
+  }
+ },
+ "arm_b_gtw_no_quantum_or_zeta_channel": {
+  "audited_scripts": [
+   "uni_204_corrected.py",
+   "uni_241_enhanced_gtw_machine.py",
+   "uni_243_sympy_gtw_levels.py",
+   "uni_266_global_narrative_wick.py",
+   "uni_267_global_narrative_wick_optimized.py",
+   "uni_267a_multi_source_wick.py",
+   "uni_267b_geometric_tokenizer.py",
+   "uni_267b_sh_vs_quaternion.py",
+   "uni_270_geometric_tokenizer.py",
+   "uni_270_semantic_bridge.py",
+   "uni_270a_massive_semantic_bridge.py",
+   "uni_271_philosophical_projection.py",
+   "uni_272_clean_corpus.py",
+   "uni_272_concept_clarification.py",
+   "uni_272_poly_clarification.py",
+   "uni_275_geometric_conceptnet.py",
+   "uni_276_massive_conceptnet.py",
+   "uni_278_reflexive_global_wick.py",
+   "uni_278a_reflexive_formula_wick.py",
+   "uni_MASTER_quantum_engine.py",
+   "uni_MASTER_quantum_engine_formula.py",
+   "uni_MASTER_quantum_engine_json.py",
+   "uni_MASTER_breathing_engine.py",
+   "uni_MASTER_breathing_engine_formulas.py"
+  ],
+  "per_file": {
+   "uni_204_corrected.py": {
+    "sha256": "bc556a2a96ad375fcf1c91a513da6ca4926446c7d0f5beb64721148ea9e9f7f2",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_241_enhanced_gtw_machine.py": {
+    "sha256": "0138ec5ec761bc7d755244ab322802b9f8d1a8285d3e54bac915c7f4f774b35b",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_243_sympy_gtw_levels.py": {
+    "sha256": "92353efafb1256c213a44a814b5f6eb3dee2b82cebee5177a7f632a8dae02ff4",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_266_global_narrative_wick.py": {
+    "sha256": "03f7712943af29c7605b04c59a7caf97d55c7eca9f95f1ae16a2cc4639e52920",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_267_global_narrative_wick_optimized.py": {
+    "sha256": "8f25910bfe9db3748fb15a84e416c65173543e9c03adfb23ac0048fe31019759",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_267a_multi_source_wick.py": {
+    "sha256": "29f42d64e754e104a1f7dcbd086974bbbec5e4edd7ddec80eebcd5337d61ab6e",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_267b_geometric_tokenizer.py": {
+    "sha256": "32cae4bc1553a29fba3560dc02a395b43d49988f354b2cc1eb5a5a7327be94b2",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_267b_sh_vs_quaternion.py": {
+    "sha256": "6dc607a163e97ece422467fb7582f9ca3f8f9b7e6ea0b8c45e521c78c0e6f5de",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_270_geometric_tokenizer.py": {
+    "sha256": "828e604fa166eba6e652bd10b073b5fa2fa2f1af8cff9971ec6d1d0ce3dd1467",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_270_semantic_bridge.py": {
+    "sha256": "dad4f9b6a25b096ab5ecc04ce5e122779213db59150b682d4e5a899018dc1ffa",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_270a_massive_semantic_bridge.py": {
+    "sha256": "a124034b5ff3e63911a0714869530670d5eb5a5ed1503b569e27e0ce7fcfdb58",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_271_philosophical_projection.py": {
+    "sha256": "9f665f0bcf5be23176e6b0da43d69647e9949ac59e49675c92d1e7d07eeaf84a",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_272_clean_corpus.py": {
+    "sha256": "b03e5eff196dbdc2299d5ce437753ee0050b1cb1c1ef97748aae44a183dbfd9e",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_272_concept_clarification.py": {
+    "sha256": "87c6801161530772138793ef9696a356da4471c34c87ad9fb3a9813007067a2c",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_272_poly_clarification.py": {
+    "sha256": "2e3860ad7f8b4750d7a63bbd2b312becee61d2e004e1c41d9a1aea19e3dd1c4c",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_275_geometric_conceptnet.py": {
+    "sha256": "46e6902027226a7f86959a1ae4433cdfaf0effa692ff7eef77dae6f4a87dd0b2",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_276_massive_conceptnet.py": {
+    "sha256": "f78db96337950c99b60228ce1bfceda0990e744edac02699e4cf466a14a90215",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_278_reflexive_global_wick.py": {
+    "sha256": "36c2f797dbe456f53e64b2880ea3b0efbbe05ce1eadb626e4cb83aaadea5c817",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_278a_reflexive_formula_wick.py": {
+    "sha256": "cbe3e22addd51fb6f34ee62dd78934d147a6b6ba76b85a7c9d921afdd410c065",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_MASTER_quantum_engine.py": {
+    "sha256": "a2e1b61bc64e78a9d9062ad134d32ac2a54fb63f78b00e10be4aa039ca10a4c5",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_MASTER_quantum_engine_formula.py": {
+    "sha256": "4e0515b1a0bae5e5b1363b65b3e34f06d5b0e1a99987b0aa31d2a978a94c5545",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_MASTER_quantum_engine_json.py": {
+    "sha256": "0f9e1327b85422d78ea1c7b33086157f8ffa62ff57752e1405cec2488a5131b8",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_MASTER_breathing_engine.py": {
+    "sha256": "826c6af900135d15625432be5dcc516490efb3090099b6f85b7d130629f364ea",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   },
+   "uni_MASTER_breathing_engine_formulas.py": {
+    "sha256": "bf1d12f7b6773dd22fb6d742a986585c788931174c5f85dcd62d9c9bb4a21fe2",
+    "qiskit_import_lines": 0,
+    "quantum_token_hits": 0,
+    "zeta_token_hits": 0
+   }
+  },
+  "measurements": {
+   "min_audited_scripts": 24,
+   "max_qiskit_import_lines": 0,
+   "max_quantum_token_hits": 0,
+   "max_zeta_token_hits": 0
+  }
+ },
+ "arm_c_dimresonance_artifact": {
+  "source": {
+   "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/uni_241_enhanced_gtw_machine.py",
+   "bytes": 27944,
+   "sha256": "0138ec5ec761bc7d755244ab322802b9f8d1a8285d3e54bac915c7f4f774b35b"
+  },
+  "log": {
+   "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_p2_5_machine/uni_241_enhanced_gtw_machine.log.txt",
+   "bytes": 4089,
+   "sha256": "6dea052e42d23fd3ef72f4b4f1fc456bffa5e2de5e2171653780645b87aa74cb"
+  },
+  "logged_dim_fitness": {
+   "4": 12.796,
+   "6": 3.9284,
+   "8": 1274.8592
+  },
+  "hardcoded_synthesis_rule": {
+   "rule": "if has_conservation and best_dim == 8:",
+   "occurrences": 1,
+   "grade_A_assignments": 1
+  },
+  "baseline_n_seeds": 400,
+  "iid_winners": {
+   "4": 184,
+   "6": 132,
+   "8": 84
+  },
+  "permuted_winners": {
+   "4": 160,
+   "6": 124,
+   "8": 116
+  },
+  "row8_history_winners": {
+   "4": 17,
+   "8": 383
+  },
+  "measurements": {
+   "max_iid_8d_win_fraction": 0.21,
+   "max_permuted_8d_win_fraction": 0.29,
+   "min_row8_history_8d_win_fraction": 0.9575,
+   "min_n_seeds": 400,
+   "min_hardcoded_synthesis_occurrences": 1
+  }
+ },
+ "arm_d_inherited_evidence_status": {
+  "inquiry23": {
+   "cell_index": 50,
+   "notebook": "/run/media/julian/ML3/faizal-rebuttal/Causal-Integrity/algo-universe.ipynb",
+   "notebook_sha256": "15f31752a897d4f25fde328e0289ab4f65c51da99b5ace4699be221bcffa583c",
+   "final_innovation_inquisition": 0.01,
+   "final_innovation_liberalism": 0.01,
+   "instability_phase1_permissive": 0.01,
+   "result_token": "FALSIFIED",
+   "raw_tail": [
+    "Starte FACRM Inquiry 23: The Galileo Test (Tolerance vs. Stability)...",
+    "",
+    "<Figure size 1200x600 with 1 Axes>",
+    "Final Innovation Rate (Inquisition): 0.01",
+    "Final Innovation Rate (Liberalism): 0.01",
+    "Instability in Phase 1 (Permissive): 0.01",
+    "",
+    "RESULT: FALSIFIED."
+   ]
+  },
+  "logs": {
+   "galileo_13": {
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group4_sociology/13_galileo_test.log.txt",
+    "sha256": "7cb6625f0c793c5928aee8b74b9a577a83ebe51f8d30ad3a70226ba3abab188f",
+    "conclusion": "CORROBORATED",
+    "evidence_grade": "A",
+    "p_value": 0.0,
+    "null_metric": "adaptation_score",
+    "null_value": 0.738469717348178,
+    "alt_metric": "adaptation_score",
+    "alt_value": 0.9876951936533409
+   },
+   "ego_125": {
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group3_psychology/125_ego_genesis.log.txt",
+    "sha256": "1ebb005a96ccf8c434f1bd5254854979a102489f138b405c7de755aa3e0bc0be",
+    "conclusion": "FALSIFIED",
+    "evidence_grade": "B",
+    "p_value": 0.00181,
+    "null_metric": "vortex_count",
+    "null_value": 7440.666666666667,
+    "alt_metric": "vortex_count",
+    "alt_value": 1109.3333333333333
+   },
+   "binding_161": {
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group1_theoretical_physics/161_binding_problem.log.txt",
+    "sha256": "eadfb1e5060ba46cac4ad57b3a06c43930a17cebc72117a6351f6fab69184c89",
+    "conclusion": "AMBIGUOUS",
+    "evidence_grade": "A",
+    "p_value": 0.0,
+    "null_metric": "coherence",
+    "null_value": 0.9945563382849321,
+    "alt_metric": "coherence",
+    "alt_value": 0.9992791405566839
+   },
+   "swift_99": {
+    "path": "/run/media/julian/ML3/faizal-rebuttal-gitlab-2/experiments-new-grouped-13778/group5_biology/99_swift_hohenberg.log.txt",
+    "sha256": "05d781c7c90e90135d9e46c7a754b7b9a118b56c104b9788cf92a4ef164802a2",
+    "conclusion": "CORROBORATED",
+    "evidence_grade": "A",
+    "p_value": 0.0,
+    "null_metric": "pattern_variance",
+    "null_value": 0.005012150886505186,
+    "alt_metric": "pattern_variance",
+    "alt_value": 0.2837972723943552
+   }
+  },
+  "psychomotor_scan": {
+   "files_scanned": 1211,
+   "hits": []
+  },
+  "mod126a": {
+   "source": {
+    "path": "/run/media/julian/ML3/faizal-rebuttal/Causal-Integrity/126a.py.txt.py",
+    "bytes": 4455,
+    "sha256": "c4f40ac2eb03195bfafb7c9942de0c50d0291e7de102832b3852c1463202770c"
+   },
+   "log": {
+    "path": "/run/media/julian/ML3/faizal-rebuttal/Causal-Integrity/126a.log.txt",
+    "bytes": 1705,
+    "sha256": "f89dd49c6dea7481caf0aef767c381ae26d1e986abad404e4851ed3836c7479f"
+   },
+   "score10_occurrences": 1,
+   "force_diff_occurrences": 1
+  },
+  "measurements": {
+   "min_falsified_or_ambiguous_logs": 3,
+   "max_psychomotor_source_hits": 0,
+   "min_hardcoded_score10_occurrences": 1,
+   "max_inquiry23_innovation_rate": 0.01,
+   "max_swift_null_variance": 0.005012150886505186,
+   "min_swift_alt_variance": 0.2837972723943552
+  }
+ },
+ "arm_e_lean_transfer_discipline": {
+  "new_modules": {
+   "Weil/TransferDisciplineVerified.lean": {
+    "file": "Weil/TransferDisciplineVerified.lean",
+    "imports": 0,
+    "mathlib_imports": 0,
+    "mathlib_modules": [],
+    "local_structs": [
+     "TransferGates"
+    ],
+    "assumed_props": 0,
+    "assumed_detail": {},
+    "theorems": 33,
+    "defs": 6,
+    "sorries": 0,
+    "axioms": 0
+   },
+   "Weil/InheritedPhenomenaVerified.lean": {
+    "file": "Weil/InheritedPhenomenaVerified.lean",
+    "imports": 1,
+    "mathlib_imports": 1,
+    "mathlib_modules": [
+     "Mathlib"
+    ],
+    "local_structs": [],
+    "assumed_props": 0,
+    "assumed_detail": {},
+    "theorems": 15,
+    "defs": 5,
+    "sorries": 0,
+    "axioms": 0
+   }
+  },
+  "corpus_summary": {
+   "n_files": 340,
+   "n_theorems": 4876,
+   "n_defs": 787,
+   "n_assumed_props": 298,
+   "n_sorries": 0,
+   "n_axioms": 0,
+   "n_mathlib_imports": 318,
+   "n_files_with_mathlib": 121,
+   "distinct_mathlib_modules": 167
+  },
+  "measurements": {
+   "min_new_verified_modules": 2,
+   "max_new_modules_sorries": 0,
+   "max_new_modules_axioms": 0,
+   "min_transfer_theorems": 33,
+   "min_inherited_theorems": 15,
+   "min_corpus_theorems": 4876,
+   "min_corpus_files": 340,
+   "max_corpus_assumed_props": 298
+  }
+ }
+}

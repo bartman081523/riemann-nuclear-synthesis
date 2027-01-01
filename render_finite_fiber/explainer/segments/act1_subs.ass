@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,DejaVu Sans,30,&H00F2F6FB,&H000000FF,&H00030609,&H00030609,0,0,0,0,100,100,0,0,3,8,0,2,70,70,26,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.50,0:00:07.01,Sub,,0,0,0,,Every non-trivial zero of the Riemann zeta function is conjectured to sit on the
+Dialogue: 0,0:00:07.01,0:00:13.99,Sub,,0,0,0,,critical line, real part one half. Zeta twenty-three tells us more than two thirds are
+Dialogue: 0,0:00:13.99,0:00:21.90,Sub,,0,0,0,,simple and more than five sixths are distinct. Over the finite polynomial ring F q of T,
+Dialogue: 0,0:00:21.90,0:00:27.49,Sub,,0,0,0,,formal derivation is smooth and controllable. Over the ordinary integers Z, discrete
+Dialogue: 0,0:00:27.49,0:00:33.07,Sub,,0,0,0,,differences shatter that structure: the product rule fails. To make the proof
+Dialogue: 0,0:00:33.07,0:00:38.19,Sub,,0,0,0,,machine-checked, 122 counterexamples in the legacy kernel are eliminated, turning three
+Dialogue: 0,0:00:38.19,0:00:43.31,Sub,,0,0,0,,hundred forty Lean files and 4,876 theorems into a zero-sorry assembly.

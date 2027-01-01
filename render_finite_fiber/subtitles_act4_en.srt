@@ -1,0 +1,17 @@
+1
+00:00:00,000 --> 00:00:35,000
+04 · Quantum Random Walk
+On q = 5, the depth L = ⌊√5⌋ = 2 resonance holds 42.72 % vs. 25 % uniform noise (EXP 060,
+statevector).
+
+2
+00:00:35,000 --> 00:01:00,000
+04 · ibm_fez Hardware
+ibm_fez confirms the peak: EXP 063 gives P[L=2](q_0=0) = 98.08 %;
+EXP 067 sees Δθ between 0.07 and 0.38 %.
+
+3
+00:01:00,000 --> 00:01:35,000
+04 · Dual-QPU Galois Separation
+At q = 31, the k=0 orbit (gold) is invariant and k=2 (violet) orthogonal:
+separation drops from 0.60275 → 0.48650 on fez and 0.71025 → 0.60800 on kingston.

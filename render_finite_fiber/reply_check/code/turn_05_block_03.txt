@@ -1,0 +1,30 @@
+// post_aces_tonemap.glsl — ACES Filmic Tonemapping + 10-Bit-Dithering
+#version 460 core
+
+uniform sampler2D u_hdr_scene;
+uniform sampler2D u_bloom_tex;
+uniform float u_bloom_strength; // z.B. 0.32
+uniform float u_exposure;       // z.B. 1.15
+
+in vec2 v_uv;
+out vec4 fragColor;
+
+vec3 aces_film(vec3 x) {
+    const float a = 2.51;
+    const float b = 0.03;
+    const float c = 2.43;
+    const float d = 0.59;
+    const float e = 0.14;
+    return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+}
+
+void main() {
+    vec3 hdr = texture(u_hdr_scene, v_uv).rgb + u_bloom_strength * texture(u_bloom_tex, v_uv).rgb;
+    vec3 mapped = aces_film(hdr * u_exposure);
+    // Linear -> sRGB Gamma
+    vec3 srgb = pow(mapped, vec3(1.0 / 2.2));
+    // Subtiles Triangular-Dithering gegen dunkles Farb-Banding
+    float noise = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+    srgb += (noise - 0.5) / 255.0;
+    fragColor = vec4(srgb, 1.0);
+}

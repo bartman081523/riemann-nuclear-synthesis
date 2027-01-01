@@ -1,0 +1,16 @@
+1
+00:00:00,000 --> 00:00:35,000
+06 · Physical Frontier (N = 31)
+EXP 088 / 089 on 337 CZ (depth 942 / 944). Uniform 1/32 = 0.03125;
+Markovian ghost line 0.431 / 0.525 [RO]; fez baseline 0.169, z = 2.30.
+
+2
+00:00:35,000 --> 00:01:10,000
+06 · XY4 + Pauli Twirling + RO
+Peak bins [0, 6, 13, 19, 26] lift to 0.193 / 0.264 (z = 6.33 / 18.74) — above 1/32,
+yet still far from the Markovian prediction (H_089_nm_sim_closer_to_088 = False).
+
+3
+00:01:10,000 --> 00:01:45,000
+The Open Horizon
+The bridge between the finite fiber and the global adelic continuum remains open.

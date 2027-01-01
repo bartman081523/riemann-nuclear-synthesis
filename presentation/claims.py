@@ -962,7 +962,13 @@ _CL.append(Claim(
     # EXP 088 Proof-Carrying Quantum & Dual-QPU (ibm_fez + ibm_kingston) (+4 tests) -> 2200
     # Phase 1-3: 0-sorry corpus (338 files), AdelicContinuousBridge, GoedelUniverse (+8 tests) &
     # EXP 089 Non-Markovian DD/Twirl + q=31 Galois + Deutsch CTC Dual-QPU (+4 tests) -> 2212
-    id="test_count", value=2212,
+    # EXP 090 Transferdisziplin: TransferDisciplineVerified + InheritedPhenomenaVerified
+    #   (340 files, 4876 theorems, 298 assumed Props), EXP 090 Prereg/Raw/Results (+28 tests) -> 2240
+    # EXP 091 Deterministische Rueckuebersetzung Zeta23-Beweis-Leiter -> GTW-Zitate
+    #   (8584 Rohzitate, 18/18 1:1-Abbildung, 14/18 Reverse-Top-1, 5/5 Arme bestaetigt; +23 tests) -> 2263
+    # EXP 092 Kreatives GTW-Netzwerk-Transfer-Experiment (uni_267/uni_286/neuestes 2241 Transfer-JSON)
+    #   (31 Atome->17 Anker, 103 Knoten/178 Kanten/88 Eltern symbolisch, 18/18 1:1, 5/5 Arme bestaetigt; +23 tests) -> 2286
+    id="test_count", value=2286,
     display="{} tests collected", label=Label.MEASURED, grade=None,
     source=Source(kind=Kind.RECOMPUTE_CMD,
                   cmd=(sys.executable, "-m", "pytest", "tests/",

@@ -1,0 +1,106 @@
+1
+00:00:00,500 --> 00:00:10,000
+The Finite Fiber — Every zeta zero sits on Re(s) = 1/2.
+Zeta23: more than 2/3 simple, more than 5/6 distinct.
+
+2
+00:00:22,000 --> 00:00:54,000
+01 · The Multiplicity Barrier
+Over F_q[T] smooth polynomials differentiate; over the integers Z,
+discrete differences shatter smoothness.
+
+3
+00:00:55,000 --> 00:01:13,000
+MasterKernel.lean · 122 counterexamples exposed at c = 2.
+
+4
+00:01:14,000 --> 00:01:34,500
+Lean-4 Corpus · Zero-sorry Transition:
+340 files · 4,876 theorems · 0 sorry · 0 custom axioms · 298/298 Prop fields.
+
+5
+00:01:35,500 --> 00:01:50,200
+02 · Adelic Continuous Bridge
+AddCircle 1 sampled on Z/qZ (q = 5, 7, 11, 13) — discrete Fourier chords approach the
+continuous circle.
+
+6
+00:01:50,700 --> 00:02:07,600
+02 · Quadratic Gauss Phases
+D_1 · F_13 in Z[ζ_13]: normalized Gauss-sum helices unfold in 3D with |G_k(13)| = 1.
+
+7
+00:02:08,000 --> 00:02:59,500
+02 · Finite Torus vs. L²
+finite_prime_torus_does_not_saturate_L2: fast pulsing fourierLp modes beyond q = 13.
+
+8
+00:03:00,000 --> 00:03:18,000
+03 · The Master Operator
+W_q = Π_G · D_1 · F_q (EXP 073). First U = D_1 F_q acts unitarily: every mode has σ_i = 1.
+
+9
+00:03:18,000 --> 00:03:55,000
+03 · The Rank-2 Collapse
+q = 5 → 7 → 11 → 13. Averaging over all q−1 Galois scalings leaves exactly rank 2:
+σ = [1, 1, 0, …, 0], rest < 10^-15.
+
+10
+00:03:55,000 --> 00:04:20,000
+03 · Finite Scope
+W_q W_q† = Π_G holds inside C^q for the tested q. This is a finite-space identity — not a
+proof of the global Riemann Hypothesis.
+
+11
+00:04:20,000 --> 00:04:55,000
+04 · Quantum Random Walk
+On q = 5, the depth L = ⌊√5⌋ = 2 resonance holds 42.72 % vs. 25 % uniform noise (EXP 060,
+statevector).
+
+12
+00:04:55,000 --> 00:05:20,000
+04 · ibm_fez Hardware
+ibm_fez confirms the peak: EXP 063 gives P_{L=2}(q_0=0) = 98.08 %;
+EXP 067 sees Δθ between 0.07 and 0.38 %.
+
+13
+00:05:20,000 --> 00:05:55,000
+04 · Dual-QPU Galois Separation
+At q = 31, the k=0 orbit (gold) is invariant and k=2 (violet) orthogonal:
+separation drops from 0.6028 → 0.4865 on fez and 0.7103 → 0.6080 on kingston.
+
+14
+00:05:55,000 --> 00:06:30,000
+05 · Artin–Schreier
+|S(x³ + ax)| ≤ 2√q (EXP 064, Deligne bound). Pairing x with −x returns every path to the
+real axis inside the Deligne circle.
+
+15
+00:06:30,000 --> 00:07:05,000
+05 · Wigner Semicircle
+EXP 066 up to q = 1009: m₂ = 1/4, m₄ = 1/8, m₆ = 5/64, with μ₃ ramification at q ≡ 1 (mod
+3).
+H-WST-1..3 confirmed; H-WST-4 refuted (max D_KS = 0.0517).
+
+16
+00:07:05,000 --> 00:07:45,000
+05 · GUE Level Spacing
+EXP 068–071: P(s < 0.2) = 0.00 and C = 1.491 against the 1-parameter curve.
+The high-genus limit g → ∞ remains the boundary.
+
+17
+00:07:45,000 --> 00:08:20,000
+06 · Physical Frontier (N = 31)
+EXP 088 / 089 on 337 CZ (depth 942 / 944). Uniform 1/32 = 0.03125;
+Markovian ghost line 0.431 / 0.525 [RO]; fez baseline 0.169, z = 2.30.
+
+18
+00:08:20,000 --> 00:08:55,000
+06 · XY4 + Pauli Twirling + RO
+Peak bins [0, 6, 13, 19, 26] lift to 0.193 / 0.264 (z = 6.33 / 18.74) — above 1/32,
+yet still far from the Markovian prediction (H_089_nm_sim_closer_to_088 = False).
+
+19
+00:08:55,000 --> 00:09:30,000
+The Open Horizon
+The bridge between the finite fiber and the global adelic continuum remains open.

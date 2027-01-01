@@ -1,0 +1,22 @@
+[Stufe 1: Data Baker (Python / NumPy / primequant)]
+   ├── Liest echte Repo-Artefakte:
+   │     • src/primequant/weil.py         -> F_q, D_1, Pi_G, SVD(W_q), Artin-Schreier-Pfade
+   │     • pt_clifford_weil_063_raw.json  -> ibm_fez QuQuint Shots
+   │     • pt_wigner_sato_tate_066...     -> Frobenius-Winkel q <= 1009
+   │     • pt_qpu_nonmarkovian_089...     -> ibm_fez & ibm_kingston Track A/B Rohcounts
+   └── Exportiert binäre Float32-Buffer (.bin) + Timeline-Manifest (timeline.json)
+
+[Stufe 2: 4K HDR Render Engine (C++ / Python + ModernGL / OpenGL 4.6)]
+   ├── Framebuffer: 3840x2160 RGBA16F (linearer HDR-Farbraum, 4x MSAA oder SSAA)
+   ├── Geometry Pipeline:
+   │     • Instanced Screen-Space Anti-Aliased Capsules (keine gezackten GL_LINES!)
+   │     • Additive Blending (GL_ONE, GL_ONE) für physikalische Lichtüberlagerung
+   ├── Post-Processing Pass:
+   │     • 6-stufiger Dual-Kawase-Bloom (weicher, filmischer Glow ohne Halo-Ringe)
+   │     • ACES Filmic Tone Mapping + 10-Bit Dithering (gegen Banding im Schwarzraum)
+   └── Direct Pipe -> stdin von ffmpeg (keine 500 GB Einzelbilder auf Disk!)
+
+[Stufe 3: Generative Audio Engine (Python / SciPy / NumPy)]
+   ├── Liest exakt dasselbe timeline.json + Rohdaten (SVD, Winkel, QPU-Counts, GUE-Spacings)
+   ├── 48 kHz / 32-Bit-Float Stereo-Synthese (Additiv + Modal-Glocken + Faltungshall)
+   └── Muxing mit 4K-Videostream in ProRes 422 HQ / HEVC 10-Bit (YouTube 4K Master)

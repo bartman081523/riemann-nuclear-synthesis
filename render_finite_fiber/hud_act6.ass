@@ -1,0 +1,231 @@
+[Script Info]
+Title: The Finite Fiber — 9:30 Master (English HUD)
+ScriptType: v4.00+
+PlayResX: 3840
+PlayResY: 2160
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: HUD,JetBrains Mono,68,&H00F5EEE8,&H000000FF,&H00080503,&H80000000,0,0,0,0,100,100,0,0,1,3,0,7,192,192,120,1
+Style: Counter,JetBrains Mono,54,&H00F5EEE8,&H000000FF,&H00080503,&H80000000,0,0,0,0,100,100,0,0,1,3,0,7,192,192,120,1
+Style: Legend,JetBrains Mono,44,&H00F5EEE8,&H000000FF,&H00080503,&H80000000,0,0,0,0,100,100,0,0,1,2,0,7,192,192,120,1
+Style: Sub,JetBrains Mono,72,&H00F5EEE8,&H000000FF,&H00080503,&H96000000,0,0,0,0,100,100,0,0,3,10,0,2,192,192,90,1
+Style: TC,JetBrains Mono,48,&H00C8B49C,&H000000FF,&H00080503,&H80000000,0,0,0,0,100,100,0,0,1,2,0,9,192,192,120,1
+Style: Bridge,JetBrains Mono,64,&H005CC7FF,&H000000FF,&H00080503,&H00000000,0,0,0,0,100,100,0,0,3,14,0,8,192,192,120,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 0,0:00:00.00,0:01:45.00,HUD,,0,0,0,,{\an7\pos(192,1900)\p1\1c&HF5EEE8&\1a&B3&}m 0 0 l 560 0 l 560 2 l 0 2{\p0}
+Dialogue: 1,0:00:00.00,0:00:35.00,HUD,,0,0,0,,{\an7\pos(192,130)\fs68}06 · Physical Frontier (31 Qubits)
+Dialogue: 1,0:00:00.00,0:00:35.00,HUD,,0,0,0,,{\an7\pos(192,240)\fs48\1c&HF2B82E&}Front row: ibm_fez (left audio)  |  Back row: ibm_kingston (right audio)
+Dialogue: 1,0:00:00.00,0:01:25.00,Legend,,0,0,0,,{\an7\pos(192,326)\fs40\1c&H5CC7FF&}Audio: real chip noise (hiss) → 5-peak signal chord
+Dialogue: 1,0:00:00.00,0:01:25.00,HUD,,0,0,0,,{\an7\pos(192,1834)\p1\1c&H5CC7FF&\1a&00&}m 0 0 l 24 0 l 24 24 l 0 24{\p0}
+Dialogue: 1,0:00:00.00,0:01:25.00,Legend,,0,0,0,,{\an7\pos(228,1826)\fs40\1c&H5CC7FF&}5 target peaks
+Dialogue: 1,0:00:00.00,0:01:25.00,HUD,,0,0,0,,{\an7\pos(640,1834)\p1\1c&H243DF2&\1a&00&}m 0 0 l 24 0 l 24 24 l 0 24{\p0}
+Dialogue: 1,0:00:00.00,0:01:25.00,Legend,,0,0,0,,{\an7\pos(676,1826)\fs40\1c&H243DF2&}27 noise bins
+Dialogue: 1,0:00:00.00,0:01:25.00,HUD,,0,0,0,,{\an7\pos(1060,1834)\p1\1c&HF2B82E&\1a&00&}m 0 0 l 24 0 l 24 24 l 0 24{\p0}
+Dialogue: 1,0:00:00.00,0:01:25.00,Legend,,0,0,0,,{\an7\pos(1096,1826)\fs40\1c&HF2B82E&}Markovian model
+Dialogue: 1,0:00:00.00,0:00:01.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:01.00,0:00:02.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:02.00,0:00:03.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:03.00,0:00:04.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:04.00,0:00:05.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:05.00,0:00:06.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:06.00,0:00:07.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:07.00,0:00:08.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:08.00,0:00:09.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:09.00,0:00:10.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:10.00,0:00:11.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:11.00,0:00:12.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:12.00,0:00:13.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:13.00,0:00:14.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:14.00,0:00:15.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:15.00,0:00:16.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:16.00,0:00:17.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:17.00,0:00:18.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:18.00,0:00:19.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:19.00,0:00:20.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:20.00,0:00:21.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:21.00,0:00:22.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:22.00,0:00:23.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:23.00,0:00:24.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:24.00,0:00:25.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:25.00,0:00:26.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:26.00,0:00:27.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:27.00,0:00:28.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:28.00,0:00:29.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:29.00,0:00:30.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:30.00,0:00:31.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:31.00,0:00:32.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:32.00,0:00:33.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:33.00,0:00:34.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:34.00,0:00:35.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  Markov 0.43 / 0.52  ·  random ~0.03
+Dialogue: 1,0:00:35.00,0:01:10.00,HUD,,0,0,0,,{\an7\pos(192,130)\fs68}06 · Error Mitigation & Real Chip Noise
+Dialogue: 1,0:00:35.00,0:01:10.00,HUD,,0,0,0,,{\an7\pos(192,240)\fs50\1c&H5CC7FF&}Front: ibm_fez (z = 6.3)  |  Back: ibm_kingston (z = 18.7)
+Dialogue: 1,0:00:35.00,0:00:36.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  signal clears random noise
+Dialogue: 1,0:00:36.00,0:00:37.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  signal clears random noise
+Dialogue: 1,0:00:37.00,0:00:38.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  signal clears random noise
+Dialogue: 1,0:00:38.00,0:00:39.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  signal clears random noise
+Dialogue: 1,0:00:39.00,0:00:40.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  signal clears random noise
+Dialogue: 1,0:00:40.00,0:00:41.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  signal clears random noise
+Dialogue: 1,0:00:41.00,0:00:42.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  signal clears random noise
+Dialogue: 1,0:00:42.00,0:00:43.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  signal clears random noise
+Dialogue: 1,0:00:43.00,0:00:44.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  signal clears random noise
+Dialogue: 1,0:00:44.00,0:00:45.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.21  ·  signal clears random noise
+Dialogue: 1,0:00:45.00,0:00:46.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.22  ·  signal clears random noise
+Dialogue: 1,0:00:46.00,0:00:47.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.22  ·  signal clears random noise
+Dialogue: 1,0:00:47.00,0:00:48.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.22  ·  signal clears random noise
+Dialogue: 1,0:00:48.00,0:00:49.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.22  ·  signal clears random noise
+Dialogue: 1,0:00:49.00,0:00:50.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.22  ·  signal clears random noise
+Dialogue: 1,0:00:50.00,0:00:51.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.17  |  kingston 0.22  ·  signal clears random noise
+Dialogue: 1,0:00:51.00,0:00:52.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.18  |  kingston 0.22  ·  signal clears random noise
+Dialogue: 1,0:00:52.00,0:00:53.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.18  |  kingston 0.23  ·  signal clears random noise
+Dialogue: 1,0:00:53.00,0:00:54.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.18  |  kingston 0.23  ·  signal clears random noise
+Dialogue: 1,0:00:54.00,0:00:55.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.18  |  kingston 0.23  ·  signal clears random noise
+Dialogue: 1,0:00:55.00,0:00:56.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.18  |  kingston 0.23  ·  signal clears random noise
+Dialogue: 1,0:00:56.00,0:00:57.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.18  |  kingston 0.23  ·  signal clears random noise
+Dialogue: 1,0:00:57.00,0:00:58.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.18  |  kingston 0.24  ·  signal clears random noise
+Dialogue: 1,0:00:58.00,0:00:59.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.18  |  kingston 0.24  ·  signal clears random noise
+Dialogue: 1,0:00:59.00,0:01:00.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.18  |  kingston 0.24  ·  signal clears random noise
+Dialogue: 1,0:01:00.00,0:01:01.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.18  |  kingston 0.24  ·  signal clears random noise
+Dialogue: 1,0:01:01.00,0:01:02.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.18  |  kingston 0.24  ·  signal clears random noise
+Dialogue: 1,0:01:02.00,0:01:03.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.18  |  kingston 0.24  ·  signal clears random noise
+Dialogue: 1,0:01:03.00,0:01:04.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.25  ·  signal clears random noise
+Dialogue: 1,0:01:04.00,0:01:05.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.25  ·  signal clears random noise
+Dialogue: 1,0:01:05.00,0:01:06.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.25  ·  signal clears random noise
+Dialogue: 1,0:01:06.00,0:01:07.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.25  ·  signal clears random noise
+Dialogue: 1,0:01:07.00,0:01:08.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.25  ·  signal clears random noise
+Dialogue: 1,0:01:08.00,0:01:09.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.26  ·  signal clears random noise
+Dialogue: 1,0:01:09.00,0:01:10.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.26  ·  signal clears random noise
+Dialogue: 1,0:01:10.00,0:01:45.00,HUD,,0,0,0,,{\an7\pos(192,130)\fs68}The Open Horizon
+Dialogue: 1,0:01:10.00,0:01:45.00,HUD,,0,0,0,,{\an7\pos(192,240)\fs54\1c&HF2B82E&}The Finite Fiber · 2026
+Dialogue: 1,0:01:10.00,0:01:11.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.26  ·  gap to Markov model stays open
+Dialogue: 1,0:01:11.00,0:01:12.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.26  ·  gap to Markov model stays open
+Dialogue: 1,0:01:12.00,0:01:13.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.26  ·  gap to Markov model stays open
+Dialogue: 1,0:01:13.00,0:01:14.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.26  ·  gap to Markov model stays open
+Dialogue: 1,0:01:14.00,0:01:15.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.26  ·  gap to Markov model stays open
+Dialogue: 1,0:01:15.00,0:01:16.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.26  ·  gap to Markov model stays open
+Dialogue: 1,0:01:16.00,0:01:17.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.26  ·  gap to Markov model stays open
+Dialogue: 1,0:01:17.00,0:01:18.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.26  ·  gap to Markov model stays open
+Dialogue: 1,0:01:18.00,0:01:19.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.26  ·  gap to Markov model stays open
+Dialogue: 1,0:01:19.00,0:01:20.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.26  ·  gap to Markov model stays open
+Dialogue: 1,0:01:20.00,0:01:21.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.26  ·  gap to Markov model stays open
+Dialogue: 1,0:01:21.00,0:01:22.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.26  ·  gap to Markov model stays open
+Dialogue: 1,0:01:22.00,0:01:23.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.26  ·  gap to Markov model stays open
+Dialogue: 1,0:01:23.00,0:01:24.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.26  ·  gap to Markov model stays open
+Dialogue: 1,0:01:24.00,0:01:25.00,Counter,,0,0,0,,{\an7\pos(192,1730)\fs46\1c&HF5EEE8&}5-peak signal:  fez 0.19  |  kingston 0.26  ·  gap to Markov model stays open
+Dialogue: 1,0:01:25.00,0:01:45.00,Counter,,0,0,0,,{\an7\pos(192,1650)\fs44\1c&HF5EEE8&}Hardware: IBM Quantum ibm_fez & ibm_kingston (31 qubits, depth ~943)
+Dialogue: 1,0:01:25.00,0:01:45.00,Counter,,0,0,0,,{\an7\pos(192,1735)\fs44\1c&HC8B49C&}EXP 060–089 · Lean 4 machine-checked finite-field core
+Dialogue: 4,0:00:00.00,0:00:02.20,Bridge,,0,0,0,,{\an8\pos(1920,340)\fad(0,600)}Beyond the spectrum: memory at the horizon
+Dialogue: 3,0:00:00.00,0:00:01.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:45 / 09:30
+Dialogue: 3,0:00:01.00,0:00:02.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:46 / 09:30
+Dialogue: 3,0:00:02.00,0:00:03.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:47 / 09:30
+Dialogue: 3,0:00:03.00,0:00:04.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:48 / 09:30
+Dialogue: 3,0:00:04.00,0:00:05.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:49 / 09:30
+Dialogue: 3,0:00:05.00,0:00:06.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:50 / 09:30
+Dialogue: 3,0:00:06.00,0:00:07.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:51 / 09:30
+Dialogue: 3,0:00:07.00,0:00:08.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:52 / 09:30
+Dialogue: 3,0:00:08.00,0:00:09.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:53 / 09:30
+Dialogue: 3,0:00:09.00,0:00:10.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:54 / 09:30
+Dialogue: 3,0:00:10.00,0:00:11.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:55 / 09:30
+Dialogue: 3,0:00:11.00,0:00:12.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:56 / 09:30
+Dialogue: 3,0:00:12.00,0:00:13.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:57 / 09:30
+Dialogue: 3,0:00:13.00,0:00:14.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:58 / 09:30
+Dialogue: 3,0:00:14.00,0:00:15.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}07:59 / 09:30
+Dialogue: 3,0:00:15.00,0:00:16.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:00 / 09:30
+Dialogue: 3,0:00:16.00,0:00:17.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:01 / 09:30
+Dialogue: 3,0:00:17.00,0:00:18.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:02 / 09:30
+Dialogue: 3,0:00:18.00,0:00:19.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:03 / 09:30
+Dialogue: 3,0:00:19.00,0:00:20.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:04 / 09:30
+Dialogue: 3,0:00:20.00,0:00:21.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:05 / 09:30
+Dialogue: 3,0:00:21.00,0:00:22.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:06 / 09:30
+Dialogue: 3,0:00:22.00,0:00:23.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:07 / 09:30
+Dialogue: 3,0:00:23.00,0:00:24.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:08 / 09:30
+Dialogue: 3,0:00:24.00,0:00:25.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:09 / 09:30
+Dialogue: 3,0:00:25.00,0:00:26.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:10 / 09:30
+Dialogue: 3,0:00:26.00,0:00:27.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:11 / 09:30
+Dialogue: 3,0:00:27.00,0:00:28.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:12 / 09:30
+Dialogue: 3,0:00:28.00,0:00:29.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:13 / 09:30
+Dialogue: 3,0:00:29.00,0:00:30.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:14 / 09:30
+Dialogue: 3,0:00:30.00,0:00:31.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:15 / 09:30
+Dialogue: 3,0:00:31.00,0:00:32.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:16 / 09:30
+Dialogue: 3,0:00:32.00,0:00:33.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:17 / 09:30
+Dialogue: 3,0:00:33.00,0:00:34.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:18 / 09:30
+Dialogue: 3,0:00:34.00,0:00:35.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:19 / 09:30
+Dialogue: 3,0:00:35.00,0:00:36.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:20 / 09:30
+Dialogue: 3,0:00:36.00,0:00:37.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:21 / 09:30
+Dialogue: 3,0:00:37.00,0:00:38.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:22 / 09:30
+Dialogue: 3,0:00:38.00,0:00:39.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:23 / 09:30
+Dialogue: 3,0:00:39.00,0:00:40.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:24 / 09:30
+Dialogue: 3,0:00:40.00,0:00:41.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:25 / 09:30
+Dialogue: 3,0:00:41.00,0:00:42.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:26 / 09:30
+Dialogue: 3,0:00:42.00,0:00:43.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:27 / 09:30
+Dialogue: 3,0:00:43.00,0:00:44.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:28 / 09:30
+Dialogue: 3,0:00:44.00,0:00:45.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:29 / 09:30
+Dialogue: 3,0:00:45.00,0:00:46.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:30 / 09:30
+Dialogue: 3,0:00:46.00,0:00:47.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:31 / 09:30
+Dialogue: 3,0:00:47.00,0:00:48.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:32 / 09:30
+Dialogue: 3,0:00:48.00,0:00:49.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:33 / 09:30
+Dialogue: 3,0:00:49.00,0:00:50.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:34 / 09:30
+Dialogue: 3,0:00:50.00,0:00:51.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:35 / 09:30
+Dialogue: 3,0:00:51.00,0:00:52.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:36 / 09:30
+Dialogue: 3,0:00:52.00,0:00:53.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:37 / 09:30
+Dialogue: 3,0:00:53.00,0:00:54.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:38 / 09:30
+Dialogue: 3,0:00:54.00,0:00:55.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:39 / 09:30
+Dialogue: 3,0:00:55.00,0:00:56.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:40 / 09:30
+Dialogue: 3,0:00:56.00,0:00:57.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:41 / 09:30
+Dialogue: 3,0:00:57.00,0:00:58.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:42 / 09:30
+Dialogue: 3,0:00:58.00,0:00:59.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:43 / 09:30
+Dialogue: 3,0:00:59.00,0:01:00.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:44 / 09:30
+Dialogue: 3,0:01:00.00,0:01:01.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:45 / 09:30
+Dialogue: 3,0:01:01.00,0:01:02.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:46 / 09:30
+Dialogue: 3,0:01:02.00,0:01:03.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:47 / 09:30
+Dialogue: 3,0:01:03.00,0:01:04.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:48 / 09:30
+Dialogue: 3,0:01:04.00,0:01:05.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:49 / 09:30
+Dialogue: 3,0:01:05.00,0:01:06.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:50 / 09:30
+Dialogue: 3,0:01:06.00,0:01:07.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:51 / 09:30
+Dialogue: 3,0:01:07.00,0:01:08.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:52 / 09:30
+Dialogue: 3,0:01:08.00,0:01:09.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:53 / 09:30
+Dialogue: 3,0:01:09.00,0:01:10.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:54 / 09:30
+Dialogue: 3,0:01:10.00,0:01:11.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:55 / 09:30
+Dialogue: 3,0:01:11.00,0:01:12.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:56 / 09:30
+Dialogue: 3,0:01:12.00,0:01:13.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:57 / 09:30
+Dialogue: 3,0:01:13.00,0:01:14.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:58 / 09:30
+Dialogue: 3,0:01:14.00,0:01:15.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}08:59 / 09:30
+Dialogue: 3,0:01:15.00,0:01:16.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:00 / 09:30
+Dialogue: 3,0:01:16.00,0:01:17.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:01 / 09:30
+Dialogue: 3,0:01:17.00,0:01:18.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:02 / 09:30
+Dialogue: 3,0:01:18.00,0:01:19.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:03 / 09:30
+Dialogue: 3,0:01:19.00,0:01:20.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:04 / 09:30
+Dialogue: 3,0:01:20.00,0:01:21.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:05 / 09:30
+Dialogue: 3,0:01:21.00,0:01:22.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:06 / 09:30
+Dialogue: 3,0:01:22.00,0:01:23.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:07 / 09:30
+Dialogue: 3,0:01:23.00,0:01:24.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:08 / 09:30
+Dialogue: 3,0:01:24.00,0:01:25.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:09 / 09:30
+Dialogue: 3,0:01:25.00,0:01:26.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:10 / 09:30
+Dialogue: 3,0:01:26.00,0:01:27.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:11 / 09:30
+Dialogue: 3,0:01:27.00,0:01:28.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:12 / 09:30
+Dialogue: 3,0:01:28.00,0:01:29.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:13 / 09:30
+Dialogue: 3,0:01:29.00,0:01:30.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:14 / 09:30
+Dialogue: 3,0:01:30.00,0:01:31.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:15 / 09:30
+Dialogue: 3,0:01:31.00,0:01:32.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:16 / 09:30
+Dialogue: 3,0:01:32.00,0:01:33.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:17 / 09:30
+Dialogue: 3,0:01:33.00,0:01:34.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:18 / 09:30
+Dialogue: 3,0:01:34.00,0:01:35.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:19 / 09:30
+Dialogue: 3,0:01:35.00,0:01:36.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:20 / 09:30
+Dialogue: 3,0:01:36.00,0:01:37.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:21 / 09:30
+Dialogue: 3,0:01:37.00,0:01:38.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:22 / 09:30
+Dialogue: 3,0:01:38.00,0:01:39.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:23 / 09:30
+Dialogue: 3,0:01:39.00,0:01:40.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:24 / 09:30
+Dialogue: 3,0:01:40.00,0:01:41.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:25 / 09:30
+Dialogue: 3,0:01:41.00,0:01:42.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:26 / 09:30
+Dialogue: 3,0:01:42.00,0:01:43.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:27 / 09:30
+Dialogue: 3,0:01:43.00,0:01:44.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:28 / 09:30
+Dialogue: 3,0:01:44.00,0:01:45.00,TC,,0,0,0,,{\an9\pos(3648,130)\fs48\1c&HC8B49C&}09:29 / 09:30
+Dialogue: 2,0:00:00.00,0:00:35.00,Sub,,0,0,0,,{\an2\pos(1920,2030)\fs64}06 · Physical Frontier (N = 31)\NEXP 088 / 089 on 337 CZ (depth 942 / 944). Uniform 1/32 = 0.03125;\NMarkovian ghost line 0.431 / 0.525 [RO]; fez baseline 0.169, z = 2.30.
+Dialogue: 2,0:00:35.00,0:01:10.00,Sub,,0,0,0,,{\an2\pos(1920,2030)\fs64}06 · XY4 + Pauli Twirling + RO\NPeak bins [0, 6, 13, 19, 26] lift to 0.193 / 0.264 (z = 6.33 / 18.74) — above 1/32,\Nyet still far from the Markovian prediction (H_089_nm_sim_closer_to_088 = False).
+Dialogue: 2,0:01:10.00,0:01:45.00,Sub,,0,0,0,,{\an2\pos(1920,2030)\fs64}The Open Horizon\NThe bridge between the finite fiber and the global adelic continuum remains open.

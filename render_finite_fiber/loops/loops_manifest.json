@@ -1,0 +1,75 @@
+{
+  "loops": [
+    {
+      "file": "/run/media/julian/ML4/riemann/render_finite_fiber/loops/fast_act1_loop_1080p30.mp4",
+      "duration_s": 23.2,
+      "target_s": 23.2,
+      "reps": 3,
+      "xfade": 0.4,
+      "start": 0.0,
+      "end": null,
+      "res": "1080"
+    },
+    {
+      "file": "/run/media/julian/ML4/riemann/render_finite_fiber/loops/fast_act2_loop_1080p30.mp4",
+      "duration_s": 23.2,
+      "target_s": 23.2,
+      "reps": 3,
+      "xfade": 0.4,
+      "start": 0.0,
+      "end": null,
+      "res": "1080"
+    },
+    {
+      "file": "/run/media/julian/ML4/riemann/render_finite_fiber/loops/fast_act2_waves_extended_loop_1080p30.mp4",
+      "duration_s": 22.0,
+      "target_s": 22.0,
+      "full_clip": 8.0,
+      "wave_start": 6.25,
+      "wave_end": 8.0,
+      "wave_reps": 10,
+      "xfade": 0.35,
+      "res": "1080"
+    },
+    {
+      "file": "/run/media/julian/ML4/riemann/render_finite_fiber/loops/fast_act3_loop_4k60.mp4",
+      "duration_s": 35.0,
+      "target_s": 35.0,
+      "reps": 3,
+      "xfade": 0.5,
+      "start": 0.0,
+      "end": null,
+      "res": "4k"
+    },
+    {
+      "file": "/run/media/julian/ML4/riemann/render_finite_fiber/loops/fast_act4_loop_4k60.mp4",
+      "duration_s": 35.0,
+      "target_s": 35.0,
+      "reps": 3,
+      "xfade": 0.5,
+      "start": 0.0,
+      "end": null,
+      "res": "4k"
+    },
+    {
+      "file": "/run/media/julian/ML4/riemann/render_finite_fiber/loops/fast_act5_loop_4k60.mp4",
+      "duration_s": 35.0,
+      "target_s": 35.0,
+      "reps": 3,
+      "xfade": 0.5,
+      "start": 0.0,
+      "end": null,
+      "res": "4k"
+    },
+    {
+      "file": "/run/media/julian/ML4/riemann/render_finite_fiber/loops/fast_act6_loop_4k60.mp4",
+      "duration_s": 35.0,
+      "target_s": 35.0,
+      "reps": 3,
+      "xfade": 0.5,
+      "start": 0.0,
+      "end": null,
+      "res": "4k"
+    }
+  ]
+}

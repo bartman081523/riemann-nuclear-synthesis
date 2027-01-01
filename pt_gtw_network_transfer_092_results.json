@@ -1,0 +1,1244 @@
+{
+ "experiment": "EXPERIMENT 092",
+ "hypothesis_id": "H-GTW-092",
+ "evaluated_at": "2026-12-21T11:32:05+01:00",
+ "prereg_sha256": "46e57da542dc3e466ba0cd4bff9225512a3c2818d4ecb5dddd6e56ce33bad325",
+ "verdicts": [
+  {
+   "arm": "arm_a_source_network_integrity",
+   "verdict": "H_092_SOURCE_NETWORK_INTEGRITY_CONFIRMED",
+   "null_hypothesis": "Eine gepinnte Quelle fehlt oder hat einen abweichenden SHA-256, die uni_267-Zählungen oder Duplikate weichen ab, Zyklus/fehlende Referenz werden nicht wie dokumentiert erkannt, oder die Extraktion ist nicht replay-identisch.",
+   "thresholds": {
+    "min_corpora_present": 4,
+    "max_missing_corpora": 0,
+    "min_corpus_sha256_matches": 4,
+    "min_pinned_source_sha_matches": 4,
+    "max_pinned_source_sha_mismatches": 0,
+    "min_u267_entries": 2116,
+    "max_u267_entries": 2116,
+    "min_u267_unique_names": 2110,
+    "max_u267_unique_names": 2110,
+    "min_u267_canonical_edges": 2087,
+    "max_u267_canonical_edges": 2087,
+    "min_u267_all_edge_occurrences": 2091,
+    "max_u267_all_edge_occurrences": 2091,
+    "min_u267_duplicate_names": 3,
+    "max_u267_duplicate_names": 3,
+    "min_u267_directed_cycles": 1,
+    "max_u267_directed_cycles": 1,
+    "min_u267_cycle_canonical_edges": 2,
+    "max_u267_cycle_canonical_edges": 2,
+    "min_u267_missing_referenced_nodes": 1,
+    "max_u267_missing_referenced_nodes": 1,
+    "min_u267_replay_identical": 1,
+    "max_u267_replay_mismatches": 0
+   },
+   "checks": [
+    {
+     "threshold": "min_corpora_present",
+     "limit": 4,
+     "value": 4,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_missing_corpora",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_corpus_sha256_matches",
+     "limit": 4,
+     "value": 4,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_pinned_source_sha_matches",
+     "limit": 4,
+     "value": 4,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_pinned_source_sha_mismatches",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_u267_entries",
+     "limit": 2116,
+     "value": 2116,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_u267_entries",
+     "limit": 2116,
+     "value": 2116,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_u267_unique_names",
+     "limit": 2110,
+     "value": 2110,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_u267_unique_names",
+     "limit": 2110,
+     "value": 2110,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_u267_canonical_edges",
+     "limit": 2087,
+     "value": 2087,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_u267_canonical_edges",
+     "limit": 2087,
+     "value": 2087,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_u267_all_edge_occurrences",
+     "limit": 2091,
+     "value": 2091,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_u267_all_edge_occurrences",
+     "limit": 2091,
+     "value": 2091,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_u267_duplicate_names",
+     "limit": 3,
+     "value": 3,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_u267_duplicate_names",
+     "limit": 3,
+     "value": 3,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_u267_directed_cycles",
+     "limit": 1,
+     "value": 1,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_u267_directed_cycles",
+     "limit": 1,
+     "value": 1,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_u267_cycle_canonical_edges",
+     "limit": 2,
+     "value": 2,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_u267_cycle_canonical_edges",
+     "limit": 2,
+     "value": 2,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_u267_missing_referenced_nodes",
+     "limit": 1,
+     "value": 1,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_u267_missing_referenced_nodes",
+     "limit": 1,
+     "value": 1,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_u267_replay_identical",
+     "limit": 1,
+     "value": 1,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_u267_replay_mismatches",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    }
+   ],
+   "measurements": {
+    "min_corpora_present": 4,
+    "max_missing_corpora": 0,
+    "min_corpus_sha256_matches": 4,
+    "min_pinned_source_sha_matches": 4,
+    "max_pinned_source_sha_mismatches": 0,
+    "min_u267_entries": 2116,
+    "max_u267_entries": 2116,
+    "min_u267_unique_names": 2110,
+    "max_u267_unique_names": 2110,
+    "min_u267_canonical_edges": 2087,
+    "max_u267_canonical_edges": 2087,
+    "min_u267_all_edge_occurrences": 2091,
+    "max_u267_all_edge_occurrences": 2091,
+    "min_u267_duplicate_names": 3,
+    "max_u267_duplicate_names": 3,
+    "min_u267_directed_cycles": 1,
+    "max_u267_directed_cycles": 1,
+    "min_u267_cycle_canonical_edges": 2,
+    "max_u267_cycle_canonical_edges": 2,
+    "min_u267_missing_referenced_nodes": 1,
+    "max_u267_missing_referenced_nodes": 1,
+    "min_u267_replay_identical": 1,
+    "max_u267_replay_mismatches": 0
+   },
+   "reason": "alle Schwellen erfuellt"
+  },
+  {
+   "arm": "arm_b_network_derivation_reachability",
+   "verdict": "H_092_NETWORK_DERIVATION_REACHABILITY_CONFIRMED",
+   "null_hypothesis": "Atome/Anker werden nicht 31/31 auf 17 Anker abgebildet, weniger als 17 Anker sind auflösbar, Baum-/Zyklus-/Blattzahlen weichen ab, symbolische oder numerische Formelidentitäten schlagen fehl, oder zugeordnete Transfer-Formeln weichen von uni_267 ab.",
+   "thresholds": {
+    "min_uni286_atom_hits": 31,
+    "max_uni286_atom_misses": 0,
+    "min_uni286_atom_anchor_formula_matches": 31,
+    "min_anchor_count": 17,
+    "max_anchor_count": 17,
+    "min_anchors_resolved_in_new_transfer": 17,
+    "max_anchors_unresolved_in_new_transfer": 0,
+    "min_anchor_direct": 14,
+    "max_anchor_direct": 14,
+    "min_anchor_formula": 1,
+    "max_anchor_formula": 1,
+    "min_anchor_network_1hop": 2,
+    "max_anchor_network_1hop": 2,
+    "min_tree_canonical_nodes": 101,
+    "max_tree_canonical_nodes": 101,
+    "min_tree_nodes_with_placeholder": 102,
+    "max_tree_nodes_with_placeholder": 102,
+    "min_tree_directed_edges": 178,
+    "max_tree_directed_edges": 178,
+    "min_tree_leaves": 13,
+    "max_tree_leaves": 13,
+    "min_tree_leaves_resolved": 12,
+    "max_tree_leaves_resolved": 12,
+    "min_tree_leaves_missing": 1,
+    "max_tree_leaves_missing": 1,
+    "min_tree_cycle_edges": 2,
+    "max_tree_cycle_edges": 2,
+    "min_tree_missing_child_edges": 1,
+    "max_tree_missing_child_edges": 1,
+    "min_verified_complete_parents_symbolic": 88,
+    "max_verified_complete_parents_symbolic": 88,
+    "min_verified_complete_parent_edges": 176,
+    "max_verified_complete_parent_edges": 176,
+    "max_symbolic_verification_failures": 0,
+    "min_numeric_parent_probes_passed": 88,
+    "max_numeric_parent_probes_failed": 0,
+    "min_unverified_edges_due_missing_child": 2,
+    "max_unverified_edges_due_missing_child": 2,
+    "min_assigned_uni267_formula_matches": 18,
+    "max_assigned_uni267_formula_mismatches": 0
+   },
+   "checks": [
+    {
+     "threshold": "min_uni286_atom_hits",
+     "limit": 31,
+     "value": 31,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_uni286_atom_misses",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_uni286_atom_anchor_formula_matches",
+     "limit": 31,
+     "value": 31,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_anchor_count",
+     "limit": 17,
+     "value": 17,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_anchor_count",
+     "limit": 17,
+     "value": 17,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_anchors_resolved_in_new_transfer",
+     "limit": 17,
+     "value": 17,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_anchors_unresolved_in_new_transfer",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_anchor_direct",
+     "limit": 14,
+     "value": 14,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_anchor_direct",
+     "limit": 14,
+     "value": 14,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_anchor_formula",
+     "limit": 1,
+     "value": 1,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_anchor_formula",
+     "limit": 1,
+     "value": 1,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_anchor_network_1hop",
+     "limit": 2,
+     "value": 2,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_anchor_network_1hop",
+     "limit": 2,
+     "value": 2,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_tree_canonical_nodes",
+     "limit": 101,
+     "value": 101,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_tree_canonical_nodes",
+     "limit": 101,
+     "value": 101,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_tree_nodes_with_placeholder",
+     "limit": 102,
+     "value": 102,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_tree_nodes_with_placeholder",
+     "limit": 102,
+     "value": 102,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_tree_directed_edges",
+     "limit": 178,
+     "value": 178,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_tree_directed_edges",
+     "limit": 178,
+     "value": 178,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_tree_leaves",
+     "limit": 13,
+     "value": 13,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_tree_leaves",
+     "limit": 13,
+     "value": 13,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_tree_leaves_resolved",
+     "limit": 12,
+     "value": 12,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_tree_leaves_resolved",
+     "limit": 12,
+     "value": 12,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_tree_leaves_missing",
+     "limit": 1,
+     "value": 1,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_tree_leaves_missing",
+     "limit": 1,
+     "value": 1,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_tree_cycle_edges",
+     "limit": 2,
+     "value": 2,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_tree_cycle_edges",
+     "limit": 2,
+     "value": 2,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_tree_missing_child_edges",
+     "limit": 1,
+     "value": 1,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_tree_missing_child_edges",
+     "limit": 1,
+     "value": 1,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_verified_complete_parents_symbolic",
+     "limit": 88,
+     "value": 88,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_verified_complete_parents_symbolic",
+     "limit": 88,
+     "value": 88,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_verified_complete_parent_edges",
+     "limit": 176,
+     "value": 176,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_verified_complete_parent_edges",
+     "limit": 176,
+     "value": 176,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_symbolic_verification_failures",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_numeric_parent_probes_passed",
+     "limit": 88,
+     "value": 88,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_numeric_parent_probes_failed",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_unverified_edges_due_missing_child",
+     "limit": 2,
+     "value": 2,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_unverified_edges_due_missing_child",
+     "limit": 2,
+     "value": 2,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_assigned_uni267_formula_matches",
+     "limit": 18,
+     "value": 18,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_assigned_uni267_formula_mismatches",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    }
+   ],
+   "measurements": {
+    "min_uni286_atom_hits": 31,
+    "max_uni286_atom_misses": 0,
+    "min_uni286_atom_anchor_formula_matches": 31,
+    "min_anchor_count": 17,
+    "max_anchor_count": 17,
+    "min_anchors_resolved_in_new_transfer": 17,
+    "max_anchors_unresolved_in_new_transfer": 0,
+    "min_anchor_direct": 14,
+    "max_anchor_direct": 14,
+    "min_anchor_formula": 1,
+    "max_anchor_formula": 1,
+    "min_anchor_network_1hop": 2,
+    "max_anchor_network_1hop": 2,
+    "min_tree_canonical_nodes": 101,
+    "max_tree_canonical_nodes": 101,
+    "min_tree_nodes_with_placeholder": 102,
+    "max_tree_nodes_with_placeholder": 102,
+    "min_tree_directed_edges": 178,
+    "max_tree_directed_edges": 178,
+    "min_tree_leaves": 13,
+    "max_tree_leaves": 13,
+    "min_tree_leaves_resolved": 12,
+    "max_tree_leaves_resolved": 12,
+    "min_tree_leaves_missing": 1,
+    "max_tree_leaves_missing": 1,
+    "min_tree_cycle_edges": 2,
+    "max_tree_cycle_edges": 2,
+    "min_tree_missing_child_edges": 1,
+    "max_tree_missing_child_edges": 1,
+    "min_verified_complete_parents_symbolic": 88,
+    "max_verified_complete_parents_symbolic": 88,
+    "min_verified_complete_parent_edges": 176,
+    "max_verified_complete_parent_edges": 176,
+    "max_symbolic_verification_failures": 0,
+    "min_numeric_parent_probes_passed": 88,
+    "max_numeric_parent_probes_failed": 0,
+    "min_unverified_edges_due_missing_child": 2,
+    "max_unverified_edges_due_missing_child": 2,
+    "min_assigned_uni267_formula_matches": 18,
+    "max_assigned_uni267_formula_mismatches": 0
+   },
+   "reason": "alle Schwellen erfuellt"
+  },
+  {
+   "arm": "arm_c_creative_network_transfer_assignment",
+   "verdict": "H_092_CREATIVE_NETWORK_TRANSFER_ASSIGNMENT_CONFIRMED",
+   "null_hypothesis": "Weniger als 18 Knoten oder weniger als 18 eindeutige Schlüssel, mittlere/minimale Abdeckung zu niedrig, Nullabdeckung zu hoch oder Gap zu klein, zu geringe Zitat-/Perspektivendiversität, zu wenige Top-1-distinkte Schlüssel, oder eine Zuordnung erhebt kernelCertified.",
+   "thresholds": {
+    "min_assigned_nodes": 18,
+    "max_assigned_nodes": 18,
+    "min_distinct_assigned_keys": 18,
+    "max_distinct_assigned_keys": 18,
+    "max_assigned_key_reuse": 1,
+    "min_mean_coverage": 0.29,
+    "min_min_node_coverage": 0.16,
+    "min_assigned_dist0": 5,
+    "max_assigned_dist0": 6,
+    "min_assigned_dist1": 10,
+    "max_assigned_dist1": 12,
+    "min_network_1hop_assigned": 10,
+    "max_null_mean_coverage": 0.23,
+    "max_null_max_node_coverage": 0.38,
+    "min_alignment_gap": 0.07,
+    "min_distinct_best_match_sentences": 8,
+    "max_distinct_best_match_sentences": 10,
+    "min_distinct_perspective_sentences": 30,
+    "min_assigned_philosopher_pairs_each": 18,
+    "min_assigned_best_philosophers": 2,
+    "max_assigned_best_philosophers": 2,
+    "min_top1_distinct_keys": 8,
+    "min_top1_kept": 6,
+    "min_dist0_only_assigned": 10,
+    "min_quote_heuristic_assigned_nodes": 18,
+    "max_kernel_certified_quote_claims": 0,
+    "min_assigned_uni267_formula_matches": 18
+   },
+   "checks": [
+    {
+     "threshold": "min_assigned_nodes",
+     "limit": 18,
+     "value": 18,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_assigned_nodes",
+     "limit": 18,
+     "value": 18,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_distinct_assigned_keys",
+     "limit": 18,
+     "value": 18,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_distinct_assigned_keys",
+     "limit": 18,
+     "value": 18,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_assigned_key_reuse",
+     "limit": 1,
+     "value": 1,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_mean_coverage",
+     "limit": 0.29,
+     "value": 0.2958994708994709,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_min_node_coverage",
+     "limit": 0.16,
+     "value": 0.16666666666666666,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_assigned_dist0",
+     "limit": 5,
+     "value": 6,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_assigned_dist0",
+     "limit": 6,
+     "value": 6,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_assigned_dist1",
+     "limit": 10,
+     "value": 12,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_assigned_dist1",
+     "limit": 12,
+     "value": 12,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_network_1hop_assigned",
+     "limit": 10,
+     "value": 12,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_null_mean_coverage",
+     "limit": 0.23,
+     "value": 0.22084516309083976,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_null_max_node_coverage",
+     "limit": 0.38,
+     "value": 0.3761904761904762,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_alignment_gap",
+     "limit": 0.07,
+     "value": 0.07505430780863112,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_distinct_best_match_sentences",
+     "limit": 8,
+     "value": 10,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_distinct_best_match_sentences",
+     "limit": 10,
+     "value": 10,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_distinct_perspective_sentences",
+     "limit": 30,
+     "value": 37,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_assigned_philosopher_pairs_each",
+     "limit": 18,
+     "value": 18,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_assigned_best_philosophers",
+     "limit": 2,
+     "value": 2,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_assigned_best_philosophers",
+     "limit": 2,
+     "value": 2,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_top1_distinct_keys",
+     "limit": 8,
+     "value": 9,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_top1_kept",
+     "limit": 6,
+     "value": 8,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_dist0_only_assigned",
+     "limit": 10,
+     "value": 11,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_quote_heuristic_assigned_nodes",
+     "limit": 18,
+     "value": 18,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_kernel_certified_quote_claims",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_assigned_uni267_formula_matches",
+     "limit": 18,
+     "value": 18,
+     "relation": ">=",
+     "satisfied": true
+    }
+   ],
+   "measurements": {
+    "min_assigned_nodes": 18,
+    "max_assigned_nodes": 18,
+    "min_distinct_assigned_keys": 18,
+    "max_distinct_assigned_keys": 18,
+    "max_assigned_key_reuse": 1,
+    "min_mean_coverage": 0.2958994708994709,
+    "min_min_node_coverage": 0.16666666666666666,
+    "min_assigned_dist0": 6,
+    "max_assigned_dist0": 6,
+    "min_assigned_dist1": 12,
+    "max_assigned_dist1": 12,
+    "min_network_1hop_assigned": 12,
+    "max_null_mean_coverage": 0.22084516309083976,
+    "max_null_max_node_coverage": 0.3761904761904762,
+    "min_alignment_gap": 0.07505430780863112,
+    "min_distinct_best_match_sentences": 10,
+    "max_distinct_best_match_sentences": 10,
+    "min_distinct_perspective_sentences": 37,
+    "min_assigned_philosopher_pairs_each": 18,
+    "min_assigned_best_philosophers": 2,
+    "max_assigned_best_philosophers": 2,
+    "min_top1_distinct_keys": 9,
+    "min_top1_kept": 8,
+    "min_dist0_only_assigned": 11,
+    "min_quote_heuristic_assigned_nodes": 18,
+    "max_kernel_certified_quote_claims": 0,
+    "min_assigned_uni267_formula_matches": 18
+   },
+   "reason": "alle Schwellen erfuellt"
+  },
+  {
+   "arm": "arm_d_transfer_upgrade_and_provenance_control",
+   "verdict": "H_092_TRANSFER_UPGRADE_PROVENANCE_CONFIRMED",
+   "null_hypothesis": "Das neue Transfer-JSON hat nicht 2241 Einträge oder 8964 exakte Perspektivensätze, die Eindeutigkeitsratio verfehlt die Schwellen, das Upgrade-Delta/Overlap stimmt nicht, Perspektivensätze fehlen in den Rohkorpora, oder die direkten Anker haben sich geändert.",
+   "thresholds": {
+    "min_new_transfer_entries": 2241,
+    "max_new_transfer_entries": 2241,
+    "min_new_perspective_pairs": 8964,
+    "max_new_perspective_pairs": 8964,
+    "min_new_unique_sentences": 2743,
+    "max_new_unique_sentences": 2743,
+    "min_new_unique_ratio_per_entry": 1.22,
+    "min_old_transfer_entries": 2081,
+    "max_old_transfer_entries": 2081,
+    "min_old_perspective_pairs": 8324,
+    "max_old_perspective_pairs": 8324,
+    "max_old_unique_sentences": 243,
+    "max_old_unique_ratio_per_entry": 0.12,
+    "min_new_only_entries": 160,
+    "max_new_only_entries": 160,
+    "min_overlap_entries": 2081,
+    "max_overlap_entries": 2081,
+    "max_old_only_entries": 0,
+    "min_changed_overlap_entries": 933,
+    "min_changed_overlap_perspectives": 933,
+    "min_changed_overlap_best_match": 927,
+    "min_all_entries_four_philosophers": 2241,
+    "min_perspective_exact_raw_matches": 8964,
+    "max_perspective_exact_raw_mismatches": 0,
+    "min_direct_anchors_identical_old_new": 14,
+    "max_direct_anchors_changed_old_new": 0
+   },
+   "checks": [
+    {
+     "threshold": "min_new_transfer_entries",
+     "limit": 2241,
+     "value": 2241,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_new_transfer_entries",
+     "limit": 2241,
+     "value": 2241,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_new_perspective_pairs",
+     "limit": 8964,
+     "value": 8964,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_new_perspective_pairs",
+     "limit": 8964,
+     "value": 8964,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_new_unique_sentences",
+     "limit": 2743,
+     "value": 2743,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_new_unique_sentences",
+     "limit": 2743,
+     "value": 2743,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_new_unique_ratio_per_entry",
+     "limit": 1.22,
+     "value": 1.2240071396697902,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_old_transfer_entries",
+     "limit": 2081,
+     "value": 2081,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_old_transfer_entries",
+     "limit": 2081,
+     "value": 2081,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_old_perspective_pairs",
+     "limit": 8324,
+     "value": 8324,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_old_perspective_pairs",
+     "limit": 8324,
+     "value": 8324,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_old_unique_sentences",
+     "limit": 243,
+     "value": 243,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_old_unique_ratio_per_entry",
+     "limit": 0.12,
+     "value": 0.11677078327727054,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_new_only_entries",
+     "limit": 160,
+     "value": 160,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_new_only_entries",
+     "limit": 160,
+     "value": 160,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_overlap_entries",
+     "limit": 2081,
+     "value": 2081,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_overlap_entries",
+     "limit": 2081,
+     "value": 2081,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_old_only_entries",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_changed_overlap_entries",
+     "limit": 933,
+     "value": 933,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_changed_overlap_perspectives",
+     "limit": 933,
+     "value": 933,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_changed_overlap_best_match",
+     "limit": 927,
+     "value": 927,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_all_entries_four_philosophers",
+     "limit": 2241,
+     "value": 2241,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_perspective_exact_raw_matches",
+     "limit": 8964,
+     "value": 8964,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_perspective_exact_raw_mismatches",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_direct_anchors_identical_old_new",
+     "limit": 14,
+     "value": 14,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_direct_anchors_changed_old_new",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    }
+   ],
+   "measurements": {
+    "min_new_transfer_entries": 2241,
+    "max_new_transfer_entries": 2241,
+    "min_new_perspective_pairs": 8964,
+    "max_new_perspective_pairs": 8964,
+    "min_new_unique_sentences": 2743,
+    "max_new_unique_sentences": 2743,
+    "min_new_unique_ratio_per_entry": 1.2240071396697902,
+    "min_old_transfer_entries": 2081,
+    "max_old_transfer_entries": 2081,
+    "min_old_perspective_pairs": 8324,
+    "max_old_perspective_pairs": 8324,
+    "max_old_unique_sentences": 243,
+    "max_old_unique_ratio_per_entry": 0.11677078327727054,
+    "min_new_only_entries": 160,
+    "max_new_only_entries": 160,
+    "min_overlap_entries": 2081,
+    "max_overlap_entries": 2081,
+    "max_old_only_entries": 0,
+    "min_changed_overlap_entries": 933,
+    "min_changed_overlap_perspectives": 933,
+    "min_changed_overlap_best_match": 927,
+    "min_all_entries_four_philosophers": 2241,
+    "min_perspective_exact_raw_matches": 8964,
+    "max_perspective_exact_raw_mismatches": 0,
+    "min_direct_anchors_identical_old_new": 14,
+    "max_direct_anchors_changed_old_new": 0
+   },
+   "reason": "alle Schwellen erfuellt"
+  },
+  {
+   "arm": "arm_e_epistemic_discipline_and_lean_provenance",
+   "verdict": "H_092_EPISTEMIC_DISCIPLINE_LEAN_PROVENANCE_CONFIRMED",
+   "null_hypothesis": "Mindestens ein Lean-Knoten oder Probe fehlt, der Korpus ist verändert, oder die Zuordnung erhebt kernelCertified-/zirkuläre-/Quanten-/QPU-Ansprüche bzw. nicht alle 18 Knoten sind quoteHeuristic.",
+   "thresholds": {
+    "min_lean_nodes_present": 18,
+    "min_lean_node_probes_matched": 18,
+    "min_corpus_files": 340,
+    "max_corpus_files": 340,
+    "min_corpus_theorems": 4876,
+    "max_corpus_theorems": 4876,
+    "min_corpus_assumed_props": 298,
+    "max_corpus_assumed_props": 298,
+    "max_corpus_sorries": 0,
+    "max_corpus_axioms": 0,
+    "max_kernel_certified_quote_claims": 0,
+    "min_quote_heuristic_assigned_nodes": 18,
+    "max_circular_proof_claims": 0,
+    "max_real_quantum_or_qpu_claims": 0
+   },
+   "checks": [
+    {
+     "threshold": "min_lean_nodes_present",
+     "limit": 18,
+     "value": 18,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_lean_node_probes_matched",
+     "limit": 18,
+     "value": 18,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_corpus_files",
+     "limit": 340,
+     "value": 340,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_corpus_files",
+     "limit": 340,
+     "value": 340,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_corpus_theorems",
+     "limit": 4876,
+     "value": 4876,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_corpus_theorems",
+     "limit": 4876,
+     "value": 4876,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_corpus_assumed_props",
+     "limit": 298,
+     "value": 298,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_corpus_assumed_props",
+     "limit": 298,
+     "value": 298,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_corpus_sorries",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_corpus_axioms",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_kernel_certified_quote_claims",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "min_quote_heuristic_assigned_nodes",
+     "limit": 18,
+     "value": 18,
+     "relation": ">=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_circular_proof_claims",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    },
+    {
+     "threshold": "max_real_quantum_or_qpu_claims",
+     "limit": 0,
+     "value": 0,
+     "relation": "<=",
+     "satisfied": true
+    }
+   ],
+   "measurements": {
+    "min_lean_nodes_present": 18,
+    "min_lean_node_probes_matched": 18,
+    "min_corpus_files": 340,
+    "max_corpus_files": 340,
+    "min_corpus_theorems": 4876,
+    "max_corpus_theorems": 4876,
+    "min_corpus_assumed_props": 298,
+    "max_corpus_assumed_props": 298,
+    "max_corpus_sorries": 0,
+    "max_corpus_axioms": 0,
+    "max_kernel_certified_quote_claims": 0,
+    "min_quote_heuristic_assigned_nodes": 18,
+    "max_circular_proof_claims": 0,
+    "max_real_quantum_or_qpu_claims": 0
+   },
+   "reason": "alle Schwellen erfuellt"
+  }
+ ],
+ "summary": {
+  "n_arms": 5,
+  "confirmed": 5,
+  "refuted": 0,
+  "unmeasured": 0
+ }
+}

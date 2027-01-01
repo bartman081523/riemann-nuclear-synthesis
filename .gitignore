@@ -98,4 +98,16 @@ presentation/media_intro/duration_budget.json
 presentation/media_intro/intro_*_espeak.json
 presentation/media_intro/intro_*_espeak.srt
 
+# Video / audio / Manim & TTS render caches (render_finite_fiber)
+*.mp4
+*.wav
+*.mp3
+*.aac
+*.flac
+render_finite_fiber/manim/media/
+render_finite_fiber/manim_test/media/
+render_finite_fiber/unified/lesson_v4/
+render_finite_fiber/logs/
+.agy-connector-attachments/
+
 

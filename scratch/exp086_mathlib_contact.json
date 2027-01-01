@@ -1,0 +1,5535 @@
+{
+  "lean_dir": "/run/media/julian/ML4/riemann/zeta-23-lean-review",
+  "n_files": 340,
+  "n_imports": 1139,
+  "n_mathlib_imports": 318,
+  "n_files_with_mathlib": 121,
+  "n_local_structs": 89,
+  "n_assumed_props": 298,
+  "n_theorems": 4876,
+  "n_defs": 787,
+  "n_sorries": 0,
+  "n_axioms": 0,
+  "ratio_assumed_per_theorem": 0.06111566858080394,
+  "olean_count": 340,
+  "distinct_mathlib_modules": 167,
+  "top_mathlib_modules": [
+    [
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      14
+    ],
+    [
+      "Mathlib.Analysis.Complex.CauchyIntegral",
+      12
+    ],
+    [
+      "Mathlib",
+      11
+    ],
+    [
+      "Mathlib.Analysis.Real.Pi.Bounds",
+      7
+    ],
+    [
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      6
+    ],
+    [
+      "Mathlib.Analysis.Complex.Basic",
+      6
+    ],
+    [
+      "Mathlib.Analysis.Analytic.Order",
+      5
+    ],
+    [
+      "Mathlib.Analysis.Calculus.LogDeriv",
+      5
+    ],
+    [
+      "Mathlib.Analysis.Complex.ExponentialBounds",
+      5
+    ],
+    [
+      "Mathlib.NumberTheory.LSeries.RiemannZeta",
+      5
+    ],
+    [
+      "Mathlib.Analysis.Normed.Module.Connected",
+      5
+    ],
+    [
+      "Mathlib.Analysis.SpecialFunctions.Gamma.Deligne",
+      5
+    ],
+    [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+      4
+    ],
+    [
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+      4
+    ],
+    [
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      4
+    ]
+  ],
+  "per_file": [
+    {
+      "file": "Analytic/RectangleLogDeriv.lean",
+      "imports": 3,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.Analysis.Calculus.LogDeriv"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 5,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Analytic/Stirling.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Assembly/Certificate.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Assembly/CertificateC3.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Assembly/Inputs.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "BlockInputs",
+        "TailInputs"
+      ],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 0,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Assembly/SeamMult.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Assembly.lean",
+      "imports": 11,
+      "mathlib_imports": 4,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Matrix.Normed",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Analysis.Real.Pi.Bounds"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 104,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Chebyshev.lean",
+      "imports": 8,
+      "mathlib_imports": 6,
+      "mathlib_modules": [
+        "Mathlib.NumberTheory.Chebyshev",
+        "Mathlib.NumberTheory.AbelSummation",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.PSeries",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Analysis.Complex.ExponentialBounds"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 40,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Defs/Counting.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 8,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Defs/LeafIntegrals.lean",
+      "imports": 5,
+      "mathlib_imports": 5,
+      "mathlib_modules": [
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Integral"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 4,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Defs/Profile.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.SmoothTransition"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Defs.lean",
+      "imports": 9,
+      "mathlib_imports": 9,
+      "mathlib_modules": [
+        "Mathlib.Analysis.CStarAlgebra.Classes",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Digamma",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+        "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt",
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+        "Mathlib.Algebra.BigOperators.Finprod",
+        "Mathlib.Data.Set.Card",
+        "Mathlib.Data.Matrix.Basic"
+      ],
+      "local_structs": [
+        "ZeroConfig",
+        "TaperProfile",
+        "Params",
+        "Params"
+      ],
+      "assumed_props": 7,
+      "assumed_detail": {
+        "ZeroConfig": [
+          "one_le_mult",
+          "strip",
+          "reflect_mem",
+          "mult_reflect",
+          "finite_window"
+        ],
+        "TaperProfile": [
+          "eq_zero",
+          "eq_one"
+        ]
+      },
+      "theorems": 2,
+      "defs": 64,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ExplicitFormula/Bridge.lean",
+      "imports": 4,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.JapaneseBracket"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 8,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ExplicitFormula.lean",
+      "imports": 6,
+      "mathlib_imports": 5,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Fourier.Inversion",
+        "Mathlib.Analysis.Fourier.Convolution",
+        "Mathlib.Analysis.Calculus.ContDiff.Convolution",
+        "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 42,
+      "defs": 7,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Final.lean",
+      "imports": 8,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 46,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "FinalMult.lean",
+      "imports": 6,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 12,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "FromPNTPlus/Auxiliary.lean",
+      "imports": 2,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "Mathlib.Analysis.InnerProductSpace.Basic"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 12,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "FromPNTPlus/EulerMaclaurin.lean",
+      "imports": 0,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 6,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "FromPNTPlus/Fourier.lean",
+      "imports": 6,
+      "mathlib_imports": 5,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Distribution.SchwartzSpace.Deriv",
+        "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+        "Mathlib.Topology.ContinuousMap.Bounded.Basic",
+        "Mathlib.Order.Filter.ZeroAndBoundedAtFilter",
+        "Mathlib.Analysis.Fourier.FourierTransformDeriv"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 16,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "FromPNTPlus/Mathlib/Algebra/Notation/Support.lean",
+      "imports": 1,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Algebra.Notation.Support"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "FromPNTPlus/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+      "imports": 5,
+      "mathlib_imports": 5,
+      "mathlib_modules": [
+        "Mathlib.Algebra.Order.Floor.Defs",
+        "Mathlib.Algebra.Order.Floor.Ring",
+        "Mathlib.Algebra.Order.Floor.Semiring",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Continuity"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 1,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "FromPNTPlus/MediumPNT.lean",
+      "imports": 8,
+      "mathlib_imports": 4,
+      "mathlib_modules": [
+        "Mathlib.Algebra.Group.Support",
+        "Mathlib.Analysis.MellinInversion",
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "Mathlib.NumberTheory.Chebyshev"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 43,
+      "defs": 13,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "FromPNTPlus/MellinCalculus.lean",
+      "imports": 7,
+      "mathlib_imports": 5,
+      "mathlib_modules": [
+        "Mathlib.Algebra.GroupWithZero.Units.Basic",
+        "Mathlib.Analysis.MellinTransform",
+        "Mathlib.MeasureTheory.Integral.IntegrableOn",
+        "Mathlib.Tactic.Bound",
+        "Mathlib.Tactic.GCongr"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 60,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "FromPNTPlus/Mertens.lean",
+      "imports": 9,
+      "mathlib_imports": 8,
+      "mathlib_modules": [
+        "Mathlib.Algebra.Order.Field.GeomSum",
+        "Mathlib.Analysis.SumIntegralComparisons",
+        "Mathlib.NumberTheory.Chebyshev",
+        "Mathlib.NumberTheory.Harmonic.EulerMascheroni",
+        "Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "Mathlib.NumberTheory.Harmonic.GammaDeriv",
+        "Mathlib.Analysis.Asymptotics.Lemmas",
+        "Mathlib.Algebra.Group.Submonoid.BigOperators"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 12,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "FromPNTPlus/Rectangle.lean",
+      "imports": 4,
+      "mathlib_imports": 4,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Complex.Convex",
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Analysis.Normed.Order.Lattice",
+        "Mathlib.Order.Interval.Set.Monotone"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 41,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "FromPNTPlus/ResidueCalcOnRectangles.lean",
+      "imports": 7,
+      "mathlib_imports": 5,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Mathlib.Analysis.Complex.Convex",
+        "Mathlib.Analysis.Complex.RemovableSingularity",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Analysis.Meromorphic.NormalForm"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 69,
+      "defs": 12,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "FromPNTPlus/SmoothExistence.lean",
+      "imports": 4,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Geometry.Manifold.PartitionOfUnity",
+        "Mathlib.Tactic.Bound"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "FromPNTPlus/Sobolev.lean",
+      "imports": 3,
+      "mathlib_imports": 3,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Calculus.Deriv.Support",
+        "Mathlib.Analysis.Distribution.SchwartzSpace.Deriv",
+        "Mathlib.Order.Filter.ZeroAndBoundedAtFilter"
+      ],
+      "local_structs": [
+        "CS",
+        "trunc",
+        "W1"
+      ],
+      "assumed_props": 1,
+      "assumed_detail": {
+        "W1": [
+          "integrable"
+        ]
+      },
+      "theorems": 27,
+      "defs": 10,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "FromPNTPlus/StrongPNTPrefix.lean",
+      "imports": 11,
+      "mathlib_imports": 10,
+      "mathlib_modules": [
+        "Mathlib.Algebra.Lie.OfAssociative",
+        "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+        "Mathlib.Analysis.CStarAlgebra.Classes",
+        "Mathlib.Analysis.Complex.HasPrimitives",
+        "Mathlib.Data.Rat.Cast.OfScientific",
+        "Mathlib.Algebra.Order.Star.Real",
+        "Mathlib.RingTheory.SimpleRing.Principal",
+        "Mathlib.Analysis.Complex.BorelCaratheodory",
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.Analysis.Normed.Module.Connected"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 17,
+      "defs": 4,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "FromPNTPlus/Tactic/AdditiveCombination.lean",
+      "imports": 2,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Tactic.LinearCombinationPrime"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "FromPNTPlus/ZetaBounds.lean",
+      "imports": 10,
+      "mathlib_imports": 4,
+      "mathlib_modules": [
+        "Mathlib.MeasureTheory.Function.Floor",
+        "Mathlib.MeasureTheory.Order.Group.Lattice",
+        "Mathlib.NumberTheory.Harmonic.Bounds",
+        "Mathlib.NumberTheory.LSeries.Nonvanishing"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 148,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "FromPNTPlus/ZetaConj.lean",
+      "imports": 3,
+      "mathlib_imports": 3,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Calculus.Deriv.Star",
+        "Mathlib.Analysis.Normed.Module.Connected",
+        "Mathlib.NumberTheory.Harmonic.ZetaAsymp"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 5,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "GammaFacts/Complete.lean",
+      "imports": 5,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "GammaFacts/IntMu.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 4,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "GammaFacts/Mu.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Real.Pi.Bounds"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 13,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "GammaFacts/Series.lean",
+      "imports": 7,
+      "mathlib_imports": 6,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Calculus.LogDerivUniformlyOn",
+        "Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn",
+        "Mathlib.NumberTheory.Harmonic.EulerMascheroni",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Beta",
+        "Mathlib.Analysis.Complex.IntegerCompl",
+        "Mathlib.Analysis.PSeries"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 13,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "GammaFacts/StirlingVert.lean",
+      "imports": 5,
+      "mathlib_imports": 4,
+      "mathlib_modules": [
+        "Mathlib.NumberTheory.Harmonic.EulerMascheroni",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Analysis.SumIntegralComparisons",
+        "Mathlib.Analysis.PSeries"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 41,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "GammaFacts.lean",
+      "imports": 4,
+      "mathlib_imports": 3,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Calculus.Deriv.Star",
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Mathlib.Analysis.Complex.Basic"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 5,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Hypotheses/GzGp.lean",
+      "imports": 4,
+      "mathlib_imports": 3,
+      "mathlib_modules": [
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 11,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Hypotheses.lean",
+      "imports": 3,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Calculus.ContDiff.Defs",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic"
+      ],
+      "local_structs": [
+        "RiemannVonMangoldt",
+        "ChebyshevMertens",
+        "GammaFacts",
+        "PaperInputs"
+      ],
+      "assumed_props": 2,
+      "assumed_detail": {
+        "GammaFacts": [
+          "even",
+          "mu_zero_le"
+        ]
+      },
+      "theorems": 0,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "LinAlg/HermitianPosPart.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 22,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "LinAlg/Inertia.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "LinAlg/PosIndex.lean",
+      "imports": 1,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Matrix.PosDef"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 7,
+      "defs": 6,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "LinAlg/RankTrace.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 11,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "LinAlg/Sylvester.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 13,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "LinAlg/VonNeumann.lean",
+      "imports": 3,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Convex.Birkhoff",
+        "Mathlib.Algebra.Order.Rearrangement"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 5,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "LinAlg/Weyl.lean",
+      "imports": 3,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Algebra.Order.Chebyshev"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "LinAlg.lean",
+      "imports": 7,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 0,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "MV/Duality.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 9,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "MV/Eigen.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "MV/EigenIdentity.lean",
+      "imports": 2,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Algebra.BigOperators.Field"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "MV/Final.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "MV/Quadratic.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "MV/Spacing.lean",
+      "imports": 1,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib"
+      ],
+      "local_structs": [
+        "Adm"
+      ],
+      "assumed_props": 2,
+      "assumed_detail": {
+        "Adm": [
+          "pos",
+          "le"
+        ]
+      },
+      "theorems": 11,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "MV.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.InnerProductSpace.Basic"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 15,
+      "defs": 4,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Main.lean",
+      "imports": 13,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 28,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PairCeiling/Bridge.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 7,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PairCeiling/Ceiling.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PairCeiling/CeilingLaw256.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PairCeiling/Defs.lean",
+      "imports": 1,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 8,
+      "defs": 4,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PairCeiling/Grid.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 4,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PairCeiling/LawN256.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 1,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PairCeiling/NearCUE.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 8,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PairCeiling/NumericCert.lean",
+      "imports": 3,
+      "mathlib_imports": 3,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Algebra.Order.Floor.Defs",
+        "Mathlib.Algebra.BigOperators.Intervals"
+      ],
+      "local_structs": [
+        "CertData",
+        "St",
+        "LoopInv"
+      ],
+      "assumed_props": 3,
+      "assumed_detail": {
+        "LoopInv": [
+          "dl",
+          "dr",
+          "eg"
+        ]
+      },
+      "theorems": 15,
+      "defs": 12,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PairCeiling/PairCeilingLawVerified.lean",
+      "imports": 0,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 19,
+      "defs": 6,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PairCeiling/RowCert.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "RowCertData"
+      ],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 4,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PairCeiling/Signed.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 5,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PairCeiling/Stability.lean",
+      "imports": 5,
+      "mathlib_imports": 4,
+      "mathlib_modules": [
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.MeasureTheory.Integral.DivergenceTheorem"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 23,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PiFacts.lean",
+      "imports": 4,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Real.Pi.Bounds"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 8,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Poisson/PaperFT.lean",
+      "imports": 5,
+      "mathlib_imports": 4,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Fourier.FourierTransform",
+        "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+        "Mathlib.Analysis.Calculus.Deriv.Support",
+        "Mathlib.Analysis.Calculus.ContDiff.Deriv"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 14,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Poisson.lean",
+      "imports": 7,
+      "mathlib_imports": 3,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Fourier.PoissonSummation",
+        "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+        "Mathlib.MeasureTheory.Integral.Prod"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 18,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Prelude/InstancePriorities.lean",
+      "imports": 1,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Algebra.Lie.OfAssociative"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 0,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideA/Basic.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "LocalHyps",
+        "LocalHypsCore",
+        "LocalHypsCoreW"
+      ],
+      "assumed_props": 81,
+      "assumed_detail": {
+        "LocalHyps": [
+          "phiHat_even",
+          "phiHat_le_L",
+          "phiHat_le_inv",
+          "phiHat_le_sq",
+          "phiHat_sq_integrable",
+          "phiHat_sq_mul_abs_integrable",
+          "phiHat_sq_mul_sq_integrable",
+          "phiHat_sq_integral",
+          "phiHat_sq_fourier",
+          "g_lower",
+          "g_le_Aphi",
+          "Aphi_le",
+          "Phi_even",
+          "Phi_le_L",
+          "Phi_le_inv",
+          "Phi_le_sq",
+          "Phi_sq_integrable",
+          "Phi_sq_mul_abs_integrable",
+          "Phi_sq_mul_sq_integrable",
+          "Phi_zero",
+          "Phi_sq_integral",
+          "Phi_sq_fourier",
+          "poisson",
+          "psi_sq_integrable",
+          "phiHat_le_psi",
+          "Phi_le_psi",
+          "PiX_bound"
+        ],
+        "LocalHypsCore": [
+          "phiHat_even",
+          "phiHat_le_L",
+          "phiHat_le_inv",
+          "phiHat_le_sq",
+          "phiHat_sq_integrable",
+          "phiHat_sq_mul_abs_integrable",
+          "phiHat_sq_mul_sq_integrable",
+          "phiHat_sq_integral",
+          "phiHat_sq_fourier",
+          "g_nonneg",
+          "g_le_Aphi",
+          "Aphi_le",
+          "Phi_even",
+          "Phi_le_L",
+          "Phi_le_inv",
+          "Phi_le_sq",
+          "Phi_sq_integrable",
+          "Phi_sq_mul_abs_integrable",
+          "Phi_sq_mul_sq_integrable",
+          "Phi_zero",
+          "Phi_sq_integral",
+          "Phi_sq_fourier",
+          "poisson",
+          "psi_sq_integrable",
+          "phiHat_le_psi",
+          "Phi_le_psi",
+          "PiX_bound"
+        ],
+        "LocalHypsCoreW": [
+          "phiHat_even",
+          "phiHat_le_L",
+          "phiHat_le_inv",
+          "phiHat_le_sq",
+          "phiHat_sq_integrable",
+          "phiHat_sq_mul_abs_integrable",
+          "phiHat_sq_mul_sq_integrable",
+          "phiHat_sq_integral",
+          "phiHat_sq_fourier",
+          "g_nonneg",
+          "g_le_Aphi",
+          "Aphi_le",
+          "Phi_even",
+          "Phi_le_L",
+          "Phi_le_inv",
+          "Phi_le_sq",
+          "Phi_sq_integrable",
+          "Phi_sq_mul_abs_integrable",
+          "Phi_sq_mul_sq_integrable",
+          "Phi_zero",
+          "Phi_sq_integral",
+          "Phi_sq_fourier",
+          "poisson",
+          "psi_sq_integrable",
+          "phiHat_le_psi",
+          "Phi_le_psi",
+          "PiX_bound"
+        ]
+      },
+      "theorems": 66,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideA/Bridge.lean",
+      "imports": 5,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideA/CrossMuP.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideA/CrossMuPCore.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 9,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideA/Defs.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib"
+      ],
+      "local_structs": [
+        "Setting",
+        "LocalFun"
+      ],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 1,
+      "defs": 14,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideA/Ends.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 5,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideA/EndsCore.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 56,
+      "defs": 13,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideA/EndsE1.lean",
+      "imports": 3,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 23,
+      "defs": 4,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideA/EndsE2.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 8,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideA/EndsNu.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 33,
+      "defs": 5,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideA/EndsWeighted.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 12,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideA/MuMu.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideA.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 6,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideB/Concrete.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 18,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideB/Final.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 1,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideB/PP.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 13,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideB/PPKernel.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 44,
+      "defs": 11,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideB/PPOffDiag.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 1,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideB/Traces.lean",
+      "imports": 5,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideB.lean",
+      "imports": 6,
+      "mathlib_imports": 5,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+        "Mathlib.Analysis.Asymptotics.Lemmas",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic"
+      ],
+      "local_structs": [
+        "Data",
+        "Facts"
+      ],
+      "assumed_props": 14,
+      "assumed_detail": {
+        "Facts": [
+          "abdef",
+          "rvm",
+          "muints2",
+          "prop_trace",
+          "lem_ends",
+          "Msplit",
+          "prop_mumu",
+          "prop_PP",
+          "sum_lower",
+          "sum_upper",
+          "cross_muP",
+          "cross_muPi",
+          "cross_PPi",
+          "cross_PiPi"
+        ]
+      },
+      "theorems": 51,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "PrimeSideTemp.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "TracesBounds"
+      ],
+      "assumed_props": 3,
+      "assumed_detail": {
+        "TracesBounds": [
+          "tr1",
+          "tr2",
+          "ratio"
+        ]
+      },
+      "theorems": 0,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "RvM/Backlund.lean",
+      "imports": 6,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 19,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "RvM/BacklundDefs.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.NumberTheory.LSeries.RiemannZeta"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 1,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "RvM/CountByIntegral.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 8,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "RvM/Defs.lean",
+      "imports": 3,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+        "Mathlib.Analysis.Calculus.LogDeriv"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 1,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "RvM/Fold.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 12,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "RvM/GammaSide.lean",
+      "imports": 6,
+      "mathlib_imports": 5,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Deligne",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Digamma",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+        "Mathlib.Analysis.Real.Pi.Bounds"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 10,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "RvM/Halving.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 6,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "RvM/LocalCount.lean",
+      "imports": 6,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 9,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "RvM/MainTerm.lean",
+      "imports": 9,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 9,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "RvM/NcountWindow.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "RvM/ReZeroCount.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 7,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "RvM/Statement.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 1,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "RvM/ZetaGrowth.lean",
+      "imports": 3,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.NumberTheory.ZetaValues",
+        "Mathlib.Analysis.Real.Pi.Bounds"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 15,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Statement/RHMultiplicity.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 4,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Statement/Seam.lean",
+      "imports": 6,
+      "mathlib_imports": 5,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Mathlib.Analysis.Complex.ReImTopology",
+        "Mathlib.Analysis.Normed.Module.Connected",
+        "Mathlib.LinearAlgebra.Complex.FiniteDimensional",
+        "Mathlib.NumberTheory.LSeries.Nonvanishing"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 7,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Statement/SeamClosed.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 9,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Statement.lean",
+      "imports": 4,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "Mathlib.Analysis.Analytic.Order"
+      ],
+      "local_structs": [
+        "ZetaSeam"
+      ],
+      "assumed_props": 4,
+      "assumed_detail": {
+        "ZetaSeam": [
+          "one_le_mult",
+          "reflect_zero",
+          "mult_reflect",
+          "finite_window"
+        ]
+      },
+      "theorems": 14,
+      "defs": 13,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Tail/Basic.lean",
+      "imports": 1,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ],
+      "local_structs": [
+        "LocalCount"
+      ],
+      "assumed_props": 1,
+      "assumed_detail": {
+        "LocalCount": [
+          "window"
+        ]
+      },
+      "theorems": 7,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Tail/Count.lean",
+      "imports": 5,
+      "mathlib_imports": 4,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Algebra.BigOperators.Field",
+        "Mathlib.Analysis.Complex.ExponentialBounds"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 14,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Tail/Grid.lean",
+      "imports": 3,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 5,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Tail/Package.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Tail/RankOne.lean",
+      "imports": 3,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Normed.Group.InfiniteSum",
+        "Mathlib.Topology.Algebra.InfiniteSum.Real"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 8,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Tail.lean",
+      "imports": 8,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Topology.Instances.Matrix",
+        "Mathlib.Order.Filter.AtTopBot.Field"
+      ],
+      "local_structs": [
+        "TailHyp"
+      ],
+      "assumed_props": 2,
+      "assumed_detail": {
+        "TailHyp": [
+          "hloc",
+          "hdecay"
+        ]
+      },
+      "theorems": 39,
+      "defs": 4,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Taper/Basic.lean",
+      "imports": 3,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.SmoothTransition"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 15,
+      "defs": 15,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Taper/Decay.lean",
+      "imports": 3,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 74,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Taper/Fourier.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 49,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Taper/Gevrey.lean",
+      "imports": 13,
+      "mathlib_imports": 12,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+        "Mathlib.Analysis.Calculus.FDeriv.Analytic",
+        "Mathlib.Analysis.Complex.Liouville",
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Analysis.Calculus.ContDiff.Bounds",
+        "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus"
+      ],
+      "local_structs": [
+        "GevreyProfile"
+      ],
+      "assumed_props": 1,
+      "assumed_detail": {
+        "GevreyProfile": [
+          "bound"
+        ]
+      },
+      "theorems": 36,
+      "defs": 6,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Taper/GevreyPhi.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Defs"
+      ],
+      "local_structs": [
+        "Params"
+      ],
+      "assumed_props": 2,
+      "assumed_detail": {
+        "Params": [
+          "smooth",
+          "bound"
+        ]
+      },
+      "theorems": 0,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Taper/GevreyRamps.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 15,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Taper/Norms.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 35,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Taper/Params.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 33,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Taper/Strip.lean",
+      "imports": 3,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Algebra.Order.Star.Real",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 8,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Taper.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 55,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmD/AssemblyD.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "TracesBoundsD"
+      ],
+      "assumed_props": 1,
+      "assumed_detail": {
+        "TracesBoundsD": [
+          "tr1"
+        ]
+      },
+      "theorems": 3,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmD/BridgeD.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 6,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmD/Concrete.lean",
+      "imports": 6,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 4,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmD/Endgame.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 4,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmD/Final.lean",
+      "imports": 5,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 11,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmD/Functional.lean",
+      "imports": 1,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 26,
+      "defs": 8,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmD/Limit.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 17,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmD/Mult.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 12,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmD/PP.lean",
+      "imports": 3,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.NumberTheory.AbelSummation"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmD/ParamsD.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 18,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmD/PsiC.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 25,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmD/Traces.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "DataD",
+        "FactsD"
+      ],
+      "assumed_props": 13,
+      "assumed_detail": {
+        "FactsD": [
+          "ab_range",
+          "rvm",
+          "muints2",
+          "prop_trace",
+          "lem_ends",
+          "Msplit",
+          "prop_mumu",
+          "prop_PP",
+          "sumJ",
+          "cross_muP",
+          "cross_muPi",
+          "cross_PPi",
+          "cross_PiPi"
+        ]
+      },
+      "theorems": 14,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmD/Window.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 30,
+      "defs": 4,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmD/WindowCore.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "AdmWindow"
+      ],
+      "assumed_props": 6,
+      "assumed_detail": {
+        "AdmWindow": [
+          "even",
+          "nonneg",
+          "le_one",
+          "support",
+          "l1_deriv_sq",
+          "l1_deriv2_sq"
+        ]
+      },
+      "theorems": 75,
+      "defs": 9,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmD/WindowLocalHyps.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 1,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmD/ZeroSideD.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 18,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmDE/Concrete.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 5,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmDE/Endgame.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 4,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmDE/Final.lean",
+      "imports": 7,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 8,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmDE/Limit.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmDE/Mult.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 7,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmDE/PP.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 1,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmDE/Traces.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "DataDChi",
+        "FactsDChi"
+      ],
+      "assumed_props": 10,
+      "assumed_detail": {
+        "FactsDChi": [
+          "ab_range",
+          "rvm",
+          "muints2",
+          "prop_trace",
+          "lem_ends",
+          "Msplit",
+          "prop_mumu",
+          "prop_PP",
+          "sumJ",
+          "cross_muP"
+        ]
+      },
+      "theorems": 10,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmDE/TracesHyp.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "TracesBoundsDChi"
+      ],
+      "assumed_props": 1,
+      "assumed_detail": {
+        "TracesBoundsDChi": [
+          "tr1"
+        ]
+      },
+      "theorems": 0,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmDE/ZeroSide.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/AssemblyQ.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 20,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/BacklundChi.lean",
+      "imports": 3,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 14,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/ChebCoprime.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 5,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/ContourChi.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 1,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/CountByIntegralChi.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 18,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/CrossMuPChi.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/EFLitChi.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 10,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/Final.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 8,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/FoldChi.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 14,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/FullLineChi.lean",
+      "imports": 6,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 5,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/FullLineChiAssembly.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 5,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/FullLineChiFold.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/FullLineChiProof.lean",
+      "imports": 5,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 17,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/GammaFactsChiProof.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 19,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/GammaSideChi.lean",
+      "imports": 4,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Deligne"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 7,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/GzGpChi.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/HorizontalChi.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 1,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/Hypotheses.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.NumberTheory.DirichletCharacter.Basic"
+      ],
+      "local_structs": [
+        "CoeffOK",
+        "CoeffUnimodular",
+        "RiemannVonMangoldtChi",
+        "GammaFactsChi",
+        "ChebyshevMertensCoprime",
+        "PaperInputsChi",
+        "GammaFactsChiBounded",
+        "ChebyshevMertensCoprimeBounded"
+      ],
+      "assumed_props": 13,
+      "assumed_detail": {
+        "CoeffOK": [
+          "norm_le",
+          "vanish"
+        ],
+        "CoeffUnimodular": [
+          "norm_eq"
+        ],
+        "GammaFactsChi": [
+          "even",
+          "mu_zero_le"
+        ],
+        "GammaFactsChiBounded": [
+          "even",
+          "mu_zero_le",
+          "stirling",
+          "deriv_bound",
+          "int_mu",
+          "int_mu_sq"
+        ],
+        "ChebyshevMertensCoprimeBounded": [
+          "cheb2a",
+          "cheb2b"
+        ]
+      },
+      "theorems": 5,
+      "defs": 5,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/IntMuChi.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 9,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/LGrowth.lean",
+      "imports": 4,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Analysis.MellinTransform",
+        "Mathlib.NumberTheory.LSeries.SumCoeff"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 19,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/LandauChi.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 1,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/LocalCountChi.lean",
+      "imports": 5,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 4,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/Main.lean",
+      "imports": 12,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.NumberTheory.DirichletCharacter.Bounds"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 22,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/MainChi.lean",
+      "imports": 5,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/MainTermChi.lean",
+      "imports": 11,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 10,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/MuMuChi.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/Mult.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 7,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/PPChi.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 19,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/PrimeSideChi.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 22,
+      "defs": 4,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/ReZeroCountChi.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 6,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/RvMChi.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 1,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/RvMChiDefs.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 0,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/SeamL.lean",
+      "imports": 7,
+      "mathlib_imports": 5,
+      "mathlib_modules": [
+        "Mathlib.NumberTheory.LSeries.Nonvanishing",
+        "Mathlib.NumberTheory.MulChar.Lemmas",
+        "Mathlib.Analysis.Complex.ReImTopology",
+        "Mathlib.Analysis.Normed.Module.Connected",
+        "Mathlib.LinearAlgebra.Complex.FiniteDimensional"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 16,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/Statement.lean",
+      "imports": 4,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.NumberTheory.LSeries.DirichletContinuation",
+        "Mathlib.Analysis.Analytic.Order"
+      ],
+      "local_structs": [
+        "LSeam"
+      ],
+      "assumed_props": 4,
+      "assumed_detail": {
+        "LSeam": [
+          "one_le_mult",
+          "reflect_zero",
+          "mult_reflect",
+          "finite_window"
+        ]
+      },
+      "theorems": 9,
+      "defs": 12,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/TracesChi.lean",
+      "imports": 8,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "DataChi",
+        "FactsChi"
+      ],
+      "assumed_props": 11,
+      "assumed_detail": {
+        "FactsChi": [
+          "abdef",
+          "rvm",
+          "muints2",
+          "prop_trace",
+          "lem_ends",
+          "Msplit",
+          "prop_mumu",
+          "prop_PP",
+          "sum_lower",
+          "sum_upper",
+          "cross_muP"
+        ]
+      },
+      "theorems": 17,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/TracesHypChi.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "TracesBoundsChi"
+      ],
+      "assumed_props": 3,
+      "assumed_detail": {
+        "TracesBoundsChi": [
+          "tr1",
+          "tr2",
+          "ratio"
+        ]
+      },
+      "theorems": 0,
+      "defs": 6,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ThmE/VerticalLineChi.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 5,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "TracesBoundsE.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "TracesBoundsE"
+      ],
+      "assumed_props": 3,
+      "assumed_detail": {
+        "TracesBoundsE": [
+          "tr1",
+          "tr2",
+          "ratio"
+        ]
+      },
+      "theorems": 3,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Unconditional.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 4,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/AdelicContinuousBridge.lean",
+      "imports": 3,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Fourier.AddCircle",
+        "Mathlib.RingTheory.RootsOfUnity.Complex"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 8,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/BSDModularVerified.lean",
+      "imports": 0,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "EllipticCurveInvariants"
+      ],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 12,
+      "defs": 6,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/GaloisProjectorVerified.lean",
+      "imports": 4,
+      "mathlib_imports": 4,
+      "mathlib_modules": [
+        "Mathlib.LinearAlgebra.Matrix.Diagonal",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Tactic"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 7,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/GoedelUniverseMathlibBridge.lean",
+      "imports": 3,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.Arsinh",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 7,
+      "defs": 5,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/GoedelUniverseVerified.lean",
+      "imports": 0,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 10,
+      "defs": 4,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/GoogolScaleVerified.lean",
+      "imports": 0,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "InvolutiveAlgebra"
+      ],
+      "assumed_props": 4,
+      "assumed_detail": {
+        "InvolutiveAlgebra": [
+          "h_mul_assoc",
+          "h_one_mul",
+          "h_mul_one",
+          "h_star_mul"
+        ]
+      },
+      "theorems": 10,
+      "defs": 8,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/InheritedPhenomenaVerified.lean",
+      "imports": 1,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 15,
+      "defs": 5,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/Kernel7MathlibBridge.lean",
+      "imports": 4,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 7,
+      "defs": 5,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/Kernel7UniversalVerified.lean",
+      "imports": 0,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "CommStarRing",
+        "Kernel7Params",
+        "Mat2"
+      ],
+      "assumed_props": 18,
+      "assumed_detail": {
+        "CommStarRing": [
+          "h_add_assoc",
+          "h_add_comm",
+          "h_zero_add",
+          "h_add_neg",
+          "h_mul_assoc",
+          "h_mul_comm",
+          "h_one_mul",
+          "h_left_distrib",
+          "h_star_star",
+          "h_star_add",
+          "h_star_mul"
+        ],
+        "Kernel7Params": [
+          "h_omega_pow",
+          "h_omega_unit",
+          "h_omega_prim",
+          "h_sq_star",
+          "h_sq_inv",
+          "h_sqm1_star",
+          "h_sqm1_inv"
+        ]
+      },
+      "theorems": 94,
+      "defs": 32,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/LanglandsReciprocityVerified.lean",
+      "imports": 0,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "GaloisFrobenius2D",
+        "AutomorphicHecke2D"
+      ],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 8,
+      "defs": 5,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/MasterAssemblyVerified.lean",
+      "imports": 0,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 10,
+      "defs": 10,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/MasterKernel.lean",
+      "imports": 7,
+      "mathlib_imports": 5,
+      "mathlib_modules": [
+        "Mathlib.LinearAlgebra.Matrix.Diagonal",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.Matrix.Normed",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.RingTheory.RootsOfUnity.Complex"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 12,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/MasterKernelMathlibBridge.lean",
+      "imports": 3,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/MasterKernelVerified.lean",
+      "imports": 0,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "MasterOperatorSpectrum",
+        "InvolutiveRing"
+      ],
+      "assumed_props": 9,
+      "assumed_detail": {
+        "MasterOperatorSpectrum": [
+          "h_rank",
+          "h_sigma_0",
+          "h_sigma_1",
+          "h_tr",
+          "h_frobSq"
+        ],
+        "InvolutiveRing": [
+          "h_mul_assoc",
+          "h_one_mul",
+          "h_mul_one",
+          "h_star_mul"
+        ]
+      },
+      "theorems": 7,
+      "defs": 4,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/Metaplectic.lean",
+      "imports": 8,
+      "mathlib_imports": 6,
+      "mathlib_modules": [
+        "Mathlib.LinearAlgebra.Matrix.Diagonal",
+        "Mathlib.NumberTheory.Cyclotomic.Basic",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.Matrix.Normed",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Data.Nat.Totient"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 8,
+      "defs": 4,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/ProofCarryingQuantumVerified.lean",
+      "imports": 0,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 7,
+      "defs": 7,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/QuantumChannelMathlibBridge.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 6,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/ShorWeilVerified.lean",
+      "imports": 0,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "PermutationCycleTrace",
+        "CRTTraceSystem"
+      ],
+      "assumed_props": 2,
+      "assumed_detail": {
+        "PermutationCycleTrace": [
+          "h_sum"
+        ],
+        "CRTTraceSystem": [
+          "h_crt"
+        ]
+      },
+      "theorems": 12,
+      "defs": 15,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/SimulationHypothesisVerified.lean",
+      "imports": 0,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "DetSim"
+      ],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 12,
+      "defs": 16,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/StarProjectionConj.lean",
+      "imports": 0,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "StarMonoid",
+        "StarGroup"
+      ],
+      "assumed_props": 6,
+      "assumed_detail": {
+        "StarMonoid": [
+          "h_assoc",
+          "h_one_mul",
+          "h_mul_one",
+          "h_star_mul",
+          "h_star_star"
+        ],
+        "StarGroup": [
+          "h_mul_inv"
+        ]
+      },
+      "theorems": 6,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/StarProjectionConjMathlibBridge.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "Weil/TransferDisciplineVerified.lean",
+      "imports": 0,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "TransferGates"
+      ],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 33,
+      "defs": 6,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "WeilEF/Contour.lean",
+      "imports": 5,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 1,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "WeilEF/Effective.lean",
+      "imports": 7,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.NumberTheory.LSeries.HurwitzZetaValues"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 16,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "WeilEF/FullLine.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 18,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "WeilEF/FullLineAssembly.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "WeilEF/GammaRBracket.lean",
+      "imports": 3,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Deligne",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Digamma"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "WeilEF/GoodHeights.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 8,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "WeilEF/Horizontal.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 1,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "WeilEF/Landau.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 9,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "WeilEF/Main.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "WeilEF/VerticalLine.lean",
+      "imports": 8,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.NumberTheory.LSeries.Dirichlet",
+        "Mathlib.Analysis.SpecialFunctions.JapaneseBracket"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 16,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "WeilEF/XiLogDeriv.lean",
+      "imports": 5,
+      "mathlib_imports": 4,
+      "mathlib_modules": [
+        "Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Deligne",
+        "Mathlib.Analysis.Calculus.LogDeriv",
+        "Mathlib.Analysis.Complex.CauchyIntegral"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 7,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "WeilEF/ZeroSumLimit.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 1,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "WeilEF/ZeroSummability.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 14,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "WeilEF/ZeroSummabilityGen.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 0,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Assembly.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "WindowZeroSide"
+      ],
+      "assumed_props": 4,
+      "assumed_detail": {
+        "WindowZeroSide": [
+          "lam_eq",
+          "w_eq",
+          "poisson",
+          "a_half"
+        ]
+      },
+      "theorems": 21,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Certificate/AtOne.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 19,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Certificate/D1.lean",
+      "imports": 4,
+      "mathlib_imports": 3,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecificLimits.Normed",
+        "Mathlib.Analysis.Normed.Group.FunctionSeries",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 38,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Certificate/Poly.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 24,
+      "defs": 7,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Certificate.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 5,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/CertificateFn.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Coeff/Abel.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 9,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Coeff/Basic.lean",
+      "imports": 5,
+      "mathlib_imports": 4,
+      "mathlib_modules": [
+        "Mathlib.NumberTheory.ArithmeticFunction.Defs",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.Order.Floor.Semiring",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ],
+      "local_structs": [
+        "SubmultWeight"
+      ],
+      "assumed_props": 2,
+      "assumed_detail": {
+        "SubmultWeight": [
+          "nonneg",
+          "submul"
+        ]
+      },
+      "theorems": 36,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Coeff/DiagLaw.lean",
+      "imports": 7,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 12,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Coeff/H3.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Coeff/LSeries.lean",
+      "imports": 5,
+      "mathlib_imports": 4,
+      "mathlib_modules": [
+        "Mathlib.NumberTheory.LSeries.Convolution",
+        "Mathlib.NumberTheory.LSeries.Linearity",
+        "Mathlib.NumberTheory.LSeries.Dirichlet",
+        "Mathlib.Topology.Algebra.InfiniteSum.Real"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 24,
+      "defs": 5,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Coeff/LT.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 6,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Coeff/LayerOne.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 4,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Coeff/MainTerm/Asymp.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 16,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Coeff/MainTerm/Squarefree.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 17,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Coeff/NonSquarefree.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 29,
+      "defs": 5,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Coeff/Param.lean",
+      "imports": 2,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 10,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Coeff/PowerSums.lean",
+      "imports": 3,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 12,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Coeff/PrimeSums.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 4,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Coeff/Reexpansion.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Coeff/ReexpansionGen.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecificLimits.Normed"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 13,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Coeff/ReexpansionW.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Coeff/Tail.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecificLimits.Normed"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 7,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Coeff/Upper.lean",
+      "imports": 4,
+      "mathlib_imports": 3,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Complex.Exponential",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Algebra.Order.Chebyshev"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 13,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Coeff.lean",
+      "imports": 6,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Defs.lean",
+      "imports": 6,
+      "mathlib_imports": 5,
+      "mathlib_modules": [
+        "Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "Mathlib.NumberTheory.ArithmeticFunction.Misc",
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.Analysis.Calculus.LogDeriv",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 0,
+      "defs": 45,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ExplicitFormula/Contour.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 4,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ExplicitFormula/DirichletLine.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Normed.Group.FunctionSeries"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 13,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ExplicitFormula/EntryError.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 14,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ExplicitFormula/Expansion.lean",
+      "imports": 3,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.NumberTheory.LSeries.Deriv",
+        "Mathlib.NumberTheory.LSeries.Dirichlet"
+      ],
+      "local_structs": [
+        "ArchLineData"
+      ],
+      "assumed_props": 2,
+      "assumed_detail": {
+        "ArchLineData": [
+          "analytic",
+          "conj_symm"
+        ]
+      },
+      "theorems": 101,
+      "defs": 5,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ExplicitFormula/FamilyFacts.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ExplicitFormula/FullLine.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 27,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ExplicitFormula/GramBridge.lean",
+      "imports": 5,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 16,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ExplicitFormula/JTerm.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 7,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ExplicitFormula/LineBound.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 7,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ExplicitFormula/LitCorr.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 14,
+      "defs": 6,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ExplicitFormula/Main.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 10,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ExplicitFormula/PrimeTermJ.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 12,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ExplicitFormula/TestWeight.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "WindowAt"
+      ],
+      "assumed_props": 1,
+      "assumed_detail": {
+        "WindowAt": [
+          "abs_le_one"
+        ]
+      },
+      "theorems": 98,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ExplicitFormula/XiEFAssembly.lean",
+      "imports": 5,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "GramBridgeFacts"
+      ],
+      "assumed_props": 5,
+      "assumed_detail": {
+        "GramBridgeFacts": [
+          "gz_tsum",
+          "summable_of",
+          "lit_eq_Gentry",
+          "Gentry1_eq",
+          "tau_mem"
+        ]
+      },
+      "theorems": 6,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ExplicitFormula/ZeroFree.lean",
+      "imports": 7,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 44,
+      "defs": 4,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ExplicitFormula.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "FamilyHyps"
+      ],
+      "assumed_props": 1,
+      "assumed_detail": {
+        "FamilyHyps": [
+          "lam_const"
+        ]
+      },
+      "theorems": 1,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/FamilyFlat.lean",
+      "imports": 5,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/FamilyHyps.lean",
+      "imports": 5,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 15,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/FamilyHypsV.lean",
+      "imports": 6,
+      "mathlib_imports": 3,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Topology.MetricSpace.Thickening"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 9,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Final.lean",
+      "imports": 23,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 45,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/Basic.lean",
+      "imports": 9,
+      "mathlib_imports": 3,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Deligne",
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Mathlib.Analysis.Calculus.Deriv.Shift"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 38,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/Contour.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 7,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/Count.lean",
+      "imports": 6,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 12,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/EFBasic.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 32,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/EFContour/Analytic.lean",
+      "imports": 3,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Complex.RemovableSingularity",
+        "Mathlib.NumberTheory.Harmonic.ZetaAsymp"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 34,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/EFContour/Limit.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 4,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/EFContour/Poles.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 28,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/EFContour/Rectangle.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 39,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/EFContour.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 15,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/EFExpansion.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 47,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/EFFinal.lean",
+      "imports": 5,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 4,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/EFJTermW.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "FreezeFactsW"
+      ],
+      "assumed_props": 1,
+      "assumed_detail": {
+        "FreezeFactsW": [
+          "conj_symm"
+        ]
+      },
+      "theorems": 2,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/EFLitCorrW.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "E2LineFacts"
+      ],
+      "assumed_props": 1,
+      "assumed_detail": {
+        "E2LineFacts": [
+          "W_ne"
+        ]
+      },
+      "theorems": 3,
+      "defs": 5,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/EFMain.lean",
+      "imports": 6,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 9,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/EFWeights.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 8,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/GoodHeightsW.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 4,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/GramBridgeW.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 6,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/Omega.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 15,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/Seam.lean",
+      "imports": 3,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Complex.Convex"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 8,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/TwoLine.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 13,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/ZFunction.lean",
+      "imports": 4,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Analysis.InnerProductSpace.Calculus",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 40,
+      "defs": 7,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Hardy/ZeroFree.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 21,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Inputs.lean",
+      "imports": 13,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 10,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/PrimeSide/Abel.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.NumberTheory.AbelSummation"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 1,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/PrimeSide/Concrete.lean",
+      "imports": 9,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 12,
+      "defs": 6,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/PrimeSide/Cross.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/PrimeSide/Density.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 11,
+      "defs": 4,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/PrimeSide/Final.lean",
+      "imports": 7,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 9,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/PrimeSide/Moments.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 11,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/PrimeSide/PP.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 16,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/PrimeSide/PPUpper.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 3,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/PrimeSide/Trace.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 5,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/PrimeSide/Traces.lean",
+      "imports": 5,
+      "mathlib_imports": 3,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Asymptotics.AsymptoticEquivalent",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+        "Mathlib.Analysis.Asymptotics.SpecificAsymptotics"
+      ],
+      "local_structs": [
+        "TracesBoundsXi",
+        "DataXi",
+        "FactsXi"
+      ],
+      "assumed_props": 13,
+      "assumed_detail": {
+        "FactsXi": [
+          "ab_range",
+          "rvm",
+          "muints2",
+          "prop_trace",
+          "lem_ends",
+          "Msplit",
+          "prop_mumu",
+          "prop_PP",
+          "sumJ",
+          "cross_muP",
+          "cross_muPi",
+          "cross_PPi",
+          "cross_PiPi"
+        ]
+      },
+      "theorems": 23,
+      "defs": 4,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/QuarticWindow/Family.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 2,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/QuarticWindow/ModWindow.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "ModFactor"
+      ],
+      "assumed_props": 5,
+      "assumed_detail": {
+        "ModFactor": [
+          "even",
+          "nonneg",
+          "le_one",
+          "deriv_le",
+          "deriv2_le"
+        ]
+      },
+      "theorems": 26,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/QuarticWindow/Moments.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 22,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/QuarticWindow/Params.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 23,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/QuarticWindow/Quartic.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 25,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/QuarticWindow/ZeroSide.lean",
+      "imports": 5,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 22,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/QuarticWindow.lean",
+      "imports": 6,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 0,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Seam.lean",
+      "imports": 9,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Mathlib.Analysis.Calculus.Deriv.Shift"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 50,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Statement.lean",
+      "imports": 6,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Analysis.Complex.CauchyIntegral"
+      ],
+      "local_structs": [
+        "XiDerivSeam",
+        "CoeffFamily",
+        "CoeffFamily",
+        "WindowProfile",
+        "WSeam"
+      ],
+      "assumed_props": 11,
+      "assumed_detail": {
+        "XiDerivSeam": [
+          "one_le_mult",
+          "reflect_zero",
+          "mult_reflect",
+          "finite_window"
+        ],
+        "WindowProfile": [
+          "even",
+          "pos",
+          "le_one"
+        ],
+        "WSeam": [
+          "one_le_mult",
+          "reflect_zero",
+          "mult_reflect",
+          "finite_window"
+        ]
+      },
+      "theorems": 17,
+      "defs": 21,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/StatementW.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 0,
+      "defs": 4,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Transfer/Abstract.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Algebra.BigOperators.Module"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 12,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Transfer/Dependence.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 20,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Transfer/Inputs.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "Reexpansion"
+      ],
+      "assumed_props": 5,
+      "assumed_detail": {
+        "Reexpansion": [
+          "expand",
+          "e_one",
+          "H1",
+          "H2",
+          "H3"
+        ]
+      },
+      "theorems": 2,
+      "defs": 4,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Transfer/InputsW.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "ReexpansionW"
+      ],
+      "assumed_props": 5,
+      "assumed_detail": {
+        "ReexpansionW": [
+          "expand",
+          "e_one",
+          "H1",
+          "H2",
+          "H3"
+        ]
+      },
+      "theorems": 0,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Transfer/W.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 10,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Transfer.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [
+        "ReexpansionAt",
+        "ReexpansionGeom"
+      ],
+      "assumed_props": 9,
+      "assumed_detail": {
+        "ReexpansionAt": [
+          "expand",
+          "e_one",
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "ReexpansionGeom": [
+          "expand",
+          "e_one",
+          "S1_le",
+          "sumSq_le"
+        ]
+      },
+      "theorems": 35,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Window/FlatAdm.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 7,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Window/Quartic.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 5,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/Window.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 32,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ZeroCount/ArgBound.lean",
+      "imports": 7,
+      "mathlib_imports": 7,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Arg",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        "Mathlib.Analysis.Calculus.LogDeriv",
+        "Mathlib.Analysis.Analytic.Basic",
+        "Mathlib.Analysis.Complex.CauchyIntegral"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 8,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ZeroCount/Basic.lean",
+      "imports": 3,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 6,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ZeroCount/Contour.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 8,
+      "defs": 1,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ZeroCount/Generic.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 5,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ZeroCount/GenericRvM.lean",
+      "imports": 5,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 5,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ZeroCount/GoodHeights.lean",
+      "imports": 1,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 1,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ZeroCount/Landau.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 5,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ZeroCount/Sides.lean",
+      "imports": 4,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 9,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ZeroCount/Y.lean",
+      "imports": 5,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Complex.Liouville"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 15,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "XiPrime/ZeroCount.lean",
+      "imports": 5,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 5,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ZeroSide/Final.lean",
+      "imports": 5,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 16,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ZeroSide/Mult.lean",
+      "imports": 2,
+      "mathlib_imports": 0,
+      "mathlib_modules": [],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 11,
+      "defs": 2,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ZeroSide/RankTraceMult.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.LinearAlgebra.Lagrange"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 35,
+      "defs": 5,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ZeroSide/TightMult.lean",
+      "imports": 2,
+      "mathlib_imports": 1,
+      "mathlib_modules": [
+        "Mathlib.LinearAlgebra.Matrix.Diagonal"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 10,
+      "defs": 3,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ZeroSide.lean",
+      "imports": 6,
+      "mathlib_imports": 2,
+      "mathlib_modules": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Topology.Algebra.InfiniteSum.Order"
+      ],
+      "local_structs": [
+        "ZeroBlockData",
+        "PairReps"
+      ],
+      "assumed_props": 6,
+      "assumed_detail": {
+        "ZeroBlockData": [
+          "one_le_m",
+          "m_σ",
+          "v_σ"
+        ],
+        "PairReps": [
+          "off",
+          "σ_not_mem",
+          "cover"
+        ]
+      },
+      "theorems": 105,
+      "defs": 25,
+      "sorries": 0,
+      "axioms": 0
+    },
+    {
+      "file": "ZetaReflect.lean",
+      "imports": 9,
+      "mathlib_imports": 8,
+      "mathlib_modules": [
+        "Mathlib.Analysis.Normed.Module.Connected",
+        "Mathlib.Analysis.Analytic.Uniqueness",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Analytic",
+        "Mathlib.Analysis.Calculus.Deriv.Star",
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Basic"
+      ],
+      "local_structs": [],
+      "assumed_props": 0,
+      "assumed_detail": {},
+      "theorems": 12,
+      "defs": 0,
+      "sorries": 0,
+      "axioms": 0
+    }
+  ]
+}

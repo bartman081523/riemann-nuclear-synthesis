@@ -1,0 +1,63 @@
+1
+00:03:00,000 --> 00:03:22,000
+AKT III · ÜBERGANG
+Vom statischen Operator zur dynamischen Phase: Das System verlässt den trivialen Sektor.
+
+2
+00:03:22,000 --> 00:03:48,000
+Die lokalen Kopplungen skalieren nicht-linear. Jede Abweichung vom Gleichgewicht erzeugt eine messbare Phasenverschiebung.
+
+3
+00:03:48,000 --> 00:04:15,000
+EXP-089 zeigt in diesem Bereich eine erste Stabilisierung der Eigenwert-Trajektorien entlang der kritischen Achse.
+
+4
+00:04:15,000 --> 00:04:35,000
+AKT IV · QUANTUM WALK & GALOIS-STRUKTUR
+Diskrete Quantenwanderung auf dem erweiterten Zustandsgraphen.
+
+5
+00:04:35,000 --> 00:05:05,000
+Im Gegensatz zum klassischen Random Walk interferieren die Pfade konstruktiv entlang der Symmetrieachsen.
+
+6
+00:05:05,000 --> 00:05:40,000
+Galois-Projektoren trennen die invarianten Unterräume und reduzieren die effektive Dimension des Problems.
+
+7
+00:05:40,000 --> 00:06:15,000
+Die gemessene Übergangsdichte in EXP-089 folgt exakt der projizierten Interferenzhülle.
+
+8
+00:06:15,000 --> 00:06:40,000
+AKT V · DELIGNE–WIGNER–GUE
+Prüfung der spektralen Abstoßung anhand der Niveauabstandsverteilung P(s).
+
+9
+00:06:40,000 --> 00:07:10,000
+Während unkorrelierte Zustände einem Poisson-Gesetz folgen, erzwingt die GUE-Symmetrie P(0) = 0.
+
+10
+00:07:10,000 --> 00:07:38,000
+EXP-089 erreicht einen K-S-Abstand von D = 0.018 und ein mittleres Verhältnis von ⟨r⟩ = 0.5996.
+
+11
+00:07:38,000 --> 00:08:00,000
+Die Empirie deckt sich innerhalb der Fehlergrenzen mit dem Wigner-Surmise für β = 2.
+
+12
+00:08:00,000 --> 00:08:25,000
+AKT VI · NON-MARKOVIAN HORIZON
+Beschreibung der Restdynamik über den Nakajima-Zwanzig-Gedächtniskern K(t − τ).
+
+13
+00:08:25,000 --> 00:08:52,000
+Deutlich sichtbar: Der BLP-Informationsrückfluss (ΔI > 0) verzögert den vollständigen Kohärenzverlust.
+
+14
+00:08:52,000 --> 00:09:15,000
+Erst jenseits des Horizonts τ_H ≈ 6.2 τ_0 nähert sich die Kurve dem markovianischen Zerfall.
+
+15
+00:09:15,000 --> 00:09:30,000
+EXP-089 Fazit: Kohärente Rückkopplung stabilisiert die Spektralsignatur jenseits des Markov-Limits.

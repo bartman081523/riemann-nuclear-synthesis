@@ -1,0 +1,16 @@
+1
+00:00:00,000 --> 00:00:18,000
+03 · The Master Operator
+W_q = Π_G · D_1 · F_q (EXP 073). First U = D_1 F_q acts unitarily: every mode has σ_i = 1.
+
+2
+00:00:18,000 --> 00:00:55,000
+03 · The Rank-2 Collapse
+q = 5 → 7 → 11 → 13. Averaging over all q−1 Galois scalings leaves exactly rank 2:
+σ = [1, 1, 0, …, 0], rest < 10^-15.
+
+3
+00:00:55,000 --> 00:01:20,000
+03 · Finite Scope
+W_q W_q† = Π_G holds inside C^q for the tested q. This is a finite-space identity — not a
+proof of the global Riemann Hypothesis.

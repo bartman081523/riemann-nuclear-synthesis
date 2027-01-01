@@ -1,0 +1,1085 @@
+{
+  "n_files": 340,
+  "n_assumed_props_total": 298,
+  "n_assumed_props_accounted": 298,
+  "n_unaccounted_props": 0,
+  "n_structures_observed": 58,
+  "by_category": {
+    "corpus_discharged": {
+      "structures": 49,
+      "assumed_props": 259
+    },
+    "mathlib_bridged_weil": {
+      "structures": 9,
+      "assumed_props": 39
+    }
+  },
+  "missing_from_registry": [],
+  "stale_in_registry": [],
+  "witness_check_failures": [],
+  "entries": [
+    {
+      "file": "Defs.lean",
+      "structure": "TaperProfile",
+      "assumed_props": 2,
+      "fields": [
+        "eq_zero",
+        "eq_one"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "Defs/Profile.lean",
+      "witness_symbols": [
+        "taperProfile_smoothTransition",
+        "taperProfile_stdProfile"
+      ],
+      "note": "Witnessed by Real.smoothTransition"
+    },
+    {
+      "file": "Defs.lean",
+      "structure": "ZeroConfig",
+      "assumed_props": 5,
+      "fields": [
+        "one_le_mult",
+        "strip",
+        "reflect_mem",
+        "mult_reflect",
+        "finite_window"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "Statement/SeamClosed.lean",
+      "witness_symbols": [
+        "zetaZeroConfig"
+      ],
+      "note": "Unconditional ZeroConfig instance of riemannZeta nontrivial zeros"
+    },
+    {
+      "file": "FromPNTPlus/Sobolev.lean",
+      "structure": "W1",
+      "assumed_props": 1,
+      "fields": [
+        "integrable"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "FromPNTPlus/Sobolev.lean",
+      "witness_symbols": [
+        "of_Schwartz"
+      ],
+      "note": "Data bundle inhabited for Schwartz functions via W1.of_Schwartz"
+    },
+    {
+      "file": "Hypotheses.lean",
+      "structure": "GammaFacts",
+      "assumed_props": 2,
+      "fields": [
+        "even",
+        "mu_zero_le"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "GammaFacts/Complete.lean",
+      "witness_symbols": [
+        "gammaFacts"
+      ],
+      "note": "Proved from Stirling asymptotics"
+    },
+    {
+      "file": "MV/Spacing.lean",
+      "structure": "Adm",
+      "assumed_props": 2,
+      "fields": [
+        "pos",
+        "le"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "MV/Duality.lean",
+      "witness_symbols": [
+        "norm_form_le"
+      ],
+      "note": "Admissible frequency/delta witness constructed inside MV duality/final"
+    },
+    {
+      "file": "PairCeiling/NumericCert.lean",
+      "structure": "LoopInv",
+      "assumed_props": 3,
+      "fields": [
+        "dl",
+        "dr",
+        "eg"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "PairCeiling/NumericCert.lean",
+      "witness_symbols": [
+        "loopInv_init",
+        "loopInv_step"
+      ],
+      "note": "Inductive loop invariant proved by init + step"
+    },
+    {
+      "file": "PrimeSideA/Basic.lean",
+      "structure": "LocalHyps",
+      "assumed_props": 27,
+      "fields": [
+        "phiHat_even",
+        "phiHat_le_L",
+        "phiHat_le_inv",
+        "phiHat_le_sq",
+        "phiHat_sq_integrable",
+        "phiHat_sq_mul_abs_integrable",
+        "phiHat_sq_mul_sq_integrable",
+        "phiHat_sq_integral",
+        "phiHat_sq_fourier",
+        "g_lower",
+        "g_le_Aphi",
+        "Aphi_le",
+        "Phi_even",
+        "Phi_le_L",
+        "Phi_le_inv",
+        "Phi_le_sq",
+        "Phi_sq_integrable",
+        "Phi_sq_mul_abs_integrable",
+        "Phi_sq_mul_sq_integrable",
+        "Phi_zero",
+        "Phi_sq_integral",
+        "Phi_sq_fourier",
+        "poisson",
+        "psi_sq_integrable",
+        "phiHat_le_psi",
+        "Phi_le_psi",
+        "PiX_bound"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "PrimeSideA/Bridge.lean",
+      "witness_symbols": [
+        "localHyps_concrete"
+      ],
+      "note": "Discharged by PrimeSideA/Bridge.lean::localHyps_concrete"
+    },
+    {
+      "file": "PrimeSideA/Basic.lean",
+      "structure": "LocalHypsCore",
+      "assumed_props": 27,
+      "fields": [
+        "phiHat_even",
+        "phiHat_le_L",
+        "phiHat_le_inv",
+        "phiHat_le_sq",
+        "phiHat_sq_integrable",
+        "phiHat_sq_mul_abs_integrable",
+        "phiHat_sq_mul_sq_integrable",
+        "phiHat_sq_integral",
+        "phiHat_sq_fourier",
+        "g_nonneg",
+        "g_le_Aphi",
+        "Aphi_le",
+        "Phi_even",
+        "Phi_le_L",
+        "Phi_le_inv",
+        "Phi_le_sq",
+        "Phi_sq_integrable",
+        "Phi_sq_mul_abs_integrable",
+        "Phi_sq_mul_sq_integrable",
+        "Phi_zero",
+        "Phi_sq_integral",
+        "Phi_sq_fourier",
+        "poisson",
+        "psi_sq_integrable",
+        "phiHat_le_psi",
+        "Phi_le_psi",
+        "PiX_bound"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "PrimeSideA/Basic.lean",
+      "witness_symbols": [
+        "LocalHyps.toCore"
+      ],
+      "note": "Projected from proved LocalHyps"
+    },
+    {
+      "file": "PrimeSideA/Basic.lean",
+      "structure": "LocalHypsCoreW",
+      "assumed_props": 27,
+      "fields": [
+        "phiHat_even",
+        "phiHat_le_L",
+        "phiHat_le_inv",
+        "phiHat_le_sq",
+        "phiHat_sq_integrable",
+        "phiHat_sq_mul_abs_integrable",
+        "phiHat_sq_mul_sq_integrable",
+        "phiHat_sq_integral",
+        "phiHat_sq_fourier",
+        "g_nonneg",
+        "g_le_Aphi",
+        "Aphi_le",
+        "Phi_even",
+        "Phi_le_L",
+        "Phi_le_inv",
+        "Phi_le_sq",
+        "Phi_sq_integrable",
+        "Phi_sq_mul_abs_integrable",
+        "Phi_sq_mul_sq_integrable",
+        "Phi_zero",
+        "Phi_sq_integral",
+        "Phi_sq_fourier",
+        "poisson",
+        "psi_sq_integrable",
+        "phiHat_le_psi",
+        "Phi_le_psi",
+        "PiX_bound"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "PrimeSideA/Basic.lean",
+      "witness_symbols": [
+        "LocalHypsCore.toCoreW"
+      ],
+      "note": "Projected from proved LocalHypsCore"
+    },
+    {
+      "file": "PrimeSideB.lean",
+      "structure": "Facts",
+      "assumed_props": 14,
+      "fields": [
+        "abdef",
+        "rvm",
+        "muints2",
+        "prop_trace",
+        "lem_ends",
+        "Msplit",
+        "prop_mumu",
+        "prop_PP",
+        "sum_lower",
+        "sum_upper",
+        "cross_muP",
+        "cross_muPi",
+        "cross_PPi",
+        "cross_PiPi"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "PrimeSideB/Traces.lean",
+      "witness_symbols": [
+        "concreteFacts"
+      ],
+      "note": "Constructed in PrimeSideB/Traces.lean for concreteData"
+    },
+    {
+      "file": "PrimeSideTemp.lean",
+      "structure": "TracesBounds",
+      "assumed_props": 3,
+      "fields": [
+        "tr1",
+        "tr2",
+        "ratio"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "PrimeSideB.lean",
+      "witness_symbols": [
+        "tracesBounds_of_facts"
+      ],
+      "note": "Derived from PrimeSideB.Facts in PrimeSide/thm_traces"
+    },
+    {
+      "file": "Statement.lean",
+      "structure": "ZetaSeam",
+      "assumed_props": 4,
+      "fields": [
+        "one_le_mult",
+        "reflect_zero",
+        "mult_reflect",
+        "finite_window"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "Statement/SeamClosed.lean",
+      "witness_symbols": [
+        "zetaSeam",
+        "zetaZeroConfig"
+      ],
+      "note": "Analytic order / reflection / finiteness proved in Statement/Seam*"
+    },
+    {
+      "file": "Tail.lean",
+      "structure": "TailHyp",
+      "assumed_props": 2,
+      "fields": [
+        "hloc",
+        "hdecay"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "Tail.lean",
+      "witness_symbols": [
+        "eventually_tailInputs"
+      ],
+      "note": "Constructed inside Tail.eventually_tailInputs from RvM + taper decay"
+    },
+    {
+      "file": "Tail/Basic.lean",
+      "structure": "LocalCount",
+      "assumed_props": 1,
+      "fields": [
+        "window"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "Tail.lean",
+      "witness_symbols": [
+        "LocalCount.ofWindowCount"
+      ],
+      "note": "Discharged from RvM local zero-count bound"
+    },
+    {
+      "file": "Taper/Gevrey.lean",
+      "structure": "GevreyProfile",
+      "assumed_props": 1,
+      "fields": [
+        "bound"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "Taper/Gevrey.lean",
+      "witness_symbols": [
+        "gevreyProfile_rhoTwo"
+      ],
+      "note": "Witnessed by concrete Gevrey bump function rhoTwo"
+    },
+    {
+      "file": "Taper/GevreyPhi.lean",
+      "structure": "Params",
+      "assumed_props": 2,
+      "fields": [
+        "smooth",
+        "bound"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "Taper/GevreyRamps.lean",
+      "witness_symbols": [
+        "gevreyPhiBound_of_profile"
+      ],
+      "note": "Params.GevreyPhiBound witnessed from GevreyProfile"
+    },
+    {
+      "file": "ThmD/AssemblyD.lean",
+      "structure": "TracesBoundsD",
+      "assumed_props": 1,
+      "fields": [
+        "tr1"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "ThmD/Traces.lean",
+      "witness_symbols": [
+        "tracesBoundsD_of_factsD"
+      ],
+      "note": "Discharged from ThmD/Concrete.lean::concreteFactsD"
+    },
+    {
+      "file": "ThmD/Traces.lean",
+      "structure": "FactsD",
+      "assumed_props": 13,
+      "fields": [
+        "ab_range",
+        "rvm",
+        "muints2",
+        "prop_trace",
+        "lem_ends",
+        "Msplit",
+        "prop_mumu",
+        "prop_PP",
+        "sumJ",
+        "cross_muP",
+        "cross_muPi",
+        "cross_PPi",
+        "cross_PiPi"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "ThmD/Concrete.lean",
+      "witness_symbols": [
+        "concreteFactsD"
+      ],
+      "note": "Constructed unconditionally for ThmD.thmD₀"
+    },
+    {
+      "file": "ThmD/WindowCore.lean",
+      "structure": "AdmWindow",
+      "assumed_props": 6,
+      "fields": [
+        "even",
+        "nonneg",
+        "le_one",
+        "support",
+        "l1_deriv_sq",
+        "l1_deriv2_sq"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "XiPrime/Window.lean",
+      "witness_symbols": [
+        "windowProfile_vFlat"
+      ],
+      "note": "Window regularity satisfied by admissible tapers"
+    },
+    {
+      "file": "ThmDE/Traces.lean",
+      "structure": "FactsDChi",
+      "assumed_props": 10,
+      "fields": [
+        "ab_range",
+        "rvm",
+        "muints2",
+        "prop_trace",
+        "lem_ends",
+        "Msplit",
+        "prop_mumu",
+        "prop_PP",
+        "sumJ",
+        "cross_muP"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "ThmDE/Concrete.lean",
+      "witness_symbols": [
+        "concreteFactsDChi"
+      ],
+      "note": "Constructed unconditionally for ThmDE.thmE_D₀"
+    },
+    {
+      "file": "ThmDE/TracesHyp.lean",
+      "structure": "TracesBoundsDChi",
+      "assumed_props": 1,
+      "fields": [
+        "tr1"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "ThmDE/Traces.lean",
+      "witness_symbols": [
+        "tracesBoundsDChi_of_factsDChi"
+      ],
+      "note": "Discharged from ThmDE/Concrete.lean::concreteFactsDChi"
+    },
+    {
+      "file": "ThmE/Hypotheses.lean",
+      "structure": "ChebyshevMertensCoprimeBounded",
+      "assumed_props": 2,
+      "fields": [
+        "cheb2a",
+        "cheb2b"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "ThmE/ChebCoprime.lean",
+      "witness_symbols": [
+        "chebyshevMertensCoprimeBounded"
+      ],
+      "note": "Proved uniformly over coprime moduli"
+    },
+    {
+      "file": "ThmE/Hypotheses.lean",
+      "structure": "CoeffOK",
+      "assumed_props": 2,
+      "fields": [
+        "norm_le",
+        "vanish"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "ThmE/Main.lean",
+      "witness_symbols": [
+        "coeffUnimodular_of_primitive"
+      ],
+      "note": "Inherited via CoeffUnimodular extends CoeffOK from coeffUnimodular_of_primitive"
+    },
+    {
+      "file": "ThmE/Hypotheses.lean",
+      "structure": "CoeffUnimodular",
+      "assumed_props": 1,
+      "fields": [
+        "norm_eq"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "ThmE/Main.lean",
+      "witness_symbols": [
+        "coeffUnimodular_of_primitive"
+      ],
+      "note": "Constructed for χ.IsPrimitive"
+    },
+    {
+      "file": "ThmE/Hypotheses.lean",
+      "structure": "GammaFactsChi",
+      "assumed_props": 2,
+      "fields": [
+        "even",
+        "mu_zero_le"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "ThmE/GammaFactsChiProof.lean",
+      "witness_symbols": [
+        "gammaFactsChi"
+      ],
+      "note": "Proved unconditionally for parity κ ≤ 1 and modulus q ≥ 1"
+    },
+    {
+      "file": "ThmE/Hypotheses.lean",
+      "structure": "GammaFactsChiBounded",
+      "assumed_props": 6,
+      "fields": [
+        "even",
+        "mu_zero_le",
+        "stirling",
+        "deriv_bound",
+        "int_mu",
+        "int_mu_sq"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "ThmE/GammaFactsChiProof.lean",
+      "witness_symbols": [
+        "gammaFactsChi_uniform"
+      ],
+      "note": "Proved uniformly over all κ ≤ 1, q ≥ 1"
+    },
+    {
+      "file": "ThmE/Statement.lean",
+      "structure": "LSeam",
+      "assumed_props": 4,
+      "fields": [
+        "one_le_mult",
+        "reflect_zero",
+        "mult_reflect",
+        "finite_window"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "ThmE/SeamL.lean",
+      "witness_symbols": [
+        "LSeam_of"
+      ],
+      "note": "L(s, χ) seam proved for primitive Dirichlet characters"
+    },
+    {
+      "file": "ThmE/TracesChi.lean",
+      "structure": "FactsChi",
+      "assumed_props": 11,
+      "fields": [
+        "abdef",
+        "rvm",
+        "muints2",
+        "prop_trace",
+        "lem_ends",
+        "Msplit",
+        "prop_mumu",
+        "prop_PP",
+        "sum_lower",
+        "sum_upper",
+        "cross_muP"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "ThmE/TracesChi.lean",
+      "witness_symbols": [
+        "concreteFactsChi"
+      ],
+      "note": "Constructed for concreteDataChi"
+    },
+    {
+      "file": "ThmE/TracesHypChi.lean",
+      "structure": "TracesBoundsChi",
+      "assumed_props": 3,
+      "fields": [
+        "tr1",
+        "tr2",
+        "ratio"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "ThmE/TracesChi.lean",
+      "witness_symbols": [
+        "tracesBoundsChi_of_factsChi"
+      ],
+      "note": "Discharged for ThmE.thmE_A₀"
+    },
+    {
+      "file": "TracesBoundsE.lean",
+      "structure": "TracesBoundsE",
+      "assumed_props": 3,
+      "fields": [
+        "tr1",
+        "tr2",
+        "ratio"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "TracesBoundsE.lean",
+      "witness_symbols": [
+        "TracesBounds.toE"
+      ],
+      "note": "Constructed from TracesBounds via TracesBounds.toE"
+    },
+    {
+      "file": "Weil/GoogolScaleVerified.lean",
+      "structure": "InvolutiveAlgebra",
+      "assumed_props": 4,
+      "fields": [
+        "h_mul_assoc",
+        "h_one_mul",
+        "h_mul_one",
+        "h_star_mul"
+      ],
+      "category": "mathlib_bridged_weil",
+      "witness_file": "Weil/Kernel7MathlibBridge.lean",
+      "witness_symbols": [
+        "involutiveAlgebraOfMathlib",
+        "mathlib_gram_projection"
+      ],
+      "note": "Bridged from Mathlib [Monoid α] [StarMul α] + Equiv to InvolutiveRing"
+    },
+    {
+      "file": "Weil/Kernel7UniversalVerified.lean",
+      "structure": "CommStarRing",
+      "assumed_props": 11,
+      "fields": [
+        "h_add_assoc",
+        "h_add_comm",
+        "h_zero_add",
+        "h_add_neg",
+        "h_mul_assoc",
+        "h_mul_comm",
+        "h_one_mul",
+        "h_left_distrib",
+        "h_star_star",
+        "h_star_add",
+        "h_star_mul"
+      ],
+      "category": "mathlib_bridged_weil",
+      "witness_file": "Weil/Kernel7MathlibBridge.lean",
+      "witness_symbols": [
+        "commStarRingOfMathlib"
+      ],
+      "note": "Bridged from Mathlib [CommRing α] [StarRing α]"
+    },
+    {
+      "file": "Weil/Kernel7UniversalVerified.lean",
+      "structure": "Kernel7Params",
+      "assumed_props": 7,
+      "fields": [
+        "h_omega_pow",
+        "h_omega_unit",
+        "h_omega_prim",
+        "h_sq_star",
+        "h_sq_inv",
+        "h_sqm1_star",
+        "h_sqm1_inv"
+      ],
+      "category": "mathlib_bridged_weil",
+      "witness_file": "Weil/Kernel7MathlibBridge.lean",
+      "witness_symbols": [
+        "kernel7ParamsComplex",
+        "kernel7_complex_gram_eq_P",
+        "kernel7_complex_gauss_norm_sq_odd"
+      ],
+      "note": "Concrete ℂ primitive q-th root of unity witness for all q ≥ 2"
+    },
+    {
+      "file": "Weil/MasterKernelVerified.lean",
+      "structure": "InvolutiveRing",
+      "assumed_props": 4,
+      "fields": [
+        "h_mul_assoc",
+        "h_one_mul",
+        "h_mul_one",
+        "h_star_mul"
+      ],
+      "category": "mathlib_bridged_weil",
+      "witness_file": "Weil/MasterKernelMathlibBridge.lean",
+      "witness_symbols": [
+        "involutiveRingOfMathlib",
+        "involutiveRingEquivInvolutiveAlgebra",
+        "matrix_gram_projection"
+      ],
+      "note": "Bridged from [Monoid α] [StarMul α], Equiv to InvolutiveAlgebra, instantiated on Matrix n n ℂ"
+    },
+    {
+      "file": "Weil/MasterKernelVerified.lean",
+      "structure": "MasterOperatorSpectrum",
+      "assumed_props": 5,
+      "fields": [
+        "h_rank",
+        "h_sigma_0",
+        "h_sigma_1",
+        "h_tr",
+        "h_frobSq"
+      ],
+      "category": "mathlib_bridged_weil",
+      "witness_file": "Weil/MasterKernelMathlibBridge.lean",
+      "witness_symbols": [
+        "canonical_master_spectrum_rank_two"
+      ],
+      "note": "Canonical inhabitant already in MasterKernelVerified, verified via bridge"
+    },
+    {
+      "file": "Weil/ShorWeilVerified.lean",
+      "structure": "CRTTraceSystem",
+      "assumed_props": 1,
+      "fields": [
+        "h_crt"
+      ],
+      "category": "mathlib_bridged_weil",
+      "witness_file": "Weil/Kernel7MathlibBridge.lean",
+      "witness_symbols": [
+        "crtTraceSystemOfProduct"
+      ],
+      "note": "Concrete crt_concrete_15_a2_t2 + general product constructor"
+    },
+    {
+      "file": "Weil/ShorWeilVerified.lean",
+      "structure": "PermutationCycleTrace",
+      "assumed_props": 1,
+      "fields": [
+        "h_sum"
+      ],
+      "category": "mathlib_bridged_weil",
+      "witness_file": "Weil/Kernel7MathlibBridge.lean",
+      "witness_symbols": [
+        "permutationCycleTraceCanonical"
+      ],
+      "note": "Canonical arbitrary-N inhabitant in Kernel7MathlibBridge"
+    },
+    {
+      "file": "Weil/StarProjectionConj.lean",
+      "structure": "StarGroup",
+      "assumed_props": 1,
+      "fields": [
+        "h_mul_inv"
+      ],
+      "category": "mathlib_bridged_weil",
+      "witness_file": "Weil/StarProjectionConjMathlibBridge.lean",
+      "witness_symbols": [
+        "starGroupOfMathlib",
+        "unitary_star_eq_inv"
+      ],
+      "note": "Bridged from Mathlib [Group α] [StarMul α] + unitary α"
+    },
+    {
+      "file": "Weil/StarProjectionConj.lean",
+      "structure": "StarMonoid",
+      "assumed_props": 5,
+      "fields": [
+        "h_assoc",
+        "h_one_mul",
+        "h_mul_one",
+        "h_star_mul",
+        "h_star_star"
+      ],
+      "category": "mathlib_bridged_weil",
+      "witness_file": "Weil/StarProjectionConjMathlibBridge.lean",
+      "witness_symbols": [
+        "starMonoidOfMathlib",
+        "isStarProjection_unitary_conj",
+        "isStarProjection_unitary_conj'"
+      ],
+      "note": "Bridged from Mathlib [Monoid α] [StarMul α] + IsStarProjection + unitary α"
+    },
+    {
+      "file": "XiPrime/Assembly.lean",
+      "structure": "WindowZeroSide",
+      "assumed_props": 4,
+      "fields": [
+        "lam_eq",
+        "w_eq",
+        "poisson",
+        "a_half"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "XiPrime/QuarticWindow/ZeroSide.lean",
+      "witness_symbols": [
+        "windowZeroSide_atV_of"
+      ],
+      "note": "Constructed for quartic/flat windows"
+    },
+    {
+      "file": "XiPrime/Coeff/Basic.lean",
+      "structure": "SubmultWeight",
+      "assumed_props": 2,
+      "fields": [
+        "nonneg",
+        "submul"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "XiPrime/Coeff/Basic.lean",
+      "witness_symbols": [
+        "SubmultWeight.rpow_neg"
+      ],
+      "note": "Witnessed by n ↦ n ^ (-σ)"
+    },
+    {
+      "file": "XiPrime/ExplicitFormula.lean",
+      "structure": "FamilyHyps",
+      "assumed_props": 1,
+      "fields": [
+        "lam_const"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "XiPrime/FamilyFlat.lean",
+      "witness_symbols": [
+        "familyHyps_flat_gevrey"
+      ],
+      "note": "Witnessed by flat Gevrey family"
+    },
+    {
+      "file": "XiPrime/ExplicitFormula/Expansion.lean",
+      "structure": "ArchLineData",
+      "assumed_props": 2,
+      "fields": [
+        "analytic",
+        "conj_symm"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "XiPrime/Hardy/EFExpansion.lean",
+      "witness_symbols": [
+        "archLineData"
+      ],
+      "note": "Constructed in Hardy EFExpansion"
+    },
+    {
+      "file": "XiPrime/ExplicitFormula/TestWeight.lean",
+      "structure": "WindowAt",
+      "assumed_props": 1,
+      "fields": [
+        "abs_le_one"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "XiPrime/ExplicitFormula/TestWeight.lean",
+      "witness_symbols": [
+        "FamilyHyps"
+      ],
+      "note": "Constructed per window from FamilyHyps"
+    },
+    {
+      "file": "XiPrime/ExplicitFormula/XiEFAssembly.lean",
+      "structure": "GramBridgeFacts",
+      "assumed_props": 5,
+      "fields": [
+        "gz_tsum",
+        "summable_of",
+        "lit_eq_Gentry",
+        "Gentry1_eq",
+        "tau_mem"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "XiPrime/ExplicitFormula/Main.lean",
+      "witness_symbols": [
+        "gramBridgeFacts"
+      ],
+      "note": "Proved in XiPrime/ExplicitFormula/Main.lean"
+    },
+    {
+      "file": "XiPrime/Hardy/EFJTermW.lean",
+      "structure": "FreezeFactsW",
+      "assumed_props": 1,
+      "fields": [
+        "conj_symm"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "XiPrime/Hardy/EFFinal.lean",
+      "witness_symbols": [
+        "freezeFactsW'"
+      ],
+      "note": "Proved in XiPrime/Hardy/EFFinal.lean"
+    },
+    {
+      "file": "XiPrime/Hardy/EFLitCorrW.lean",
+      "structure": "E2LineFacts",
+      "assumed_props": 1,
+      "fields": [
+        "W_ne"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "XiPrime/Hardy/EFFinal.lean",
+      "witness_symbols": [
+        "e2LineFacts'"
+      ],
+      "note": "Proved in XiPrime/Hardy/EFFinal.lean"
+    },
+    {
+      "file": "XiPrime/PrimeSide/Traces.lean",
+      "structure": "FactsXi",
+      "assumed_props": 13,
+      "fields": [
+        "ab_range",
+        "rvm",
+        "muints2",
+        "prop_trace",
+        "lem_ends",
+        "Msplit",
+        "prop_mumu",
+        "prop_PP",
+        "sumJ",
+        "cross_muP",
+        "cross_muPi",
+        "cross_PPi",
+        "cross_PiPi"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "XiPrime/PrimeSide/Concrete.lean",
+      "witness_symbols": [
+        "concreteFacts"
+      ],
+      "note": "Constructed unconditionally for XiPrime"
+    },
+    {
+      "file": "XiPrime/QuarticWindow/ModWindow.lean",
+      "structure": "ModFactor",
+      "assumed_props": 5,
+      "fields": [
+        "even",
+        "nonneg",
+        "le_one",
+        "deriv_le",
+        "deriv2_le"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "XiPrime/QuarticWindow/Quartic.lean",
+      "witness_symbols": [
+        "modFactor_fQ"
+      ],
+      "note": "Witnessed by quartic window factor fQ"
+    },
+    {
+      "file": "XiPrime/Statement.lean",
+      "structure": "WSeam",
+      "assumed_props": 4,
+      "fields": [
+        "one_le_mult",
+        "reflect_zero",
+        "mult_reflect",
+        "finite_window"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "XiPrime/Final.lean",
+      "witness_symbols": [
+        "wSeam_wStripHeight"
+      ],
+      "note": "Proved at wStripHeight"
+    },
+    {
+      "file": "XiPrime/Statement.lean",
+      "structure": "WindowProfile",
+      "assumed_props": 3,
+      "fields": [
+        "even",
+        "pos",
+        "le_one"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "XiPrime/Window.lean",
+      "witness_symbols": [
+        "windowProfile_vFlat"
+      ],
+      "note": "Witnessed by vFlat"
+    },
+    {
+      "file": "XiPrime/Statement.lean",
+      "structure": "XiDerivSeam",
+      "assumed_props": 4,
+      "fields": [
+        "one_le_mult",
+        "reflect_zero",
+        "mult_reflect",
+        "finite_window"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "XiPrime/Seam.lean",
+      "witness_symbols": [
+        "xiDerivSeam_of_strip"
+      ],
+      "note": "Proved from XiDerivZerosInStrip"
+    },
+    {
+      "file": "XiPrime/Transfer.lean",
+      "structure": "ReexpansionAt",
+      "assumed_props": 5,
+      "fields": [
+        "expand",
+        "e_one",
+        "H1",
+        "H2",
+        "H3"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "XiPrime/Transfer.lean",
+      "witness_symbols": [
+        "Reexpansion.toAt"
+      ],
+      "note": "Projected from Reexpansion"
+    },
+    {
+      "file": "XiPrime/Transfer.lean",
+      "structure": "ReexpansionGeom",
+      "assumed_props": 4,
+      "fields": [
+        "expand",
+        "e_one",
+        "S1_le",
+        "sumSq_le"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "XiPrime/Transfer.lean",
+      "witness_symbols": [
+        "reexpansionGeom_of"
+      ],
+      "note": "Derived from ReexpansionAt + PPUpper"
+    },
+    {
+      "file": "XiPrime/Transfer/Inputs.lean",
+      "structure": "Reexpansion",
+      "assumed_props": 5,
+      "fields": [
+        "expand",
+        "e_one",
+        "H1",
+        "H2",
+        "H3"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "XiPrime/Coeff/Reexpansion.lean",
+      "witness_symbols": [
+        "xiReexpansion_eXi"
+      ],
+      "note": "Proved for ξ′/ξ coefficients"
+    },
+    {
+      "file": "XiPrime/Transfer/InputsW.lean",
+      "structure": "ReexpansionW",
+      "assumed_props": 5,
+      "fields": [
+        "expand",
+        "e_one",
+        "H1",
+        "H2",
+        "H3"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "XiPrime/Coeff/ReexpansionW.lean",
+      "witness_symbols": [
+        "wReexpansion_eW"
+      ],
+      "note": "Proved for W-modified coefficients"
+    },
+    {
+      "file": "ZeroSide.lean",
+      "structure": "PairReps",
+      "assumed_props": 3,
+      "fields": [
+        "off",
+        "σ_not_mem",
+        "cover"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "ZeroSide.lean",
+      "witness_symbols": [
+        "pairRepsOfLinearOrder"
+      ],
+      "note": "Constructed from ZeroBlockData with linear order"
+    },
+    {
+      "file": "ZeroSide.lean",
+      "structure": "ZeroBlockData",
+      "assumed_props": 3,
+      "fields": [
+        "one_le_m",
+        "m_σ",
+        "v_σ"
+      ],
+      "category": "corpus_discharged",
+      "witness_file": "ZeroSide.lean",
+      "witness_symbols": [
+        "blockData"
+      ],
+      "note": "Constructed from ZeroConfig and PhiHatConj"
+    }
+  ]
+}

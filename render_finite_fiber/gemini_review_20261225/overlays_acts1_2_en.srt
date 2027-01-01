@@ -1,0 +1,33 @@
+1
+00:00:00,500 --> 00:00:10,000
+The Finite Fiber — Every zeta zero sits on Re(s) = 1/2.
+Zeta23: more than 2/3 simple, more than 5/6 distinct.
+
+2
+00:00:22,000 --> 00:00:54,000
+01 · The Multiplicity Barrier
+Over F_q[T] smooth polynomials differentiate; over the integers Z, discrete differences shatter smoothness.
+
+3
+00:00:55,000 --> 00:01:13,000
+MasterKernel.lean · 122 counterexamples exposed at c = 2.
+
+4
+00:01:14,000 --> 00:01:34,500
+Lean-4 Corpus · Zero-sorry Transition:
+340 files · 4,876 theorems · 0 sorry · 0 custom axioms · 298/298 Prop fields.
+
+5
+00:01:35,500 --> 00:01:50,200
+02 · Adelic Continuous Bridge
+AddCircle 1 sampled on Z/qZ (q = 5, 7, 11, 13) — discrete Fourier chords approach the continuous circle.
+
+6
+00:01:50,700 --> 00:02:07,600
+02 · Quadratic Gauss Phases
+D_1 · F_13 in Z[ζ_13]: normalized Gauss-sum helices unfold in 3D with |G_k(13)| = 1.
+
+7
+00:02:08,000 --> 00:02:59,500
+02 · Finite Torus vs. L²
+finite_prime_torus_does_not_saturate_L2: fast pulsing fourierLp modes beyond q = 13.
