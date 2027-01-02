@@ -4,26 +4,26 @@
       "kind": "act",
       "n": 1,
       "title": "01 \u00b7 The Multiplicity Barrier",
-      "manim_dur": 47.13333,
+      "manim_dur": 49.23333,
       "bridge_dur": 4.0,
       "master_dur": 95.0,
-      "total_dur": 146.13333,
-      "narr_manim_s": 45.957,
+      "total_dur": 148.23333,
+      "narr_manim_s": 48.05,
       "narr_manim_speed": 145,
-      "narr_bridge_s": 3.452,
-      "narr_bridge_speed": 160,
+      "narr_bridge_s": 3.342,
+      "narr_bridge_speed": 145,
       "beats": [
         {
           "idx": 0,
           "start": 0.5,
-          "dur": 8.692,
+          "dur": 7.364,
           "speed": 145
         },
         {
           "idx": 1,
           "start": 11.8,
-          "dur": 7.809,
-          "speed": 145
+          "dur": 10.314,
+          "speed": 155
         },
         {
           "idx": 2,
@@ -46,102 +46,102 @@
         {
           "idx": 5,
           "start": 58.5,
-          "dur": 11.259,
+          "dur": 9.437,
           "speed": 145
         },
         {
           "idx": 6,
           "start": 73.0,
-          "dur": 9.443,
+          "dur": 10.402,
           "speed": 145
         }
       ],
       "cues": [
         {
           "start": 0.4,
-          "end": 9.510079777944112,
+          "end": 9.621879861111113,
           "text": "Every non-trivial zero of the Riemann zeta function is conjectured\\Nto lie on one critical line, where the real part is one half. Over"
         },
         {
-          "start": 9.550079777944111,
-          "end": 18.522564371257484,
+          "start": 9.661879861111112,
+          "end": 18.74448333333333,
           "text": "polynomials on a finite field, derivatives behave smoothly and let\\Nus bound repeated roots. Over the integers, discrete differences"
         },
         {
-          "start": 18.562564371257483,
-          "end": 27.60384655688623,
+          "start": 18.78448333333333,
+          "end": 27.936725,
           "text": "break the product rule and shatter that control. To be sure our\\Nfinite-field bridge had no hidden flaws, we translated it into Lean,"
         },
         {
-          "start": 27.643846556886228,
-          "end": 35.928355227045905,
-          "text": "a computer proof assistant where an unproven step is marked sorry.\\NChecking an early draft exposed one hundred twenty-two"
+          "start": 27.976725,
+          "end": 37.198604861111114,
+          "text": "a computer proof assistant where an unproven step is marked sorry.\\NAn audit rejected incorrect candidate identities, so the model was"
         },
         {
-          "start": 35.968355227045905,
-          "end": 44.94083982035928,
-          "text": "counterexamples hiding behind a gap. So we rebuilt the proofs from\\Nscratch until the machine verified nearly five thousand theorems"
+          "start": 37.238604861111114,
+          "end": 46.11229375,
+          "text": "corrected. The current corpus records four thousand eight hundred\\Nseventy-six theorems, zero proof placeholders, and two hundred"
         },
         {
-          "start": 44.98083982035928,
-          "end": 46.356791666666666,
-          "text": "with zero gaps left."
+          "start": 46.15229375,
+          "end": 48.45035416666666,
+          "text": "ninety-eight tracked assumptions."
         },
         {
-          "start": 47.31333333333333,
-          "end": 50.765187499999996,
-          "text": "Now we watch this structure unfold live in phase space."
+          "start": 49.413333333333334,
+          "end": 52.755250000000004,
+          "text": "Now watch the structure unfold in phase space."
         },
         {
-          "start": 51.63333333333333,
-          "end": 60.32577083333334,
-          "text": "Each golden node along this glowing critical line marks a\\Nnon-trivial zeta zero, conjectured to sit at real part one half."
+          "start": 53.733333333333334,
+          "end": 61.09710416666667,
+          "text": "The golden nodes illustrate zeta zeros on the critical line,\\Nconjectured to sit at real part one half."
         },
         {
-          "start": 62.93333333333334,
-          "end": 70.74210416666666,
-          "text": "Classic theorems confirm that more than two thirds of these zeros\\Nare simple, and more than five sixths are distinct."
+          "start": 65.03333333333333,
+          "end": 74.39051435185185,
+          "text": "Zeta23 establishes asymptotic lower bounds: two thirds simple\\Non-line, and five sixths are distinct, in the stated counting"
         },
         {
-          "start": 73.63333333333333,
-          "end": 82.85991666666666,
+          "start": 74.43051435185185,
+          "end": 75.3473125,
+          "text": "conventions."
+        },
+        {
+          "start": 75.73333333333333,
+          "end": 84.95991666666667,
           "text": "On the left, over finite-field polynomials, formal differentiation\\Nstays smooth: the curve and its derivatives descend cleanly."
         },
         {
-          "start": 87.13333333333333,
-          "end": 94.67179166666666,
+          "start": 89.23333333333333,
+          "end": 96.77179166666667,
           "text": "On the right, over the integers, discrete steps break the product\\Nrule, shattering the curve into amber shards."
         },
         {
-          "start": 100.13333333333333,
-          "end": 107.97439583333332,
+          "start": 102.23333333333333,
+          "end": 110.07439583333334,
           "text": "That contrast is Stepanov's multiplicity barrier: finite fields are\\Ncontrollable, while the integers escape."
         },
         {
-          "start": 109.63333333333333,
-          "end": 119.31726704545453,
-          "text": "To trust the finite-field foundation, we put it into Lean. In our\\Nearly draft, one hundred twenty-two counterexamples erupted from an"
+          "start": 111.73333333333333,
+          "end": 121.17070833333334,
+          "text": "To trust the finite-field foundation, we put it into Lean. An\\Nunsupported identity was removed after exact counterexamples."
         },
         {
-          "start": 119.35726704545453,
-          "end": 120.892625,
-          "text": "unproven placeholder."
+          "start": 126.23333333333333,
+          "end": 135.65003787878788,
+          "text": "The corrected corpus contains no unproved placeholders in its\\Nlibrary sources: tracked hypotheses remain hypotheses; this is not a"
         },
         {
-          "start": 124.13333333333333,
-          "end": 132.88472341954022,
-          "text": "Rebuilding the proofs from the ground up cleared every gap: nearly\\Nfive thousand machine-checked theorems, with zero sorry placeholders"
-        },
-        {
-          "start": 132.92472341954021,
-          "end": 133.57593749999998,
-          "text": "remaining."
+          "start": 135.69003787878788,
+          "end": 136.63570833333333,
+          "text": "global proof."
         }
       ],
       "audio_raw": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/lesson_v4/act1_audio_raw.wav",
-      "audio_raw_dur": 146.13333,
-      "manim_speed": 0.40311,
-      "manim_play_dur": 47.133,
+      "audio_raw_dur": 148.23333,
+      "manim_speed": 0.38592,
+      "manim_play_dur": 49.233,
       "video": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/lesson_v4/act1_video.mp4",
       "video_probe": {
         "streams": [
@@ -150,12 +150,12 @@
             "width": 1920,
             "height": 1080,
             "r_frame_rate": "30/1",
-            "nb_frames": "4384"
+            "nb_frames": "4447"
           }
         ],
         "format": {
-          "duration": "146.133008",
-          "size": "41731641"
+          "duration": "148.233008",
+          "size": "42776720"
         }
       }
     },
@@ -181,8 +181,8 @@
         {
           "idx": 1,
           "start": 10.95,
-          "dur": 6.15,
-          "speed": 160
+          "dur": 4.894,
+          "speed": 145
         },
         {
           "idx": 2,
@@ -254,8 +254,8 @@
         },
         {
           "start": 50.95,
-          "end": 57.10047916666667,
-          "text": "Each chord is a discrete Fourier mode: as q grows, the polygon hugs\\Nthe circle more closely."
+          "end": 55.84406250000001,
+          "text": "Fourier chords sample the circle; more points give finer sampling."
         },
         {
           "start": 57.3,
@@ -305,7 +305,7 @@
         ],
         "format": {
           "duration": "125.000000",
-          "size": "35393496"
+          "size": "35392207"
         }
       }
     },
@@ -313,14 +313,14 @@
       "kind": "act",
       "n": 3,
       "title": "03 \u00b7 The Rank-2 Collapse",
-      "manim_dur": 36.63333,
+      "manim_dur": 36.1,
       "bridge_dur": 4.0,
       "master_dur": 80.0,
-      "total_dur": 120.63333,
-      "narr_manim_s": 35.46,
+      "total_dur": 120.1,
+      "narr_manim_s": 34.942,
       "narr_manim_speed": 145,
-      "narr_bridge_s": 3.509,
-      "narr_bridge_speed": 175,
+      "narr_bridge_s": 3.168,
+      "narr_bridge_speed": 145,
       "beats": [
         {
           "idx": 0,
@@ -368,69 +368,69 @@
       "cues": [
         {
           "start": 0.4,
-          "end": 9.77676348547718,
-          "text": "Here is the master operator W q: a Galois symmetry projector\\Nfollowed by a quadratic phase and a finite Fourier transform, shown"
+          "end": 10.161653060314064,
+          "text": "Here is the master operator W q: a finite Fourier transform, then a\\Nquadratic phase, then Galois averaging, shown here for q equals"
         },
         {
-          "start": 9.816763485477178,
-          "end": 19.708506224066387,
-          "text": "here for q equals thirteen. Before averaging, all thirteen singular\\Nvalues equal one. Switching on the Galois average over all non-zero"
+          "start": 10.201653060314063,
+          "end": 20.337415016059957,
+          "text": "thirteen. Before averaging, all thirteen singular values equal one.\\NSwitching on the Galois average over all non-zero scalings collapses"
         },
         {
-          "start": 19.748506224066386,
-          "end": 29.56668049792531,
-          "text": "scalings collapses eleven fluctuation modes to zero. Only two golden\\Ndirections survive at singular value one. This rank-two law holds"
+          "start": 20.377415016059956,
+          "end": 30.438355192719488,
+          "text": "eleven fluctuation modes to zero. Only two golden directions survive\\Nat singular value one. This rank-two law holds strictly inside the"
         },
         {
-          "start": 29.60668049792531,
-          "end": 35.86,
-          "text": "strictly inside the finite space; the global Riemann hypothesis\\Nremains out of scope."
+          "start": 30.478355192719487,
+          "end": 35.341770833333335,
+          "text": "finite space; the global Riemann hypothesis remains out of scope."
         },
         {
-          "start": 36.81333333333333,
-          "end": 40.32245833333333,
-          "text": "From two golden modes, symmetry drives a quantum walk."
+          "start": 36.28,
+          "end": 39.447625,
+          "text": "Next, symmetry drives a quantum walk."
         },
         {
-          "start": 41.13333333333333,
-          "end": 50.56708333333333,
+          "start": 40.6,
+          "end": 50.03375,
           "text": "Act three builds the operator W q: Galois averaging composed with a\\Nphase shift and Fourier transform at q equals thirteen."
         },
         {
-          "start": 52.83333333333333,
-          "end": 60.74472916666666,
+          "start": 52.3,
+          "end": 60.21139583333333,
           "text": "First, the transform acts unitarily: all thirteen singular values\\Nsit at one, tracked on the right scale."
         },
         {
-          "start": 62.33333333333333,
-          "end": 68.67147916666666,
+          "start": 61.8,
+          "end": 68.13814583333333,
           "text": "Now the Galois projector switches on, averaging across all twelve\\Nmultiplicative scalings."
         },
         {
-          "start": 70.63333333333333,
-          "end": 76.78962499999999,
+          "start": 70.1,
+          "end": 76.25629166666666,
           "text": "Eleven fluctuation modes spiral inward as their singular values\\Nplunge to machine zero."
         },
         {
-          "start": 81.63333333333333,
-          "end": 89.07670833333333,
+          "start": 81.1,
+          "end": 88.543375,
           "text": "Only two golden directions survive at singular value one. The\\Noperator has collapsed to rank two."
         },
         {
-          "start": 95.83333333333334,
-          "end": 103.55597916666667,
+          "start": 95.30000000000001,
+          "end": 103.02264583333334,
           "text": "Looking onto the surviving plane, this exact rank-two law holds\\Ninside the finite thirteen-dimensional space."
         },
         {
-          "start": 107.63333333333333,
-          "end": 114.91479166666666,
+          "start": 107.1,
+          "end": 114.38145833333333,
           "text": "Keep the boundary clear: this is a finite structural law, not a\\Nproof of the global Riemann hypothesis."
         }
       ],
       "audio_raw": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/lesson_v4/act3_audio_raw.wav",
-      "audio_raw_dur": 120.63333,
-      "manim_speed": 0.37398,
-      "manim_play_dur": 36.633,
+      "audio_raw_dur": 120.1,
+      "manim_speed": 0.3795,
+      "manim_play_dur": 36.1,
       "video": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/lesson_v4/act3_video.mp4",
       "video_probe": {
         "streams": [
@@ -439,12 +439,12 @@
             "width": 1920,
             "height": 1080,
             "r_frame_rate": "30/1",
-            "nb_frames": "3619"
+            "nb_frames": "3603"
           }
         ],
         "format": {
-          "duration": "120.633008",
-          "size": "66974619"
+          "duration": "120.100000",
+          "size": "66925203"
         }
       }
     },
@@ -452,14 +452,14 @@
       "kind": "act",
       "n": 4,
       "title": "04 \u00b7 Quantum Walk & Galois Separation",
-      "manim_dur": 41.13333,
+      "manim_dur": 42.06667,
       "bridge_dur": 4.5,
       "master_dur": 95.0,
-      "total_dur": 140.63333,
-      "narr_manim_s": 39.955,
+      "total_dur": 141.56667,
+      "narr_manim_s": 40.916,
       "narr_manim_speed": 145,
-      "narr_bridge_s": 4.028,
-      "narr_bridge_speed": 165,
+      "narr_bridge_s": 3.548,
+      "narr_bridge_speed": 145,
       "beats": [
         {
           "idx": 0,
@@ -470,19 +470,19 @@
         {
           "idx": 1,
           "start": 11.0,
-          "dur": 8.562,
+          "dur": 7.258,
           "speed": 145
         },
         {
           "idx": 2,
           "start": 24.0,
-          "dur": 8.73,
+          "dur": 12.268,
           "speed": 145
         },
         {
           "idx": 3,
           "start": 39.5,
-          "dur": 8.245,
+          "dur": 8.651,
           "speed": 145
         },
         {
@@ -507,79 +507,79 @@
       "cues": [
         {
           "start": 0.4,
-          "end": 10.150779879879881,
-          "text": "Next we turn symmetry into a quantum walk. On a five-by-five grid at\\Ndepth two, the walker concentrates at forty-two point seven percent"
+          "end": 9.791196346042751,
+          "text": "Next we turn symmetry into a quantum walk. On a five-by-five grid,\\Nan ideal model predicts forty-two point seven percent at depth two"
         },
         {
-          "start": 10.19077987987988,
-          "end": 19.58160461711712,
-          "text": "on the symmetric gold sector, far above twenty-five percent uniform\\Nnoise. On the ibm fez quantum chip, that depth-two peak reaches"
+          "start": 9.83119634604275,
+          "end": 19.293303942807622,
+          "text": "on the symmetric sector, above its twenty-five percent reference. In\\Na separate depth-two hardware circuit on ibm fez, the zero-sector"
         },
         {
-          "start": 19.621604617117118,
-          "end": 29.372384496997,
-          "text": "ninety-eight point one percent. Scaling to thirty-one qubits on two\\Nchips \u2014 ibm fez on the left and ibm kingston on the right \u2014 the gold"
+          "start": 19.33330394280762,
+          "end": 28.7954115395725,
+          "text": "probability reaches ninety-eight point one percent. At arithmetic\\Nsize thirty-one, on two chips \u2014 ibm fez on the left and ibm kingston"
         },
         {
-          "start": 29.412384496997,
-          "end": 39.16316437687688,
-          "text": "invariant sector stays sharply separated from the violet orthogonal\\Nsector, with a gap of zero point four nine on fez and zero point six"
+          "start": 28.835411539572497,
+          "end": 37.942962882726746,
+          "text": "on the right \u2014 the gold invariant sector stays sharply separated\\Nfrom the violet orthogonal sector, with a gap of zero point four"
         },
         {
-          "start": 39.20316437687688,
-          "end": 40.355020833333334,
-          "text": "one on kingston."
+          "start": 37.982962882726746,
+          "end": 41.31579166666666,
+          "text": "nine on fez and zero point six one on kingston."
         },
         {
-          "start": 41.31333333333333,
-          "end": 45.341,
-          "text": "From the walk, we turn to the statistics of exponential sums."
+          "start": 42.24666666666667,
+          "end": 45.794895833333335,
+          "text": "Next, the statistics of exponential sums."
         },
         {
-          "start": 46.13333333333333,
-          "end": 53.711083333333335,
+          "start": 47.06666666666667,
+          "end": 54.64441666666667,
           "text": "Act four starts with a quantum walk on a five-by-five grid; the gold\\Npillar marks the symmetric zero sector."
         },
         {
-          "start": 56.63333333333333,
-          "end": 65.19529166666666,
-          "text": "At step depth two, resonance peaks at forty-two point seven percent,\\Nwell above twenty-five percent uniform noise."
+          "start": 57.56666666666667,
+          "end": 64.82468750000001,
+          "text": "The ideal depth-two prediction is forty-two point seven percent,\\Nabove its twenty-five percent reference."
         },
         {
-          "start": 69.63333333333333,
-          "end": 77.77378297244093,
-          "text": "On the ibm fez quantum chip, that depth-two peak holds at\\Nninety-eight point one percent with phase errors under half a"
+          "start": 70.56666666666666,
+          "end": 79.36791108007448,
+          "text": "In a separate depth-two hardware circuit on ibm fez, the zero-sector\\Nprobability is ninety-eight point one percent and experiment"
         },
         {
-          "start": 77.81378297244093,
-          "end": 78.36372916666666,
-          "text": "percent."
+          "start": 79.40791108007448,
+          "end": 82.83475,
+          "text": "sixty-seven separately reports small phase errors."
         },
         {
-          "start": 85.13333333333333,
-          "end": 93.37791666666666,
-          "text": "Now we scale to thirty-one orbits on two real chips: ibm fez on the\\Nleft ring, ibm kingston on the right ring."
+          "start": 86.06666666666666,
+          "end": 94.71724999999999,
+          "text": "Now the arithmetic size is thirty-one, on two real chips: ibm fez on\\Nthe left ring, ibm kingston on the right ring."
         },
         {
-          "start": 97.13333333333333,
-          "end": 104.8108125,
+          "start": 98.06666666666666,
+          "end": 105.74414583333333,
           "text": "In both rings, the tall gold pillar is the invariant sector, and the\\Nshorter violet pillar is the orthogonal sector."
         },
         {
-          "start": 106.63333333333333,
-          "end": 113.62195833333332,
+          "start": 107.56666666666666,
+          "end": 114.55529166666666,
           "text": "As error mitigation switches on, the gap between those two pillars\\Nnarrows cleanly in both hardware runs."
         },
         {
-          "start": 117.63333333333333,
-          "end": 126.60277083333332,
+          "start": 118.56666666666666,
+          "end": 127.53610416666666,
           "text": "The invariant-minus-orthogonal gap settles at zero point four nine\\Non ibm fez, and zero point six one on ibm kingston."
         }
       ],
       "audio_raw": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/lesson_v4/act4_audio_raw.wav",
-      "audio_raw_dur": 140.63333,
-      "manim_speed": 0.36467,
-      "manim_play_dur": 41.133,
+      "audio_raw_dur": 141.56667,
+      "manim_speed": 0.35658,
+      "manim_play_dur": 42.067,
       "video": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/lesson_v4/act4_video.mp4",
       "video_probe": {
         "streams": [
@@ -588,12 +588,12 @@
             "width": 1920,
             "height": 1080,
             "r_frame_rate": "30/1",
-            "nb_frames": "4219"
+            "nb_frames": "4247"
           }
         ],
         "format": {
-          "duration": "140.633008",
-          "size": "10060834"
+          "duration": "141.566667",
+          "size": "9860685"
         }
       }
     },
@@ -601,14 +601,14 @@
       "kind": "act",
       "n": 5,
       "title": "05 \u00b7 Artin\u2013Schreier \u00b7 Wigner \u00b7 GUE",
-      "manim_dur": 39.66667,
+      "manim_dur": 40.93333,
       "bridge_dur": 4.0,
       "master_dur": 110.0,
-      "total_dur": 153.66667,
-      "narr_manim_s": 38.516,
+      "total_dur": 154.93333,
+      "narr_manim_s": 39.754,
       "narr_manim_speed": 145,
-      "narr_bridge_s": 3.446,
-      "narr_bridge_speed": 165,
+      "narr_bridge_s": 3.329,
+      "narr_bridge_speed": 145,
       "beats": [
         {
           "idx": 0,
@@ -625,7 +625,7 @@
         {
           "idx": 2,
           "start": 27.0,
-          "dur": 10.07,
+          "dur": 9.718,
           "speed": 145
         },
         {
@@ -643,7 +643,7 @@
         {
           "idx": 5,
           "start": 68.0,
-          "dur": 9.356,
+          "dur": 6.884,
           "speed": 145
         },
         {
@@ -655,91 +655,96 @@
         {
           "idx": 7,
           "start": 94.0,
-          "dur": 8.595,
+          "dur": 10.338,
           "speed": 145
         }
       ],
       "cues": [
         {
           "start": 0.4,
-          "end": 9.559959893048129,
+          "end": 9.640545659117306,
           "text": "Now for the spectral statistics. Cubic exponential sums are bounded\\Ninside the Deligne circle of radius two square root of q. Stacking"
         },
         {
-          "start": 9.599959893048128,
-          "end": 18.485294117647058,
+          "start": 9.680545659117305,
+          "end": 18.644060104529615,
           "text": "each parameter a upward along a third axis stretches that flat disk\\Ninto a tall cylinder, separating every winding path cleanly in"
         },
         {
-          "start": 18.525294117647057,
-          "end": 27.753910427807483,
+          "start": 18.684060104529614,
+          "end": 27.99386356707317,
           "text": "space. Up to primes around one thousand, the moments match Wigner's\\Nsemicircle, with a special jump when q is one mod three. Turning to"
         },
         {
-          "start": 27.793910427807482,
-          "end": 36.953870320855614,
-          "text": "fifty-two unfolded Riemann zeros, nearby spacings repel each other:\\Nno pair falls below zero point two, and the prime-zero correlation"
+          "start": 28.03386356707317,
+          "end": 37.06663581591173,
+          "text": "fifty-two unfolded Riemann zeros, nearby spacings repel each other:\\Nno sampled spacing falls below zero point two, and the reported"
         },
         {
-          "start": 36.99387032085561,
-          "end": 38.91625,
-          "text": "reaches one point four nine."
+          "start": 37.10663581591173,
+          "end": 40.153979166666666,
+          "text": "prime-zero statistic is one point four nine."
         },
         {
-          "start": 39.846666666666664,
-          "end": 43.29302083333333,
-          "text": "Now down to the physical frontier at thirty-one qubits."
+          "start": 41.11333333333333,
+          "end": 44.442729166666666,
+          "text": "Next: hardware at N equals thirty-one."
         },
         {
-          "start": 44.166666666666664,
-          "end": 52.00395833333333,
+          "start": 45.43333333333333,
+          "end": 53.270624999999995,
           "text": "Act five opens on the Deligne circle: the white ring bounds every\\Ncubic exponential sum inside two square root of q."
         },
         {
-          "start": 55.166666666666664,
-          "end": 64.27020833333333,
+          "start": 56.43333333333333,
+          "end": 65.536875,
           "text": "At q equals fifty-three, each winding sum unfolds inside; pairing x\\Nwith minus x keeps every endpoint on the real axis."
         },
         {
-          "start": 70.66666666666666,
-          "end": 80.33211277173912,
-          "text": "Viewed slightly from the side, every path stays inside the bound:\\Nthe largest slice, at a equals forty-three, reaches zero point nine"
+          "start": 71.93333333333334,
+          "end": 81.24631578947368,
+          "text": "Viewed slightly from the side, the endpoints obey the bound: the\\Nlargest slice, at a equals forty-three, reaches zero point nine"
         },
         {
-          "start": 80.37211277173913,
-          "end": 80.73697916666666,
+          "start": 81.28631578947369,
+          "end": 81.65166666666667,
           "text": "four."
         },
         {
-          "start": 86.86666666666667,
-          "end": 96.37402083333335,
+          "start": 88.13333333333333,
+          "end": 97.6406875,
           "text": "Across primes up to one thousand nine, the moments match Wigner's\\Nsemicircle: one quarter, one eighth, and five sixty-fourths."
         },
         {
-          "start": 98.66666666666666,
-          "end": 107.03197916666666,
+          "start": 99.93333333333334,
+          "end": 108.29864583333334,
           "text": "The third moment jumps whenever q is one modulo three. Notice the\\Nstacked paths beginning to stretch upward along parameter a."
         },
         {
-          "start": 111.66666666666666,
-          "end": 121.02310416666666,
-          "text": "For fifty-two unfolded Riemann zeros, short spacings vanish\\Ncompletely: the chance of a gap below zero point two drops to zero."
+          "start": 112.93333333333334,
+          "end": 119.8170625,
+          "text": "Of the fifty-one spacings between fifty-two unfolded Riemann zeros,\\Nnone is below zero point two."
         },
         {
-          "start": 123.66666666666666,
-          "end": 131.66435416666667,
+          "start": 124.93333333333334,
+          "end": 132.93102083333335,
           "text": "Unfolding parameter a along the vertical scale from zero to\\Nfifty-two turns the flat disk into an open spiral cylinder."
         },
         {
-          "start": 137.66666666666666,
-          "end": 146.2611875,
-          "text": "Every slice breathes separately inside the bound, with the peak gold\\Npath at forty-three, while the high-genus limit remains open."
+          "start": 138.93333333333334,
+          "end": 148.3040798850575,
+          "text": "Each path illustrates partial sums; its endpoint obeys the bound,\\Nwith the peak gold path at forty-three, while the high-genus limit"
+        },
+        {
+          "start": 148.34407988505748,
+          "end": 149.27089583333333,
+          "text": "remains open."
         }
       ],
       "audio_raw": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/lesson_v4/act5_audio_raw.wav",
-      "audio_raw_dur": 153.66667,
-      "manim_speed": 0.25084,
-      "manim_play_dur": 39.667,
+      "audio_raw_dur": 154.93333,
+      "manim_speed": 0.24308,
+      "manim_play_dur": 40.933,
       "video": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/lesson_v4/act5_video.mp4",
       "video_probe": {
         "streams": [
@@ -748,12 +753,12 @@
             "width": 1920,
             "height": 1080,
             "r_frame_rate": "30/1",
-            "nb_frames": "4610"
+            "nb_frames": "4648"
           }
         ],
         "format": {
-          "duration": "153.666667",
-          "size": "23906822"
+          "duration": "154.933008",
+          "size": "24068863"
         }
       }
     },
@@ -761,11 +766,11 @@
       "kind": "act",
       "n": 6,
       "title": "06 \u00b7 Non-Markovian Horizon",
-      "manim_dur": 41.23333,
+      "manim_dur": 41.63333,
       "bridge_dur": 4.0,
       "master_dur": 105.0,
-      "total_dur": 150.23333,
-      "narr_manim_s": 40.055,
+      "total_dur": 150.63333,
+      "narr_manim_s": 40.48,
       "narr_manim_speed": 145,
       "narr_bridge_s": 3.432,
       "narr_bridge_speed": 160,
@@ -773,50 +778,50 @@
         {
           "idx": 0,
           "start": 0.5,
-          "dur": 11.575,
+          "dur": 10.879,
           "speed": 145
         },
         {
           "idx": 1,
           "start": 14.5,
-          "dur": 8.131,
+          "dur": 6.894,
           "speed": 145
         },
         {
           "idx": 2,
           "start": 25.5,
-          "dur": 10.22,
+          "dur": 9.989,
           "speed": 145
         },
         {
           "idx": 3,
           "start": 44.0,
-          "dur": 10.02,
+          "dur": 8.268,
           "speed": 145
         },
         {
           "idx": 4,
           "start": 57.8,
-          "dur": 8.687,
+          "dur": 8.64,
           "speed": 145
         },
         {
           "idx": 5,
           "start": 67.2,
-          "dur": 8.758,
-          "speed": 165
+          "dur": 8.805,
+          "speed": 145
         },
         {
           "idx": 6,
           "start": 76.2,
-          "dur": 9.047,
-          "speed": 150
+          "dur": 7.683,
+          "speed": 145
         },
         {
           "idx": 7,
           "start": 85.5,
-          "dur": 8.076,
-          "speed": 155
+          "dur": 8.287,
+          "speed": 170
         },
         {
           "idx": 8,
@@ -828,99 +833,94 @@
       "cues": [
         {
           "start": 0.4,
-          "end": 9.917690801457196,
-          "text": "Finally, the thirty-one-qubit hardware test at circuit depth around\\Nnine hundred forty. We look at two rows of thirty-two frequency"
+          "end": 10.312814143730888,
+          "text": "Finally, the order-finding test for N equals thirty-one, at circuit\\Ndepth around nine hundred forty. We look at two rows of thirty-two"
         },
         {
-          "start": 9.957690801457195,
-          "end": 19.40242213114754,
-          "text": "bins: ibm fez in front and ibm kingston behind. Five golden bars\\Nmark the expected signal peaks, while twenty-seven red bars carry"
+          "start": 10.352814143730887,
+          "end": 20.339903019877674,
+          "text": "frequency bins: ibm fez in front and ibm kingston behind. Five gold\\Nbins are the expected peaks; red bins are off-target outcomes. With"
         },
         {
-          "start": 19.442422131147538,
-          "end": 28.960112932604734,
-          "text": "hardware noise. With error mitigation, the five-peak signal rises\\Nfrom zero point one seven to zero point one nine on fez, and from"
+          "start": 20.379903019877673,
+          "end": 30.144167698776755,
+          "text": "error mitigation, the five-peak signal rises from zero point one\\Nseven to zero point one nine on fez, and from zero point two one to"
         },
         {
-          "start": 29.000112932604733,
-          "end": 38.44484426229508,
-          "text": "zero point two one to zero point two six on kingston \u2014 well above\\Nthe three percent random-guess line, yet still short of the cyan"
+          "start": 30.184167698776754,
+          "end": 40.022707110091744,
+          "text": "zero point two six on kingston \u2014 above the five-bin uniform baseline\\Nof fifteen point six percent, yet below the cyan Markovian model"
         },
         {
-          "start": 38.48484426229508,
-          "end": 40.45475,
-          "text": "Markovian noise prediction."
+          "start": 40.06270711009174,
+          "end": 40.879729166666664,
+          "text": "prediction."
         },
         {
-          "start": 41.413333333333334,
-          "end": 44.8458125,
+          "start": 41.81333333333333,
+          "end": 45.2458125,
           "text": "The finite fiber opens onto an unresolved horizon."
         },
         {
-          "start": 45.733333333333334,
-          "end": 55.130292993630576,
-          "text": "Our final act runs on two real thirty-one-qubit processors at\\Ncircuit depth around nine hundred forty: ibm fez in the front row,"
+          "start": 46.13333333333333,
+          "end": 55.76337037037037,
+          "text": "The final order-finding test uses N equals thirty-one and ten\\Nphysical qubits per layout: ibm fez in the front row, ibm kingston"
         },
         {
-          "start": 55.170292993630575,
-          "end": 57.30835416666667,
-          "text": "ibm kingston in the back row."
+          "start": 55.80337037037037,
+          "end": 57.012125,
+          "text": "in the back row."
         },
         {
-          "start": 59.733333333333334,
-          "end": 67.86435416666667,
-          "text": "Each row has thirty-two frequency bins; the dashed white line at\\Nroughly three percent marks pure uniform random guessing."
+          "start": 60.13333333333333,
+          "end": 67.02727083333333,
+          "text": "Uniform guessing gives one thirty-second per bin and five\\Nthirty-seconds across the five targets."
         },
         {
-          "start": 70.73333333333333,
-          "end": 79.47289485458613,
-          "text": "Five golden bars are the target signal peaks; the twenty-seven red\\Nbars are background noise, and the cyan curve is the standard"
+          "start": 71.13333333333333,
+          "end": 80.26877839506172,
+          "text": "Five gold bars mark target bins; twenty-seven red bars show\\Noff-target results, and the cyan curve is the standard Markovian"
         },
         {
-          "start": 79.51289485458614,
-          "end": 80.95329166666667,
-          "text": "Markovian prediction."
+          "start": 80.30877839506172,
+          "end": 81.12272916666666,
+          "text": "prediction."
         },
         {
-          "start": 89.23333333333333,
-          "end": 98.4927793764988,
-          "text": "Listen closely: the hiss you hear is driven directly by that\\Ncorrelated chip noise \u2014 ibm fez in the left ear, ibm kingston in the"
+          "start": 89.63333333333333,
+          "end": 97.901,
+          "text": "The synthetic hiss maps the measured signal and model gap \u2014 ibm fez\\Nin the left ear, ibm kingston in the right ear."
         },
         {
-          "start": 98.53277937649881,
-          "end": 99.25366666666667,
-          "text": "right ear."
+          "start": 103.43333333333334,
+          "end": 112.07333333333334,
+          "text": "As error mitigation engages, a five-note chord rises out of the\\Nhiss; its strength maps to the measured five-bin probability."
         },
         {
-          "start": 103.03333333333333,
-          "end": 111.72064583333334,
-          "text": "As error mitigation engages, a five-note chord rises out of the\\Nhiss, mirroring the five golden peaks growing above the noise floor."
+          "start": 112.83333333333334,
+          "end": 121.63791666666668,
+          "text": "Fez: five-bin mass rises from point one seven to point one nine,\\Nwith a readout-corrected z-score of six point three."
         },
         {
-          "start": 112.43333333333334,
-          "end": 121.19097916666666,
-          "text": "On ibm fez in front, the five-peak share climbs from zero point one\\Nseven to zero point one nine, reaching z-score six point three."
+          "start": 121.83333333333334,
+          "end": 129.51620833333334,
+          "text": "Kingston: from point two one to point two six, with a\\Nreadout-corrected z-score of eighteen point seven."
         },
         {
-          "start": 121.43333333333334,
-          "end": 130.48000000000002,
-          "text": "On ibm kingston behind, it climbs from zero point two one to zero\\Npoint two six, reaching z-score eighteen point seven."
+          "start": 131.13333333333333,
+          "end": 139.42068749999999,
+          "text": "Both mitigated results exceed the uniform five-bin baseline, yet the\\Nhiss remains: the gap to the cyan Markovian curve remains open."
         },
         {
-          "start": 130.73333333333335,
-          "end": 138.80947916666668,
-          "text": "Both chips beat random noise decisively, yet the hiss never\\Nvanishes: the gap to the cyan Markovian curve remains open."
-        },
-        {
-          "start": 139.23333333333335,
-          "end": 144.82268750000003,
+          "start": 139.63333333333333,
+          "end": 145.2226875,
           "text": "And bridging that finite fiber to the global continuum remains the\\Nopen horizon."
         }
       ],
       "audio_raw": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/lesson_v4/act6_audio_raw.wav",
-      "audio_raw_dur": 150.23333,
-      "manim_speed": 0.2401,
-      "manim_play_dur": 41.233,
+      "audio_raw_dur": 150.63333,
+      "manim_speed": 0.23779,
+      "manim_play_dur": 41.633,
       "video": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/lesson_v4/act6_video.mp4",
       "video_probe": {
         "streams": [
@@ -929,12 +929,12 @@
             "width": 1920,
             "height": 1080,
             "r_frame_rate": "30/1",
-            "nb_frames": "4507"
+            "nb_frames": "4519"
           }
         ],
         "format": {
-          "duration": "150.233008",
-          "size": "23437028"
+          "duration": "150.633008",
+          "size": "23418746"
         }
       }
     }
@@ -943,24 +943,24 @@
     {
       "kind": "map",
       "key": "intro",
-      "total_dur": 25.96667,
+      "total_dur": 27.7,
       "video": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/lesson_v4/map_intro_video.mp4",
       "audio_raw": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/lesson_v4/map_intro_audio_raw.wav",
       "cues": [
         {
           "start": 0.25,
-          "end": 9.565726190476191,
-          "text": "Every prime number leaves a fingerprint inside the zeros of the\\NRiemann zeta function. Directly over the integers, our best analytic"
+          "end": 9.296934854497355,
+          "text": "Primes and the zeros of the Riemann zeta function are linked by\\Nexplicit formulas. Ordinary polynomial differentiation does not"
         },
         {
-          "start": 9.58572619047619,
-          "end": 18.547826388888886,
-          "text": "tools shatter. So we ask a sharper question: what happens if we\\Nshrink the problem to a finite clock face, verify every step by"
+          "start": 9.316934854497354,
+          "end": 18.506656084656083,
+          "text": "transfer directly to integers. So we ask a sharper question: what\\Nhappens if we shrink the problem to a finite clock face, verify"
         },
         {
-          "start": 18.567826388888886,
-          "end": 25.498895833333332,
-          "text": "machine, and run its symmetry on real quantum chips? This map links\\Nall six parts of that journey."
+          "start": 18.526656084656082,
+          "end": 27.236625,
+          "text": "local identities by machine, and test finite symmetry on real\\Nquantum chips? This map links all six parts of that journey."
         }
       ]
     },
@@ -995,14 +995,19 @@
     {
       "kind": "map",
       "key": "3to4",
-      "total_dur": 9.3,
+      "total_dur": 11.03333,
       "video": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/lesson_v4/map_3to4_video.mp4",
       "audio_raw": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/lesson_v4/map_3to4_audio_raw.wav",
       "cues": [
         {
           "start": 0.25,
-          "end": 8.838125,
-          "text": "Only two directions survive that collapse, and they now drive a\\Nquantum walk across two IBM quantum chips in part four."
+          "end": 9.80478801703163,
+          "text": "Two invariant directions survive; a separate finite symmetry\\Nexperiment explores a quantum walk across two IBM quantum chips in"
+        },
+        {
+          "start": 9.82478801703163,
+          "end": 10.578708333333333,
+          "text": "part four."
         }
       ]
     },
@@ -1023,33 +1028,33 @@
     {
       "kind": "map",
       "key": "5to6",
-      "total_dur": 9.86667,
+      "total_dur": 8.5,
       "video": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/lesson_v4/map_5to6_video.mp4",
       "audio_raw": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/lesson_v4/map_5to6_audio_raw.wav",
       "cues": [
         {
           "start": 0.25,
-          "end": 9.409145833333334,
-          "text": "Finally, spectral statistics meet the thirty-one-qubit quantum\\Nhardware from part four: ibm fez and ibm kingston."
+          "end": 8.029458333333334,
+          "text": "Finally, return to the quantum tests at arithmetic size thirty-one:\\Nibm fez and ibm kingston."
         }
       ]
     },
     {
       "kind": "map",
       "key": "outro",
-      "total_dur": 10.6,
+      "total_dur": 11.43333,
       "video": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/lesson_v4/map_outro_video.mp4",
       "audio_raw": "/run/media/julian/ML4/riemann/render_finite_fiber/unified/lesson_v4/map_outro_audio_raw.wav",
       "cues": [
         {
           "start": 0.25,
-          "end": 9.143313078703704,
-          "text": "Zooming all the way out: the finite fiber is machine-verified, while\\Nthe global Riemann hypothesis and the hardware noise gap stay"
+          "end": 9.625315053763442,
+          "text": "Zooming all the way out: the finite fiber is machine-verified, while\\Nthis project has not proved global Riemann hypothesis or closed the"
         },
         {
-          "start": 9.163313078703704,
-          "end": 10.123208333333332,
-          "text": "honestly open."
+          "start": 9.645315053763442,
+          "end": 10.957895833333334,
+          "text": "hardware noise gap."
         }
       ]
     }

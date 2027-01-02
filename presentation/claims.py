@@ -970,7 +970,8 @@ _CL.append(Claim(
     #   (31 Atome->17 Anker, 103 Knoten/178 Kanten/88 Eltern symbolisch, 18/18 1:1, 5/5 Arme bestaetigt; +23 tests) -> 2286
     # ABC/Witt bridge: +6 collected tests; expected total, verified by the existing full collection gate.
     # Finite Fiber pipeline: +15 collected tests, expected total checked by existing strict gate.
-    id="test_count", value=2307,
+    # ABC/Witt valuation bridge: +7 collected tests, expected total checked by strict CI.
+    id="test_count", value=2314,
     display="{} tests collected", label=Label.MEASURED, grade=None,
     source=Source(kind=Kind.RECOMPUTE_CMD,
                   cmd=(sys.executable, "-m", "pytest", "tests/",

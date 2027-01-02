@@ -56,8 +56,8 @@ def test_tool_exists():
 
 
 def test_file_count(measured):
-    """All 340 Lean files are visited — not a hardcoded subset (EXP 085's defect)."""
-    assert measured["n_files"] == 340
+    """All 341 Lean files are visited — not a hardcoded subset (EXP 085's defect)."""
+    assert measured["n_files"] == 341
 
 
 def test_mathlib_contact_exists(measured):
@@ -74,15 +74,16 @@ def test_no_axioms_and_zero_sorries(measured):
 
 
 def test_assumption_ratio(measured):
-    """298 assumed Props / 4876 theorems = 0.0611.
+    """298 assumed Props / 4891 theorems = 0.060928.
 
     NOTE: this is BELOW EXP 085's 0.1 threshold, while keeping all 298 Props
     explicitly accounted for in EXP 087 (49 corpus-discharged + 9 Weil bridged).
     ``TransferGates`` in EXP 090 is data-only, so the 298 count is invariant.
     """
     assert measured["n_assumed_props"] == 298
-    assert measured["n_theorems"] == 4876
-    assert abs(measured["ratio_assumed_per_theorem"] - 0.06112) < 5e-4
+    assert measured["n_theorems"] == 4891
+    assert measured["n_defs"] == 791
+    assert abs(measured["ratio_assumed_per_theorem"] - 0.060928) < 5e-4
 
 
 def test_every_file_has_an_olean(measured):
@@ -96,7 +97,7 @@ def test_every_file_has_an_olean(measured):
     """
     if measured["olean_count"] is None:
         pytest.skip("no out-of-tree build present; .olean count is not measurable here")
-    assert measured["olean_count"] == measured["n_files"] == 340
+    assert measured["olean_count"] == measured["n_files"] == 341
 
 
 def test_no_circularity_in_traces(measured):

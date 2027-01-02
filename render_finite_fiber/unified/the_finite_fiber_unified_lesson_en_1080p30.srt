@@ -1,471 +1,473 @@
 1
-00:00:00,250 --> 00:00:09,566
-Every prime number leaves a fingerprint inside the zeros of the
-Riemann zeta function. Directly over the integers, our best analytic
+00:00:00,250 --> 00:00:09,297
+Primes and the zeros of the Riemann zeta function are linked by
+explicit formulas. Ordinary polynomial differentiation does not
 
 2
-00:00:09,586 --> 00:00:18,548
-tools shatter. So we ask a sharper question: what happens if we
-shrink the problem to a finite clock face, verify every step by
+00:00:09,317 --> 00:00:18,507
+transfer directly to integers. So we ask a sharper question: what
+happens if we shrink the problem to a finite clock face, verify
 
 3
-00:00:18,568 --> 00:00:25,499
-machine, and run its symmetry on real quantum chips? This map links
-all six parts of that journey.
+00:00:18,527 --> 00:00:27,237
+local identities by machine, and test finite symmetry on real
+quantum chips? This map links all six parts of that journey.
 
 4
-00:00:26,367 --> 00:00:35,477
+00:00:28,100 --> 00:00:37,322
 Every non-trivial zero of the Riemann zeta function is conjectured
 to lie on one critical line, where the real part is one half. Over
 
 5
-00:00:35,517 --> 00:00:44,489
+00:00:37,362 --> 00:00:46,444
 polynomials on a finite field, derivatives behave smoothly and let
 us bound repeated roots. Over the integers, discrete differences
 
 6
-00:00:44,529 --> 00:00:53,571
+00:00:46,484 --> 00:00:55,637
 break the product rule and shatter that control. To be sure our
 finite-field bridge had no hidden flaws, we translated it into Lean,
 
 7
-00:00:53,611 --> 00:01:01,895
+00:00:55,677 --> 00:01:04,899
 a computer proof assistant where an unproven step is marked sorry.
-Checking an early draft exposed one hundred twenty-two
+An audit rejected incorrect candidate identities, so the model was
 
 8
-00:01:01,935 --> 00:01:10,908
-counterexamples hiding behind a gap. So we rebuilt the proofs from
-scratch until the machine verified nearly five thousand theorems
+00:01:04,939 --> 00:01:13,812
+corrected. The current corpus records four thousand eight hundred
+seventy-six theorems, zero proof placeholders, and two hundred
 
 9
-00:01:10,948 --> 00:01:12,323
-with zero gaps left.
+00:01:13,852 --> 00:01:16,150
+ninety-eight tracked assumptions.
 
 10
-00:01:13,280 --> 00:01:16,732
-Now we watch this structure unfold live in phase space.
+00:01:17,113 --> 00:01:20,455
+Now watch the structure unfold in phase space.
 
 11
-00:01:17,600 --> 00:01:26,292
-Each golden node along this glowing critical line marks a
-non-trivial zeta zero, conjectured to sit at real part one half.
+00:01:21,433 --> 00:01:28,797
+The golden nodes illustrate zeta zeros on the critical line,
+conjectured to sit at real part one half.
 
 12
-00:01:28,900 --> 00:01:36,709
-Classic theorems confirm that more than two thirds of these zeros
-are simple, and more than five sixths are distinct.
+00:01:32,733 --> 00:01:42,091
+Zeta23 establishes asymptotic lower bounds: two thirds simple
+on-line, and five sixths are distinct, in the stated counting
 
 13
-00:01:39,600 --> 00:01:48,827
+00:01:42,131 --> 00:01:43,047
+conventions.
+
+14
+00:01:43,433 --> 00:01:52,660
 On the left, over finite-field polynomials, formal differentiation
 stays smooth: the curve and its derivatives descend cleanly.
 
-14
-00:01:53,100 --> 00:02:00,638
+15
+00:01:56,933 --> 00:02:04,472
 On the right, over the integers, discrete steps break the product
 rule, shattering the curve into amber shards.
 
-15
-00:02:06,100 --> 00:02:13,941
+16
+00:02:09,933 --> 00:02:17,774
 That contrast is Stepanov's multiplicity barrier: finite fields are
 controllable, while the integers escape.
 
-16
-00:02:15,600 --> 00:02:25,284
-To trust the finite-field foundation, we put it into Lean. In our
-early draft, one hundred twenty-two counterexamples erupted from an
-
 17
-00:02:25,324 --> 00:02:26,859
-unproven placeholder.
+00:02:19,433 --> 00:02:28,871
+To trust the finite-field foundation, we put it into Lean. An
+unsupported identity was removed after exact counterexamples.
 
 18
-00:02:30,100 --> 00:02:38,851
-Rebuilding the proofs from the ground up cleared every gap: nearly
-five thousand machine-checked theorems, with zero sorry placeholders
+00:02:33,933 --> 00:02:43,350
+The corrected corpus contains no unproved placeholders in its
+library sources: tracked hypotheses remain hypotheses; this is not a
 
 19
-00:02:38,891 --> 00:02:39,543
-remaining.
+00:02:43,390 --> 00:02:44,336
+global proof.
 
 20
-00:02:52,350 --> 00:03:01,006
+00:02:56,183 --> 00:03:04,839
 Stepping back onto the map, smooth finite-field derivatives lead
 into phase sampling and three-dimensional spirals in part two.
 
 21
-00:03:01,867 --> 00:03:11,263
+00:03:05,700 --> 00:03:15,097
 Now we bridge the discrete and the continuous. Take a smooth unit
 circle and sample it at torsion points like a clock face with five,
 
 22
-00:03:11,303 --> 00:03:19,991
+00:03:15,137 --> 00:03:23,824
 seven, eleven, or thirteen ticks; Fourier chords connect the ring.
 At thirteen, quadratic Gauss phases twist each step into
 
 23
-00:03:20,031 --> 00:03:28,931
+00:03:23,864 --> 00:03:32,764
 three-dimensional helices, all landing back on the unit circle with
 length one. Yet no finite prime clock can capture the full
 
 24
-00:03:28,971 --> 00:03:35,711
+00:03:32,804 --> 00:03:39,545
 continuous circle: the missing higher frequencies keep pulsing
 outward as expanding wave rings.
 
 25
-00:03:36,647 --> 00:03:41,132
+00:03:40,480 --> 00:03:44,965
 Now the morph itself: curling vectors stretch into dimensional
 waves.
 
 26
-00:03:41,967 --> 00:03:51,815
+00:03:45,800 --> 00:03:55,648
 Now the discrete turns continuous. We sample the unit circle at
 modular clock points: five, seven, eleven, and thirteen.
 
 27
-00:03:52,417 --> 00:03:58,567
-Each chord is a discrete Fourier mode: as q grows, the polygon hugs
-the circle more closely.
+00:03:56,250 --> 00:04:01,144
+Fourier chords sample the circle; more points give finer sampling.
 
 28
-00:03:58,767 --> 00:04:07,496
+00:04:02,600 --> 00:04:11,329
 At q equals thirteen, quadratic Gauss phases lift the paths into
 three-dimensional helices, each ending at magnitude one.
 
 29
-00:04:08,967 --> 00:04:14,350
+00:04:12,800 --> 00:04:18,183
 Looking along the third axis, what seemed flat now unfurls cleanly
 in space.
 
 30
-00:04:15,967 --> 00:04:22,211
+00:04:19,800 --> 00:04:26,044
 Stepping back from the ring, expanding wave rings pulse outward
 beyond q equals thirteen.
 
 31
-00:04:26,467 --> 00:04:33,607
+00:04:30,300 --> 00:04:37,440
 No finite prime torus fills the whole continuous space: higher modes
 keep oscillating into the dark.
 
 32
-00:04:38,467 --> 00:04:46,019
+00:04:42,300 --> 00:04:49,853
 Each wave loop repeats that boundary: a finite fiber approximates
 the spectrum, yet never closes it.
 
 33
-00:04:51,467 --> 00:04:56,048
+00:04:55,300 --> 00:04:59,882
 That open boundary is what we feed into our finite operator next.
 
 34
-00:05:06,717 --> 00:05:15,511
+00:05:10,550 --> 00:05:19,344
 Those Gauss phases now combine with Galois averaging into operator W
 q, built directly on the verified algebra of part one.
 
 35
-00:05:16,367 --> 00:05:25,743
-Here is the master operator W q: a Galois symmetry projector
-followed by a quadratic phase and a finite Fourier transform, shown
+00:05:20,200 --> 00:05:29,962
+Here is the master operator W q: a finite Fourier transform, then a
+quadratic phase, then Galois averaging, shown here for q equals
 
 36
-00:05:25,783 --> 00:05:35,675
-here for q equals thirteen. Before averaging, all thirteen singular
-values equal one. Switching on the Galois average over all non-zero
+00:05:30,002 --> 00:05:40,137
+thirteen. Before averaging, all thirteen singular values equal one.
+Switching on the Galois average over all non-zero scalings collapses
 
 37
-00:05:35,715 --> 00:05:45,533
-scalings collapses eleven fluctuation modes to zero. Only two golden
-directions survive at singular value one. This rank-two law holds
+00:05:40,177 --> 00:05:50,238
+eleven fluctuation modes to zero. Only two golden directions survive
+at singular value one. This rank-two law holds strictly inside the
 
 38
-00:05:45,573 --> 00:05:51,827
-strictly inside the finite space; the global Riemann hypothesis
-remains out of scope.
+00:05:50,278 --> 00:05:55,142
+finite space; the global Riemann hypothesis remains out of scope.
 
 39
-00:05:52,780 --> 00:05:56,289
-From two golden modes, symmetry drives a quantum walk.
+00:05:56,080 --> 00:05:59,248
+Next, symmetry drives a quantum walk.
 
 40
-00:05:57,100 --> 00:06:06,534
+00:06:00,400 --> 00:06:09,834
 Act three builds the operator W q: Galois averaging composed with a
 phase shift and Fourier transform at q equals thirteen.
 
 41
-00:06:08,800 --> 00:06:16,711
+00:06:12,100 --> 00:06:20,011
 First, the transform acts unitarily: all thirteen singular values
 sit at one, tracked on the right scale.
 
 42
-00:06:18,300 --> 00:06:24,638
+00:06:21,600 --> 00:06:27,938
 Now the Galois projector switches on, averaging across all twelve
 multiplicative scalings.
 
 43
-00:06:26,600 --> 00:06:32,756
+00:06:29,900 --> 00:06:36,056
 Eleven fluctuation modes spiral inward as their singular values
 plunge to machine zero.
 
 44
-00:06:37,600 --> 00:06:45,043
+00:06:40,900 --> 00:06:48,343
 Only two golden directions survive at singular value one. The
 operator has collapsed to rank two.
 
 45
-00:06:51,800 --> 00:06:59,523
+00:06:55,100 --> 00:07:02,823
 Looking onto the surviving plane, this exact rank-two law holds
 inside the finite thirteen-dimensional space.
 
 46
-00:07:03,600 --> 00:07:10,881
+00:07:06,900 --> 00:07:14,181
 Keep the boundary clear: this is a finite structural law, not a
 proof of the global Riemann hypothesis.
 
 47
-00:07:16,850 --> 00:07:25,438
-Only two directions survive that collapse, and they now drive a
-quantum walk across two IBM quantum chips in part four.
+00:07:20,150 --> 00:07:29,705
+Two invariant directions survive; a separate finite symmetry
+experiment explores a quantum walk across two IBM quantum chips in
 
 48
-00:07:26,300 --> 00:07:36,051
-Next we turn symmetry into a quantum walk. On a five-by-five grid at
-depth two, the walker concentrates at forty-two point seven percent
+00:07:29,725 --> 00:07:30,479
+part four.
 
 49
-00:07:36,091 --> 00:07:45,482
-on the symmetric gold sector, far above twenty-five percent uniform
-noise. On the ibm fez quantum chip, that depth-two peak reaches
+00:07:31,333 --> 00:07:40,725
+Next we turn symmetry into a quantum walk. On a five-by-five grid,
+an ideal model predicts forty-two point seven percent at depth two
 
 50
-00:07:45,522 --> 00:07:55,272
-ninety-eight point one percent. Scaling to thirty-one qubits on two
-chips — ibm fez on the left and ibm kingston on the right — the gold
+00:07:40,765 --> 00:07:50,227
+on the symmetric sector, above its twenty-five percent reference. In
+a separate depth-two hardware circuit on ibm fez, the zero-sector
 
 51
-00:07:55,312 --> 00:08:05,063
-invariant sector stays sharply separated from the violet orthogonal
-sector, with a gap of zero point four nine on fez and zero point six
+00:07:50,267 --> 00:07:59,729
+probability reaches ninety-eight point one percent. At arithmetic
+size thirty-one, on two chips — ibm fez on the left and ibm kingston
 
 52
-00:08:05,103 --> 00:08:06,255
-one on kingston.
+00:07:59,769 --> 00:08:08,876
+on the right — the gold invariant sector stays sharply separated
+from the violet orthogonal sector, with a gap of zero point four
 
 53
-00:08:07,213 --> 00:08:11,241
-From the walk, we turn to the statistics of exponential sums.
+00:08:08,916 --> 00:08:12,249
+nine on fez and zero point six one on kingston.
 
 54
-00:08:12,033 --> 00:08:19,611
+00:08:13,180 --> 00:08:16,728
+Next, the statistics of exponential sums.
+
+55
+00:08:18,000 --> 00:08:25,578
 Act four starts with a quantum walk on a five-by-five grid; the gold
 pillar marks the symmetric zero sector.
 
-55
-00:08:22,533 --> 00:08:31,095
-At step depth two, resonance peaks at forty-two point seven percent,
-well above twenty-five percent uniform noise.
-
 56
-00:08:35,533 --> 00:08:43,674
-On the ibm fez quantum chip, that depth-two peak holds at
-ninety-eight point one percent with phase errors under half a
+00:08:28,500 --> 00:08:35,758
+The ideal depth-two prediction is forty-two point seven percent,
+above its twenty-five percent reference.
 
 57
-00:08:43,714 --> 00:08:44,264
-percent.
+00:08:41,500 --> 00:08:50,301
+In a separate depth-two hardware circuit on ibm fez, the zero-sector
+probability is ninety-eight point one percent and experiment
 
 58
-00:08:51,033 --> 00:08:59,278
-Now we scale to thirty-one orbits on two real chips: ibm fez on the
-left ring, ibm kingston on the right ring.
+00:08:50,341 --> 00:08:53,768
+sixty-seven separately reports small phase errors.
 
 59
-00:09:03,033 --> 00:09:10,711
+00:08:57,000 --> 00:09:05,651
+Now the arithmetic size is thirty-one, on two real chips: ibm fez on
+the left ring, ibm kingston on the right ring.
+
+60
+00:09:09,000 --> 00:09:16,677
 In both rings, the tall gold pillar is the invariant sector, and the
 shorter violet pillar is the orthogonal sector.
 
-60
-00:09:12,533 --> 00:09:19,522
+61
+00:09:18,500 --> 00:09:25,489
 As error mitigation switches on, the gap between those two pillars
 narrows cleanly in both hardware runs.
 
-61
-00:09:23,533 --> 00:09:32,503
+62
+00:09:29,500 --> 00:09:38,469
 The invariant-minus-orthogonal gap settles at zero point four nine
 on ibm fez, and zero point six one on ibm kingston.
 
-62
-00:09:46,783 --> 00:09:56,409
+63
+00:09:52,750 --> 00:10:02,376
 Next we step back to pure number theory: unfolding exponential sums
 vertically along a third axis reveals their statistics in part five.
 
-63
-00:09:57,267 --> 00:10:06,427
+64
+00:10:03,233 --> 00:10:12,474
 Now for the spectral statistics. Cubic exponential sums are bounded
 inside the Deligne circle of radius two square root of q. Stacking
 
-64
-00:10:06,467 --> 00:10:15,352
+65
+00:10:12,514 --> 00:10:21,477
 each parameter a upward along a third axis stretches that flat disk
 into a tall cylinder, separating every winding path cleanly in
 
-65
-00:10:15,392 --> 00:10:24,621
+66
+00:10:21,517 --> 00:10:30,827
 space. Up to primes around one thousand, the moments match Wigner's
 semicircle, with a special jump when q is one mod three. Turning to
 
-66
-00:10:24,661 --> 00:10:33,821
-fifty-two unfolded Riemann zeros, nearby spacings repel each other:
-no pair falls below zero point two, and the prime-zero correlation
-
 67
-00:10:33,861 --> 00:10:35,783
-reaches one point four nine.
+00:10:30,867 --> 00:10:39,900
+fifty-two unfolded Riemann zeros, nearby spacings repel each other:
+no sampled spacing falls below zero point two, and the reported
 
 68
-00:10:36,713 --> 00:10:40,160
-Now down to the physical frontier at thirty-one qubits.
+00:10:39,940 --> 00:10:42,987
+prime-zero statistic is one point four nine.
 
 69
-00:10:41,033 --> 00:10:48,871
+00:10:43,947 --> 00:10:47,276
+Next: hardware at N equals thirty-one.
+
+70
+00:10:48,267 --> 00:10:56,104
 Act five opens on the Deligne circle: the white ring bounds every
 cubic exponential sum inside two square root of q.
 
-70
-00:10:52,033 --> 00:11:01,137
+71
+00:10:59,267 --> 00:11:08,370
 At q equals fifty-three, each winding sum unfolds inside; pairing x
 with minus x keeps every endpoint on the real axis.
 
-71
-00:11:07,533 --> 00:11:17,199
-Viewed slightly from the side, every path stays inside the bound:
-the largest slice, at a equals forty-three, reaches zero point nine
-
 72
-00:11:17,239 --> 00:11:17,604
-four.
+00:11:14,767 --> 00:11:24,080
+Viewed slightly from the side, the endpoints obey the bound: the
+largest slice, at a equals forty-three, reaches zero point nine
 
 73
-00:11:23,733 --> 00:11:33,241
+00:11:24,120 --> 00:11:24,485
+four.
+
+74
+00:11:30,967 --> 00:11:40,474
 Across primes up to one thousand nine, the moments match Wigner's
 semicircle: one quarter, one eighth, and five sixty-fourths.
 
-74
-00:11:35,533 --> 00:11:43,899
+75
+00:11:42,767 --> 00:11:51,132
 The third moment jumps whenever q is one modulo three. Notice the
 stacked paths beginning to stretch upward along parameter a.
 
-75
-00:11:48,533 --> 00:11:57,890
-For fifty-two unfolded Riemann zeros, short spacings vanish
-completely: the chance of a gap below zero point two drops to zero.
-
 76
-00:12:00,533 --> 00:12:08,531
+00:11:55,767 --> 00:12:02,650
+Of the fifty-one spacings between fifty-two unfolded Riemann zeros,
+none is below zero point two.
+
+77
+00:12:07,767 --> 00:12:15,764
 Unfolding parameter a along the vertical scale from zero to
 fifty-two turns the flat disk into an open spiral cylinder.
 
-77
-00:12:14,533 --> 00:12:23,128
-Every slice breathes separately inside the bound, with the peak gold
-path at forty-three, while the high-genus limit remains open.
-
 78
-00:12:30,783 --> 00:12:39,942
-Finally, spectral statistics meet the thirty-one-qubit quantum
-hardware from part four: ibm fez and ibm kingston.
+00:12:21,767 --> 00:12:31,137
+Each path illustrates partial sums; its endpoint obeys the bound,
+with the peak gold path at forty-three, while the high-genus limit
 
 79
-00:12:40,800 --> 00:12:50,318
-Finally, the thirty-one-qubit hardware test at circuit depth around
-nine hundred forty. We look at two rows of thirty-two frequency
+00:12:31,177 --> 00:12:32,104
+remains open.
 
 80
-00:12:50,358 --> 00:12:59,802
-bins: ibm fez in front and ibm kingston behind. Five golden bars
-mark the expected signal peaks, while twenty-seven red bars carry
+00:12:38,017 --> 00:12:45,796
+Finally, return to the quantum tests at arithmetic size thirty-one:
+ibm fez and ibm kingston.
 
 81
-00:12:59,842 --> 00:13:09,360
-hardware noise. With error mitigation, the five-peak signal rises
-from zero point one seven to zero point one nine on fez, and from
+00:12:46,667 --> 00:12:56,579
+Finally, the order-finding test for N equals thirty-one, at circuit
+depth around nine hundred forty. We look at two rows of thirty-two
 
 82
-00:13:09,400 --> 00:13:18,845
-zero point two one to zero point two six on kingston — well above
-the three percent random-guess line, yet still short of the cyan
+00:12:56,619 --> 00:13:06,607
+frequency bins: ibm fez in front and ibm kingston behind. Five gold
+bins are the expected peaks; red bins are off-target outcomes. With
 
 83
-00:13:18,885 --> 00:13:20,855
-Markovian noise prediction.
+00:13:06,647 --> 00:13:16,411
+error mitigation, the five-peak signal rises from zero point one
+seven to zero point one nine on fez, and from zero point two one to
 
 84
-00:13:21,813 --> 00:13:25,246
-The finite fiber opens onto an unresolved horizon.
+00:13:16,451 --> 00:13:26,289
+zero point two six on kingston — above the five-bin uniform baseline
+of fifteen point six percent, yet below the cyan Markovian model
 
 85
-00:13:26,133 --> 00:13:35,530
-Our final act runs on two real thirty-one-qubit processors at
-circuit depth around nine hundred forty: ibm fez in the front row,
+00:13:26,329 --> 00:13:27,146
+prediction.
 
 86
-00:13:35,570 --> 00:13:37,708
-ibm kingston in the back row.
+00:13:28,080 --> 00:13:31,512
+The finite fiber opens onto an unresolved horizon.
 
 87
-00:13:40,133 --> 00:13:48,264
-Each row has thirty-two frequency bins; the dashed white line at
-roughly three percent marks pure uniform random guessing.
+00:13:32,400 --> 00:13:42,030
+The final order-finding test uses N equals thirty-one and ten
+physical qubits per layout: ibm fez in the front row, ibm kingston
 
 88
-00:13:51,133 --> 00:13:59,873
-Five golden bars are the target signal peaks; the twenty-seven red
-bars are background noise, and the cyan curve is the standard
+00:13:42,070 --> 00:13:43,279
+in the back row.
 
 89
-00:13:59,913 --> 00:14:01,353
-Markovian prediction.
+00:13:46,400 --> 00:13:53,294
+Uniform guessing gives one thirty-second per bin and five
+thirty-seconds across the five targets.
 
 90
-00:14:09,633 --> 00:14:18,893
-Listen closely: the hiss you hear is driven directly by that
-correlated chip noise — ibm fez in the left ear, ibm kingston in the
+00:13:57,400 --> 00:14:06,535
+Five gold bars mark target bins; twenty-seven red bars show
+off-target results, and the cyan curve is the standard Markovian
 
 91
-00:14:18,933 --> 00:14:19,654
-right ear.
+00:14:06,575 --> 00:14:07,389
+prediction.
 
 92
-00:14:23,433 --> 00:14:32,121
-As error mitigation engages, a five-note chord rises out of the
-hiss, mirroring the five golden peaks growing above the noise floor.
+00:14:15,900 --> 00:14:24,168
+The synthetic hiss maps the measured signal and model gap — ibm fez
+in the left ear, ibm kingston in the right ear.
 
 93
-00:14:32,833 --> 00:14:41,591
-On ibm fez in front, the five-peak share climbs from zero point one
-seven to zero point one nine, reaching z-score six point three.
+00:14:29,700 --> 00:14:38,340
+As error mitigation engages, a five-note chord rises out of the
+hiss; its strength maps to the measured five-bin probability.
 
 94
-00:14:41,833 --> 00:14:50,880
-On ibm kingston behind, it climbs from zero point two one to zero
-point two six, reaching z-score eighteen point seven.
+00:14:39,100 --> 00:14:47,905
+Fez: five-bin mass rises from point one seven to point one nine,
+with a readout-corrected z-score of six point three.
 
 95
-00:14:51,133 --> 00:14:59,209
-Both chips beat random noise decisively, yet the hiss never
-vanishes: the gap to the cyan Markovian curve remains open.
+00:14:48,100 --> 00:14:55,783
+Kingston: from point two one to point two six, with a
+readout-corrected z-score of eighteen point seven.
 
 96
-00:14:59,633 --> 00:15:05,223
+00:14:57,400 --> 00:15:05,687
+Both mitigated results exceed the uniform five-bin baseline, yet the
+hiss remains: the gap to the cyan Markovian curve remains open.
+
+97
+00:15:05,900 --> 00:15:11,489
 And bridging that finite fiber to the global continuum remains the
 open horizon.
 
-97
-00:15:10,883 --> 00:15:19,777
-Zooming all the way out: the finite fiber is machine-verified, while
-the global Riemann hypothesis and the hardware noise gap stay
-
 98
-00:15:19,797 --> 00:15:20,757
-honestly open.
+00:15:17,150 --> 00:15:26,525
+Zooming all the way out: the finite fiber is machine-verified, while
+this project has not proved global Riemann hypothesis or closed the
+
+99
+00:15:26,545 --> 00:15:27,858
+hardware noise gap.

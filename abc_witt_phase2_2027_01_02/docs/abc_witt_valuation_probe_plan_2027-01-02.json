@@ -1,0 +1,15 @@
+{
+  "scope": "exploratory validation of exact local valuation witnesses and radical bookkeeping; no global bound",
+  "base": "07722fe353228a5c6c6c4f0a86052c9260475381",
+  "primes": [2,3,5,7,11,13],
+  "depths": [1,8],
+  "units": [1,16],
+  "abc_limit": 256,
+  "large_prime_anchor": {"prime":999983,"valuation":12,"unit":17},
+  "criteria": [
+    "direct signed delta agrees exactly with modular quotient witness for every local case",
+    "residue below precision returns exact valuation and saturated residue returns unknown",
+    "independent prime-sieve radical agrees with every primitive ABC profile and radical times excess equals abc",
+    "no extrapolation to all ABC triples"
+  ]
+}

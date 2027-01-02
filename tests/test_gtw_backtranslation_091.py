@@ -493,7 +493,8 @@ def test_arm_e_all_18_lean_nodes_and_probes_present() -> None:
 
 def test_arm_e_corpus_summary_matches_current_scan() -> None:
     exp086 = _load_module("exp086_for_091", EXP086_TOOL)
-    summary = exp086.scan(LEAN_DIR)
+    from tests._gtw_snapshot import snapshot_090_092
+    summary = snapshot_090_092(exp086.scan(LEAN_DIR))
     raw = _load(RAW)
     cs = raw["lean_provenance"]["corpus_summary"]
     for key in (

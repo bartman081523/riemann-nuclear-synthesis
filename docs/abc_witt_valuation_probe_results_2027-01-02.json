@@ -1,0 +1,19 @@
+{
+  "plan_sha256": "3f18a319764785470b31d6faa5b5f9a5dc0a0de97db2ce893b833d3f6bc77530",
+  "scope": "exploratory validation of exact local valuation witnesses and radical bookkeeping; no global bound",
+  "direct_signed_delta_checks": 608,
+  "precision_checks": 3952,
+  "abc_limit": 256,
+  "primitive_triples": 9974,
+  "local_prime_records": 49387,
+  "large_prime_anchor": {
+    "prime": 999983,
+    "valuation": 12,
+    "post_valuation": 11,
+    "modulus": 999779022540594941715687685460364271814847036811876227328076083805408860094063,
+    "numerator_residue": 16996532324239626082810098424499409110807283349618839384846835820900905937,
+    "quotient_residue": 16996821270201219503541658632696164945611358742717465581761725770239
+  },
+  "all_checks_passed": true,
+  "global_abc_proof": false
+}

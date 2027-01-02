@@ -328,7 +328,8 @@ def test_arm_d_verdict_confirmed() -> None:
 # --------------------------------------------------------------------- arm E + corpus
 def test_arm_e_matches_current_corpus_scan() -> None:
     exp086 = _load_module("exp086_for_090", EXP086_TOOL)
-    summary = exp086.scan(LEAN_DIR)
+    from tests._gtw_snapshot import snapshot_090_092
+    summary = snapshot_090_092(exp086.scan(LEAN_DIR))
     raw_e = _load(RAW)["arm_e_lean_transfer_discipline"]
     cs = raw_e["corpus_summary"]
     for key in ("n_files", "n_theorems", "n_defs", "n_assumed_props",

@@ -1,0 +1,798 @@
+diff --git a/docs/abc_witt_valuation_lean_axioms_2027-01-02.txt b/docs/abc_witt_valuation_lean_axioms_2027-01-02.txt
+new file mode 100644
+index 0000000..f6d0914
+--- /dev/null
++++ b/docs/abc_witt_valuation_lean_axioms_2027-01-02.txt
+@@ -0,0 +1,15 @@
++'Zeta23.Weil.WittValuationVerified.exactPower_iff_factor' depends on axioms: [propext]
++'Zeta23.Weil.WittValuationVerified.exactPower_nonzero' depends on axioms: [propext, Quot.sound]
++'Zeta23.Weil.WittValuationVerified.divisor_dvd_positive_power' depends on axioms: [propext, Quot.sound]
++'Zeta23.Weil.WittValuationVerified.nondivisible_factor_after_sub_one' depends on axioms: [propext, Quot.sound]
++'Zeta23.Weil.WittValuationVerified.deltaMagnitude_factor' depends on axioms: [propext, Quot.sound]
++'Zeta23.Weil.WittValuationVerified.deltaMagnitude_exactPower_drop' depends on axioms: [propext, Quot.sound]
++'Zeta23.Weil.WittValuationVerified.deltaMagnitude_mul_eq_sub' depends on axioms: [propext, Quot.sound]
++'Zeta23.Weil.WittValuationVerified.signedDelta_eq_neg_magnitude' depends on axioms: [propext, Quot.sound]
++'Zeta23.Weil.WittValuationVerified.signedDelta_exactPower_drop' depends on axioms: [propext, Quot.sound]
++'Zeta23.Weil.WittValuationVerified.iterDelta_exactPower' depends on axioms: [propext, Quot.sound]
++'Zeta23.Weil.WittValuationVerified.exactPower_of_power' depends on axioms: [propext, Quot.sound]
++'Zeta23.Weil.WittValuationVerified.power_dvd_power_of_le' depends on axioms: [propext, Quot.sound]
++'Zeta23.Weil.WittValuationVerified.power_dvd_residue_iff' depends on axioms: [propext, Quot.sound]
++'Zeta23.Weil.WittValuationVerified.residue_preserves_exactPower' depends on axioms: [propext, Quot.sound]
++'Zeta23.Weil.WittValuationVerified.no_fixed_residue_valuation' depends on axioms: [propext, Quot.sound]
+diff --git a/docs/abc_witt_valuation_phase2_2027-01-02.md b/docs/abc_witt_valuation_phase2_2027-01-02.md
+new file mode 100644
+index 0000000..8da1212
+--- /dev/null
++++ b/docs/abc_witt_valuation_phase2_2027-01-02.md
+@@ -0,0 +1,74 @@
++# ABC/Witt Phase 2 — verified valuation layer, global proof interface
++Stand: 2027-01-02. Integrationsbasis: 07722fe353228a5c6c6c4f0a86052c9260475381. Kein Commit/Push. Kein globaler ABC-Beweis, kein neuer Copyright-Anspruch.
++
++## 1. Was jetzt wirklich formal bewiesen ist
++
++Das neue importfreie Lean-Modul Zeta23/Weil/WittValuationVerified.lean verwendet dieselbe positive ganze Zahl wie unser bisheriger Python-Baustein. Für p ≥ 2 definiert es:
++
++    ExactPower p n k := p^k ∣ n ∧ ¬ p^(k+1) ∣ n
++    signedDelta p n := ((n : Int) - (n : Int)^p)/(p : Int)
++    deltaMagnitude p n := (n^p - n)/p
++
++Für prime p ist ExactPower die übliche exakte p-adische Bewertung; die folgenden Teilresultate gelten sogar für alle ganzzahligen Basen p ≥ 2.
++
++* **signedDelta_exactPower_drop:** Bei exakter Bewertung k+1 sinkt die Bewertung des Absolutbetrags der signedDelta auf k. Dies entspricht dem vorhandenen Python-Vorzeichen, nicht nur einer mod-p-Approximation.
++* **iterDelta_exactPower:** j Iterationen des positiven Betrags reduzieren eine anfängliche Bewertung j+k präzise auf k.
++* **residue_preserves_exactPower:** Wenn k < m, dann behält n mod p^m dieselbe exakte Bewertung k. Also genügt eine adaptive Tiefe m ≥ k+1.
++* **no_fixed_residue_valuation:** Für kein festes m und keinen beliebigen Decoder f können alle exakten Bewertungen aus n mod p^m rekonstruiert werden. Der Kernbeweis nutzt p^m und p^(m+1), nicht bloß eine endliche Stichprobe.
++
++Die übrigen 11 Theoreme (insgesamt 15) liefern die Faktoren-, Divisibilitäts-, Vorzeichen- und Modulo-Lemmata. Der Beweis der zentralen Absenkung folgt aus n=p^(k+1)u, p∤u:
++
++    (n^p−n)/p = p^k u(n^(p−1)−1), und n^(p−1)≡0 (mod p).
++
++Der letzte Faktor kann keine zusätzliche Teilbarkeit durch p erzeugen. Das ist elementare Zahlentheorie, keine Prioritätsbehauptung. Die Lean-Theoreme sind unbeschränkt über Nat quantifiziert, nicht nur getestete Beispiele. Die p-adische Ableitung hier ist eine integerwertige Spezialoperation für p|n; höhere rationale bzw. algebraische Witt-Jets und deren globale Höhen sind damit gerade nicht bewiesen.
++
++**Kernelprüfung:** offizieller gepinnter Lean v4.33.0-rc2 (Commit d8b18978322de05a8f3dba51ef03cf5461676c17, SHA256 des heruntergeladenen Linux-Archivs 48010c7d6264dc992574e9b0e09ece1f9c648e8f5106066b2cdb6834a6a60a6c mit Release-API verglichen); lean -t 0 -o … und leanchecker Zeta23.Weil.WittValuationVerified erfolgreich. Alle 15 Axiom-Ausgaben enthalten ausschließlich propext und gegebenenfalls Quot.sound, weder sorryAx noch projektspezifische Axiome. Leanchecker ist eine zweite Kernel-Wiedergabe, nicht ein unabhängig implementierter mathematischer Prüfer. Die neue Datei importiert Mathlib nicht.
++
++## 2. Unabhängige exakte Rechenbrücke und Grenzen
++
++src/primequant/abc_witt_valuation.py bestimmt die Primfaktorprofile primitiver positiver ABC-Tripel. Für jede Primzahl p, die genau einen Term n aus {a,b,c} teilt, wird der lokale Bewertungsverlust durch modulare Potenzierung ohne riesige n^p-Potenzbildung bezeugt. Das liefert die exakte Identität
++
++    abc = rad(abc) × Produkt_{p|abc} p^(v_p(n)−1).
++
++Für einen Primfaktor liefert die adaptive Residuenfunktion einen exakten Wert, sobald die Tiefe größer als seine Bewertung ist. Bei gesättigter Nullrestklasse lautet die Antwort ausdrücklich unbekannt, nicht Null. Die neue Python-Rechnung gilt nur in ihrem angegebenen Definitionsbereich.
++
++Explorativer Prüfplan: abc_witt_valuation_probe_plan_2027-01-02.json (SHA256 3f18a319764785470b31d6faa5b5f9a5dc0a0de97db2ce893b833d3f6bc77530), vor Ausführung festgelegt. Ausgänge: 608 direkte Delta-Vergleiche, 3.952 Präzisionsprüfungen, 9.974 primitive Tripel bis c=256 und 49.387 lokale Primfaktorwitnesses. Für p=999983, v_p(n)=12 wurde der Rückgang auf 11 mit modularer Rechnung nachgewiesen. Alle Prüfungen bestanden. Das alte Scan-Ergebnis bis c=2000 bleibt unverändert; dies ist keine neue globale Schranke und keine nummerierte EXP-Registrierung.
++
++## 3. Nächstes präzises Beweisziel: die globale Höhenabschätzung
++
++Für x=a/c mit primitiven positiven a+b=c seien h=log c und R=log rad(abc). Der wirklich fehlende Satz ist eine wirksame, von x unabhängige Höhenabschätzung. Als konkrete Vergleichsspezifikation dient im externen Proof-Baum die Aussage mul_absLogHeight₁_sub_logRadical_lt in [SlopeOne.lean](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Vojta/Abc/SlopeOne.lean). Über Q, nach den geprüften Hypothesen und korrekter Zuordnung der Definitionen, lautet die relevante Form
++
++    512(ℓ+3)(h−R) < 3000h
++
++für h oberhalb eines expliziten Schwellwerts. Die Diskriminantenbedingung verschwindet über Q. Wählt man ℓ so groß, dass η=3000/[512(ℓ+3)] ≤ ε/[2(1+ε)], ergibt sich oberhalb des Schwellwerts R > (1−η)h und damit (1+ε)R ≥ h. Unterhalb des Schwellwerts existiert eine endliche Suche. Dieser letzte **bedingte** Schluss ist einfach; die globale, gleichmäßige Schwellwertabschätzung zu beweisen ist der schwierige Teil. Die Identität abc=rad×excess begrenzt das Wachstum der excess-Faktoren nicht.
++
++Die externe Referenz ist am Commit 6b1a33c1a32933e35fb9584b09ac00f74f4eea16 fixiert. Der Beweisbaum nutzt Lean v4.36.0, unser Korpus v4.33.0-rc2. Separate Toolchains/Checkouts verwenden, nicht die vorhandene Mathlib-Pinung still ändern. Diese Referenz wurde als Quelltext gelesen, hier nicht erneut vollständig gebaut.
++
++Abhängigkeitsleiter:
++1. [Atlas.exists_vanishingChain](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/WittVanishing/Main.lean) verbindet globale lokale Multiplikator-/Höhenbedingungen mit Witt-Verschwindung für beliebig große p.
++2. [SlopeOne](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/Vojta/Abc/SlopeOne.lean) zieht daraus plus Hilfspolynom- und Lemmata die wirksame Höhenabschätzung.
++3. [Theorems.Abc.abc_explicit](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Theorems/Abc.lean) liefert die konkrete rationale Aussage. Das separate [Originalstatement](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/statements/AbcInequalityRationals.lean) ist der semantische Comparator; dessen Challenge-sorry ist nicht der Lösungsbeweis.
++
++Unser nächster Arbeitsauftrag ist eine **definitorisch exakte** Brücke zwischen unseren Integer-Residuen und einem konkret identifizierten Teil der externen Jet-/Filtrierungs-Dualität. Die externe Konstruktion nutzt Witt-Koordinaten bei einer großen Primzahl und Höhen über alle Stellen; unser δ_p bei jedem Primfaktor von abc ist noch nicht dieselbe Konstruktion. Keine Äquivalenz voraussetzen.
++
++### Konkretes Vorhaben mit unseren Methoden
++
++- Eine endliche Jet-/Filtrierungs-Schnittstelle aus exakten modularen Matrizen aufbauen, bei Präzision m nur nachweislich erhaltene Auswertungen J_m verwenden. Die 15 neuen Lemmata liefern dafür einen lokalen Präzisionsvertrag.
++- Einen Kandidaten-P (etwa unseren Galois-Projektor) nur dann als Vereinfachung zulassen, wenn die benötigten Auswertungsfunktionale erhalten bleiben: J_m · P = J_m. Bei idempotentem P ist das äquivalent zu ker(P) ⊆ ker(J_m). Teste diese Gleichung exakt auf einer Basis, nicht mittels numerisch kleiner Singularwerte. **Negativkontrolle:** 3 unabhängige Auswertungen eines quadratischen Polynoms bei 0,1,2 für p>2 haben Rang 3; sie können nicht über eine Rang-2-Projektion faktorisieren. Unsere bisherige Rang-2-Kompression darf also nicht ohne weitere Struktur auf alle Jets übertragen werden.
++- Formuliere den tatsächlichen gewählten externen Teilbeweis als Comparator mit identischen Definitionen. Erst danach versuche eine ersetzbare lineare algebraische Teilableitung. Für die spätere präzisions-unabhängige Aussage müssen die Größen-/Nenner-/Höhenkosten kontrolliert sein; m nur mit n wachsen zu lassen schließt den globalen Beweis nicht.
++- Erhalte dabei die uniformen Quantoren über x, ℓ, Primzahlen und alle Stellen. Wenn diese Brücke misslingt, halte den Gegenbeweis/Informationsverlust fest; keine Umbenennung einer Annahme in ein Theorem und keine Übernahme eines kernelCertified-Labels für globale Aussagen.
++
++Erfolgskriterium: ein formal bewiesenes Ersatzlemma, welches tatsächlich in der externen Abhängigkeitskette einsetzt und denselben oder einen besseren expliziten Höhenbound liefert. Ein Import des fremden gesamten ABC-Satzes wäre Reproduktion, nicht eigener Beweis.
++
++## 4. Integrierbare Regression und historische Preregistrierungen
++
++Die Live-Korpuszählung ist nach der Ergänzung 341 Dateien, 4.891 Theoreme, 791 Definitionen, unverändert 298 erfasste Prop-Annahmen, 0 sorry und 0 custom Axiome laut statischem Scanner. EXP 090–092 bleiben auf dem historischen 340-Dateien-Korpus mit 4.876 Theoremen eingefroren. tests/_gtw_snapshot.py projiziert bei diesen historischen Vergleichen ausschließlich das explizit geprüfte neue Modul mit 15 Theoremen, vier Definitionen und null neuen Annahmen heraus. Die Live-Tests scannen weiterhin **alle** Module, und die vorhandene CI entdeckt das neue importfreie *Verified.lean automatisch. Keine historischen Raw-, Result- oder Prereg-Dateien wurden geändert. Historische Runner sind auf der jeweiligen Revision erneut auszuführen, nicht auf einem gewachsenen Korpus als vermeintlich identischer Lauf.
++
++102 gezielte Regressionstests bestanden, sechs wurden aus Gründen fehlender externer GTW-Korpora bzw. gepinntem Mathlib/Build-Artefakten übersprungen. Der neue Kernel-Replay wurde tatsächlich ausgeführt und bestanden. Sieben neue Tests; erwarteter Full-Collection-Wert 2314 = 2307+7. Volle CI auf dem Zielcheckout ist ausstehend und bleibt Pflicht.
++
++Reproduktion:
++
++    lean -t 0 zeta-23-lean-review/Zeta23/Weil/WittValuationVerified.lean
++    python -m unittest tests.test_abc_witt_valuation -v
++    python tools/abc_witt_valuation_probe.py
++    python -m pytest -q -rs tests/test_abc_witt_bridge.py tests/test_abc_witt_valuation.py tests/test_zeta23_corpus_build.py tests/test_exp086_mathlib_contact.py tests/test_exp087_typeclass_bridges_and_accounting.py tests/test_gtw_transfer_discipline_090.py tests/test_gtw_backtranslation_091.py tests/test_gtw_network_transfer_092.py
+diff --git a/docs/abc_witt_valuation_probe_plan_2027-01-02.json b/docs/abc_witt_valuation_probe_plan_2027-01-02.json
+new file mode 100644
+index 0000000..4e991b7
+--- /dev/null
++++ b/docs/abc_witt_valuation_probe_plan_2027-01-02.json
+@@ -0,0 +1,15 @@
++{
++  "scope": "exploratory validation of exact local valuation witnesses and radical bookkeeping; no global bound",
++  "base": "07722fe353228a5c6c6c4f0a86052c9260475381",
++  "primes": [2,3,5,7,11,13],
++  "depths": [1,8],
++  "units": [1,16],
++  "abc_limit": 256,
++  "large_prime_anchor": {"prime":999983,"valuation":12,"unit":17},
++  "criteria": [
++    "direct signed delta agrees exactly with modular quotient witness for every local case",
++    "residue below precision returns exact valuation and saturated residue returns unknown",
++    "independent prime-sieve radical agrees with every primitive ABC profile and radical times excess equals abc",
++    "no extrapolation to all ABC triples"
++  ]
++}
+diff --git a/docs/abc_witt_valuation_probe_results_2027-01-02.json b/docs/abc_witt_valuation_probe_results_2027-01-02.json
+new file mode 100644
+index 0000000..4d27803
+--- /dev/null
++++ b/docs/abc_witt_valuation_probe_results_2027-01-02.json
+@@ -0,0 +1,19 @@
++{
++  "plan_sha256": "3f18a319764785470b31d6faa5b5f9a5dc0a0de97db2ce893b833d3f6bc77530",
++  "scope": "exploratory validation of exact local valuation witnesses and radical bookkeeping; no global bound",
++  "direct_signed_delta_checks": 608,
++  "precision_checks": 3952,
++  "abc_limit": 256,
++  "primitive_triples": 9974,
++  "local_prime_records": 49387,
++  "large_prime_anchor": {
++    "prime": 999983,
++    "valuation": 12,
++    "post_valuation": 11,
++    "modulus": 999779022540594941715687685460364271814847036811876227328076083805408860094063,
++    "numerator_residue": 16996532324239626082810098424499409110807283349618839384846835820900905937,
++    "quotient_residue": 16996821270201219503541658632696164945611358742717465581761725770239
++  },
++  "all_checks_passed": true,
++  "global_abc_proof": false
++}
+diff --git a/presentation/claims.py b/presentation/claims.py
+index 1e5a66e..afd25cb 100644
+--- a/presentation/claims.py
++++ b/presentation/claims.py
+@@ -970,7 +970,8 @@ _CL.append(Claim(
+     #   (31 Atome->17 Anker, 103 Knoten/178 Kanten/88 Eltern symbolisch, 18/18 1:1, 5/5 Arme bestaetigt; +23 tests) -> 2286
+     # ABC/Witt bridge: +6 collected tests; expected total, verified by the existing full collection gate.
+     # Finite Fiber pipeline: +15 collected tests, expected total checked by existing strict gate.
+-    id="test_count", value=2307,
++    # ABC/Witt valuation bridge: +7 collected tests, expected total checked by strict CI.
++    id="test_count", value=2314,
+     display="{} tests collected", label=Label.MEASURED, grade=None,
+     source=Source(kind=Kind.RECOMPUTE_CMD,
+                   cmd=(sys.executable, "-m", "pytest", "tests/",
+diff --git a/src/primequant/abc_witt_valuation.py b/src/primequant/abc_witt_valuation.py
+new file mode 100644
+index 0000000..b1abd6d
+--- /dev/null
++++ b/src/primequant/abc_witt_valuation.py
+@@ -0,0 +1,84 @@
++"""Exact local ABC valuation profiles, corresponding to WittValuationVerified.
++
++The product identity is bookkeeping, not a global height bound. No claim
++is made that these integer p-derivations are the external Witt-jet atlas.
++"""
++from math import gcd
++from ._gfq import ist_primzahl
++from .abc_witt_bridge import valuation
++
++
++def prime_factorization(n: int) -> dict[int, int]:
++    """Deterministic trial factorization for positive integers."""
++    if isinstance(n, bool) or not isinstance(n, int) or n < 1:
++        raise ValueError("positive integer required")
++    result = {}
++    p = 2
++    while p * p <= n:
++        if n % p == 0:
++            k = 0
++            while n % p == 0:
++                n //= p
++                k += 1
++            result[p] = k
++        p = 3 if p == 2 else p + 2
++    if n > 1:
++        result[n] = 1
++    return result
++
++
++def delta_drop_witness(n: int, p: int) -> dict[str, int]:
++    """Certify v_p((n-n**p)/p)=v_p(n)-1 using modular exponentiation.
++
++    The numerator residue mod p**(k+1) is a nonzero multiple of p**k.
++    Its division by p recovers the signed quotient mod p**k. This avoids
++    materializing n**p even for large prime p.
++    """
++    if n <= 0 or not ist_primzahl(p) or n % p:
++        raise ValueError("positive n divisible by prime p required")
++    k = valuation(n, p)
++    modulus = p ** (k + 1)
++    numerator_residue = (n - pow(n, p, modulus)) % modulus
++    if numerator_residue % p ** k or not numerator_residue:
++        raise ArithmeticError("valuation-drop witness failed")
++    quotient_residue = numerator_residue // p
++    post = valuation(quotient_residue, p)
++    if post != k - 1:
++        raise ArithmeticError("quotient valuation mismatch")
++    return {"prime": p, "valuation": k, "post_valuation": post,
++            "modulus": modulus, "numerator_residue": numerator_residue,
++            "quotient_residue": quotient_residue}
++
++
++def adaptive_residue_valuation(n: int, p: int, depth: int) -> int | None:
++    """Return exact valuation if below precision depth; otherwise unknown."""
++    if n <= 0 or not ist_primzahl(p) or depth < 1:
++        raise ValueError("positive n, prime p and positive depth required")
++    r = n % (p ** depth)
++    return None if r == 0 else valuation(r, p)
++
++
++def abc_valuation_profile(a: int, b: int, c: int) -> dict:
++    """Exact radical/excess factorization of a primitive positive ABC triple.
++
++    Pairwise coprimality assigns each prime to a unique summand/result.
++    This yields abc = radical * excess, but no bound on excess or c.
++    """
++    if min(a, b, c) < 1 or a + b != c or gcd(a, b) != 1:
++        raise ValueError("primitive positive triple a+b=c required")
++    records = []
++    radical = excess = 1
++    for label, n in (("a", a), ("b", b), ("c", c)):
++        for p, k in prime_factorization(n).items():
++            w = delta_drop_witness(n, p)
++            if w["valuation"] != k:
++                raise ArithmeticError("factorization and witness disagree")
++            records.append({"term": label, **w})
++            radical *= p
++            excess *= p ** w["post_valuation"]
++    if len({r["prime"] for r in records}) != len(records):
++        raise ArithmeticError("non-disjoint prime support")
++    if radical * excess != a * b * c:
++        raise ArithmeticError("ABC valuation reconstruction failed")
++    return {"a": a, "b": b, "c": c, "radical": radical, "excess": excess,
++            "records": sorted(records, key=lambda x: x["prime"])}
+diff --git a/tests/_gtw_snapshot.py b/tests/_gtw_snapshot.py
+new file mode 100644
+index 0000000..0890477
+--- /dev/null
++++ b/tests/_gtw_snapshot.py
+@@ -0,0 +1,27 @@
++"""Preserve the preregistered 090–092 corpus snapshot after the ABC extension.
++
++Only the explicitly audited import-free valuation module is projected away
++for comparisons to the historical frozen summaries. Current-corpus tests
++still count and inspect every file, including the new module. No raw ledger,
++preregistration, or historical decision threshold is changed.
++"""
++def snapshot_090_092(summary: dict) -> dict:
++    filename = "Weil/WittValuationVerified.lean"
++    added = [row for row in summary["per_file"] if row["file"] == filename]
++    assert len(added) == 1, "expected exactly one audited Witt valuation extension"
++    row = added[0]
++    assert row == {
++        "file": filename, "imports": 0, "mathlib_imports": 0,
++        "mathlib_modules": [], "local_structs": [], "assumed_props": 0,
++        "assumed_detail": {}, "theorems": 15, "defs": 4,
++        "sorries": 0, "axioms": 0,
++    }
++    projected = dict(summary)
++    for field, decrement in (("n_files", 1), ("n_theorems", 15), ("n_defs", 4)):
++        projected[field] -= decrement
++    projected["per_file"] = [r for r in summary["per_file"] if r["file"] != filename]
++    projected["ratio_assumed_per_theorem"] = (
++        projected["n_assumed_props"] / projected["n_theorems"])
++    # The current build artifact count belongs to the current corpus, not this snapshot.
++    projected["olean_count"] = None
++    return projected
+diff --git a/tests/test_abc_witt_valuation.py b/tests/test_abc_witt_valuation.py
+new file mode 100644
+index 0000000..83ba85b
+--- /dev/null
++++ b/tests/test_abc_witt_valuation.py
+@@ -0,0 +1,111 @@
++"""Independent numeric counterpart and kernel replay of the valuation bridge."""
++import math
++import os
++from pathlib import Path
++import re
++import shutil
++import subprocess
++import tempfile
++import unittest
++
++from src.primequant.abc_witt_bridge import p_derivation, valuation, radical_table
++from src.primequant.abc_witt_valuation import (
++    abc_valuation_profile, adaptive_residue_valuation, delta_drop_witness,
++    prime_factorization,
++)
++
++ROOT = Path(__file__).resolve().parents[1]
++LEAN_ROOT = ROOT / "zeta-23-lean-review"
++MODULE = "Zeta23.Weil.WittValuationVerified"
++SOURCE = LEAN_ROOT / "Zeta23/Weil/WittValuationVerified.lean"
++
++
++class TestABCWittValuation(unittest.TestCase):
++    def test_exact_drop_by_direct_signed_derivation(self):
++        for p in (2, 3, 5, 7, 11, 13):
++            for k in range(1, 7):
++                for u in range(1, 15):
++                    if u % p == 0:
++                        continue
++                    n = p**k * u
++                    d = p_derivation(n, p)
++                    cert = delta_drop_witness(n, p)
++                    self.assertEqual(valuation(d, p), k - 1)
++                    self.assertEqual(cert["post_valuation"], k - 1)
++                    self.assertEqual(d % p**k, cert["quotient_residue"])
++
++    def test_iterated_drop_until_unit(self):
++        for p in (2, 3, 5, 7):
++            for k in range(1, 4):
++                n = p**k * (p + 1)
++                for j in range(k):
++                    n = abs(p_derivation(n, p))
++                    self.assertEqual(valuation(n, p), k - j - 1)
++
++    def test_large_prime_uses_modular_witness(self):
++        p = 999983
++        n = p**12 * 17
++        cert = delta_drop_witness(n, p)
++        self.assertEqual(cert["valuation"], 12)
++        self.assertEqual(cert["post_valuation"], 11)
++        self.assertEqual(cert["numerator_residue"] % p**12, 0)
++        self.assertNotEqual(cert["numerator_residue"], 0)
++
++    def test_adaptive_precision_and_residue_collision(self):
++        for p in (2, 3, 5, 7, 11):
++            for k in range(8):
++                n = p**k * (p + 1)
++                for m in range(1, k + 3):
++                    self.assertEqual(adaptive_residue_valuation(n, p, m),
++                                     None if m <= k else k)
++                self.assertEqual(p**k % p**k, p**(k+1) % p**k)
++
++    def test_profile_reconstructs_small_triples(self):
++        rad = radical_table(60)
++        count = 0
++        for c in range(2, 61):
++            for a in range(1, c // 2 + 1):
++                b = c - a
++                if math.gcd(a, b) != 1:
++                    continue
++                count += 1
++                profile = abc_valuation_profile(a, b, c)
++                self.assertEqual(profile["radical"], rad[a]*rad[b]*rad[c])
++                self.assertEqual(profile["radical"]*profile["excess"], a*b*c)
++                self.assertEqual(len(profile["records"]),
++                                 len({r["prime"] for r in profile["records"]}))
++        self.assertGreater(count, 500)
++
++    def test_known_high_quality_and_invalid(self):
++        p = abc_valuation_profile(3, 125, 128)
++        self.assertEqual((p["radical"], p["excess"]), (30, 1600))
++        self.assertEqual({r["prime"]:r["post_valuation"] for r in p["records"]},
++                         {2:6, 3:0, 5:2})
++        p = abc_valuation_profile(2, 3**10 * 109, 23**5)
++        self.assertEqual(p["radical"], 2*3*109*23)
++        self.assertEqual(prime_factorization(1), {})
++        for args in ((2, 2, 4), (1, 2, 4), (0, 1, 1)):
++            with self.assertRaises(ValueError):
++                abc_valuation_profile(*args)
++        for args in ((0, 3), (2, 4), (3, 2)):
++            with self.assertRaises(ValueError):
++                delta_drop_witness(*args)
++
++    @unittest.skipUnless(shutil.which("lean") and shutil.which("leanchecker"),
++                         "pinned Lean/leanchecker binaries unavailable")
++    def test_lean_kernel_and_independent_replay(self):
++        with tempfile.TemporaryDirectory() as td:
++            out = Path(td) / "Zeta23/Weil/WittValuationVerified.olean"
++            out.parent.mkdir(parents=True)
++            result = subprocess.run(
++                ["lean", "-t", "0", "-o", str(out), str(SOURCE)],
++                check=True, capture_output=True, text=True, timeout=60, cwd=LEAN_ROOT)
++            self.assertNotIn("sorryAx", result.stdout + result.stderr)
++            axioms = re.findall(r"depends on axioms: \[(.*?)\]", result.stdout)
++            self.assertEqual(len(axioms), 15)
++            for line in axioms:
++                self.assertLessEqual(set(filter(None, map(str.strip, line.split(",")))),
++                                     {"propext", "Quot.sound", "Classical.choice"})
++            env = dict(os.environ, LEAN_PATH=td)
++            subprocess.run(["leanchecker", MODULE], env=env, cwd=LEAN_ROOT,
++                           check=True, capture_output=True, text=True, timeout=60)
+diff --git a/tests/test_exp086_mathlib_contact.py b/tests/test_exp086_mathlib_contact.py
+index f3cf83c..48ec239 100644
+--- a/tests/test_exp086_mathlib_contact.py
++++ b/tests/test_exp086_mathlib_contact.py
+@@ -56,8 +56,8 @@ def test_tool_exists():
+ 
+ 
+ def test_file_count(measured):
+-    """All 340 Lean files are visited — not a hardcoded subset (EXP 085's defect)."""
+-    assert measured["n_files"] == 340
++    """All 341 Lean files are visited — not a hardcoded subset (EXP 085's defect)."""
++    assert measured["n_files"] == 341
+ 
+ 
+ def test_mathlib_contact_exists(measured):
+@@ -74,15 +74,16 @@ def test_no_axioms_and_zero_sorries(measured):
+ 
+ 
+ def test_assumption_ratio(measured):
+-    """298 assumed Props / 4876 theorems = 0.0611.
++    """298 assumed Props / 4891 theorems = 0.060928.
+ 
+     NOTE: this is BELOW EXP 085's 0.1 threshold, while keeping all 298 Props
+     explicitly accounted for in EXP 087 (49 corpus-discharged + 9 Weil bridged).
+     ``TransferGates`` in EXP 090 is data-only, so the 298 count is invariant.
+     """
+     assert measured["n_assumed_props"] == 298
+-    assert measured["n_theorems"] == 4876
+-    assert abs(measured["ratio_assumed_per_theorem"] - 0.06112) < 5e-4
++    assert measured["n_theorems"] == 4891
++    assert measured["n_defs"] == 791
++    assert abs(measured["ratio_assumed_per_theorem"] - 0.060928) < 5e-4
+ 
+ 
+ def test_every_file_has_an_olean(measured):
+@@ -96,7 +97,7 @@ def test_every_file_has_an_olean(measured):
+     """
+     if measured["olean_count"] is None:
+         pytest.skip("no out-of-tree build present; .olean count is not measurable here")
+-    assert measured["olean_count"] == measured["n_files"] == 340
++    assert measured["olean_count"] == measured["n_files"] == 341
+ 
+ 
+ def test_no_circularity_in_traces(measured):
+diff --git a/tests/test_gtw_backtranslation_091.py b/tests/test_gtw_backtranslation_091.py
+index cd39517..26d9d6e 100644
+--- a/tests/test_gtw_backtranslation_091.py
++++ b/tests/test_gtw_backtranslation_091.py
+@@ -493,7 +493,8 @@ def test_arm_e_all_18_lean_nodes_and_probes_present() -> None:
+ 
+ def test_arm_e_corpus_summary_matches_current_scan() -> None:
+     exp086 = _load_module("exp086_for_091", EXP086_TOOL)
+-    summary = exp086.scan(LEAN_DIR)
++    from tests._gtw_snapshot import snapshot_090_092
++    summary = snapshot_090_092(exp086.scan(LEAN_DIR))
+     raw = _load(RAW)
+     cs = raw["lean_provenance"]["corpus_summary"]
+     for key in (
+diff --git a/tests/test_gtw_network_transfer_092.py b/tests/test_gtw_network_transfer_092.py
+index 0cfd22e..9b25cc7 100644
+--- a/tests/test_gtw_network_transfer_092.py
++++ b/tests/test_gtw_network_transfer_092.py
+@@ -494,7 +494,8 @@ def test_arm_e_lean_nodes_and_corpus_summary_pinned() -> None:
+ 
+ def test_arm_e_corpus_summary_matches_current_scan() -> None:
+     exp086 = _load_module("exp086_for_092", EXP086_TOOL)
+-    summary = exp086.scan(LEAN_DIR)
++    from tests._gtw_snapshot import snapshot_090_092
++    summary = snapshot_090_092(exp086.scan(LEAN_DIR))
+     raw = _load(RAW)
+     cs = raw["lean_provenance"]["corpus_summary"]
+     for key in (
+diff --git a/tests/test_gtw_transfer_discipline_090.py b/tests/test_gtw_transfer_discipline_090.py
+index c10f5d0..430d5a4 100644
+--- a/tests/test_gtw_transfer_discipline_090.py
++++ b/tests/test_gtw_transfer_discipline_090.py
+@@ -328,7 +328,8 @@ def test_arm_d_verdict_confirmed() -> None:
+ # --------------------------------------------------------------------- arm E + corpus
+ def test_arm_e_matches_current_corpus_scan() -> None:
+     exp086 = _load_module("exp086_for_090", EXP086_TOOL)
+-    summary = exp086.scan(LEAN_DIR)
++    from tests._gtw_snapshot import snapshot_090_092
++    summary = snapshot_090_092(exp086.scan(LEAN_DIR))
+     raw_e = _load(RAW)["arm_e_lean_transfer_discipline"]
+     cs = raw_e["corpus_summary"]
+     for key in ("n_files", "n_theorems", "n_defs", "n_assumed_props",
+diff --git a/tests/test_zeta23_corpus_build.py b/tests/test_zeta23_corpus_build.py
+index da460cd..06f9ddb 100644
+--- a/tests/test_zeta23_corpus_build.py
++++ b/tests/test_zeta23_corpus_build.py
+@@ -102,7 +102,7 @@ def _sorry_sites():
+ 
+ def test_korpus_umfang():
+     files = _lean_files()
+-    assert len(files) == 340, f"expected 340 modules, found {len(files)}"
++    assert len(files) == 341, f"expected 341 modules, found {len(files)}"
+ 
+ 
+ def test_stripper_behandelt_verschachtelte_kommentare():
+diff --git a/tools/abc_witt_valuation_probe.py b/tools/abc_witt_valuation_probe.py
+new file mode 100644
+index 0000000..224665d
+--- /dev/null
++++ b/tools/abc_witt_valuation_probe.py
+@@ -0,0 +1,74 @@
++"""Replay a fixed, exploratory local ABC/Witt validation grid."""
++import argparse
++import hashlib
++import json
++from math import gcd
++from pathlib import Path
++import sys
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT))
++from src.primequant.abc_witt_bridge import p_derivation, valuation, radical_table
++from src.primequant.abc_witt_valuation import (
++    abc_valuation_profile, adaptive_residue_valuation, delta_drop_witness,
++)
++
++PLAN = ROOT / "docs/abc_witt_valuation_probe_plan_2027-01-02.json"
++
++
++def replay():
++    raw = PLAN.read_bytes()
++    plan = json.loads(raw)
++    cases = precision_checks = triples = prime_records = 0
++    for p in plan["primes"]:
++        for k in range(plan["depths"][0], plan["depths"][1] + 1):
++            for u in range(plan["units"][0], plan["units"][1] + 1):
++                if u % p == 0:
++                    continue
++                n = p**k * u
++                d = p_derivation(n, p)
++                cert = delta_drop_witness(n, p)
++                assert valuation(d, p) == cert["post_valuation"] == k - 1
++                assert d % p**k == cert["quotient_residue"]
++                cases += 1
++                for m in range(1, k + 3):
++                    assert adaptive_residue_valuation(n, p, m) == (
++                        None if m <= k else k)
++                    precision_checks += 1
++    rad = radical_table(plan["abc_limit"])
++    for c in range(2, plan["abc_limit"] + 1):
++        for a in range(1, c // 2 + 1):
++            b = c - a
++            if gcd(a, b) != 1:
++                continue
++            prof = abc_valuation_profile(a, b, c)
++            assert prof["radical"] == rad[a] * rad[b] * rad[c]
++            assert prof["radical"] * prof["excess"] == a * b * c
++            triples += 1
++            prime_records += len(prof["records"])
++    anchor = plan["large_prime_anchor"]
++    p, k, u = anchor["prime"], anchor["valuation"], anchor["unit"]
++    cert = delta_drop_witness(p**k * u, p)
++    assert cert["post_valuation"] == k - 1
++    return {
++        "plan_sha256": hashlib.sha256(raw).hexdigest(),
++        "scope": plan["scope"],
++        "direct_signed_delta_checks": cases,
++        "precision_checks": precision_checks,
++        "abc_limit": plan["abc_limit"],
++        "primitive_triples": triples,
++        "local_prime_records": prime_records,
++        "large_prime_anchor": cert,
++        "all_checks_passed": True,
++        "global_abc_proof": False,
++    }
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--out", type=Path)
++    args = parser.parse_args()
++    text = json.dumps(replay(), indent=2) + "\n"
++    if args.out:
++        args.out.write_text(text)
++    print(text, end="")
+diff --git a/zeta-23-lean-review/Zeta23/Weil/WittValuationVerified.lean b/zeta-23-lean-review/Zeta23/Weil/WittValuationVerified.lean
+new file mode 100644
+index 0000000..c2f53b9
+--- /dev/null
++++ b/zeta-23-lean-review/Zeta23/Weil/WittValuationVerified.lean
+@@ -0,0 +1,212 @@
++/-!
++Elementary p-adic valuation bridge for the ABC/Witt experiment.
++
++For positive integers divisible by p, the magnitude of the signed
++p-derivation (n - n^p) / p loses exactly one power of p.
++The statements use only divisibility of natural numbers. In fact they
++hold for every integer base p >= 2; at prime p this is the usual
++p-adic valuation. No global ABC or rational Witt-vector theorem is claimed.
++-/
++
++namespace Zeta23.Weil.WittValuationVerified
++
++def ExactPower (p n k : Nat) : Prop :=
++  p ^ k ∣ n ∧ ¬ p ^ (k + 1) ∣ n
++
++def deltaMagnitude (p n : Nat) : Nat :=
++  (n ^ p - n) / p
++
++theorem exactPower_iff_factor {p n k : Nat} (hp : 0 < p) :
++    ExactPower p n k ↔ ∃ u : Nat, n = p ^ k * u ∧ ¬ p ∣ u := by
++  constructor
++  · intro h
++    obtain ⟨u, hu⟩ := h.1
++    refine ⟨u, hu, ?_⟩
++    intro hpu
++    obtain ⟨v, hv⟩ := hpu
++    apply h.2
++    refine ⟨v, ?_⟩
++    rw [hu, hv, Nat.pow_succ, Nat.mul_assoc]
++  · rintro ⟨u, hu, hnot⟩
++    refine ⟨⟨u, hu⟩, ?_⟩
++    intro h
++    apply hnot
++    rw [hu, Nat.pow_succ] at h
++    exact Nat.dvd_of_mul_dvd_mul_left (Nat.pow_pos hp) h
++
++theorem exactPower_nonzero {p n k : Nat} (h : ExactPower p n k) :
++    0 < n := by
++  cases n with
++  | zero => exact False.elim (h.2 (Nat.dvd_zero _))
++  | succ n => omega
++
++theorem divisor_dvd_positive_power {p n m : Nat} (h : p ∣ n)
++    (hm : 0 < m) : p ∣ n ^ m := by
++  cases m with
++  | zero => omega
++  | succ k =>
++    rw [Nat.pow_succ]
++    exact Nat.dvd_trans h (Nat.dvd_mul_left n (n ^ k))
++
++theorem nondivisible_factor_after_sub_one {p u x : Nat} (hx : 0 < x)
++    (hpx : p ∣ x) (hpu : ¬ p ∣ u) : ¬ p ∣ u * (x - 1) := by
++  intro hbad
++  have hdiv : p ∣ u * x := Nat.dvd_trans hpx (Nat.dvd_mul_left x u)
++  have heq : u * (x - 1) + u = u * x := by
++    calc
++      u * (x - 1) + u = u * ((x - 1) + 1) := by
++        rw [Nat.mul_add, Nat.mul_one]
++      _ = u * x := by rw [Nat.sub_add_cancel (by omega)]
++  have hs := Nat.dvd_sub hdiv hbad
++  have hdiff : u * x - u * (x - 1) = u := by omega
++  exact hpu (hdiff ▸ hs)
++
++theorem deltaMagnitude_factor {p n k u : Nat} (hp : 2 ≤ p)
++    (hn : n = p ^ (k + 1) * u) :
++    deltaMagnitude p n = p ^ k * (u * (n ^ (p - 1) - 1)) := by
++  have hpow : n ^ p = n * n ^ (p - 1) := by
++    calc
++      n ^ p = n ^ ((p - 1) + 1) := by congr 1 <;> omega
++      _ = n * n ^ (p - 1) := Nat.pow_succ'
++  have hdiff : n ^ p - n = n * (n ^ (p - 1) - 1) := by
++    calc
++      n ^ p - n = n * n ^ (p - 1) - n * 1 := by rw [hpow, Nat.mul_one]
++      _ = n * (n ^ (p - 1) - 1) := (Nat.mul_sub _ _ _).symm
++  have hn' : n = p * (p ^ k * u) := by
++    rw [hn, Nat.pow_succ', Nat.mul_assoc]
++  have hm : n * (n ^ (p - 1) - 1) =
++      p * (p ^ k * (u * (n ^ (p - 1) - 1))) := by
++    calc
++      n * (n ^ (p - 1) - 1) =
++          (p * (p ^ k * u)) * (n ^ (p - 1) - 1) :=
++        congrArg (fun x => x * (n ^ (p - 1) - 1)) hn'
++      _ = _ := by rw [Nat.mul_assoc, Nat.mul_assoc]
++  unfold deltaMagnitude
++  rw [hdiff, hm, Nat.mul_div_cancel_left _ (by omega)]
++
++theorem deltaMagnitude_exactPower_drop {p n k : Nat} (hp : 2 ≤ p)
++    (h : ExactPower p n (k + 1)) : ExactPower p (deltaMagnitude p n) k := by
++  have hp0 : 0 < p := by omega
++  have hn0 := exactPower_nonzero h
++  obtain ⟨u, hn, hpu⟩ := (exactPower_iff_factor hp0).mp h
++  have hpn : p ∣ n := by
++    refine ⟨p ^ k * u, ?_⟩
++    rw [hn, Nat.pow_succ', Nat.mul_assoc]
++  have hdiv := divisor_dvd_positive_power hpn (m := p - 1) (by omega)
++  have hx : 0 < n ^ (p - 1) := Nat.pow_pos hn0
++  exact (exactPower_iff_factor hp0).mpr
++    ⟨u * (n ^ (p - 1) - 1), deltaMagnitude_factor hp hn,
++      nondivisible_factor_after_sub_one hx hdiv hpu⟩
++
++def signedDelta (p n : Nat) : Int :=
++  ((n : Int) - (n : Int) ^ p) / (p : Int)
++
++theorem deltaMagnitude_mul_eq_sub {p n : Nat} (hp : 2 ≤ p) (hpn : p ∣ n) :
++    p * deltaMagnitude p n = n ^ p - n := by
++  unfold deltaMagnitude
++  exact Nat.mul_div_cancel' (Nat.dvd_sub (divisor_dvd_positive_power hpn (by omega)) hpn)
++
++theorem signedDelta_eq_neg_magnitude {p n : Nat} (hp : 2 ≤ p) (hn : 0 < n)
++    (hpn : p ∣ n) :
++    signedDelta p n = -(deltaMagnitude p n : Int) := by
++  have hnle : n ≤ n ^ p := by
++    have hexp : p = (p - 1) + 1 := by omega
++    calc
++      n ≤ n * n ^ (p - 1) := Nat.le_mul_of_pos_right _ (Nat.pow_pos hn)
++      _ = n ^ ((p - 1) + 1) := Nat.pow_succ'.symm
++      _ = n ^ p := congrArg (fun k => n ^ k) hexp.symm
++  have hc := congrArg Int.ofNat (deltaMagnitude_mul_eq_sub hp hpn)
++  change ((p * deltaMagnitude p n : Nat) : Int) = ((n ^ p - n : Nat) : Int) at hc
++  rw [Int.natCast_mul, Int.ofNat_sub hnle, Int.natCast_pow] at hc
++  unfold signedDelta
++  apply Int.ediv_eq_of_eq_mul_right (by omega)
++  calc
++    (n : Int) - (n : Int) ^ p = -((n : Int) ^ p - (n : Int)) := (Int.neg_sub _ _).symm
++    _ = -((p : Int) * (deltaMagnitude p n : Int)) := congrArg Neg.neg hc.symm
++    _ = (p : Int) * -(deltaMagnitude p n : Int) := (Int.mul_neg _ _).symm
++
++theorem signedDelta_exactPower_drop {p n k : Nat} (hp : 2 ≤ p)
++    (h : ExactPower p n (k + 1)) :
++    ExactPower p (signedDelta p n).natAbs k := by
++  have hn := exactPower_nonzero h
++  have hpn : p ∣ n := by
++    apply Nat.dvd_trans _ h.1
++    rw [Nat.pow_succ']
++    exact Nat.dvd_mul_right _ _
++  rw [signedDelta_eq_neg_magnitude hp hn hpn, Int.natAbs_neg]
++  simpa using deltaMagnitude_exactPower_drop hp h
++
++def iterDelta (p : Nat) : Nat → Nat → Nat
++  | 0, n => n
++  | j + 1, n => iterDelta p j (deltaMagnitude p n)
++
++theorem iterDelta_exactPower {p j k n : Nat} (hp : 2 ≤ p)
++    (h : ExactPower p n (j + k)) : ExactPower p (iterDelta p j n) k := by
++  induction j generalizing n with
++  | zero => simpa [iterDelta] using h
++  | succ j ih =>
++    have h' : ExactPower p n ((j + k) + 1) := by
++      simpa [Nat.succ_add] using h
++    have hd := deltaMagnitude_exactPower_drop hp h'
++    exact ih hd
++
++theorem exactPower_of_power {p k : Nat} (hp : 2 ≤ p) :
++    ExactPower p (p ^ k) k := by
++  apply (exactPower_iff_factor (by omega : 0 < p)).mpr
++  refine ⟨1, (Nat.mul_one _).symm, ?_⟩
++  intro h
++  have := Nat.le_of_dvd (by decide : 0 < 1) h
++  omega
++
++theorem power_dvd_power_of_le (p : Nat) {k m : Nat} (h : k ≤ m) :
++    p ^ k ∣ p ^ m := by
++  refine ⟨p ^ (m - k), ?_⟩
++  rw [← Nat.pow_add]
++  congr 1 <;> omega
++
++theorem power_dvd_residue_iff (p n : Nat) {k m : Nat} (h : k ≤ m) :
++    p ^ k ∣ n % (p ^ m) ↔ p ^ k ∣ n := by
++  have hd : p ^ k ∣ p ^ m * (n / (p ^ m)) :=
++    Nat.dvd_trans (power_dvd_power_of_le p h) (Nat.dvd_mul_right _ _)
++  calc
++    p ^ k ∣ n % (p ^ m) ↔ p ^ k ∣ n % (p ^ m) + p ^ m * (n / (p ^ m)) :=
++      Nat.dvd_add_iff_left hd
++    _ ↔ p ^ k ∣ n := by rw [Nat.mod_add_div]
++
++theorem residue_preserves_exactPower {p n k m : Nat} (hkm : k < m)
++    (h : ExactPower p n k) : ExactPower p (n % (p ^ m)) k := by
++  refine ⟨(power_dvd_residue_iff p n (Nat.le_of_lt hkm)).mpr h.1, ?_⟩
++  intro hb
++  exact h.2 ((power_dvd_residue_iff p n (by omega)).mp hb)
++
++theorem no_fixed_residue_valuation {p m : Nat} (hp : 2 ≤ p)
++    (f : Nat → Nat) :
++    ¬ (∀ n k : Nat, ExactPower p n k → f (n % p ^ m) = k) := by
++  intro h
++  have h0 := h (p ^ m) m (exactPower_of_power hp)
++  have h1 := h (p ^ (m + 1)) (m + 1) (exactPower_of_power hp)
++  have hmod : p ^ (m + 1) % p ^ m = 0 := by
++    apply Nat.mod_eq_zero_of_dvd
++    rw [Nat.pow_succ]
++    exact Nat.dvd_mul_right _ _
++  rw [Nat.mod_self] at h0
++  rw [hmod] at h1
++  omega
++
++#print axioms exactPower_iff_factor
++#print axioms exactPower_nonzero
++#print axioms divisor_dvd_positive_power
++#print axioms nondivisible_factor_after_sub_one
++#print axioms deltaMagnitude_factor
++#print axioms deltaMagnitude_exactPower_drop
++#print axioms deltaMagnitude_mul_eq_sub
++#print axioms signedDelta_eq_neg_magnitude
++#print axioms signedDelta_exactPower_drop
++#print axioms iterDelta_exactPower
++#print axioms exactPower_of_power
++#print axioms power_dvd_power_of_le
++#print axioms power_dvd_residue_iff
++#print axioms residue_preserves_exactPower
++#print axioms no_fixed_residue_valuation
++
++end Zeta23.Weil.WittValuationVerified
